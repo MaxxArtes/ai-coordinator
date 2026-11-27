@@ -11,6 +11,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+import os
+import shutil
+import subprocess
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
@@ -348,6 +351,27 @@ def select_consultative(
         rejected=tuple(rejected),
         advisory_only=True,
     )
+
+
+def probe_local_hardware() -> HardwareProfile:
+    """Read-only probe of local CPU cores and NVIDIA VRAM (via nvidia-smi if present)."""
+    cpu_cores = os.cpu_count()
+    vram_mb: Optional[int] = None
+    nvidia_smi = shutil.which("nvidia-smi")
+    if nvidia_smi:
+        try:
+            out = subprocess.check_output(
+                [nvidia_smi, "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
+                text=True,
+                timeout=3,
+                stderr=subprocess.DEVNULL,
+            )
+            values = [int(line.strip()) for line in out.splitlines() if line.strip().isdigit()]
+            if values:
+                vram_mb = max(values)
+        except Exception:
+            vram_mb = None
+    return HardwareProfile(cpu_cores=cpu_cores, vram_mb=vram_mb, gpu_required=False)
 
 
 def simulate_routing(

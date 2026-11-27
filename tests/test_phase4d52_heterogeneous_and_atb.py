@@ -12,6 +12,7 @@ from ai_coordinator.heterogeneous import (
     LogicalCapability,
     ResourceKind,
     TaskRequirement,
+    probe_local_hardware,
     select_consultative,
     simulate_routing,
 )
@@ -255,3 +256,9 @@ def test_atb_eliminatory_invariants_and_proportional_intensity():
     assert quarantine.intensity == PurgeIntensity.QUARANTINE
     assert quarantine.quarantine_required is True
     assert "stabilize_and_validate_in_sandbox_before_main_mission" in quarantine.required_actions
+
+
+def test_probe_local_hardware_is_non_destructive():
+    hw = probe_local_hardware()
+    assert hw.cpu_cores is None or hw.cpu_cores >= 1
+    assert hw.vram_mb is None or hw.vram_mb > 0
