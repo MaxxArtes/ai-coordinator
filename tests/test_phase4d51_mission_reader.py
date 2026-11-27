@@ -64,6 +64,15 @@ def test_read_model_matches_cli_and_reads_updated_nodes(mission_fixture, capsys,
     assert json.loads(capsys.readouterr().out) == detail
     store.update_node_status(anchor, 1, "finish", "completed")
     assert reader.get(anchor)["dag"]["ready_node_ids"] == []
+    # Verify non-mutating reconciliation & staleness detection when checkpoint advances past DAG
+    reconciled = reader.get(anchor)["reconciliation"]
+    assert reconciled["authority"]["plan"] == "plan_revisions/plan_nodes"
+    assert reconciled["authority"]["execution"] == "tasks/runs/landing_checks"
+    assert reconciled["dag_stale"] is False
+    store.checkpoint(task, 1, {"summary": "Task progressed after DAG"})
+    after_ckpt = reader.get(anchor)
+    assert after_ckpt["reconciliation"]["dag_stale"] is True
+    assert after_ckpt["dag"]["nodes"]["finish"]["status"] == "completed"
     for read in (reader.get, reader.task):
         with pytest.raises(ValueError, match="encontrada"):
             read(other)

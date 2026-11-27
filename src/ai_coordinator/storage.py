@@ -325,9 +325,14 @@ def _read_plan_revision(db: sqlite3.Connection, task_id: str, revision: Optional
         ).fetchone()
     else:
         rev_row = db.execute(
-            "SELECT * FROM plan_revisions WHERE task_id=? ORDER BY revision DESC LIMIT 1",
+            "SELECT * FROM plan_revisions WHERE task_id=? AND status='active' ORDER BY revision DESC LIMIT 1",
             (task_id,)
         ).fetchone()
+        if not rev_row:
+            rev_row = db.execute(
+                "SELECT * FROM plan_revisions WHERE task_id=? ORDER BY revision DESC LIMIT 1",
+                (task_id,)
+            ).fetchone()
 
     if not rev_row:
         return None
@@ -436,10 +441,43 @@ class MissionReader:
                    WHERE mt.mission_id=? AND t.project=? ORDER BY t.id""",
                 (mission_id, self.project),
             )
+            tasks_list = [dict(task) for task in tasks]
+            dag = mission_dag(_read_plan_revision(db, mission_id))
+            mission_dict = Mission(**dict(row)).to_dict()
+            tasks_last_updated_at = max(
+                [mission_dict["updated"], *[t["updated"] for t in tasks_list]],
+                default=mission_dict["updated"],
+            )
+            dag_last_updated_at = None
+            if dag is not None:
+                dag_last_updated_at = dag["created_at"]
+                has_events = db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='trajectory_events'"
+                ).fetchone()
+                if has_events:
+                    ev_row = db.execute(
+                        """SELECT MAX(created_at) AS ts FROM trajectory_events
+                           WHERE task_id=? AND revision=? AND event_type='node_status_updated'""",
+                        (mission_id, dag["revision"]),
+                    ).fetchone()
+                    if ev_row and ev_row["ts"] and ev_row["ts"] > dag_last_updated_at:
+                        dag_last_updated_at = ev_row["ts"]
+            dag_stale = bool(
+                dag_last_updated_at is not None and tasks_last_updated_at > dag_last_updated_at
+            )
             return {
-                **Mission(**dict(row)).to_dict(),
-                "tasks": [dict(task) for task in tasks],
-                "dag": mission_dag(_read_plan_revision(db, mission_id)),
+                **mission_dict,
+                "tasks": tasks_list,
+                "dag": dag,
+                "reconciliation": {
+                    "authority": {
+                        "plan": "plan_revisions/plan_nodes",
+                        "execution": "tasks/runs/landing_checks",
+                    },
+                    "dag_last_updated_at": dag_last_updated_at,
+                    "tasks_last_updated_at": tasks_last_updated_at,
+                    "dag_stale": dag_stale,
+                },
             }
 
     def task(self, task_id: str) -> dict[str, Any]:

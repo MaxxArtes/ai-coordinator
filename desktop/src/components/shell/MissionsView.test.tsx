@@ -52,4 +52,20 @@ describe("MissionsView", () => {
     render(<MissionsView active projectPath="C:/project" invoke={call} />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível carregar as missões.");
   });
+
+  it("shows a staleness note when reconciliation reports dag_stale", async () => {
+    const call = vi.fn(async (command: string) => {
+      if (command === "mission_list") return [missions[0]];
+      return {
+        ...missions[0],
+        tasks: [],
+        dag: null,
+        reconciliation: { dag_stale: true },
+      };
+    });
+    render(<MissionsView active projectPath="C:/project" invoke={call} />);
+    expect(await screen.findByRole("note")).toHaveTextContent(
+      "O grafo de planejamento é anterior aos checkpoints mais recentes.",
+    );
+  });
 });

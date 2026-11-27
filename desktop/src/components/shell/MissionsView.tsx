@@ -11,7 +11,13 @@ type Dag = {
   node_order: string[];
   ready_node_ids: string[];
 };
-type MissionDetails = Mission & { tasks: Task[]; dag: Dag | null };
+type Reconciliation = {
+  authority?: { plan?: string; execution?: string };
+  dag_last_updated_at?: string | null;
+  tasks_last_updated_at?: string | null;
+  dag_stale?: boolean;
+};
+type MissionDetails = Mission & { tasks: Task[]; dag: Dag | null; reconciliation?: Reconciliation };
 
 interface MissionsViewProps {
   active: boolean;
@@ -71,7 +77,7 @@ function DagView({ dag }: { dag: Dag }) {
                     {node.description && <p>{node.description}</p>}
                     {node.assigned_role === "human" && <p>Responsável humano</p>}
                     {parents.length > 0 && (
-                      <p>Depende de {parents.map((parent) => dag.nodes[parent].title).join(", ")}</p>
+                      <p>Depende de {parents.map((parent) => dag.nodes[parent]?.title ?? parent).join(", ")}</p>
                     )}
                   </details>
                 </li>
@@ -109,6 +115,7 @@ export function MissionsView({ active, projectPath, invoke }: MissionsViewProps)
 
   useEffect(() => {
     if (!active || !projectPath || !invoke || !selected) return;
+    if (!missions?.some((mission) => mission.id === selected)) return;
     let current = true;
     setDetail(undefined);
     void invoke("mission_get", { projectPath, missionId: selected }).then((response) => {
@@ -117,7 +124,7 @@ export function MissionsView({ active, projectPath, invoke }: MissionsViewProps)
       if (current) setError("Não foi possível carregar a missão selecionada.");
     });
     return () => { current = false; };
-  }, [active, invoke, projectPath, request, selected]);
+  }, [active, invoke, missions, projectPath, request, selected]);
 
   return (
     <section
@@ -153,6 +160,9 @@ export function MissionsView({ active, projectPath, invoke }: MissionsViewProps)
       {projectPath && invoke && !error && missions && detail?.id === selected && (
         <>
           <p>{statuses[detail.status] ?? detail.status}</p>
+          {detail.reconciliation?.dag_stale && (
+            <p role="note">O grafo de planejamento é anterior aos checkpoints mais recentes.</p>
+          )}
           {detail.dag ? <DagView dag={detail.dag} /> : <p>Esta missão ainda não tem um grafo.</p>}
           <h3>Tarefas vinculadas</h3>
           <ul>
