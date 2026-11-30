@@ -21,6 +21,7 @@ import base64
 import json
 import os
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -307,17 +308,21 @@ class TestDesktopUpdater(unittest.TestCase):
         """Verifies consistent SemVer versioning across package.json, Cargo.toml, and tauri.conf.json."""
         pkg_json = json.loads((_repo_root / "desktop" / "package.json").read_text(encoding="utf-8"))
         tauri_conf = json.loads((_repo_root / "desktop" / "src-tauri" / "tauri.conf.json").read_text(encoding="utf-8"))
-        cargo_toml = (_repo_root / "desktop" / "src-tauri" / "Cargo.toml").read_text(encoding="utf-8")
+        cargo_toml = tomllib.loads((_repo_root / "desktop" / "src-tauri" / "Cargo.toml").read_text(encoding="utf-8"))
+        cargo_lock = tomllib.loads((_repo_root / "desktop" / "src-tauri" / "Cargo.lock").read_text(encoding="utf-8"))
 
         pkg_lock = json.loads((_repo_root / "desktop" / "package-lock.json").read_text(encoding="utf-8"))
 
         version_pkg = pkg_json["version"]
         version_tauri = tauri_conf["version"]
 
-        # Desktop alpha.52 packages the homologated 4D.4 build.
-        self.assertEqual(version_pkg, "0.6.1-alpha.52")
-        self.assertEqual(version_tauri, "0.6.1-alpha.52")
-        self.assertIn('version = "0.6.1-alpha.52"', cargo_toml)
+        self.assertRegex(version_pkg, r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+        self.assertEqual(version_tauri, version_pkg)
+        self.assertEqual(cargo_toml["package"]["version"], version_pkg)
+        self.assertEqual(
+            [pkg["version"] for pkg in cargo_lock["package"] if pkg["name"] == cargo_toml["package"]["name"]],
+            [version_pkg],
+        )
         self.assertEqual(pkg_lock["version"], version_pkg)
         self.assertEqual(pkg_lock["packages"][""]["version"], version_pkg)
 
