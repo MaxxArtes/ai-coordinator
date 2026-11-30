@@ -717,7 +717,13 @@ def _verified_same_directory(a: str | os.PathLike[str], b: str | os.PathLike[str
     return (st_a.st_dev, st_a.st_ino) == (st_b.st_dev, st_b.st_ino)
 
 
-def launch(store, config, client, project, task_id=None, model=None):
+def launch(store, config, client, project, task_id=None, model=None, reserve_ram_mib=0, job_memory_limit_mib=None):
+    if type(reserve_ram_mib) is not int or reserve_ram_mib < 0:
+        raise ValueError("A reserva de RAM precisa ser um inteiro nao negativo")
+    if job_memory_limit_mib is not None:
+        if os.name != "nt" or type(job_memory_limit_mib) is not int or job_memory_limit_mib <= 0:
+            raise ValueError("O limite de memoria do Job exige Windows e um inteiro positivo")
+        reserve_ram_mib = max(job_memory_limit_mib, reserve_ram_mib)
     directory = Path(project).expanduser().resolve()
     key = project_path(directory)
     # Scope resolution still uses the legacy normalized key. On a
@@ -758,6 +764,8 @@ def launch(store, config, client, project, task_id=None, model=None):
 
     gov = getattr(store, "governor", None)
     if gov is None:
+        if reserve_ram_mib:
+            raise ValueError("A reserva de RAM exige Resource Governor")
         return subprocess.call(cmd, cwd=project, env=env)
 
     lease = gov.acquire_lease(
@@ -765,6 +773,7 @@ def launch(store, config, client, project, task_id=None, model=None):
         project=project,
         profile=client,
         activity_weight="medium",
+        reserved_ram_mib=reserve_ram_mib,
     )
     job_handle = None
     proc = None
@@ -776,6 +785,7 @@ def launch(store, config, client, project, task_id=None, model=None):
 
             limits = ResourceLimits(
                 max_processes=lease.get("worker_max_subprocesses"),
+                max_memory_bytes=job_memory_limit_mib * 1024**2 if job_memory_limit_mib else None,
                 cpu_rate_percent=lease.get("effective_worker_cpu_cap_pct"),
             )
             job_handle = WindowsProcessController.create_job_object(
@@ -791,6 +801,10 @@ def launch(store, config, client, project, task_id=None, model=None):
             proc_handle = proc._handle
             if not WindowsProcessController.assign_to_job(job_handle, proc.pid, proc_handle=proc_handle):
                 raise OSError("O Windows recusou vincular o cliente ao Job Object")
+            birth = WindowsProcessController.get_creation_time(proc.pid)
+            if not birth:
+                raise OSError("O Windows recusou confirmar a identidade do cliente")
+            gov.attach_worker(lease["lease_id"], proc.pid, birth)
             if not WindowsProcessController.resume_process(proc_handle):
                 raise OSError("O Windows recusou retomar o cliente protegido")
         started = True
@@ -865,6 +879,8 @@ def parser():
     rc = sub.add_parser("recover"); rc.add_argument("--task", required=True); rc.add_argument("--run", required=True)
     canc = sub.add_parser("cancel"); canc.add_argument("--task", required=True); canc.add_argument("--run", required=True)
     la = sub.add_parser("launch"); la.add_argument("--client", required=True, choices=["codex", "claude", "opencode", "agy"]); la.add_argument("--project", required=True); la.add_argument("--task"); la.add_argument("--model")
+    la.add_argument("--reserve-ram-mib", type=int, default=0, help="Advance reservation for this lease, in MiB")
+    la.add_argument("--job-memory-limit-mib", type=int, help="Opt-in Windows job commit limit. Clients must tolerate allocation failure.")
     dr = sub.add_parser("dag-revision"); dr.add_argument("--task", required=True); dr.add_argument("--set"); dr.add_argument("--summary"); dr.add_argument("--parent-revision", type=int); dr.add_argument("--show", action="store_true"); dr.add_argument("--revision", type=int); dr.add_argument("--history", action="store_true")
     mission = sub.add_parser("mission", help="Consultar missoes do projeto")
     mission.add_argument("--project", required=True)
@@ -1081,7 +1097,8 @@ def main():
             emit(result)
             return 0 if result["status"] == "complete" else 2
         elif args.command == "launch":
-            return launch(store, config, args.client, args.project, args.task, args.model)
+            return launch(store, config, args.client, args.project, args.task, args.model,
+                          args.reserve_ram_mib, args.job_memory_limit_mib)
         elif args.command == "dag-revision":
             if getattr(args, "set", None):
                 rev_data = read_json(args.set)

@@ -43,6 +43,26 @@ def test_real_system_probe_overhead_and_authority():
     assert snap.authority_scope == "governed_processes_only"
 
 
+def test_forward_memory_reservations_share_budget_and_release(tmp_path):
+    first, second = Store(tmp_path / "one"), Store(tmp_path / "two")
+    try:
+        for store in (first, second):
+            store.governor._probe_fn = lambda: _snap(20, 50)
+        lease = first.governor.acquire_lease(task_id="one", project="lab", reserved_ram_mib=6000)
+        status = second.governor.status()
+        assert status["reserves"]["uncommitted_ram_mib"] == 8192 - 1639 - 6000
+        with pytest.raises(ResourceGovernorError, match="RAM") as denied:
+            second.governor.acquire_lease(task_id="two", project="lab", reserved_ram_mib=600)
+        assert denied.value.reason == "ram_reservation_limit"
+        first.governor.release_lease(lease["lease_id"])
+        assert second.governor.status()["reserves"]["reserved_ram_mib"] == 0
+        assert second.governor.acquire_lease(task_id="two", project="lab", reserved_ram_mib=600)
+    finally:
+        for store in (first, second):
+            store.governor.close()
+            store.db.close()
+
+
 def test_saturation_bands_and_hysteresis():
     cfg = GovernorConfig(min_free_cpu_pct=10.0, min_free_ram_pct=10.0, hysteresis_margin_pct=5.0)
     assert classify_saturation_band(_snap(40.0, 50.0), cfg) == SaturationBand.NORMAL

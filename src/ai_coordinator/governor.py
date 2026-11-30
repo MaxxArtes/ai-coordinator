@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 import datetime as dt
+import math
 import os
 from pathlib import Path
 import shutil
@@ -401,6 +402,10 @@ class ResourceGovernor:
                 released_at REAL
             );
             CREATE INDEX IF NOT EXISTS idx_rg_leases_status ON resource_governor_leases(status, expires_at);
+            CREATE TABLE IF NOT EXISTS resource_governor_ram_reservations (
+                lease_id TEXT PRIMARY KEY REFERENCES resource_governor_leases(lease_id),
+                reserved_mib INTEGER NOT NULL CHECK (reserved_mib > 0)
+            );
 
             CREATE TABLE IF NOT EXISTS resource_governor_events (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -512,19 +517,25 @@ class ResourceGovernor:
     def status(self) -> Dict[str, Any]:
         """Return non-mutating operational status (reclaims dead leases on read)."""
         cfg, prev_band = self.get_config()
+        external_transaction = self.db.in_transaction
         reclaimed = self.reclaim_abandoned_leases()
-        if reclaimed:
+        if not external_transaction and self.db.in_transaction:
             self.db.commit()
         snap = self._probe_fn()
         band = classify_saturation_band(snap, cfg, prev_band)
         active = self.db.execute(
-            "SELECT lease_id, task_id, run_id, project, profile, activity_weight, owner_pid, worker_pid, delegation_depth "
-            "FROM resource_governor_leases WHERE status='active'"
+            "SELECT l.lease_id, task_id, run_id, project, profile, activity_weight, owner_pid, owner_create_time, "
+            "worker_pid, worker_create_time, delegation_depth, COALESCE(r.reserved_mib,0) AS reserved_ram_mib "
+            "FROM resource_governor_leases l LEFT JOIN resource_governor_ram_reservations r USING (lease_id) "
+            "WHERE l.status='active'"
         ).fetchall()
+        reserved = sum(row["reserved_ram_mib"] for row in active)
+        headroom = self._ram_headroom(snap, cfg, reserved)
         return {
             "band": band,
             "previous_band": prev_band,
-            "admitting": band != SaturationBand.EMERGENCY and len(active) < effective_concurrency_cap(band, cfg),
+            "admitting": band != SaturationBand.EMERGENCY and len(active) < effective_concurrency_cap(band, cfg)
+            and (not reserved or headroom > 0),
             "effective_concurrency_cap": effective_concurrency_cap(band, cfg),
             "effective_worker_cpu_cap_pct": effective_worker_cpu_cap(band, cfg),
             "active_leases_count": len(active),
@@ -535,10 +546,18 @@ class ResourceGovernor:
                 "min_free_ram_pct": cfg.min_free_ram_pct,
                 "cpu_reserve_met": snap.cpu_free_pct >= cfg.min_free_cpu_pct,
                 "ram_reserve_met": snap.ram_free_pct >= cfg.min_free_ram_pct,
+                "reserved_ram_mib": reserved,
+                "uncommitted_ram_mib": headroom,
             },
             "config": cfg.to_dict(),
             "system": snap.to_dict(),
         }
+
+    @staticmethod
+    def _ram_headroom(snap: SystemSnapshot, cfg: GovernorConfig, reserved: int) -> int:
+        # Conservative advance reservations stay charged until exit, even after allocation.
+        floor = math.ceil(snap.ram_total_mb * cfg.min_free_ram_pct / 100)
+        return max(0, snap.ram_avail_mb - floor - reserved)
 
     def acquire_lease(
         self,
@@ -550,9 +569,13 @@ class ResourceGovernor:
         activity_weight: str = "medium",
         delegation_depth: int = 0,
         parent_lease_id: Optional[str] = None,
+        reserved_ram_mib: int = 0,
     ) -> Dict[str, Any]:
         """Atomically evaluate saturation, cascade limits, and acquire an execution lease."""
-        if self._owns_db:
+        if type(reserved_ram_mib) is not int or reserved_ram_mib < 0:
+            raise ValueError("reserved_ram_mib must be a non-negative integer")
+        manages_transaction = not self.db.in_transaction
+        if manages_transaction:
             self.db.execute("BEGIN IMMEDIATE")
         try:
             res = self._acquire_lease_locked(
@@ -563,12 +586,13 @@ class ResourceGovernor:
                 activity_weight=activity_weight,
                 delegation_depth=delegation_depth,
                 parent_lease_id=parent_lease_id,
+                reserved_ram_mib=reserved_ram_mib,
             )
-            if self._owns_db:
+            if manages_transaction:
                 self.db.commit()
             return res
         except Exception:
-            if self._owns_db:
+            if manages_transaction:
                 self.db.rollback()
             raise
 
@@ -582,6 +606,7 @@ class ResourceGovernor:
         activity_weight: str = "medium",
         delegation_depth: int = 0,
         parent_lease_id: Optional[str] = None,
+        reserved_ram_mib: int = 0,
     ) -> Dict[str, Any]:
         now_ts = time.time()
         cfg, prev_band = self.get_config()
@@ -646,6 +671,13 @@ class ResourceGovernor:
                 f"Concorrencia governada atingiu o limite efetivo ({active_count}/{eff_cap}) na faixa '{band}'",
             )
 
+        reserved = self.db.execute(
+            "SELECT COALESCE(SUM(reserved_mib), 0) FROM resource_governor_ram_reservations "
+            "JOIN resource_governor_leases USING (lease_id) WHERE status='active'"
+        ).fetchone()[0]
+        headroom = self._ram_headroom(snap, cfg, reserved)
+        if reserved_ram_mib > headroom or (reserved and not headroom):
+            _deny("ram_reservation_limit", f"RAM solicitada: {reserved_ram_mib} MiB, disponivel: {headroom} MiB")
         lease_id = uuid.uuid4().hex[:16]
         owner_pid = os.getpid()
         owner_ident = ProcessSupervisor.capture_identity(owner_pid)
@@ -671,6 +703,11 @@ class ResourceGovernor:
                 now_ts + cfg.lease_ttl_seconds,
             ),
         )
+        if reserved_ram_mib:
+            self.db.execute(
+                "INSERT INTO resource_governor_ram_reservations(lease_id, reserved_mib) VALUES (?,?)",
+                (lease_id, reserved_ram_mib),
+            )
         self.db.execute(
             "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
             "VALUES ('acquired', ?, ?, ?, ?, ?, ?)",

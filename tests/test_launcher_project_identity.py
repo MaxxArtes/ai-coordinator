@@ -11,7 +11,7 @@ from ai_coordinator.process import ResourceLimits, WindowsProcessController
 
 
 @pytest.mark.skipif(os.name != "nt", reason="Win32 suspended launch")
-@pytest.mark.parametrize("failure", [None, "job", "spawn", "assign", "resume"])
+@pytest.mark.parametrize("failure", [None, "job", "spawn", "assign", "identity", "resume"])
 def test_governed_launch_releases_reservation_and_requires_containment(monkeypatch, tmp_path, failure):
     governor = Mock()
     governor.acquire_lease.return_value = {
@@ -34,6 +34,7 @@ def test_governed_launch_releases_reservation_and_requires_containment(monkeypat
     monkeypatch.setattr(cli, "scope", lambda *_, **__: {})
     monkeypatch.setattr(WindowsProcessController, "create_job_object", create)
     monkeypatch.setattr(WindowsProcessController, "assign_to_job", assign)
+    monkeypatch.setattr(WindowsProcessController, "get_creation_time", lambda _: None if failure == "identity" else 100)
     monkeypatch.setattr(WindowsProcessController, "resume_process", resume)
     monkeypatch.setattr(WindowsProcessController, "close_handle", close)
 
@@ -46,7 +47,8 @@ def test_governed_launch_releases_reservation_and_requires_containment(monkeypat
     assert start.called == (failure != "job")
     assert assign.called == (failure not in {"job", "spawn"})
     assert resume.called == (failure in {None, "resume"})
-    assert child.kill.called == (failure in {"assign", "resume"})
+    assert governor.attach_worker.called == (failure in {None, "resume"})
+    assert child.kill.called == (failure in {"assign", "identity", "resume"})
     assert child.wait.called == child.kill.called
     if failure != "job":
         close.assert_called_once_with(42)
@@ -83,6 +85,30 @@ def test_native_governed_launcher_runs_a_bounded_fixture(monkeypatch, tmp_path):
         assert cli.launch(store, {}, "codex", str(project)) == 0
         assert target.read_text() == "ok"
         assert store.governor.status()["active_leases_count"] == 0
+    finally:
+        store.governor.close()
+        store.db.close()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows job commit limit")
+def test_opt_in_job_commit_limit_allows_cooperative_recovery(monkeypatch, tmp_path):
+    project = tmp_path / "project"
+    project.mkdir()
+    store = cli.Store(tmp_path / "coordinator")
+    code = (
+        "import ctypes, pathlib\n"
+        "allocate = ctypes.windll.kernel32.VirtualAlloc\n"
+        "allocate.restype = ctypes.c_void_p\n"
+        "assert not allocate(None, 96*1024*1024, 0x3000, 4)\n"
+        "assert allocate(None, 65536, 0x3000, 4)\n"
+        "pathlib.Path('checkpoint').write_text('continued')\n"
+    )
+    monkeypatch.setattr(cli, "scope", lambda *args, **kwargs: {})
+    monkeypatch.setattr(cli, "launcher", lambda *args: [sys.executable, "-I", "-S", "-c", code])
+    try:
+        assert cli.launch(store, {}, "codex", project, job_memory_limit_mib=64) == 0
+        assert (project / "checkpoint").read_text() == "continued"
+        assert store.governor.status()["reserves"]["reserved_ram_mib"] == 0
     finally:
         store.governor.close()
         store.db.close()
