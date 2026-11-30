@@ -1,11 +1,91 @@
 import os
 import subprocess
+import sys
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 
 from ai_coordinator import cli
+from ai_coordinator.process import ResourceLimits, WindowsProcessController
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Win32 suspended launch")
+@pytest.mark.parametrize("failure", [None, "job", "spawn", "assign", "resume"])
+def test_governed_launch_releases_reservation_and_requires_containment(monkeypatch, tmp_path, failure):
+    governor = Mock()
+    governor.acquire_lease.return_value = {
+        "lease_id": "lab-lease",
+        "worker_max_subprocesses": 4,
+        "effective_worker_cpu_cap_pct": 50.0,
+    }
+    store = SimpleNamespace(root=tmp_path, governor=governor, context=lambda _: [])
+    child = Mock(pid=123, _handle=321, returncode=0)
+    child.poll.return_value = 0
+    start = Mock(return_value=child)
+    if failure == "spawn":
+        start.side_effect = OSError("spawn failed")
+    create = Mock(return_value=None if failure == "job" else 42)
+    assign = Mock(return_value=failure != "assign")
+    resume = Mock(return_value=failure != "resume")
+    close = Mock()
+    monkeypatch.setattr(cli.subprocess, "Popen", start)
+    monkeypatch.setattr(cli, "launcher", lambda *_: ["synthetic-codex"])
+    monkeypatch.setattr(cli, "scope", lambda *_, **__: {})
+    monkeypatch.setattr(WindowsProcessController, "create_job_object", create)
+    monkeypatch.setattr(WindowsProcessController, "assign_to_job", assign)
+    monkeypatch.setattr(WindowsProcessController, "resume_process", resume)
+    monkeypatch.setattr(WindowsProcessController, "close_handle", close)
+
+    if failure:
+        with pytest.raises(OSError):
+            cli.launch(store, {}, "codex", str(tmp_path))
+    else:
+        assert cli.launch(store, {}, "codex", str(tmp_path)) == 0
+
+    assert start.called == (failure != "job")
+    assert assign.called == (failure not in {"job", "spawn"})
+    assert resume.called == (failure in {None, "resume"})
+    assert child.kill.called == (failure in {"assign", "resume"})
+    assert child.wait.called == child.kill.called
+    if failure != "job":
+        close.assert_called_once_with(42)
+    governor.release_lease.assert_called_once_with("lab-lease")
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Win32 CPU limit")
+def test_job_creation_rejects_unavailable_cpu_cap(monkeypatch):
+    from ai_coordinator import process
+
+    win32 = Mock()
+    win32.CreateJobObjectW.return_value = 42
+    win32.SetInformationJobObject.side_effect = [True, False]
+    monkeypatch.setattr(process, "kernel32", win32)
+
+    assert WindowsProcessController.create_job_object(
+        resource_limits=ResourceLimits(cpu_rate_percent=50.0)
+    ) is None
+    win32.CloseHandle.assert_called_once_with(42)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Win32 suspended launch")
+def test_native_governed_launcher_runs_a_bounded_fixture(monkeypatch, tmp_path):
+    project = tmp_path / "project"
+    project.mkdir()
+    store = cli.Store(tmp_path / "coordinator")
+    target = project / "ran.txt"
+    monkeypatch.setattr(cli, "scope", lambda *_, **__: {})
+    monkeypatch.setattr(cli, "launcher", lambda *_: [
+        sys.executable, "-I", "-S", "-c", "from pathlib import Path; Path('ran.txt').write_text('ok')",
+    ])
+
+    try:
+        assert cli.launch(store, {}, "codex", str(project)) == 0
+        assert target.read_text() == "ok"
+        assert store.governor.status()["active_leases_count"] == 0
+    finally:
+        store.governor.close()
+        store.db.close()
 
 
 @pytest.fixture

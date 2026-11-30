@@ -439,7 +439,9 @@ class WindowsProcessController:
             kernel32.CloseHandle(h_job)
             return None
         if resource_limits and resource_limits.cpu_rate_percent is not None:
-            WindowsProcessController.set_job_cpu_rate(int(h_job), resource_limits.cpu_rate_percent)
+            if not WindowsProcessController.set_job_cpu_rate(int(h_job), resource_limits.cpu_rate_percent):
+                kernel32.CloseHandle(h_job)
+                return None
         return int(h_job)
 
     @staticmethod

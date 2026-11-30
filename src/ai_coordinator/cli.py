@@ -767,14 +767,13 @@ def launch(store, config, client, project, task_id=None, model=None):
         activity_weight="medium",
     )
     job_handle = None
+    proc = None
+    started = False
     try:
         popen_kwargs: dict[str, Any] = {"cwd": project, "env": env}
         if os.name == "nt":
-            # Start suspended so the process is assigned to the Job Object before executing any instruction
-            popen_kwargs["creationflags"] = 0x00000004  # CREATE_SUSPENDED
-        proc = subprocess.Popen(cmd, **popen_kwargs)
-        if os.name == "nt":
-            from .process import WindowsProcessController
+            from .process import CREATE_SUSPENDED, ResourceLimits, WindowsProcessController
+
             limits = ResourceLimits(
                 max_processes=lease.get("worker_max_subprocesses"),
                 cpu_rate_percent=lease.get("effective_worker_cpu_cap_pct"),
@@ -783,10 +782,18 @@ def launch(store, config, client, project, task_id=None, model=None):
                 kill_on_close=(client != "agy"),
                 resource_limits=limits,
             )
-            if job_handle:
-                proc_handle = getattr(proc, "_handle", None)
-                WindowsProcessController.assign_to_job(job_handle, proc.pid, proc_handle=proc_handle)
-            WindowsProcessController.resume_process(getattr(proc, "_handle", None))
+            if not job_handle:
+                raise OSError("O Windows recusou os limites do Resource Governor")
+            popen_kwargs["creationflags"] = CREATE_SUSPENDED
+
+        proc = subprocess.Popen(cmd, **popen_kwargs)
+        if job_handle:
+            proc_handle = proc._handle
+            if not WindowsProcessController.assign_to_job(job_handle, proc.pid, proc_handle=proc_handle):
+                raise OSError("O Windows recusou vincular o cliente ao Job Object")
+            if not WindowsProcessController.resume_process(proc_handle):
+                raise OSError("O Windows recusou retomar o cliente protegido")
+        started = True
         while proc.poll() is None:
             time.sleep(1.0)
             if job_handle:
@@ -796,10 +803,14 @@ def launch(store, config, client, project, task_id=None, model=None):
                     pass
         return int(proc.returncode or 0)
     finally:
-        if job_handle and os.name == "nt":
-            from .process import WindowsProcessController
-            WindowsProcessController.close_handle(job_handle)
-        gov.release_lease(lease["lease_id"])
+        try:
+            if proc is not None and not started:
+                proc.kill()
+                proc.wait(timeout=5)
+        finally:
+            if job_handle:
+                WindowsProcessController.close_handle(job_handle)
+            gov.release_lease(lease["lease_id"])
 
 def export_context(store, config, ident, destination):
     task = store.task(ident)
