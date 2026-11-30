@@ -849,6 +849,8 @@ def parser():
     p.add_argument("--session-token", help="Human session token")
     p.add_argument("--session-token-file", help="Path to human session token file")
     sub = p.add_subparsers(dest="command", required=True)
+    fingerprint = sub.add_parser("resource-fingerprint", help="Summarize activity-stage intervals offline")
+    fingerprint.add_argument("--file", required=True, help="JSON file with intervals and optional overlap budgets")
     n = sub.add_parser("new"); n.add_argument("--project", required=True); n.add_argument("--goal", required=True); n.add_argument("--ai-memory-workstream-id"); n.add_argument("--flight-plan")
     c = sub.add_parser("context"); c.add_argument("--project", required=True)
     b = sub.add_parser("bootstrap"); b.add_argument("--project", required=True)
@@ -987,6 +989,14 @@ def parser():
 
 def main():
     args = parser().parse_args()
+    if args.command == "resource-fingerprint":
+        from .resource_fingerprint import read_report
+        try:
+            emit(read_report(args.file))
+        except (KeyError, OSError, TypeError, ValueError) as exc:
+            print(f"Invalid resource fingerprint: {exc}", file=sys.stderr)
+            return 2
+        return 0
     if args.command in {"mission", "gateway"}:
         try:
             if args.command == "gateway":
