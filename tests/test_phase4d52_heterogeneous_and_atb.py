@@ -261,4 +261,42 @@ def test_atb_eliminatory_invariants_and_proportional_intensity():
 def test_probe_local_hardware_is_non_destructive():
     hw = probe_local_hardware()
     assert hw.cpu_cores is None or hw.cpu_cores >= 1
+    assert hw.ram_mb is None or hw.ram_mb > 0
     assert hw.vram_mb is None or hw.vram_mb > 0
+
+
+def test_hardware_reports_ram_and_does_not_add_vram_across_devices(monkeypatch):
+    from ai_coordinator import heterogeneous
+
+    monkeypatch.setattr(heterogeneous, "_physical_ram_mb", lambda: 16384)
+    monkeypatch.setattr(heterogeneous.shutil, "which", lambda _: "synthetic-nvidia-smi")
+    monkeypatch.setattr(heterogeneous.subprocess, "check_output", lambda *_, **__: "2048\n4096\n")
+    hardware = probe_local_hardware()
+    assert hardware.ram_mb == 16384
+    assert hardware.vram_mb == 4096
+
+
+def test_quota_permissions_and_ram_are_hard_requirements():
+    from dataclasses import replace
+
+    request = TaskRequirement(
+        "approval", LogicalCapability.H, min_quota_remaining=0.10,
+        required_permissions=("approve",), hardware=HardwareProfile(ram_mb=1024),
+    )
+    verified = CapabilityBinding(
+        "reviewer", LogicalCapability.H, ResourceKind.HUMAN_OPERATOR, "local", "reviewer",
+        quality_score=0.9, quota_remaining=0.10,
+        granted_permissions=("approve",), hardware_capacity=HardwareProfile(ram_mb=1024),
+    )
+    candidates = [
+        replace(verified, binding_id="unknown", quota_remaining=None),
+        replace(verified, binding_id="over-quota", quota_remaining=0.09),
+        replace(verified, binding_id="no-permission", granted_permissions=()),
+        replace(verified, binding_id="low-ram", hardware_capacity=HardwareProfile(ram_mb=512)),
+        verified,
+    ]
+    decision = select_consultative(request, candidates, allow_unknown_metrics=True)
+    assert decision.selected.binding_id == "reviewer"
+    assert {reason.binding_id for reason in decision.rejected} == {
+        "unknown", "over-quota", "no-permission", "low-ram",
+    }

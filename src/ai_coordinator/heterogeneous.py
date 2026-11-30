@@ -14,6 +14,7 @@ from enum import Enum
 import os
 import shutil
 import subprocess
+import sys
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
@@ -353,9 +354,29 @@ def select_consultative(
     )
 
 
+def _physical_ram_mb() -> Optional[int]:
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            kib = ctypes.c_ulonglong()
+            if ctypes.windll.kernel32.GetPhysicallyInstalledSystemMemory(ctypes.byref(kib)):
+                return kib.value // 1024 or None
+        elif sys.platform == "darwin":
+            raw = subprocess.check_output(["/usr/sbin/sysctl", "-n", "hw.memsize"], timeout=2)
+            return int(raw) // (1024 * 1024) or None
+        else:
+            pages = os.sysconf("SC_PHYS_PAGES")
+            page_size = os.sysconf("SC_PAGE_SIZE")
+            if pages > 0 and page_size > 0:
+                return pages * page_size // (1024 * 1024) or None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def probe_local_hardware() -> HardwareProfile:
-    """Read-only probe of local CPU cores and NVIDIA VRAM (via nvidia-smi if present)."""
-    cpu_cores = os.cpu_count()
+    """Read local CPU count, installed RAM and maximum VRAM on a single NVIDIA GPU."""
     vram_mb: Optional[int] = None
     nvidia_smi = shutil.which("nvidia-smi")
     if nvidia_smi:
@@ -366,12 +387,11 @@ def probe_local_hardware() -> HardwareProfile:
                 timeout=3,
                 stderr=subprocess.DEVNULL,
             )
-            values = [int(line.strip()) for line in out.splitlines() if line.strip().isdigit()]
-            if values:
-                vram_mb = max(values)
-        except Exception:
-            vram_mb = None
-    return HardwareProfile(cpu_cores=cpu_cores, vram_mb=vram_mb, gpu_required=False)
+            values = [int(line.strip()) for line in out.splitlines() if line.strip().isdecimal()]
+            vram_mb = max(values, default=0) or None
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
+    return HardwareProfile(cpu_cores=os.cpu_count(), ram_mb=_physical_ram_mb(), vram_mb=vram_mb)
 
 
 def simulate_routing(
