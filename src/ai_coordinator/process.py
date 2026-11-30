@@ -583,11 +583,13 @@ class WindowsProcessController:
                     )
 
             # 3. Terminate via handle
+            timeout_ms = max(50, int(timeout_seconds * 1000))
             ok = kernel32.TerminateProcess(h_proc, exit_code)
             if not ok:
                 err = kernel32.GetLastError()
-                # If ERROR_ACCESS_DENIED (5) check if it terminated between checks
-                if kernel32.WaitForSingleObject(h_proc, 50) == WAIT_OBJECT_0:
+                # If ERROR_ACCESS_DENIED (5) check if it is already terminating (e.g. via Job Object)
+                wait_ms = timeout_ms if err == 5 else 50
+                if kernel32.WaitForSingleObject(h_proc, wait_ms) == WAIT_OBJECT_0:
                     final_code = wintypes.DWORD()
                     kernel32.GetExitCodeProcess(h_proc, ctypes.byref(final_code))
                     return TerminationResult(
@@ -606,7 +608,6 @@ class WindowsProcessController:
                 )
 
             # 4. Await confirmed exit
-            timeout_ms = max(50, int(timeout_seconds * 1000))
             wait_res = kernel32.WaitForSingleObject(h_proc, timeout_ms)
             duration = time.monotonic() - start_time
 
