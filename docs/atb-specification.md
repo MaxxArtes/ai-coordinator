@@ -1,6 +1,6 @@
 # Adaptive Transition Buffer (ATB) — Especificação Arquitetural e Inserção no Roadmap
 
-**Status:** Especificação, matriz de reaproveitamento e contratos isolados (Frente C — Missão `2c656bc9173d4f90`)  
+**Status:** Especificação, matriz de reaproveitamento e contratos isolados (Frente C — Missão `2c656bc9173d4f90`)
 **Princípio:** Inspirado nas torres de purga das impressoras 3D (pilar industrial): toda transição entre agentes, modelos, contextos, ferramentas, estratégias ou escopos deve passar por preparação, isolamento, estabilização e validação proporcionais ao risco antes de assumir operações na missão principal.
 
 ---
