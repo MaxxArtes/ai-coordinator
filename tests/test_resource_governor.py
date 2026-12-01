@@ -63,6 +63,39 @@ def test_forward_memory_reservations_share_budget_and_release(tmp_path):
             store.db.close()
 
 
+def test_real_probe_uses_native_instantaneous_cpu_source():
+    """Regression (macOS CI 46717391009): ctypes was imported only on Windows, so the
+    Darwin host_statistics path raised NameError silently and loadavg/cores (>=1 on a
+    busy runner) was reported as 100% CPU, forcing the emergency band."""
+    sample_seconds = 0.1
+    snap = probe_system_snapshot(cpu_sample_seconds=sample_seconds)
+    expected = {"win32": "GetSystemTimes", "darwin": "host_statistics"}.get(
+        sys.platform, "proc_stat" if os.path.isfile("/proc/stat") else None
+    )
+    if expected is None:
+        pytest.skip(f"no native instantaneous CPU source declared for {sys.platform}")
+    assert snap.cpu_source == expected, snap
+    # Instantaneous sampling requires two reads separated by the sample window.
+    assert snap.probe_duration_ms >= sample_seconds * 1000.0 * 0.9, snap
+
+
+@pytest.mark.skipif(os.path.isfile("/proc/stat"), reason="/proc/stat takes precedence on Linux")
+def test_darwin_cpu_probe_failure_is_labelled_never_silent(monkeypatch):
+    from ai_coordinator import governor
+
+    assert hasattr(governor, "ctypes"), "ctypes must be importable on every platform"
+
+    def broken(_sample_seconds):
+        raise OSError("host_statistics kern_return=5")
+
+    monkeypatch.setattr(governor.sys, "platform", "darwin")
+    monkeypatch.setattr(governor, "_sample_darwin_cpu", broken)
+    value, source = governor._sample_posix_cpu_detailed(0.02)
+    assert 0.0 <= value <= 100.0
+    assert source != "host_statistics"
+    assert "host_statistics_error=OSError: host_statistics kern_return=5" in source
+
+
 def test_saturation_bands_and_hysteresis():
     cfg = GovernorConfig(min_free_cpu_pct=10.0, min_free_ram_pct=10.0, hysteresis_margin_pct=5.0)
     assert classify_saturation_band(_snap(40.0, 50.0), cfg) == SaturationBand.NORMAL

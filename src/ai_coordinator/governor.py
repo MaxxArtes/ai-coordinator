@@ -12,6 +12,7 @@ authority.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import ctypes
 import datetime as dt
 import json
 import math
@@ -30,7 +31,6 @@ from .os_pressure import OsPressureSnapshot, PressureThresholds, assess_os_press
 from .process import ProcessSupervisor, WindowsProcessController, safe_process_alive
 
 if os.name == "nt":
-    import ctypes
     import ctypes.wintypes as wintypes
 
     class _MEMORYSTATUSEX(ctypes.Structure):
@@ -88,6 +88,7 @@ class SystemSnapshot:
     probe_duration_ms: float
     platform: str = "windows" if os.name == "nt" else "posix"
     authority_scope: str = "governed_processes_only"
+    cpu_source: str = "unknown"
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -140,25 +141,87 @@ def _filetime_to_int(ft: Any) -> int:
     return (int(ft.dwHighDateTime) << 32) + int(ft.dwLowDateTime)
 
 
-def _sample_windows_cpu(sample_seconds: float = 0.2) -> float:
+def _sample_windows_cpu_detailed(sample_seconds: float = 0.2) -> Tuple[float, str]:
     idle1, kern1, user1 = _FILETIME(), _FILETIME(), _FILETIME()
     if not _kernel32.GetSystemTimes(ctypes.byref(idle1), ctypes.byref(kern1), ctypes.byref(user1)):
-        return 0.0
+        return 0.0, "unavailable;GetSystemTimes_failed"
     time.sleep(max(0.05, sample_seconds))
     idle2, kern2, user2 = _FILETIME(), _FILETIME(), _FILETIME()
     if not _kernel32.GetSystemTimes(ctypes.byref(idle2), ctypes.byref(kern2), ctypes.byref(user2)):
-        return 0.0
+        return 0.0, "unavailable;GetSystemTimes_failed"
     d_idle = _filetime_to_int(idle2) - _filetime_to_int(idle1)
     d_kern = _filetime_to_int(kern2) - _filetime_to_int(kern1)
     d_user = _filetime_to_int(user2) - _filetime_to_int(user1)
     total = d_kern + d_user
     if total <= 0:
-        return 0.0
+        return 0.0, "unavailable;GetSystemTimes_no_delta"
     busy = max(0, total - d_idle)
-    return round(min(100.0, max(0.0, (busy / total) * 100.0)), 2)
+    return round(min(100.0, max(0.0, (busy / total) * 100.0)), 2), "GetSystemTimes"
 
 
-def _sample_posix_cpu(sample_seconds: float = 0.12) -> float:
+def _sample_windows_cpu(sample_seconds: float = 0.2) -> float:
+    return _sample_windows_cpu_detailed(sample_seconds)[0]
+
+
+# Darwin: host_statistics(HOST_CPU_LOAD_INFO) exposes cumulative per-state ticks
+# (user, system, idle, nice), so two reads give instantaneous machine-wide CPU.
+_DARWIN_HOST_CPU_LOAD_INFO = 3
+_DARWIN_HOST_CPU_LOAD_INFO_COUNT = 4
+_DARWIN_CPU_STATE_IDLE = 2
+_DARWIN_LIBSYSTEM_PATH = "/usr/lib/libSystem.B.dylib"
+_darwin_host_handles: Optional[Tuple[Any, int]] = None
+
+
+def _darwin_host_cpu_handles() -> Tuple[Any, int]:
+    """Load libSystem once with explicit prototypes and cache the host port.
+
+    Caching the port avoids leaking a send right per sample. A concurrent first
+    call can at worst resolve the same host port twice, which is harmless.
+    """
+    global _darwin_host_handles
+    if _darwin_host_handles is None:
+        lib = ctypes.CDLL(_DARWIN_LIBSYSTEM_PATH, use_errno=True)
+        lib.mach_host_self.argtypes = []
+        lib.mach_host_self.restype = ctypes.c_uint32
+        lib.host_statistics.argtypes = [
+            ctypes.c_uint32,
+            ctypes.c_int,
+            ctypes.c_void_p,
+            ctypes.POINTER(ctypes.c_uint32),
+        ]
+        lib.host_statistics.restype = ctypes.c_int
+        host = int(lib.mach_host_self())
+        if host == 0:
+            raise OSError("mach_host_self returned MACH_PORT_NULL")
+        _darwin_host_handles = (lib, host)
+    return _darwin_host_handles
+
+
+def _read_darwin_cpu_ticks() -> Tuple[int, int, int, int]:
+    lib, host = _darwin_host_cpu_handles()
+    ticks = (ctypes.c_uint32 * _DARWIN_HOST_CPU_LOAD_INFO_COUNT)()
+    count = ctypes.c_uint32(_DARWIN_HOST_CPU_LOAD_INFO_COUNT)
+    rc = lib.host_statistics(host, _DARWIN_HOST_CPU_LOAD_INFO, ctypes.cast(ticks, ctypes.c_void_p), ctypes.byref(count))
+    if rc != 0:
+        raise OSError(f"host_statistics kern_return={rc}")
+    return int(ticks[0]), int(ticks[1]), int(ticks[2]), int(ticks[3])
+
+
+def _sample_darwin_cpu(sample_seconds: float) -> float:
+    first = _read_darwin_cpu_ticks()
+    time.sleep(max(0.02, sample_seconds))
+    second = _read_darwin_cpu_ticks()
+    # natural_t counters are 32-bit and may wrap; take each delta modulo 2**32.
+    deltas = [(b - a) % (1 << 32) for a, b in zip(first, second)]
+    dtot = sum(deltas)
+    if dtot <= 0:
+        raise OSError("host_statistics reported no tick delta")
+    didle = deltas[_DARWIN_CPU_STATE_IDLE]
+    return round(min(100.0, max(0.0, ((dtot - didle) / dtot) * 100.0)), 2)
+
+
+def _sample_posix_cpu_detailed(sample_seconds: float = 0.12) -> Tuple[float, str]:
+    """Return (cpu_used_pct, source). Fallbacks are labelled, never silent."""
     stat_path = Path("/proc/stat")
     if stat_path.is_file():
         def _read_cpu() -> Tuple[int, int]:
@@ -172,41 +235,23 @@ def _sample_posix_cpu(sample_seconds: float = 0.12) -> float:
         idle2, tot2 = _read_cpu()
         dtot = tot2 - tot1
         if dtot > 0:
-            return round(min(100.0, max(0.0, ((dtot - (idle2 - idle1)) / dtot) * 100.0)), 2)
+            return round(min(100.0, max(0.0, ((dtot - (idle2 - idle1)) / dtot) * 100.0)), 2), "proc_stat"
+    fallback_reason = ""
     if sys.platform == "darwin":
         try:
-            libc = ctypes.CDLL("libc.dylib")
-            host = libc.mach_host_self()
-            HOST_CPU_LOAD_INFO = 3
-            HOST_CPU_LOAD_INFO_COUNT = 4
-
-            def _read_darwin_ticks() -> Optional[Tuple[int, int]]:
-                ticks = (ctypes.c_uint32 * HOST_CPU_LOAD_INFO_COUNT)()
-                count = ctypes.c_uint32(HOST_CPU_LOAD_INFO_COUNT)
-                rc = libc.host_statistics(host, HOST_CPU_LOAD_INFO, ctypes.byref(ticks), ctypes.byref(count))
-                if rc != 0:
-                    return None
-                idle_t = int(ticks[2])
-                tot_t = int(ticks[0]) + int(ticks[1]) + int(ticks[2]) + int(ticks[3])
-                return idle_t, tot_t
-
-            s1 = _read_darwin_ticks()
-            if s1 is not None:
-                time.sleep(max(0.02, sample_seconds))
-                s2 = _read_darwin_ticks()
-                if s2 is not None:
-                    dtot = s2[1] - s1[1]
-                    if dtot > 0:
-                        didle = max(0, s2[0] - s1[0])
-                        return round(min(100.0, max(0.0, ((dtot - didle) / dtot) * 100.0)), 2)
-        except Exception:
-            pass
+            return _sample_darwin_cpu(sample_seconds), "host_statistics"
+        except Exception as exc:  # labelled below; never silently swallowed
+            fallback_reason = f";host_statistics_error={type(exc).__name__}: {exc}"[:240]
     try:
         load1 = os.getloadavg()[0]
         cores = os.cpu_count() or 1
-        return round(min(100.0, max(0.0, (load1 / cores) * 100.0)), 2)
-    except Exception:
-        return 0.0
+        return round(min(100.0, max(0.0, (load1 / cores) * 100.0)), 2), "loadavg_estimate" + fallback_reason
+    except Exception as exc:
+        return 0.0, f"unavailable;loadavg_error={type(exc).__name__}" + fallback_reason
+
+
+def _sample_posix_cpu(sample_seconds: float = 0.12) -> float:
+    return _sample_posix_cpu_detailed(sample_seconds)[0]
 
 
 def _sample_memory() -> Tuple[int, int, float]:
@@ -270,7 +315,10 @@ def probe_system_snapshot(
 ) -> SystemSnapshot:
     """Measure global CPU, RAM, and disk utilization with zero external deps."""
     t0 = time.perf_counter()
-    cpu_used = _sample_windows_cpu(cpu_sample_seconds) if os.name == "nt" else _sample_posix_cpu(cpu_sample_seconds)
+    if os.name == "nt":
+        cpu_used, cpu_source = _sample_windows_cpu_detailed(cpu_sample_seconds)
+    else:
+        cpu_used, cpu_source = _sample_posix_cpu_detailed(cpu_sample_seconds)
     total_mb, avail_mb, ram_used = _sample_memory()
     try:
         du = shutil.disk_usage(str(disk_path))
@@ -291,6 +339,7 @@ def probe_system_snapshot(
         disk_used_pct=disk_used_pct,
         observed_at=_now_iso(),
         probe_duration_ms=elapsed_ms,
+        cpu_source=cpu_source,
     )
 
 
