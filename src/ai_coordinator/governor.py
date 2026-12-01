@@ -149,6 +149,34 @@ def _sample_posix_cpu(sample_seconds: float = 0.12) -> float:
         dtot = tot2 - tot1
         if dtot > 0:
             return round(min(100.0, max(0.0, ((dtot - (idle2 - idle1)) / dtot) * 100.0)), 2)
+    if sys.platform == "darwin":
+        try:
+            libc = ctypes.CDLL("libc.dylib")
+            host = libc.mach_host_self()
+            HOST_CPU_LOAD_INFO = 3
+            HOST_CPU_LOAD_INFO_COUNT = 4
+
+            def _read_darwin_ticks() -> Optional[Tuple[int, int]]:
+                ticks = (ctypes.c_uint32 * HOST_CPU_LOAD_INFO_COUNT)()
+                count = ctypes.c_uint32(HOST_CPU_LOAD_INFO_COUNT)
+                rc = libc.host_statistics(host, HOST_CPU_LOAD_INFO, ctypes.byref(ticks), ctypes.byref(count))
+                if rc != 0:
+                    return None
+                idle_t = int(ticks[2])
+                tot_t = int(ticks[0]) + int(ticks[1]) + int(ticks[2]) + int(ticks[3])
+                return idle_t, tot_t
+
+            s1 = _read_darwin_ticks()
+            if s1 is not None:
+                time.sleep(max(0.02, sample_seconds))
+                s2 = _read_darwin_ticks()
+                if s2 is not None:
+                    dtot = s2[1] - s1[1]
+                    if dtot > 0:
+                        didle = max(0, s2[0] - s1[0])
+                        return round(min(100.0, max(0.0, ((dtot - didle) / dtot) * 100.0)), 2)
+        except Exception:
+            pass
     try:
         load1 = os.getloadavg()[0]
         cores = os.cpu_count() or 1
