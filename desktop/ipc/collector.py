@@ -1104,12 +1104,18 @@ if os.name == "nt":
 else:
     import subprocess
 
+    _CACHED_PROC_BTIME_NS: Optional[int] = None
+
     def _read_proc_btime_ns() -> int:
+        global _CACHED_PROC_BTIME_NS
+        if _CACHED_PROC_BTIME_NS is not None:
+            return _CACHED_PROC_BTIME_NS
         try:
             with open("/proc/stat", "r", encoding="utf-8") as fh:
                 for line in fh:
                     if line.startswith("btime "):
-                        return int(line.split()[1]) * 1_000_000_000
+                        _CACHED_PROC_BTIME_NS = int(line.split()[1]) * 1_000_000_000
+                        return _CACHED_PROC_BTIME_NS
         except OSError:
             pass
         return 0
@@ -2022,14 +2028,15 @@ def measure_collector_overhead(
     sleep_s = max(interval_ms, 50) / 1000.0
     cpu_count = max(1, os.cpu_count() or 1)
 
+    cpu_clock = getattr(time, "thread_time", time.process_time)
     wall_start = time.monotonic()
-    cpu_start = time.process_time()
+    cpu_start = cpu_clock()
     last_snapshot: Optional[ProcessTreeMetricsSnapshot] = None
     for _ in range(iterations):
         time.sleep(sleep_s)
         last_snapshot = col.collect(host_pid=host_pid, min_sample_interval_ms=interval_ms)
     wall_elapsed = max(1e-6, time.monotonic() - wall_start)
-    cpu_elapsed = max(0.0, time.process_time() - cpu_start)
+    cpu_elapsed = max(0.0, cpu_clock() - cpu_start)
 
     overhead_single_core_pct = (cpu_elapsed / wall_elapsed) * 100.0
     overhead_system_pct = (cpu_elapsed / (wall_elapsed * cpu_count)) * 100.0
