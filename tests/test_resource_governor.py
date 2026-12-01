@@ -317,3 +317,16 @@ def test_global_authority_unavailable_fails_closed(tmp_path, monkeypatch):
     monkeypatch.setattr(type(tmp_path), "mkdir", deny_directory)
     with pytest.raises(ResourceGovernorError, match="shared governor directory"):
         resolve_global_governor_db(tmp_path / "fallback")
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows-only ProgramData resolution")
+def test_sanitized_env_without_programdata_resolves_shared_authority(tmp_path, monkeypatch):
+    from ai_coordinator.governor import resolve_global_governor_db
+
+    monkeypatch.setattr(type(tmp_path), "mkdir", lambda *args, **kwargs: None)
+    for var in ("ALLUSERSPROFILE", "ProgramData", "PROGRAMDATA", "SystemDrive", "SYSTEMDRIVE"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("AI_COORDINATOR_GLOBAL_GOVERNOR_DIR", str(tmp_path / "attacker_bypass"))
+    db_path = resolve_global_governor_db(tmp_path / "fallback")
+    assert "attacker_bypass" not in str(db_path)
+    assert db_path.name == "governor.sqlite"

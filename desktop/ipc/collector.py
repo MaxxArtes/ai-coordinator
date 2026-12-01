@@ -2031,22 +2031,27 @@ def measure_collector_overhead(
     cpu_clock = getattr(time, "thread_time", time.process_time)
     wall_start = time.monotonic()
     cpu_start = cpu_clock()
+    proc_cpu_start = time.process_time()
     last_snapshot: Optional[ProcessTreeMetricsSnapshot] = None
     for _ in range(iterations):
         time.sleep(sleep_s)
         last_snapshot = col.collect(host_pid=host_pid, min_sample_interval_ms=interval_ms)
     wall_elapsed = max(1e-6, time.monotonic() - wall_start)
     cpu_elapsed = max(0.0, cpu_clock() - cpu_start)
+    proc_cpu_elapsed = max(0.0, time.process_time() - proc_cpu_start)
 
     overhead_single_core_pct = (cpu_elapsed / wall_elapsed) * 100.0
     overhead_system_pct = (cpu_elapsed / (wall_elapsed * cpu_count)) * 100.0
+    overhead_proc_system_pct = (proc_cpu_elapsed / (wall_elapsed * cpu_count)) * 100.0
     return {
         "iterations": iterations,
         "interval_ms": interval_ms,
         "wall_elapsed_ms": round(wall_elapsed * 1000.0, 2),
         "collector_cpu_ms": round(cpu_elapsed * 1000.0, 3),
+        "process_cpu_ms": round(proc_cpu_elapsed * 1000.0, 3),
         "overhead_single_core_percent": round(overhead_single_core_pct, 4),
         "overhead_system_percent": round(overhead_system_pct, 4),
+        "overhead_process_system_percent": round(overhead_proc_system_pct, 4),
         "last_process_count": last_snapshot.process_count if last_snapshot else 0,
         "last_cpu_provenance": last_snapshot.cpu_provenance.value if last_snapshot else MetricProvenance.UNKNOWN.value,
     }

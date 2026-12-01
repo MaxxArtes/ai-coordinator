@@ -305,9 +305,32 @@ def resolve_global_governor_db(fallback_root: Path) -> Path:
         buffer = ctypes.create_unicode_buffer(32768)
         shell = ctypes.WinDLL("shell32", use_last_error=True)
         result = shell.SHGetFolderPathW(None, 0x0023, None, 0, buffer)
-        if result != 0 or not buffer.value:
+        common_app_data = buffer.value if (result == 0 and buffer.value) else ""
+        if not common_app_data:
+            # Sanitized subprocesses may omit ALLUSERSPROFILE/ProgramData from env;
+            # resolve directly from HKLM + GetWindowsDirectoryW without trusting env vars.
+            try:
+                import winreg
+
+                k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+                wbuf = ctypes.create_unicode_buffer(32768)
+                wlen = k32.GetWindowsDirectoryW(wbuf, 32768)
+                sys_drive = wbuf.value[:2] if wlen >= 2 else ""
+                with winreg.OpenKey(
+                    winreg.HKEY_LOCAL_MACHINE,
+                    r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList",
+                ) as key:
+                    val, _ = winreg.QueryValueEx(key, "ProgramData")
+                if isinstance(val, str) and val:
+                    if "%SystemDrive%" in val and sys_drive:
+                        val = val.replace("%SystemDrive%", sys_drive)
+                    if "%" not in val:
+                        common_app_data = val
+            except OSError:
+                common_app_data = ""
+        if not common_app_data:
             raise ResourceGovernorError("authority_unavailable", "Cannot resolve shared governor directory", {})
-        base = Path(buffer.value) / "ai-coordinator" / "global_governor"
+        base = Path(common_app_data) / "ai-coordinator" / "global_governor"
     else:
         base = Path("/var/tmp/ai-coordinator-governor")
     try:

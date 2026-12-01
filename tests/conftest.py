@@ -27,7 +27,11 @@ def _deterministic_governor_baseline(
 ) -> None:
     """Isolate global governor DB per test and keep non-governor tests deterministic."""
     from ai_coordinator import governor
-    if request.node.name not in ("test_cross_userprofile_global_authority_and_no_env_bypass", "test_global_authority_unavailable_fails_closed"):
+    if request.node.name not in (
+        "test_cross_userprofile_global_authority_and_no_env_bypass",
+        "test_global_authority_unavailable_fails_closed",
+        "test_sanitized_env_without_programdata_resolves_shared_authority",
+    ):
         monkeypatch.setattr(governor, "resolve_global_governor_db", lambda root: tmp_path / "global_governor" / "governor.sqlite")
     if request.path.name == "test_resource_governor.py":
         return

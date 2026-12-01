@@ -365,8 +365,8 @@ class TerminalManager:
             # contained and killed on close. Governed agents keep the cap.
             memory_cap_mb = 256 if kind == SessionKind.GOVERNED_AGENT else None
             self._sync_exited_leases_locked()
-            gov = self._get_governor()
             try:
+                gov = self._get_governor()
                 lease = gov.acquire_lease(
                     task_id=f"desktop:{tab_id}:{pane_id}",
                     project=str(target_cwd.resolve()),
