@@ -24,6 +24,7 @@ import time
 from typing import Any, Callable, Dict, Optional, Tuple
 import uuid
 
+from .os_pressure import OsPressureSnapshot, PressureThresholds, assess_os_pressure, probe_os_pressure
 from .process import ProcessSupervisor, WindowsProcessController, safe_process_alive
 
 if os.name == "nt":
@@ -341,6 +342,8 @@ class ResourceGovernor:
         *,
         probe_fn: Optional[Callable[[], SystemSnapshot]] = None,
         shared_db_path: Optional[Path] = None,
+        os_pressure_fn: Optional[Callable[[], OsPressureSnapshot]] = None,
+        os_pressure_thresholds: Optional[PressureThresholds] = None,
     ):
         self.root = root
         self._owns_db = False
@@ -355,7 +358,33 @@ class ResourceGovernor:
             self.db.execute("PRAGMA busy_timeout=20000")
             self._owns_db = True
         self._probe_fn = probe_fn or (lambda: probe_system_snapshot(self.root))
+        self._os_pressure_fn = os_pressure_fn or probe_os_pressure
+        self._os_pressure_thresholds = os_pressure_thresholds or PressureThresholds()
         self._init_schema()
+
+    def _os_pressure_advisory(self) -> Dict[str, Any]:
+        """Consultative L2 reading for admission; it never grants or denies a lease.
+
+        Measured, unknown and observed-only dimensions stay separate; a probe
+        failure is reported as such instead of being treated as healthy.
+        """
+        try:
+            snapshot = self._os_pressure_fn()
+            advisory = assess_os_pressure(snapshot, self._os_pressure_thresholds)
+            advisory["measured"] = sorted(name for name, ok in snapshot.coverage().items() if ok)
+            advisory["probe_duration_ms"] = snapshot.probe_duration_ms
+            advisory["commit_used_pct"] = snapshot.commit_used_pct
+            return advisory
+        except Exception as exc:
+            return {
+                "advisory_only": True,
+                "level": "unknown",
+                "error": f"{type(exc).__name__}: {exc}"[:200],
+                "signals": [],
+                "unknown": ["os_pressure_probe"],
+                "observed_only": [],
+                "measured": [],
+            }
 
     def close(self) -> None:
         if self._owns_db:
@@ -551,6 +580,7 @@ class ResourceGovernor:
             },
             "config": cfg.to_dict(),
             "system": snap.to_dict(),
+            "os_pressure": self._os_pressure_advisory(),
         }
 
     @staticmethod
@@ -574,6 +604,8 @@ class ResourceGovernor:
         """Atomically evaluate saturation, cascade limits, and acquire an execution lease."""
         if type(reserved_ram_mib) is not int or reserved_ram_mib < 0:
             raise ValueError("reserved_ram_mib must be a non-negative integer")
+        # Probed before BEGIN IMMEDIATE so the global admission lock is not held by L2 sampling.
+        os_pressure = self._os_pressure_advisory()
         manages_transaction = not self.db.in_transaction
         if manages_transaction:
             self.db.execute("BEGIN IMMEDIATE")
@@ -587,6 +619,7 @@ class ResourceGovernor:
                 delegation_depth=delegation_depth,
                 parent_lease_id=parent_lease_id,
                 reserved_ram_mib=reserved_ram_mib,
+                os_pressure=os_pressure,
             )
             if manages_transaction:
                 self.db.commit()
@@ -607,6 +640,7 @@ class ResourceGovernor:
         delegation_depth: int = 0,
         parent_lease_id: Optional[str] = None,
         reserved_ram_mib: int = 0,
+        os_pressure: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         now_ts = time.time()
         cfg, prev_band = self.get_config()
@@ -632,7 +666,7 @@ class ResourceGovernor:
             raise ResourceGovernorError(
                 reason,
                 msg,
-                {"band": band, "active_leases": active_count, "system": snap.to_dict()},
+                {"band": band, "active_leases": active_count, "system": snap.to_dict(), "os_pressure": os_pressure},
             )
 
         if delegation_depth > cfg.max_delegation_depth:
@@ -713,12 +747,21 @@ class ResourceGovernor:
             "VALUES ('acquired', ?, ?, ?, ?, ?, ?)",
             (band, snap.cpu_used_pct, snap.ram_used_pct, active_count + 1, f"lease={lease_id}", now_ts),
         )
+        if os_pressure and os_pressure.get("level") not in (None, "normal"):
+            dims = ",".join(sorted(sig["dimension"] for sig in os_pressure.get("signals", []))) or "probe"
+            self.db.execute(
+                "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
+                "VALUES ('os_pressure_advisory', ?, ?, ?, ?, ?, ?)",
+                (band, snap.cpu_used_pct, snap.ram_used_pct, active_count + 1,
+                 f"lease={lease_id} level={os_pressure['level']} dims={dims}", now_ts),
+            )
         return {
             "lease_id": lease_id,
             "band": band,
             "effective_concurrency_cap": eff_cap,
             "effective_worker_cpu_cap_pct": effective_worker_cpu_cap(band, cfg),
             "worker_max_subprocesses": cfg.worker_max_subprocesses,
+            "os_pressure": os_pressure,
         }
 
     def attach_worker(self, lease_id: str, worker_pid: int, worker_create_time: Optional[int]) -> None:
