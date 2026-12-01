@@ -514,3 +514,49 @@ def test_11_live_os_private_vs_working_set_consistency() -> None:
             proc.wait(timeout=3)
         except subprocess.TimeoutExpired:
             proc.kill()
+
+
+def test_12_linux_proc_inspector_skips_memory_files_for_unrelated_pids(monkeypatch: pytest.MonkeyPatch) -> None:
+    import builtins
+    import io
+    from desktop.ipc import collector as collector_mod
+
+    if not hasattr(collector_mod, "_inspect_proc_processes"):
+        pytest.skip("POSIX /proc inspector is only defined on non-Windows platforms")
+
+    fake_files = {
+        "/proc/stat": "cpu 0 0 0 0\nbtime 1700000000\n",
+        "/proc/100/stat": "100 (python) S 1 100 100 0 -1 0 0 0 0 0 10 5 0 0 20 0 1 0 1000 0 0\n",
+        "/proc/100/statm": "1000 500 100 0 0 0 0\n",
+        "/proc/100/smaps_rollup": "Private_Clean: 1024 kB\nPrivate_Dirty: 512 kB\nShared_Clean: 256 kB\n",
+        "/proc/101/stat": "101 (worker) S 100 100 100 0 -1 0 0 0 0 0 2 1 0 0 20 0 1 0 1050 0 0\n",
+        "/proc/101/statm": "800 300 50 0 0 0 0\n",
+        "/proc/101/smaps_rollup": "Private_Clean: 512 kB\nPrivate_Dirty: 256 kB\nShared_Clean: 128 kB\n",
+        "/proc/999/stat": "999 (unrelated) S 1 999 999 0 -1 0 0 0 0 0 1 1 0 0 20 0 1 0 1100 0 0\n",
+        "/proc/999/statm": "9999 9999 0 0 0 0 0\n",
+        "/proc/999/smaps_rollup": "Private_Clean: 9999 kB\n",
+    }
+    opened: List[str] = []
+    real_open = builtins.open
+    real_isdir = os.path.isdir
+    real_listdir = os.listdir
+
+    def fake_open(path, *args, **kwargs):
+        p = str(path)
+        if p in fake_files:
+            opened.append(p)
+            return io.StringIO(fake_files[p])
+        return real_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", fake_open)
+    monkeypatch.setattr(os.path, "isdir", lambda p: True if str(p) == "/proc" else real_isdir(p))
+    monkeypatch.setattr(os, "listdir", lambda p: ["100", "101", "999", "stat"] if str(p) == "/proc" else real_listdir(p))
+    if hasattr(os, "sysconf"):
+        monkeypatch.setattr(os, "sysconf", lambda name: 100 if name == "SC_CLK_TCK" else 4096)
+
+    samples = collector_mod.inspect_os_processes(target_roots=[100])
+    assert [s.pid for s in samples] == [100, 101]
+    assert "/proc/999/statm" not in opened
+    assert "/proc/999/smaps_rollup" not in opened
+    assert "/proc/100/smaps_rollup" in opened
+    assert "/proc/101/smaps_rollup" in opened

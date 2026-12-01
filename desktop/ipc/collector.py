@@ -1227,7 +1227,9 @@ else:
         except (OSError, ValueError, IndexError):
             return None, None
 
-    def _inspect_proc_processes() -> List[RawProcessSample]:
+    def _inspect_proc_processes(
+        target_roots: Optional[Iterable[int]] = None,
+    ) -> List[RawProcessSample]:
         try:
             clk_tck = os.sysconf("SC_CLK_TCK")
             page_size = os.sysconf("SC_PAGE_SIZE")
@@ -1235,12 +1237,14 @@ else:
             clk_tck, page_size = 100, 4096
 
         btime_ns = _read_proc_btime_ns()
-        all_samples: List[RawProcessSample] = []
         try:
             proc_entries = [name for name in os.listdir("/proc") if name.isdigit()]
         except OSError:
             return []
 
+        # Pass 1: read only /proc/<pid>/stat to build the process tree before
+        # touching expensive memory files like smaps_rollup for unrelated PIDs.
+        stat_by_pid: Dict[int, Tuple[int, str, float, int]] = {}
         for pid_str in proc_entries:
             pid = int(pid_str)
             try:
@@ -1260,43 +1264,66 @@ else:
                 starttime = int(rest[19])
                 cpu_time_seconds = (utime + stime) / float(clk_tck)
                 create_time_ns = btime_ns + int((starttime * 1_000_000_000) / clk_tck)
-
-                ram_bytes: Optional[int] = None
-                shared_bytes: Optional[int] = None
-                private_bytes: Optional[int] = None
-                try:
-                    with open(f"/proc/{pid}/statm", "r", encoding="utf-8") as mfh:
-                        parts = mfh.read().split()
-                        if len(parts) >= 2:
-                            ram_bytes = int(parts[1]) * page_size
-                        if len(parts) >= 3 and ram_bytes is not None:
-                            shared_statm = int(parts[2]) * page_size
-                            shared_bytes = min(ram_bytes, max(0, shared_statm))
-                            private_bytes = max(0, ram_bytes - shared_bytes)
-                except OSError:
-                    pass
-
-                # Prefer precise smaps_rollup when available (permits same-UID reads cleanly)
-                s_priv, s_shared = _read_linux_private_shared_bytes(pid)
-                if s_priv is not None:
-                    private_bytes = s_priv
-                if s_shared is not None:
-                    shared_bytes = s_shared
-
-                all_samples.append(
-                    RawProcessSample(
-                        pid=pid,
-                        ppid=ppid,
-                        name=comm,
-                        create_time_ns=create_time_ns,
-                        ram_bytes=ram_bytes,
-                        cpu_time_seconds=cpu_time_seconds,
-                        private_ram_bytes=private_bytes,
-                        shared_ram_bytes=shared_bytes,
-                    )
-                )
+                stat_by_pid[pid] = (ppid, comm, cpu_time_seconds, create_time_ns)
             except (OSError, ValueError):
                 continue
+
+        if target_roots is not None:
+            roots = {int(pid) for pid in target_roots if pid and pid > 0}
+            children_map: Dict[int, List[int]] = {}
+            for pid, (ppid, _, _, _) in stat_by_pid.items():
+                children_map.setdefault(ppid, []).append(pid)
+            subtree: Set[int] = set()
+            queue = [pid for pid in roots if pid in stat_by_pid]
+            while queue:
+                cur = queue.pop(0)
+                if cur in subtree:
+                    continue
+                subtree.add(cur)
+                for child_pid in children_map.get(cur, ()):
+                    if child_pid not in subtree:
+                        queue.append(child_pid)
+            selected_pids = sorted(subtree)
+        else:
+            selected_pids = sorted(stat_by_pid.keys())
+
+        all_samples: List[RawProcessSample] = []
+        for pid in selected_pids:
+            ppid, comm, cpu_time_seconds, create_time_ns = stat_by_pid[pid]
+            ram_bytes: Optional[int] = None
+            shared_bytes: Optional[int] = None
+            private_bytes: Optional[int] = None
+            try:
+                with open(f"/proc/{pid}/statm", "r", encoding="utf-8") as mfh:
+                    parts = mfh.read().split()
+                    if len(parts) >= 2:
+                        ram_bytes = int(parts[1]) * page_size
+                    if len(parts) >= 3 and ram_bytes is not None:
+                        shared_statm = int(parts[2]) * page_size
+                        shared_bytes = min(ram_bytes, max(0, shared_statm))
+                        private_bytes = max(0, ram_bytes - shared_bytes)
+            except OSError:
+                pass
+
+            # Prefer precise smaps_rollup when available (permits same-UID reads cleanly)
+            s_priv, s_shared = _read_linux_private_shared_bytes(pid)
+            if s_priv is not None:
+                private_bytes = s_priv
+            if s_shared is not None:
+                shared_bytes = s_shared
+
+            all_samples.append(
+                RawProcessSample(
+                    pid=pid,
+                    ppid=ppid,
+                    name=comm,
+                    create_time_ns=create_time_ns,
+                    ram_bytes=ram_bytes,
+                    cpu_time_seconds=cpu_time_seconds,
+                    private_ram_bytes=private_bytes,
+                    shared_ram_bytes=shared_bytes,
+                )
+            )
         return all_samples
 
     _MAX_CMDLINE_READ_BYTES = 128 * 1024
@@ -1334,7 +1361,9 @@ else:
 
     def inspect_os_processes(target_roots: Optional[Iterable[int]] = None) -> List[RawProcessSample]:
         """Inspect POSIX processes via `/proc` (Linux) or `ps` fallback (macOS/BSD)."""
-        all_samples = _inspect_proc_processes() if os.path.isdir("/proc") else _inspect_ps_processes()
+        if os.path.isdir("/proc"):
+            return _inspect_proc_processes(target_roots)
+        all_samples = _inspect_ps_processes()
 
         if target_roots is None:
             return all_samples
