@@ -185,7 +185,30 @@ def test_all_malformed_vectors_preserve_a_real_child_terminal(tmp_path):
         assert srv.call("terminal.create_tab", {"tab_id": "tab", "project_path": str(project)}).get("error") is None
         created = srv.call("terminal.create_session", {"tab_id": "tab", "pane_id": 0,
                            "command": [sys.executable, "-u", "-c", "import time; time.sleep(120)"]})
-        assert created.get("error") is None
+        if created.get("error") is not None:
+            diag = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    "import json, sys; sys.path.insert(0, sys.argv[1]); "
+                    "from pathlib import Path; "
+                    "from ai_coordinator.governor import ResourceGovernor, probe_system_snapshot; "
+                    "snap = probe_system_snapshot(); "
+                    "g = ResourceGovernor(None, Path(sys.argv[2])); st = g.status(); g.close(); "
+                    "print(json.dumps({'snap': repr(snap), 'gov_status': st}, default=str))",
+                    str(ROOT / "src"),
+                    str(tmp_path),
+                ],
+                capture_output=True,
+                text=True,
+                env=srv.env,
+                timeout=15,
+            )
+            pytest.fail(
+                f"create_session failed: {created!r}; stderr={srv.stderr_text()!r}; "
+                f"subproc_diag_rc={diag.returncode}; out={diag.stdout!r}; err={diag.stderr!r}"
+            )
         sid = created["result"]["session_id"]
         for _name, line, code in BAD_LINES:
             answer = srv.send_raw((line + "\n").encode("utf-8"))
