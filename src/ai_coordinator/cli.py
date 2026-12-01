@@ -776,23 +776,103 @@ def launch(store, config, client, project, task_id=None, model=None, reserve_ram
         reserved_ram_mib=reserve_ram_mib,
     )
     return _run_under_lease(gov, lease, cmd, cwd=project, env=env, kill_on_close=(client != "agy"),
-                            job_memory_limit_mib=job_memory_limit_mib)
+                            job_memory_limit_mib=job_memory_limit_mib, role="coordinator")
 
 
-def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memory_limit_mib=None, max_processes=None):
-    """Run cmd inside a Job Object bound to an already acquired lease; always releases the lease."""
+def _lease_process_budget(lease, role, max_processes=None):
+    """ActiveProcessLimit for a governed Job: the coordinator budget only for launch.
+
+    Every other role keeps worker_max_subprocesses. A lease without the
+    coordinator key (older governor, test double) falls back to the worker
+    budget, never to "unlimited". A caller may tighten, never widen.
+    """
+    budget = lease.get("worker_max_subprocesses")
+    if role == "coordinator":
+        budget = lease.get("coordinator_max_subprocesses") or budget
+    if max_processes is not None:
+        budget = min(budget, max_processes) if budget else max_processes
+    return budget
+
+
+def _job_limit_spawn_error(role):
+    """Explain a Popen-time winerror 1816 that can come from a Job's process cap.
+
+    Returns None when this process is in no Job at all: 1816 is then some other
+    quota exhaustion and the caller must re-raise the original OSError as is.
+    """
+    from .process import JobProcessLimitError, current_process_in_job, query_job_process_info
+
+    if current_process_in_job() is False:
+        return None
+    info = query_job_process_info(None)
+    limit = (info or {}).get("active_process_limit")
+    active = (info or {}).get("active_processes")
+    active_text = active if active is not None else "desconhecido"
+    if info is None:
+        cause = ("o Job que contem este ai-coordinator provavelmente atingiu o limite de processos ativos "
+                 "(limites do Job atual nao consultaveis)")
+    elif limit is not None and (active is None or active >= limit):
+        cause = ("o Job que contem este ai-coordinator atingiu o limite de processos ativos "
+                 f"(ActiveProcessLimit={limit}, ActiveProcesses={active_text})")
+    else:
+        # The immediate Job is not at a cap: with nested Jobs the cap may belong
+        # to an outer Job whose numbers this process cannot query.
+        cause = ("o limite de processos ativos pode ser de um Job externo (aninhado) que contem este "
+                 f"ai-coordinator (Job imediato: ActiveProcessLimit="
+                 f"{limit if limit is not None else 'sem limite'}, ActiveProcesses={active_text})")
+    return JobProcessLimitError(
+        f"job_process_limit: o Windows recusou criar o processo (erro 1816, papel {role}); {cause}. "
+        "Encerre processos da sessao de origem; governor config --coordinator-max-subprocesses so vale "
+        "para novas sessoes launch.",
+        job_info=info,
+    )
+
+
+def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memory_limit_mib=None,
+                     max_processes=None, role="exec"):
+    """Run cmd inside a Job Object bound to an already acquired lease; always releases the lease.
+
+    role="coordinator" (launch) gets coordinator_max_subprocesses and is treated
+    as an interactive TUI: nothing is written to the terminal while it runs.
+    Any other role keeps worker_max_subprocesses and reports a process-limit hit
+    on stderr as soon as it is seen.
+    """
+    from .process import ERROR_NOT_ENOUGH_QUOTA
+
+    interactive = role == "coordinator"
     job_handle = None
+    monitor = None
     proc = None
     started = False
+    lease_processes = None
+    limit_event = None
+
+    def _limit_detail(hits):
+        return {"lease_id": lease["lease_id"], "limit": lease_processes, "role": role, "hits": hits,
+                "scope": "governed_job"}
+
+    def _check_limit_hits():
+        nonlocal limit_event
+        if monitor is None or not monitor.poll() or limit_event is not None:
+            return
+        # First hit of this lease: one event row; later hits only bump the counter.
+        limit_event = {"id": None, "hits": monitor.hits}
+        if not interactive:
+            # Before the DB write: the shared governor DB may be locked by another
+            # runtime, and the operator line must not wait for it.
+            print(json.dumps({"governed_exec": "job_process_limit", **_limit_detail(monitor.hits)}),
+                  file=sys.stderr, flush=True)
+        try:
+            limit_event["id"] = gov.record_diagnostic_event("job_process_limit", _limit_detail(monitor.hits))
+        except Exception:
+            pass
+
     try:
         popen_kwargs: dict[str, Any] = {"cwd": cwd, "env": env}
         if os.name == "nt":
-            from .process import CREATE_SUSPENDED, ResourceLimits, WindowsProcessController
+            from .process import CREATE_SUSPENDED, JobProcessLimitMonitor, ResourceLimits, WindowsProcessController
 
-            lease_processes = lease.get("worker_max_subprocesses")
-            if max_processes is not None and lease_processes:
-                # A caller may tighten, never widen, the governed process budget.
-                lease_processes = min(lease_processes, max_processes)
+            lease_processes = _lease_process_budget(lease, role, max_processes)
             limits = ResourceLimits(
                 max_processes=lease_processes,
                 max_memory_bytes=job_memory_limit_mib * 1024**2 if job_memory_limit_mib else None,
@@ -804,9 +884,35 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
             )
             if not job_handle:
                 raise OSError("O Windows recusou os limites do Resource Governor")
+            # Diagnostic only, associated before the suspended client can run.
+            # A failure here never weakens the Job created above.
+            monitor = JobProcessLimitMonitor(job_handle)
+            if monitor.degraded:
+                try:
+                    gov.record_diagnostic_event("job_process_limit_degraded", {
+                        "lease_id": lease["lease_id"], "role": role, "reason": monitor.degraded,
+                    })
+                except Exception:
+                    pass
             popen_kwargs["creationflags"] = CREATE_SUSPENDED
 
-        proc = subprocess.Popen(cmd, **popen_kwargs)
+        try:
+            proc = subprocess.Popen(cmd, **popen_kwargs)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) != ERROR_NOT_ENOUGH_QUOTA:
+                raise
+            error = _job_limit_spawn_error(role)
+            if error is None:
+                raise  # in no Job at all: another quota ran out, keep the original error
+            try:
+                info = error.job_info or {}
+                gov.record_diagnostic_event("job_process_limit", {
+                    "lease_id": lease["lease_id"], "role": role, "scope": "enclosing_job",
+                    "limit": info.get("active_process_limit"), "active": info.get("active_processes"),
+                })
+            except Exception:
+                pass
+            raise error from exc
         if job_handle:
             proc_handle = proc._handle
             if not WindowsProcessController.assign_to_job(job_handle, proc.pid, proc_handle=proc_handle):
@@ -820,11 +926,33 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
         started = True
         while proc.poll() is None:
             time.sleep(1.0)
+            _check_limit_hits()
             if job_handle:
                 try:
                     gov.rebalance_active_job(job_handle, lease["lease_id"])
                 except Exception:
                     pass
+        _check_limit_hits()  # messages queued between the last poll and the exit
+        if monitor is not None and monitor.hits:
+            more_hits = limit_event is not None and monitor.hits > limit_event["hits"]
+            try:
+                if limit_event is None or limit_event["id"] is None:
+                    # The first insert failed (e.g. shared DB locked): one more try,
+                    # so the lease still gets its row, with the final count.
+                    gov.record_diagnostic_event("job_process_limit", _limit_detail(monitor.hits))
+                elif more_hits:
+                    gov.update_diagnostic_event(limit_event["id"], _limit_detail(monitor.hits))
+            except Exception:
+                pass
+            if interactive:
+                print(json.dumps({
+                    "governed_launch": "job_process_limit", **_limit_detail(monitor.hits),
+                    "mensagem": "O cliente atingiu o limite de processos do Job; ajuste com "
+                                "governor config --coordinator-max-subprocesses",
+                }, ensure_ascii=False), file=sys.stderr, flush=True)
+            elif more_hits:
+                print(json.dumps({"governed_exec": "job_process_limit_summary", **_limit_detail(monitor.hits)}),
+                      file=sys.stderr, flush=True)
         return int(proc.returncode or 0)
     finally:
         try:
@@ -832,9 +960,13 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
                 proc.kill()
                 proc.wait(timeout=5)
         finally:
-            if job_handle:
-                WindowsProcessController.close_handle(job_handle)
-            gov.release_lease(lease["lease_id"])
+            try:
+                if monitor is not None:
+                    monitor.close()
+            finally:
+                if job_handle:
+                    WindowsProcessController.close_handle(job_handle)
+                gov.release_lease(lease["lease_id"])
 
 
 _RETRYABLE_DENIALS = frozenset({
@@ -1085,6 +1217,9 @@ def parser():
     gov_cfg.add_argument("--max-rate", type=int)
     gov_cfg.add_argument("--worker-cpu-cap", type=float)
     gov_cfg.add_argument("--worker-max-subprocesses", type=int)
+    gov_cfg.add_argument("--coordinator-max-subprocesses", type=int,
+                         help="Job ActiveProcessLimit for 'launch' client sessions (1-1024, default 64); "
+                              "workers and 'exec' keep --worker-max-subprocesses")
     return p
 
 def main():
@@ -1485,6 +1620,8 @@ def main():
                     updates["worker_cpu_cap_pct"] = args.worker_cpu_cap
                 if args.worker_max_subprocesses is not None:
                     updates["worker_max_subprocesses"] = args.worker_max_subprocesses
+                if args.coordinator_max_subprocesses is not None:
+                    updates["coordinator_max_subprocesses"] = args.coordinator_max_subprocesses
                 emit(store.governor.update_config(**updates).to_dict())
         return 0
     finally:

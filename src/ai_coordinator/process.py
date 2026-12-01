@@ -178,6 +178,87 @@ if os.name == "nt":
     ntdll.NtResumeProcess.argtypes = [wintypes.HANDLE]
     ntdll.NtResumeProcess.restype = wintypes.DWORD
 
+    # Job diagnostics (process-limit notifications and self-queries). A private
+    # kernel32 instance keeps these prototypes from colliding with the shared
+    # ctypes.windll.kernel32 singleton other modules (and tests) configure or patch.
+    JobObjectBasicAccountingInformation = 1
+    JobObjectBasicLimitInformation = 2
+    JobObjectAssociateCompletionPortInformation = 7
+
+    class JOBOBJECT_BASIC_ACCOUNTING_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ("TotalUserTime", ctypes.c_int64),
+            ("TotalKernelTime", ctypes.c_int64),
+            ("ThisPeriodTotalUserTime", ctypes.c_int64),
+            ("ThisPeriodTotalKernelTime", ctypes.c_int64),
+            ("TotalPageFaultCount", wintypes.DWORD),
+            ("TotalProcesses", wintypes.DWORD),
+            ("ActiveProcesses", wintypes.DWORD),
+            ("TotalTerminatedProcesses", wintypes.DWORD),
+        ]
+
+    class JOBOBJECT_ASSOCIATE_COMPLETION_PORT(ctypes.Structure):
+        _fields_ = [
+            ("CompletionKey", ctypes.c_void_p),
+            ("CompletionPort", wintypes.HANDLE),
+        ]
+
+    _jobdiag_k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
+    _jobdiag_k32.QueryInformationJobObject.argtypes = [
+        wintypes.HANDLE,
+        ctypes.c_int,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD),
+    ]
+    _jobdiag_k32.QueryInformationJobObject.restype = wintypes.BOOL
+
+    _jobdiag_k32.SetInformationJobObject.argtypes = [
+        wintypes.HANDLE,
+        ctypes.c_int,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+    ]
+    _jobdiag_k32.SetInformationJobObject.restype = wintypes.BOOL
+
+    _jobdiag_k32.CreateIoCompletionPort.argtypes = [
+        wintypes.HANDLE,
+        wintypes.HANDLE,
+        ctypes.c_size_t,  # ULONG_PTR CompletionKey
+        wintypes.DWORD,
+    ]
+    _jobdiag_k32.CreateIoCompletionPort.restype = wintypes.HANDLE
+
+    _jobdiag_k32.GetQueuedCompletionStatus.argtypes = [
+        wintypes.HANDLE,
+        ctypes.POINTER(wintypes.DWORD),     # message identifier for job ports
+        ctypes.POINTER(ctypes.c_size_t),    # PULONG_PTR completion key
+        ctypes.POINTER(ctypes.c_void_p),    # LPOVERLAPPED* (process id for some messages)
+        wintypes.DWORD,
+    ]
+    _jobdiag_k32.GetQueuedCompletionStatus.restype = wintypes.BOOL
+
+    _jobdiag_k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    _jobdiag_k32.CloseHandle.restype = wintypes.BOOL
+
+    # GetCurrentProcess returns the pseudo-handle -1: restype HANDLE keeps it
+    # pointer-sized on x64 instead of a truncated c_int.
+    _jobdiag_k32.GetCurrentProcess.argtypes = []
+    _jobdiag_k32.GetCurrentProcess.restype = wintypes.HANDLE
+
+    _jobdiag_k32.IsProcessInJob.argtypes = [
+        wintypes.HANDLE,                 # ProcessHandle
+        wintypes.HANDLE,                 # JobHandle (NULL = any Job)
+        ctypes.POINTER(wintypes.BOOL),   # Result
+    ]
+    _jobdiag_k32.IsProcessInJob.restype = wintypes.BOOL
+
+# Win32 ERROR_NOT_ENOUGH_QUOTA: what CreateProcess reports when the new process
+# would push a Job past its ActiveProcessLimit (other quota exhaustion can share it).
+ERROR_NOT_ENOUGH_QUOTA = 1816
+JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT = 3
+
 
 # ---------------------------------------------------------------------------
 # Data Models & Environment Policies
@@ -639,6 +720,152 @@ class WindowsProcessController:
                 )
         finally:
             kernel32.CloseHandle(h_proc)
+
+
+# ---------------------------------------------------------------------------
+# Job process-limit diagnostics (observe only; never relax containment)
+# ---------------------------------------------------------------------------
+
+class JobProcessLimitError(OSError):
+    """A process could not be created because a Job hit its ActiveProcessLimit.
+
+    str(error) always starts with "job_process_limit" so operators and scripts
+    can tell this apart from other spawn failures.
+    """
+
+    def __init__(self, message: str, *, job_info: Optional[dict[str, Any]] = None):
+        super().__init__(message)
+        self.job_info = job_info
+
+
+def current_process_in_job() -> Optional[bool]:
+    """Whether this process belongs to any Job Object. Never raises.
+
+    Returns True/False from IsProcessInJob(GetCurrentProcess(), NULL), or None
+    when that cannot be determined (POSIX, API failure).
+    """
+    if os.name != "nt":
+        return None
+    try:
+        result = wintypes.BOOL(0)
+        if not _jobdiag_k32.IsProcessInJob(_jobdiag_k32.GetCurrentProcess(), None, ctypes.byref(result)):
+            return None
+        return bool(result.value)
+    except Exception:
+        return None
+
+
+def query_job_process_info(job_handle: Optional[int] = None) -> Optional[dict[str, Any]]:
+    """Read the ActiveProcessLimit and ActiveProcesses of a Job. Never raises.
+
+    job_handle=None queries the caller's own immediate Job (a NULL handle in
+    QueryInformationJobObject). Returns None when nothing could be read (POSIX,
+    not in a Job, access denied) and a partial dict when only one query worked.
+    active_process_limit is None when the Job has no active-process limit.
+    """
+    if os.name != "nt":
+        return None
+    try:
+        handle = job_handle or None
+        info: dict[str, Any] = {}
+        returned = wintypes.DWORD(0)
+        limits = JOBOBJECT_BASIC_LIMIT_INFORMATION()
+        if _jobdiag_k32.QueryInformationJobObject(
+            handle, JobObjectBasicLimitInformation, ctypes.byref(limits), ctypes.sizeof(limits), ctypes.byref(returned)
+        ):
+            flags = int(limits.LimitFlags)
+            info["limit_flags"] = flags
+            info["active_process_limit"] = (
+                int(limits.ActiveProcessLimit) if flags & JOB_OBJECT_LIMIT_ACTIVE_PROCESS else None
+            )
+        accounting = JOBOBJECT_BASIC_ACCOUNTING_INFORMATION()
+        if _jobdiag_k32.QueryInformationJobObject(
+            handle, JobObjectBasicAccountingInformation, ctypes.byref(accounting), ctypes.sizeof(accounting),
+            ctypes.byref(returned),
+        ):
+            info["active_processes"] = int(accounting.ActiveProcesses)
+            info["total_processes"] = int(accounting.TotalProcesses)
+        return info or None
+    except Exception:
+        return None
+
+
+class JobProcessLimitMonitor:
+    """Non-blocking reader of a Job's JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT notifications.
+
+    A private I/O completion port is associated with the Job and drained with a
+    zero timeout. The monitor only observes: when the port cannot be created or
+    associated, `degraded` says why and the Job keeps every limit it already has.
+    Windows documents job notifications as best effort, so a missing message is
+    not proof that the limit was never hit.
+    """
+
+    _KEY = 0x4A4F42  # arbitrary completion key; the port is dedicated to one Job
+
+    def __init__(self, job_handle: Optional[int]):
+        self.hits = 0
+        self.degraded: Optional[str] = None
+        self._port: Optional[int] = None
+        if os.name != "nt":
+            self.degraded = "unsupported_platform"
+            return
+        if not job_handle:
+            self.degraded = "no_job"
+            return
+        port = None
+        try:
+            port = _jobdiag_k32.CreateIoCompletionPort(wintypes.HANDLE(-1), None, 0, 1)
+            if not port:
+                self.degraded = f"create_port_failed:{ctypes.get_last_error()}"
+                return
+            assoc = JOBOBJECT_ASSOCIATE_COMPLETION_PORT(CompletionKey=self._KEY, CompletionPort=port)
+            if not _jobdiag_k32.SetInformationJobObject(
+                job_handle, JobObjectAssociateCompletionPortInformation, ctypes.byref(assoc), ctypes.sizeof(assoc)
+            ):
+                self.degraded = f"associate_port_failed:{ctypes.get_last_error()}"
+                _jobdiag_k32.CloseHandle(port)
+                return
+            self._port = int(port)
+        except Exception as exc:
+            self.degraded = f"{type(exc).__name__}: {exc}"[:200]
+            if port and self._port is None:
+                try:
+                    _jobdiag_k32.CloseHandle(port)
+                except Exception:
+                    pass
+
+    @property
+    def active(self) -> bool:
+        return self._port is not None
+
+    def poll(self, max_messages: int = 4096) -> int:
+        """Drain every queued notification without blocking; return the new limit hits."""
+        if self._port is None:
+            return 0
+        new = 0
+        try:
+            message = wintypes.DWORD(0)
+            key = ctypes.c_size_t(0)
+            overlapped = ctypes.c_void_p(None)
+            for _ in range(max_messages):
+                if not _jobdiag_k32.GetQueuedCompletionStatus(
+                    self._port, ctypes.byref(message), ctypes.byref(key), ctypes.byref(overlapped), 0
+                ):
+                    break  # WAIT_TIMEOUT (queue empty) or port failure: nothing more this round
+                if key.value == self._KEY and message.value == JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT:
+                    new += 1
+        except Exception:
+            pass
+        self.hits += new
+        return new
+
+    def close(self) -> None:
+        port, self._port = self._port, None
+        if port is not None:
+            try:
+                _jobdiag_k32.CloseHandle(port)
+            except Exception:
+                pass
 
 
 # ---------------------------------------------------------------------------

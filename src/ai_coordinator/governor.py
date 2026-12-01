@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 import datetime as dt
+import json
 import math
 import os
 from pathlib import Path
@@ -103,11 +104,31 @@ class GovernorConfig:
     rate_window_seconds: float = 60.0
     lease_ttl_seconds: float = 300.0
     worker_max_subprocesses: int = 16
+    # ActiveProcessLimit of the interactive client Job started by "launch" (role
+    # coordinator). Workers and "exec" keep worker_max_subprocesses.
+    coordinator_max_subprocesses: int = 64
     worker_cpu_cap_pct: Optional[float] = 75.0
     hysteresis_margin_pct: float = 5.0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
+
+
+# Upper bound for coordinator_max_subprocesses. The interactive coordinator runs
+# test suites, Git Bash forks and tool servers, so it needs headroom above the
+# worker budget, but the Job limit must stay a runaway (fork storm) guard rather
+# than an effectively unlimited value; 1024 live processes in one session is
+# already far beyond normal use.
+COORDINATOR_MAX_SUBPROCESSES_CEILING = 1024
+
+# Config columns added after the first public schema, applied with ALTER TABLE
+# ADD COLUMN on existing machine-shared databases (see _migrate_additive_config_columns).
+_ADDITIVE_CONFIG_COLUMNS: Tuple[Tuple[str, str], ...] = (
+    ("coordinator_max_subprocesses", "INTEGER NOT NULL DEFAULT 64"),
+)
+
+# Event types accepted by ResourceGovernor.record_diagnostic_event.
+DIAGNOSTIC_EVENT_TYPES = frozenset({"job_process_limit", "job_process_limit_degraded"})
 
 
 def _now_iso() -> str:
@@ -406,6 +427,7 @@ class ResourceGovernor:
                 rate_window_seconds REAL NOT NULL DEFAULT 60.0,
                 lease_ttl_seconds REAL NOT NULL DEFAULT 300.0,
                 worker_max_subprocesses INTEGER NOT NULL DEFAULT 16,
+                coordinator_max_subprocesses INTEGER NOT NULL DEFAULT 64,
                 worker_cpu_cap_pct REAL DEFAULT 75.0,
                 hysteresis_margin_pct REAL NOT NULL DEFAULT 5.0,
                 last_band TEXT NOT NULL DEFAULT 'normal',
@@ -448,6 +470,7 @@ class ResourceGovernor:
             );
             """
         )
+        self._migrate_additive_config_columns()
         row = self.db.execute("SELECT id FROM resource_governor_config WHERE id=1").fetchone()
         if row is None:
             self.db.execute(
@@ -456,8 +479,33 @@ class ResourceGovernor:
             )
         self.db.commit()
 
+    def _migrate_additive_config_columns(self) -> None:
+        """Add config columns introduced after the table was first created.
+
+        The governor DB is machine-shared and older runtimes keep opening it, so
+        changes are additive only: older code SELECTs * and reads named columns,
+        and INSERTs (id, updated_at), which picks up the column DEFAULT. Two
+        processes may migrate at once; the loser sees "duplicate column name".
+        """
+        existing = {str(r[1]) for r in self.db.execute("PRAGMA table_info(resource_governor_config)").fetchall()}
+        for name, ddl in _ADDITIVE_CONFIG_COLUMNS:
+            if name in existing:
+                continue
+            try:
+                self.db.execute(f"ALTER TABLE resource_governor_config ADD COLUMN {name} {ddl}")
+            except sqlite3.OperationalError as exc:
+                if "duplicate column name" not in str(exc).lower():
+                    raise
+        if self.db.in_transaction:
+            self.db.commit()
+
     def get_config(self) -> Tuple[GovernorConfig, str]:
         row = self.db.execute("SELECT * FROM resource_governor_config WHERE id=1").fetchone()
+        coordinator_budget = (
+            int(row["coordinator_max_subprocesses"])
+            if "coordinator_max_subprocesses" in row.keys()
+            else GovernorConfig.coordinator_max_subprocesses
+        )
         cfg = GovernorConfig(
             min_free_cpu_pct=float(row["min_free_cpu_pct"]),
             min_free_ram_pct=float(row["min_free_ram_pct"]),
@@ -467,6 +515,7 @@ class ResourceGovernor:
             rate_window_seconds=float(row["rate_window_seconds"]),
             lease_ttl_seconds=float(row["lease_ttl_seconds"]),
             worker_max_subprocesses=int(row["worker_max_subprocesses"]),
+            coordinator_max_subprocesses=coordinator_budget,
             worker_cpu_cap_pct=(
                 float(row["worker_cpu_cap_pct"]) if row["worker_cpu_cap_pct"] is not None else None
             ),
@@ -484,6 +533,7 @@ class ResourceGovernor:
             "rate_window_seconds",
             "lease_ttl_seconds",
             "worker_max_subprocesses",
+            "coordinator_max_subprocesses",
             "worker_cpu_cap_pct",
             "hysteresis_margin_pct",
         }
@@ -492,6 +542,14 @@ class ResourceGovernor:
             raise ValueError(f"Parametros invalidos do governor: {sorted(bad)}")
         if not updates:
             return self.get_config()[0]
+        if "coordinator_max_subprocesses" in updates:
+            value = updates["coordinator_max_subprocesses"]
+            # type() rather than isinstance(): bool is an int subclass and must not pass.
+            if type(value) is not int or not (1 <= value <= COORDINATOR_MAX_SUBPROCESSES_CEILING):
+                raise ValueError(
+                    "coordinator_max_subprocesses deve ser um inteiro entre 1 e "
+                    f"{COORDINATOR_MAX_SUBPROCESSES_CEILING}"
+                )
         for k in ("min_free_cpu_pct", "min_free_ram_pct"):
             if k in updates and not (0.0 <= float(updates[k]) <= 90.0):
                 raise ValueError(f"{k} deve estar entre 0 e 90")
@@ -761,6 +819,7 @@ class ResourceGovernor:
             "effective_concurrency_cap": eff_cap,
             "effective_worker_cpu_cap_pct": effective_worker_cpu_cap(band, cfg),
             "worker_max_subprocesses": cfg.worker_max_subprocesses,
+            "coordinator_max_subprocesses": cfg.coordinator_max_subprocesses,
             "os_pressure": os_pressure,
         }
 
@@ -776,6 +835,44 @@ class ResourceGovernor:
             (time.time(), lease_id),
         )
         if self._owns_db:
+            self.db.commit()
+
+    def record_diagnostic_event(self, event_type: str, detail: Dict[str, Any]) -> Optional[int]:
+        """Append a diagnostic row to resource_governor_events and return its id.
+
+        Only diagnostic types are accepted, so this can never forge the
+        'acquired'/'denied' rows that admission and rate limiting count.
+        """
+        if event_type not in DIAGNOSTIC_EVENT_TYPES:
+            raise ValueError(f"Tipo de evento de diagnostico invalido: {event_type}")
+        _, band = self.get_config()
+        try:
+            snap = self._probe_fn()
+            cpu_used, ram_used = snap.cpu_used_pct, snap.ram_used_pct
+        except Exception:
+            cpu_used, ram_used = 0.0, 0.0
+        active = int(
+            self.db.execute("SELECT COUNT(*) FROM resource_governor_leases WHERE status='active'").fetchone()[0]
+        )
+        external_transaction = self.db.in_transaction
+        cur = self.db.execute(
+            "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (event_type, band, cpu_used, ram_used, active, json.dumps(detail, sort_keys=True), time.time()),
+        )
+        if self._owns_db or not external_transaction:
+            self.db.commit()
+        return cur.lastrowid
+
+    def update_diagnostic_event(self, event_id: int, detail: Dict[str, Any]) -> None:
+        """Rewrite the detail of a diagnostic row (e.g. the final hit count of a lease)."""
+        external_transaction = self.db.in_transaction
+        self.db.execute(
+            "UPDATE resource_governor_events SET detail=? WHERE id=? AND event_type IN ("
+            + ",".join("?" for _ in DIAGNOSTIC_EVENT_TYPES) + ")",
+            (json.dumps(detail, sort_keys=True), event_id, *sorted(DIAGNOSTIC_EVENT_TYPES)),
+        )
+        if self._owns_db or not external_transaction:
             self.db.commit()
 
     def release_for_run(self, run_id: str) -> None:
