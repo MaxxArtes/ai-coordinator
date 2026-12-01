@@ -26,12 +26,11 @@ def _deterministic_governor_baseline(
     tmp_path: pytest.TempPathFactory,
 ) -> None:
     """Isolate global governor DB per test and keep non-governor tests deterministic."""
-    import os
-    if not os.environ.get("AI_COORDINATOR_GLOBAL_GOVERNOR_DIR"):
-        monkeypatch.setenv("AI_COORDINATOR_GLOBAL_GOVERNOR_DIR", str(tmp_path / "global_governor"))
+    from ai_coordinator import governor
+    if request.node.name not in ("test_cross_userprofile_global_authority_and_no_env_bypass", "test_global_authority_unavailable_fails_closed"):
+        monkeypatch.setattr(governor, "resolve_global_governor_db", lambda root: tmp_path / "global_governor" / "governor.sqlite")
     if request.path.name == "test_resource_governor.py":
         return
-    from ai_coordinator import governor
 
     monkeypatch.setattr(
         governor,

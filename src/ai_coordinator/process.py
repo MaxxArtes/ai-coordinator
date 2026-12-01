@@ -37,6 +37,7 @@ if os.name == "nt":
     CREATE_SUSPENDED = 0x00000004
 
     # Job Object Constants
+    JobObjectBasicAccountingInformation = 1
     JobObjectExtendedLimitInformation = 9
     JobObjectCpuRateControlInformation = 15
     JOB_OBJECT_LIMIT_WORKINGSET = 0x00000001
@@ -104,6 +105,18 @@ if os.name == "nt":
             ("PeakJobMemoryLimit", ctypes.c_size_t),
         ]
 
+    class JOBOBJECT_BASIC_ACCOUNTING_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ("TotalUserTime", ctypes.c_int64),
+            ("TotalKernelTime", ctypes.c_int64),
+            ("ThisPeriodTotalUserTime", ctypes.c_int64),
+            ("ThisPeriodTotalKernelTime", ctypes.c_int64),
+            ("TotalPageFaultCount", wintypes.DWORD),
+            ("TotalProcesses", wintypes.DWORD),
+            ("ActiveProcesses", wintypes.DWORD),
+            ("TotalTerminatedProcesses", wintypes.DWORD),
+        ]
+
     class JOBOBJECT_CPU_RATE_CONTROL_INFORMATION(ctypes.Structure):
         _fields_ = [
             ("ControlFlags", wintypes.DWORD),
@@ -159,6 +172,10 @@ if os.name == "nt":
         wintypes.DWORD,
     ]
     kernel32.SetInformationJobObject.restype = wintypes.BOOL
+    kernel32.QueryInformationJobObject.argtypes = [
+        wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD),
+    ]
+    kernel32.QueryInformationJobObject.restype = wintypes.BOOL
 
     kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
     kernel32.AssignProcessToJobObject.restype = wintypes.BOOL
@@ -443,6 +460,15 @@ class WindowsProcessController:
                 kernel32.CloseHandle(h_job)
                 return None
         return int(h_job)
+
+    @staticmethod
+    def job_has_active_processes(job_handle: int) -> bool:
+        """Treat an unconfirmed process count as active for lease accounting."""
+        info = JOBOBJECT_BASIC_ACCOUNTING_INFORMATION()
+        ok = kernel32.QueryInformationJobObject(
+            job_handle, JobObjectBasicAccountingInformation, ctypes.byref(info), ctypes.sizeof(info), None,
+        )
+        return not ok or info.ActiveProcesses > 0
 
     @staticmethod
     def set_job_cpu_rate(job_handle: int, cpu_rate_percent: float) -> bool:

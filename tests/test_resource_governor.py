@@ -272,9 +272,9 @@ def test_windows_job_object_hard_cap_actually_throttles_cpu():
 def test_cross_userprofile_global_authority_and_no_env_bypass(tmp_path, monkeypatch):
     from ai_coordinator.governor import resolve_global_governor_db
 
-    # Outside pytest mode, AI_COORDINATOR_GLOBAL_GOVERNOR_DIR cannot bypass global authority,
-    # and different USERPROFILE / APPDATA / HOME values resolve to the exact same DB path.
-    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    # Spoofing pytest and profile variables must not change the authority.
+    monkeypatch.setattr(type(tmp_path), "mkdir", lambda *args, **kwargs: None)
+    monkeypatch.setenv("PYTEST_CURRENT_TEST", "spoofed")
     monkeypatch.setenv("AI_COORDINATOR_GLOBAL_GOVERNOR_DIR", str(tmp_path / "attacker_bypass"))
     monkeypatch.setenv("USERPROFILE", str(tmp_path / "profile_one"))
     monkeypatch.setenv("APPDATA", str(tmp_path / "profile_one" / "AppData" / "Roaming"))
@@ -307,3 +307,13 @@ def test_real_identity_reclaim_detects_recycled_pid(tmp_path):
     finally:
         store.governor.close()
         store.db.close()
+
+def test_global_authority_unavailable_fails_closed(tmp_path, monkeypatch):
+    from ai_coordinator.governor import ResourceGovernorError, resolve_global_governor_db
+
+    def deny_directory(*args, **kwargs):
+        raise PermissionError("shared authority unavailable")
+
+    monkeypatch.setattr(type(tmp_path), "mkdir", deny_directory)
+    with pytest.raises(ResourceGovernorError, match="shared governor directory"):
+        resolve_global_governor_db(tmp_path / "fallback")

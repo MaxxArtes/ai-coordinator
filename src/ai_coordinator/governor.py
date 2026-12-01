@@ -20,7 +20,7 @@ import sqlite3
 import subprocess
 import sys
 import time
-from typing import Any, Callable, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Optional, Sequence, Tuple
 import uuid
 
 from .process import ProcessSupervisor, WindowsProcessController, safe_process_alive
@@ -299,35 +299,22 @@ def effective_worker_cpu_cap(band: str, config: GovernorConfig) -> Optional[floa
 
 
 def resolve_global_governor_db(fallback_root: Path) -> Path:
-    """Resolve the machine-shared governor database across all roots/profiles/USERPROFILEs.
-
-    AI_COORDINATOR_GLOBAL_GOVERNOR_DIR is honored only under pytest so production
-    sessions cannot bypass the shared machine authority via environment overrides.
-    """
-    if "PYTEST_CURRENT_TEST" in os.environ:
-        override = os.environ.get("AI_COORDINATOR_GLOBAL_GOVERNOR_DIR")
-        if override:
-            base = Path(override).expanduser().resolve()
-            base.mkdir(parents=True, exist_ok=True)
-            return base / "governor.sqlite"
-
-    candidates = []
+    """Resolve a single machine-wide authority or fail closed."""
     if os.name == "nt":
-        prog_data = os.environ.get("ProgramData") or os.environ.get("ALLUSERSPROFILE") or r"C:\ProgramData"
-        sys_drive = os.environ.get("SystemDrive", "C:")
-        candidates.append(Path(prog_data) / "ai-coordinator" / "global_governor")
-        candidates.append(Path(sys_drive + r"\Users\Public\ai-coordinator\global_governor"))
+        import ctypes
+        buffer = ctypes.create_unicode_buffer(32768)
+        shell = ctypes.WinDLL("shell32", use_last_error=True)
+        result = shell.SHGetFolderPathW(None, 0x0023, None, 0, buffer)
+        if result != 0 or not buffer.value:
+            raise ResourceGovernorError("authority_unavailable", "Cannot resolve shared governor directory", {})
+        base = Path(buffer.value) / "ai-coordinator" / "global_governor"
     else:
-        uid = os.getuid() if hasattr(os, "getuid") else 0
-        candidates.append(Path(f"/var/tmp/ai-coordinator-governor-{uid}"))
-
-    for base in candidates:
-        try:
-            base.mkdir(parents=True, exist_ok=True)
-            return base / "governor.sqlite"
-        except OSError:
-            continue
-    return fallback_root / "coordination.sqlite"
+        base = Path("/var/tmp/ai-coordinator-governor")
+    try:
+        base.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise ResourceGovernorError("authority_unavailable", "Cannot access shared governor directory", {}) from exc
+    return base / "governor.sqlite"
 
 
 class ResourceGovernor:
@@ -335,7 +322,7 @@ class ResourceGovernor:
 
     def __init__(
         self,
-        db: sqlite3.Connection,
+        db: Optional[sqlite3.Connection],
         root: Path,
         *,
         probe_fn: Optional[Callable[[], SystemSnapshot]] = None,
@@ -344,9 +331,10 @@ class ResourceGovernor:
         self.root = root
         self._owns_db = False
         target_path = shared_db_path or resolve_global_governor_db(root)
-        if target_path == root / "coordination.sqlite":
+        if target_path == root / "coordination.sqlite" and db is not None:
             self.db = db
         else:
+            target_path.parent.mkdir(parents=True, exist_ok=True)
             self.db = sqlite3.connect(target_path, timeout=20.0, check_same_thread=False)
             self.db.row_factory = sqlite3.Row
             self.db.execute("PRAGMA journal_mode=WAL")
@@ -518,7 +506,7 @@ class ResourceGovernor:
         snap = self._probe_fn()
         band = classify_saturation_band(snap, cfg, prev_band)
         active = self.db.execute(
-            "SELECT lease_id, task_id, run_id, project, profile, activity_weight, owner_pid, worker_pid, delegation_depth "
+            "SELECT lease_id, task_id, run_id, project, profile, activity_weight, owner_pid, worker_pid, worker_create_time, delegation_depth "
             "FROM resource_governor_leases WHERE status='active'"
         ).fetchall()
         return {
@@ -689,6 +677,8 @@ class ResourceGovernor:
             "UPDATE resource_governor_leases SET worker_pid=?, worker_create_time=? WHERE lease_id=? AND status='active'",
             (worker_pid, worker_create_time, lease_id),
         )
+        if self._owns_db:
+            self.db.commit()
 
     def release_lease(self, lease_id: str) -> None:
         self.db.execute(
@@ -706,8 +696,10 @@ class ResourceGovernor:
         if self._owns_db:
             self.db.commit()
 
-    def rebalance_active_job(self, job_handle: Optional[int], lease_id: Optional[str] = None) -> Dict[str, Any]:
-        """Dynamically throttle an already-active Win32 Job Object based on current load & active leases."""
+    def rebalance_active_jobs(
+        self, job_entries: Sequence[Tuple[Optional[int], Optional[str]]]
+    ) -> Dict[str, Any]:
+        """Dynamically throttle a batch of active Win32 Job Objects using one system snapshot."""
         cfg, prev_band = self.get_config()
         snap = self._probe_fn()
         band = classify_saturation_band(snap, cfg, prev_band)
@@ -727,15 +719,27 @@ class ResourceGovernor:
         else:
             per_job_cap = max(5.0, round(base_cap / active_count, 2))
 
-        applied = False
-        if os.name == "nt" and job_handle:
-            applied = WindowsProcessController.set_job_cpu_rate(job_handle, per_job_cap)
+        updated_count = 0
+        if os.name == "nt":
+            for job_handle, _lease_id in job_entries:
+                if job_handle and WindowsProcessController.set_job_cpu_rate(job_handle, per_job_cap):
+                    updated_count += 1
         if self._owns_db:
             self.db.commit()
         return {
             "band": band,
             "active_leases": active_count,
             "applied_cpu_cap_pct": per_job_cap,
-            "job_updated": applied,
+            "updated_count": updated_count,
+        }
+
+    def rebalance_active_job(self, job_handle: Optional[int], lease_id: Optional[str] = None) -> Dict[str, Any]:
+        """Dynamically throttle an already-active Win32 Job Object based on current load & active leases."""
+        res = self.rebalance_active_jobs([(job_handle, lease_id)])
+        return {
+            "band": res["band"],
+            "active_leases": res["active_leases"],
+            "applied_cpu_cap_pct": res["applied_cpu_cap_pct"],
+            "job_updated": bool(res["updated_count"]),
             "lease_id": lease_id,
         }

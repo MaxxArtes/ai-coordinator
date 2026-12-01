@@ -1123,6 +1123,8 @@ class SecureIPCServer:
                 try:
                     self.transport.log_diagnostic("Shutting down active terminal sessions cleanly")
                     self.terminal_manager.terminate_all()
+                    if hasattr(self.terminal_manager, "close_governor"):
+                        self.terminal_manager.close_governor()
                 except Exception as e:
                     self.transport.log_diagnostic(f"Error terminating terminals on shutdown: {e}")
 
@@ -1140,6 +1142,8 @@ if __name__ == "__main__":
         if server.terminal_manager:
             try:
                 server.terminal_manager.terminate_all()
+                if hasattr(server.terminal_manager, "close_governor"):
+                    server.terminal_manager.close_governor()
             except Exception:
                 pass
         transport.close()

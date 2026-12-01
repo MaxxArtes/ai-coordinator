@@ -13,8 +13,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
+from ai_coordinator.governor import ResourceGovernor, ResourceGovernorError
 from ai_coordinator.human_workspace import HumanPrincipal
-from ai_coordinator.process import ProcessSupervisor
+from ai_coordinator.process import ProcessSupervisor, WindowsProcessController
 
 from desktop.auth.authorizer import DesktopAuthorizer, SecurityAuthorizationError
 from desktop.auth.profile import DesktopProfileManager
@@ -84,18 +85,97 @@ class TabInfo:
 
 
 class TerminalManager:
-    """Manages tabs, pane sessions, and integrates with Core ProcessSupervisor."""
+    """Manages tabs, pane sessions, and integrates with Core ProcessSupervisor and ResourceGovernor."""
 
-    def __init__(self, authorizer: DesktopAuthorizer) -> None:
+    def __init__(
+        self,
+        authorizer: DesktopAuthorizer,
+        governor: Optional[ResourceGovernor] = None,
+        governor_root: Optional[Path] = None,
+    ) -> None:
         self.authorizer = authorizer
         self.tabs: Dict[str, TabInfo] = {}
         self.sessions: Dict[str, TerminalSession] = {}  # session_id -> TerminalSession
         self._lock = threading.RLock()
         self._update_frozen: bool = False
+        self._governor: Optional[ResourceGovernor] = governor
+        self._owns_governor: bool = governor is None
+        self._governor_root: Path = Path(governor_root) if governor_root else authorizer.profile_manager.root_dir
+        self._governor_monitor: Optional[threading.Thread] = None
+        self._governor_stop = threading.Event()
+
+    def _get_governor(self) -> ResourceGovernor:
+        if self._governor is None:
+            root = self._governor_root
+            root.mkdir(parents=True, exist_ok=True)
+            self._governor = ResourceGovernor(None, root)
+        return self._governor
+
+    def _release_session_lease_locked(self, session: TerminalSession) -> bool:
+        lease_id = getattr(session, "lease_id", None)
+        if not lease_id:
+            return False
+        self._get_governor().release_lease(lease_id)
+        session.lease_id = None
+        return True
+
+    def _sync_exited_leases_locked(self) -> int:
+        released = 0
+        for session in list(self.sessions.values()):
+            if not session.lease_id or _session_is_alive(session):
+                continue
+            if session.job_handle and WindowsProcessController.job_has_active_processes(session.job_handle):
+                continue
+            if self._release_session_lease_locked(session):
+                released += 1
+        return released
+
+    def rebalance_governed_terminals(self) -> Optional[Dict[str, Any]]:
+        """Rebalance CPU rate caps across all live Desktop terminals using one global snapshot."""
+        with self._lock:
+            self._sync_exited_leases_locked()
+            entries = [
+                (session.job_handle, session.lease_id)
+                for session in self.sessions.values()
+                if session.lease_id
+            ]
+            if not entries:
+                return None
+            return self._get_governor().rebalance_active_jobs(entries)
+
+    def _monitor_governed_terminals(self) -> None:
+        while not self._governor_stop.wait(1.0):
+            with self._lock:
+                try:
+                    if self.rebalance_governed_terminals() is None:
+                        self._governor_monitor = None
+                        return
+                except Exception:
+                    # Keep existing limits and retry a transient probe or database failure.
+                    continue
+
+    def _start_governor_monitor_locked(self) -> None:
+        if self._governor_monitor is None:
+            self._governor_monitor = threading.Thread(target=self._monitor_governed_terminals, daemon=True)
+            self._governor_monitor.start()
+
+    def close_governor(self) -> None:
+        self._governor_stop.set()
+        with self._lock:
+            monitor = self._governor_monitor
+        if monitor is not None:
+            monitor.join()
+        with self._lock:
+            self._governor_monitor = None
+            if self._governor is not None and self._owns_governor:
+                self._governor.close()
+                self._governor = None
+            self._governor_stop.clear()
 
     def freeze_for_update(self) -> Dict[str, Any]:
         """Atomically freeze new session/tab creation and return authoritative counts."""
         with self._lock:
+            self._sync_exited_leases_locked()
             self._update_frozen = True
             tabs_dicts = [t.to_dict() for t in self.tabs.values()]
             total_panes = sum(t.get("panes_count", 0) for t in tabs_dicts)
@@ -162,6 +242,7 @@ class TerminalManager:
 
     def list_tabs(self) -> List[TabInfo]:
         with self._lock:
+            self._sync_exited_leases_locked()
             return list(self.tabs.values())
 
     def create_terminal(
@@ -283,9 +364,29 @@ class TerminalManager:
             # tree only made ordinary tools die at start (Claude Code, OpenCode: allocation failures). The tree is still
             # contained and killed on close. Governed agents keep the cap.
             memory_cap_mb = 256 if kind == SessionKind.GOVERNED_AGENT else None
+            self._sync_exited_leases_locked()
+            gov = self._get_governor()
             try:
-                session.start(env=env, max_memory_mb=memory_cap_mb)
+                lease = gov.acquire_lease(
+                    task_id=f"desktop:{tab_id}:{pane_id}",
+                    project=str(target_cwd.resolve()),
+                    run_id=session.session_id,
+                    profile=profile_name,
+                    activity_weight="medium",
+                )
+            except ResourceGovernorError as exc:
+                raise TerminalStartError("governor", type(exc).__name__, None) from exc
+
+            try:
+                session.start(
+                    env=env,
+                    max_memory_mb=memory_cap_mb,
+                    cpu_rate_percent=lease.get("effective_worker_cpu_cap_pct"),
+                    max_processes=lease.get("worker_max_subprocesses"),
+                    lease_id=lease["lease_id"],
+                )
             except Exception as exc:
+                self._release_session_lease_locked(session)
                 code = getattr(exc, "winerror", None)
                 if code is None:
                     code = getattr(exc, "errno", None)
@@ -301,6 +402,8 @@ class TerminalManager:
                 except Exception as exc:
                     # A child exists only after a successful, supervised spawn; close that exact session before failing.
                     closed = session.terminate()
+                    if closed:
+                        self._release_session_lease_locked(session)
                     code = getattr(exc, "winerror", None)
                     if code is None:
                         code = getattr(exc, "errno", None)
@@ -309,11 +412,28 @@ class TerminalManager:
                     if not closed:
                         tab.panes[pane_id] = session
                         self.sessions[session.session_id] = session
+                        self._start_governor_monitor_locked()
                     raise TerminalStartError("capture_identity", type(exc).__name__, code) from exc
                 session.identity = proc_identity
+                try:
+                    gov.attach_worker(lease["lease_id"], proc_identity.pid, proc_identity.create_time_ns)
+                except Exception as exc:
+                    closed = session.terminate()
+                    if closed:
+                        self._release_session_lease_locked(session)
+                    else:
+                        tab.panes[pane_id] = session
+                        self.sessions[session.session_id] = session
+                        self._start_governor_monitor_locked()
+                    raise TerminalStartError("governor", type(exc).__name__, None) from exc
 
             tab.panes[pane_id] = session
             self.sessions[session.session_id] = session
+            self._start_governor_monitor_locked()
+            try:
+                self.rebalance_governed_terminals()
+            except Exception:
+                pass
             return session
 
     def get_session(self, session_id: str) -> Optional[TerminalSession]:
@@ -342,12 +462,18 @@ class TerminalManager:
             if session.terminate() is not True:
                 return False
 
+            self._release_session_lease_locked(session)
+
             # Only this very session leaves its slot: never the one that may occupy the slot later (F10).
             tab = self.tabs.get(session.tab_id)
             if tab and tab.panes.get(session.pane_id) is session:
                 tab.panes.pop(session.pane_id, None)
 
             self.sessions.pop(session_id, None)
+            try:
+                self.rebalance_governed_terminals()
+            except Exception:
+                pass
             return True
 
     def close_tab(self, tab_id: str) -> bool:
@@ -386,9 +512,8 @@ class TerminalManager:
     def terminate_all(self) -> None:
         """Cleanly terminate all terminal sessions across all tabs."""
         with self._lock:
-            sessions_to_terminate = list(self.sessions.values())
-            self.sessions.clear()
-            self.tabs.clear()
-
-        for session in sessions_to_terminate:
-            session.terminate()
+            for session_id in list(self.sessions):
+                self.close_terminal(session_id)
+            for tab_id, tab in list(self.tabs.items()):
+                if not tab.panes:
+                    self.tabs.pop(tab_id)

@@ -233,6 +233,7 @@ def test_r2_r3_three_projects_in_sequence_stay_alive_in_their_own_tabs_and_list_
 # ---- R4 ----
 
 def test_r4_closing_one_terminal_never_touches_the_terminals_of_other_tabs_and_a_stale_id_stays_dead(core):
+    core.manager._get_governor().update_config(max_global_concurrent=8)
     open_tab(core, "tab-main", core.home)
     open_tab(core, "tab-2", core.proj)
     main0 = open_session(core, "tab-main", 0, core.home)

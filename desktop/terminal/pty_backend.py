@@ -142,9 +142,26 @@ class BasePtyBackend(abc.ABC):
         self.cols = cols
         self.rows = rows
         self._on_output_callback: Optional[Callable[[str], None]] = None
+        self._cpu_rate_percent: Optional[float] = None
+        self._max_processes: Optional[int] = None
 
     def set_output_callback(self, callback: Callable[[str], None]) -> None:
         self._on_output_callback = callback
+
+    def set_resource_limits(
+        self,
+        *,
+        cpu_rate_percent: Optional[float] = None,
+        max_processes: Optional[int] = None,
+    ) -> None:
+        """Configure optional CPU rate and active-process caps for the next spawn."""
+        self._cpu_rate_percent = cpu_rate_percent
+        self._max_processes = max_processes
+
+    @property
+    def job_handle(self) -> Optional[int]:
+        """Return the active Win32 Job Object handle if contained, else None."""
+        return None
 
     @abc.abstractmethod
     def spawn(
@@ -196,6 +213,10 @@ class WindowsConPtyBackend(BasePtyBackend):
         self._running = False
         self._exit_code: Optional[int] = None
 
+    @property
+    def job_handle(self) -> Optional[int]:
+        return self._job_handle
+
     def spawn(
         self,
         cmd: List[str],
@@ -217,7 +238,11 @@ class WindowsConPtyBackend(BasePtyBackend):
         # 2. Create Job Object with resource limits
         self._job_handle = WindowsProcessController.create_job_object(
             kill_on_close=True,
-            resource_limits=ResourceLimits(max_memory_bytes=max_memory_mb * 1024 * 1024 if max_memory_mb else None),
+            resource_limits=ResourceLimits(
+                max_memory_bytes=max_memory_mb * 1024 * 1024 if max_memory_mb else None,
+                max_processes=self._max_processes,
+                cpu_rate_percent=self._cpu_rate_percent,
+            ),
         )
         if not self._job_handle:
             k32.CloseHandle(h_in_read)
@@ -408,6 +433,8 @@ class WindowsConPtyBackend(BasePtyBackend):
                 WindowsProcessController.terminate_job(self._job_handle, exit_code=0)
             except Exception:
                 success = False
+            WindowsProcessController.close_handle(self._job_handle)
+            self._job_handle = None
 
         if self._pi and self._pi.hProcess:
             try:
@@ -468,6 +495,10 @@ class SubprocessPipeBackend(BasePtyBackend):
         self._exit_code: Optional[int] = None
         self._job_handle: Optional[int] = None
 
+    @property
+    def job_handle(self) -> Optional[int]:
+        return self._job_handle
+
     def spawn(
         self,
         cmd: List[str],
@@ -480,6 +511,9 @@ class SubprocessPipeBackend(BasePtyBackend):
         for secret_k in ("COORDINATOR_IPC_TOKEN", "COORDINATOR_SUPERVISOR_SECRET"):
             clean_env.pop(secret_k, None)
 
+        constrained = os.name == "nt" and (
+            self._cpu_rate_percent is not None or self._max_processes is not None
+        )
         self.process = subprocess.Popen(
             cmd,
             cwd=working_dir,
@@ -489,15 +523,24 @@ class SubprocessPipeBackend(BasePtyBackend):
             stderr=subprocess.STDOUT,
             text=False,
             bufsize=0,
+            creationflags=4 if constrained else 0,  # CREATE_SUSPENDED
         )
 
         if os.name == "nt":
             self._job_handle = WindowsProcessController.create_job_object(
                 kill_on_close=True,
-                resource_limits=ResourceLimits(max_memory_bytes=max_memory_mb * 1024 * 1024 if max_memory_mb else None),
+                resource_limits=ResourceLimits(
+                    max_memory_bytes=max_memory_mb * 1024 * 1024 if max_memory_mb else None,
+                    max_processes=self._max_processes,
+                    cpu_rate_percent=self._cpu_rate_percent,
+                ),
             )
-            if self._job_handle:
-                WindowsProcessController.assign_to_job(self._job_handle, self.process.pid)
+            assigned = self._job_handle and WindowsProcessController.assign_to_job(
+                self._job_handle, self.process.pid,
+            )
+            if constrained and (not assigned or not WindowsProcessController.resume_process(self.process._handle)):
+                self.terminate()
+                raise RuntimeError("Could not start the terminal inside its Windows Job Object")
 
         self._running = True
         self._reader_thread = threading.Thread(target=self._read_loop, daemon=True)
@@ -566,6 +609,8 @@ class SubprocessPipeBackend(BasePtyBackend):
 
         if self._job_handle and os.name == "nt":
             WindowsProcessController.terminate_job(self._job_handle, exit_code=0)
+            WindowsProcessController.close_handle(self._job_handle)
+            self._job_handle = None
 
         try:
             self.process.terminate()
@@ -573,8 +618,9 @@ class SubprocessPipeBackend(BasePtyBackend):
         except Exception:
             try:
                 self.process.kill()
+                self.process.wait(timeout=1.0)
             except Exception:
-                pass
+                return False
 
         if self._reader_thread and self._reader_thread.is_alive():
             self._reader_thread.join(timeout=1.0)

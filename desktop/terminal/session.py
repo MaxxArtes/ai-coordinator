@@ -65,13 +65,28 @@ class TerminalSession:
         self.backend.set_output_callback(self._on_output)
 
         self.identity: Optional[ProcessIdentity] = None
+        self.lease_id: Optional[str] = None
         self.created_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
     def _on_output(self, chunk: str) -> None:
         self.buffer.append(chunk)
 
-    def start(self, env: Optional[Dict[str, str]] = None, max_memory_mb: Optional[int] = 256) -> ProcessIdentity:
+    def start(
+        self,
+        env: Optional[Dict[str, str]] = None,
+        max_memory_mb: Optional[int] = 256,
+        *,
+        cpu_rate_percent: Optional[float] = None,
+        max_processes: Optional[int] = None,
+        lease_id: Optional[str] = None,
+    ) -> ProcessIdentity:
         """Spawn the session in its own Job Object (tree killed on close); max_memory_mb=None means no memory cap."""
+        self.lease_id = lease_id
+        if hasattr(self.backend, "set_resource_limits"):
+            self.backend.set_resource_limits(
+                cpu_rate_percent=cpu_rate_percent,
+                max_processes=max_processes,
+            )
         self.identity = self.backend.spawn(
             cmd=self.command,
             cwd=self.cwd,
@@ -79,6 +94,10 @@ class TerminalSession:
             max_memory_mb=max_memory_mb,
         )
         return self.identity
+
+    @property
+    def job_handle(self) -> Optional[int]:
+        return getattr(self.backend, "job_handle", None)
 
     def write(self, data: Union[str, bytes]) -> int:
         return self.backend.write(data)
