@@ -775,21 +775,31 @@ def launch(store, config, client, project, task_id=None, model=None, reserve_ram
         activity_weight="medium",
         reserved_ram_mib=reserve_ram_mib,
     )
+    return _run_under_lease(gov, lease, cmd, cwd=project, env=env, kill_on_close=(client != "agy"),
+                            job_memory_limit_mib=job_memory_limit_mib)
+
+
+def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memory_limit_mib=None, max_processes=None):
+    """Run cmd inside a Job Object bound to an already acquired lease; always releases the lease."""
     job_handle = None
     proc = None
     started = False
     try:
-        popen_kwargs: dict[str, Any] = {"cwd": project, "env": env}
+        popen_kwargs: dict[str, Any] = {"cwd": cwd, "env": env}
         if os.name == "nt":
             from .process import CREATE_SUSPENDED, ResourceLimits, WindowsProcessController
 
+            lease_processes = lease.get("worker_max_subprocesses")
+            if max_processes is not None and lease_processes:
+                # A caller may tighten, never widen, the governed process budget.
+                lease_processes = min(lease_processes, max_processes)
             limits = ResourceLimits(
-                max_processes=lease.get("worker_max_subprocesses"),
+                max_processes=lease_processes,
                 max_memory_bytes=job_memory_limit_mib * 1024**2 if job_memory_limit_mib else None,
                 cpu_rate_percent=lease.get("effective_worker_cpu_cap_pct"),
             )
             job_handle = WindowsProcessController.create_job_object(
-                kill_on_close=(client != "agy"),
+                kill_on_close=kill_on_close,
                 resource_limits=limits,
             )
             if not job_handle:
@@ -825,6 +835,73 @@ def launch(store, config, client, project, task_id=None, model=None, reserve_ram
             if job_handle:
                 WindowsProcessController.close_handle(job_handle)
             gov.release_lease(lease["lease_id"])
+
+
+_RETRYABLE_DENIALS = frozenset({
+    "saturation_emergency", "heavy_activity_blocked", "concurrency_limit",
+    "rate_limit_exceeded", "ram_reservation_limit",
+})
+
+
+def governed_exec(store, project, argv, *, weight="heavy", task_id=None, reserve_ram_mib=0,
+                  job_memory_limit_mib=None, max_processes=None, wait_seconds=0.0,
+                  sleep=time.sleep, clock=time.monotonic):
+    """Run a development command (test suite, build) under Resource Governor admission.
+
+    Heavy work is admitted only through a lease, so it counts against the shared
+    concurrency cap and is refused in restricted/critical/emergency bands. On
+    Windows the whole tree runs in a Job Object with the lease limits. Retryable
+    denials wait (bounded by wait_seconds); structural ones fail immediately.
+    """
+    from .governor import ResourceGovernorError
+
+    if not argv:
+        raise ValueError("Informe o comando apos --")
+    if weight not in ("light", "medium", "heavy"):
+        raise ValueError("Peso de atividade invalido")
+    if type(reserve_ram_mib) is not int or reserve_ram_mib < 0:
+        raise ValueError("A reserva de RAM precisa ser um inteiro nao negativo")
+    if max_processes is not None and (type(max_processes) is not int or max_processes <= 0):
+        raise ValueError("O limite de processos precisa ser um inteiro positivo")
+    if job_memory_limit_mib is not None:
+        if os.name != "nt" or type(job_memory_limit_mib) is not int or job_memory_limit_mib <= 0:
+            raise ValueError("O limite de memoria do Job exige Windows e um inteiro positivo")
+        reserve_ram_mib = max(job_memory_limit_mib, reserve_ram_mib)
+    if wait_seconds < 0:
+        raise ValueError("O tempo de espera nao pode ser negativo")
+    directory = Path(project).expanduser().resolve()
+    if not directory.is_dir():
+        raise ValueError("Diretorio do projeto inexistente")
+    gov = getattr(store, "governor", None)
+    if gov is None:
+        raise ValueError("A execucao governada exige Resource Governor")
+    deadline = clock() + wait_seconds
+    delay = 2.0
+    while True:
+        try:
+            lease = gov.acquire_lease(
+                task_id=task_id or f"exec:{Path(argv[0]).name}",
+                project=str(directory),
+                profile="dev-exec",
+                activity_weight=weight,
+                reserved_ram_mib=reserve_ram_mib,
+            )
+            break
+        except ResourceGovernorError as exc:
+            remaining = deadline - clock()
+            if exc.reason not in _RETRYABLE_DENIALS or remaining <= 0:
+                raise
+            print(json.dumps({"governed_exec": "waiting", "reason": exc.reason,
+                              "retry_in_s": round(min(delay, remaining), 1)}), file=sys.stderr, flush=True)
+            sleep(min(delay, remaining))
+            delay = min(delay * 1.5, 15.0)
+    pressure = lease.get("os_pressure") or {}
+    print(json.dumps({"governed_exec": "admitted", "lease_id": lease["lease_id"], "band": lease["band"],
+                      "weight": weight, "containment": "job_object" if os.name == "nt" else "lease_only",
+                      "os_pressure_level": pressure.get("level")}), file=sys.stderr, flush=True)
+    return _run_under_lease(gov, lease, list(argv), cwd=str(directory), env=os.environ.copy(),
+                            job_memory_limit_mib=job_memory_limit_mib, max_processes=max_processes)
+
 
 def export_context(store, config, ident, destination):
     task = store.task(ident)
@@ -881,6 +958,15 @@ def parser():
     la = sub.add_parser("launch"); la.add_argument("--client", required=True, choices=["codex", "claude", "opencode", "agy"]); la.add_argument("--project", required=True); la.add_argument("--task"); la.add_argument("--model")
     la.add_argument("--reserve-ram-mib", type=int, default=0, help="Advance reservation for this lease, in MiB")
     la.add_argument("--job-memory-limit-mib", type=int, help="Opt-in Windows job commit limit. Clients must tolerate allocation failure.")
+    ex = sub.add_parser("exec", help="Run a development command (tests, builds) under Resource Governor admission")
+    ex.add_argument("--project", required=True)
+    ex.add_argument("--weight", choices=["light", "medium", "heavy"], default="heavy")
+    ex.add_argument("--task")
+    ex.add_argument("--reserve-ram-mib", type=int, default=0)
+    ex.add_argument("--job-memory-limit-mib", type=int)
+    ex.add_argument("--max-processes", type=int, help="Tighten (never widen) the lease process budget")
+    ex.add_argument("--wait-seconds", type=float, default=0.0, help="Wait for admission while denials are retryable")
+    ex.add_argument("argv", nargs=argparse.REMAINDER)
     dr = sub.add_parser("dag-revision"); dr.add_argument("--task", required=True); dr.add_argument("--set"); dr.add_argument("--summary"); dr.add_argument("--parent-revision", type=int); dr.add_argument("--show", action="store_true"); dr.add_argument("--revision", type=int); dr.add_argument("--history", action="store_true")
     mission = sub.add_parser("mission", help="Consultar missoes do projeto")
     mission.add_argument("--project", required=True)
@@ -1099,6 +1185,12 @@ def main():
         elif args.command == "launch":
             return launch(store, config, args.client, args.project, args.task, args.model,
                           args.reserve_ram_mib, args.job_memory_limit_mib)
+        elif args.command == "exec":
+            argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
+            return governed_exec(store, args.project, argv, weight=args.weight, task_id=args.task,
+                                 reserve_ram_mib=args.reserve_ram_mib,
+                                 job_memory_limit_mib=args.job_memory_limit_mib,
+                                 max_processes=args.max_processes, wait_seconds=args.wait_seconds)
         elif args.command == "dag-revision":
             if getattr(args, "set", None):
                 rev_data = read_json(args.set)
