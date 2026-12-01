@@ -16,12 +16,13 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from ai_coordinator.governor import ResourceGovernor, SystemSnapshot
-from ai_coordinator.process import (
-    JOBOBJECT_CPU_RATE_CONTROL_INFORMATION,
-    JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
-    JobObjectCpuRateControlInformation,
-    JobObjectExtendedLimitInformation,
-)
+if sys.platform == "win32":
+    from ai_coordinator.process import (
+        JOBOBJECT_CPU_RATE_CONTROL_INFORMATION,
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JobObjectCpuRateControlInformation,
+        JobObjectExtendedLimitInformation,
+    )
 from ai_coordinator.storage import Store
 from desktop.auth.authorizer import DesktopAuthorizer
 from desktop.auth.profile import DesktopProfileManager
