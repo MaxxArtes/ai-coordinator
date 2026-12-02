@@ -1300,6 +1300,14 @@ def parser():
     gov_cfg.add_argument("--coordinator-max-subprocesses", type=int,
                          help="Job ActiveProcessLimit for 'launch' client sessions (1-1024, default 64); "
                               "workers and 'exec' keep --worker-max-subprocesses")
+    quota = sub.add_parser("quota", help="Read-only, advisory view of the aviso-cota quota readings")
+    quota_sub = quota.add_subparsers(dest="quota_command", required=True)
+    quota_status = quota_sub.add_parser(
+        "status",
+        help="Normalized readings, confirmed capacity and reserve projection per window; writes nothing",
+    )
+    quota_status.add_argument("--dir", help="Reading directory (default: AVISO_COTA_DIR, else the aviso-cota state dir)")
+    quota_status.add_argument("--json", action="store_true", help="Print the full report as JSON")
     return p
 
 def main():
@@ -1314,6 +1322,15 @@ def main():
         except (KeyError, OSError, TypeError, ValueError) as exc:
             print(f"Invalid resource fingerprint: {exc}", file=sys.stderr)
             return 2
+        return 0
+    if args.command == "quota":
+        # Read only and advisory: dispatched before initialize_data_dir so nothing is written.
+        from .quota_normalize import default_readings_dir, format_status, status_report
+        report = status_report(args.dir or default_readings_dir())
+        if args.json:
+            emit(report)
+        else:
+            print(format_status(report))
         return 0
     if args.command in {"mission", "gateway"}:
         try:
