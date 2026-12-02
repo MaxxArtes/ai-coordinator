@@ -1,5 +1,6 @@
 """Admission self-timing: measured by the governor, returned to the caller, never persisted."""
 import sqlite3
+import threading
 import time
 
 import pytest
@@ -127,6 +128,75 @@ def test_lock_owned_by_the_caller_is_labelled_not_measured(gov):
         raise
     _assert_timing(lease, lock_scope="caller_transaction")
     gov.release_lease(lease["lease_id"])
+
+
+LOCK_HOLD_SECONDS = 0.050
+OS_PRESSURE_SECONDS = 0.020
+
+
+class _BeginAnnouncingDb:
+    """Forwards everything to the governor's real connection; signals when BEGIN IMMEDIATE starts."""
+
+    def __init__(self, real, begun):
+        self._real = real
+        self._begun = begun
+
+    def execute(self, sql, *args):
+        if sql.strip().upper() == "BEGIN IMMEDIATE":
+            self._begun.set()
+        return self._real.execute(sql, *args)
+
+    def __getattr__(self, name):
+        return getattr(self._real, name)
+
+
+def test_lock_wait_measures_another_writer_holding_the_shared_db(gov, tmp_path):
+    # Another runtime holds the shared governor DB's write lock. It lets go only
+    # LOCK_HOLD_SECONDS after the governor's BEGIN IMMEDIATE has started, so the
+    # real SQLite busy wait is at least that long, whatever the machine load.
+    other = sqlite3.connect(tmp_path / "gov" / "governor.sqlite", timeout=20.0,
+                            isolation_level=None, check_same_thread=False)
+    other.execute("BEGIN IMMEDIATE")
+    begun = threading.Event()
+
+    def release():
+        try:
+            begun.wait(30)
+            _sleep_at_least(LOCK_HOLD_SECONDS)
+        finally:
+            other.execute("COMMIT")
+
+    real_db = gov.db
+    gov.db = _BeginAnnouncingDb(real_db, begun)
+    holder = threading.Thread(target=release, daemon=True)
+    holder.start()
+    try:
+        lease = gov.acquire_lease(task_id="t", project="lab")
+    finally:
+        holder.join(30)
+        gov.db = real_db
+        other.close()
+    try:
+        _assert_timing(lease)
+        # Catches a constant 0 and a wait folded into lock_hold_ms (then the parts
+        # would exceed admission_ms, which _assert_timing checks).
+        assert lease["lock_wait_ms"] >= LOCK_HOLD_SECONDS * 1000
+    finally:
+        gov.release_lease(lease["lease_id"])
+
+
+def test_os_pressure_probe_time_is_measured(gov):
+    def slow_failing_probe():
+        _sleep_at_least(OS_PRESSURE_SECONDS)
+        raise OSError("slow os pressure probe failure")
+
+    gov._os_pressure_fn = slow_failing_probe
+    lease = gov.acquire_lease(task_id="t", project="lab")
+    try:
+        _assert_timing(lease)
+        assert lease["os_pressure_probe_ms"] >= OS_PRESSURE_SECONDS * 1000
+    finally:
+        gov.release_lease(lease["lease_id"])
 
 
 def test_rebalance_reports_its_probe_duration(gov):
