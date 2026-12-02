@@ -6,6 +6,9 @@ the walk therefore checks creation times; a "parent" created after its child
 is a reused PID and ends the walk instead of being followed.
 
 Used by the governor to decide whether a caller runs inside a governed lease.
+On Windows the other members of the caller's immediate Job Object are walked
+too (walk_caller_job_members), because an orphan whose parent exited keeps
+running inside the governed Job even though its parent chain is broken.
 Any failure to read the process table raises ``AncestryUnavailable`` so callers
 can fail closed.
 """
@@ -78,6 +81,35 @@ if os.name == "nt":
 
     _k32.CloseHandle.argtypes = [wintypes.HANDLE]
     _k32.CloseHandle.restype = wintypes.BOOL
+
+    # Job membership of the caller (see walk_caller_job_members).
+    _JOB_OBJECT_BASIC_PROCESS_ID_LIST = 3
+    _ERROR_MORE_DATA = 234
+
+    # Pseudo-handle -1: restype HANDLE keeps it pointer-sized on x64.
+    _k32.GetCurrentProcess.argtypes = []
+    _k32.GetCurrentProcess.restype = wintypes.HANDLE
+
+    _k32.IsProcessInJob.argtypes = [wintypes.HANDLE, wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL)]
+    _k32.IsProcessInJob.restype = wintypes.BOOL
+
+    _k32.QueryInformationJobObject.argtypes = [
+        wintypes.HANDLE,                 # hJob (NULL = the caller's immediate Job)
+        ctypes.c_int,                    # JOBOBJECTINFOCLASS
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD),
+    ]
+    _k32.QueryInformationJobObject.restype = wintypes.BOOL
+
+    def _process_id_list_type(capacity: int) -> type:
+        class _JOBOBJECT_BASIC_PROCESS_ID_LIST(ctypes.Structure):
+            _fields_ = [
+                ("NumberOfAssignedProcesses", wintypes.DWORD),
+                ("NumberOfProcessIdsInList", wintypes.DWORD),
+                ("ProcessIdList", ctypes.c_size_t * capacity),  # ULONG_PTR[]
+            ]
+        return _JOBOBJECT_BASIC_PROCESS_ID_LIST
 
 
 class AncestryUnavailable(OSError):
@@ -251,3 +283,68 @@ def walk_process_ancestry(pid: Optional[int] = None, *, max_depth: int = DEFAULT
         creation_time=PosixProcessController.get_creation_time,
         max_depth=max_depth,
     )
+
+
+def _windows_job_member_pids() -> Optional[List[int]]:
+    """PIDs in the caller's immediate Job Object, or None when it is in no Job."""
+    in_job = wintypes.BOOL(0)
+    if not _k32.IsProcessInJob(_k32.GetCurrentProcess(), None, ctypes.byref(in_job)):
+        raise AncestryUnavailable(f"IsProcessInJob falhou (winerror={ctypes.get_last_error()})")
+    if not in_job.value:
+        return None
+    capacity = 256
+    for _ in range(8):
+        listing = _process_id_list_type(capacity)()
+        returned = wintypes.DWORD(0)
+        if _k32.QueryInformationJobObject(
+            None, _JOB_OBJECT_BASIC_PROCESS_ID_LIST, ctypes.byref(listing), ctypes.sizeof(listing),
+            ctypes.byref(returned),
+        ):
+            count = min(int(listing.NumberOfProcessIdsInList), capacity)
+            return [int(listing.ProcessIdList[index]) for index in range(count)]
+        error = ctypes.get_last_error()
+        if error != _ERROR_MORE_DATA:
+            raise AncestryUnavailable(f"QueryInformationJobObject(lista de processos) falhou (winerror={error})")
+        capacity = max(capacity * 2, int(listing.NumberOfAssignedProcesses) + 64)
+    raise AncestryUnavailable("a lista de processos do Job nao coube no buffer apos varias tentativas")
+
+
+def walk_caller_job_members(*, max_depth: int = DEFAULT_MAX_DEPTH) -> Optional[List[ProcessAncestry]]:
+    """Verified ancestry of every other process in the caller's immediate Job (Windows).
+
+    The parent chain of the caller breaks when an intermediate process exits
+    (``cmd /c start``, ``Start-Process``), but the orphan stays inside the Job
+    it was created in, next to the governed client. Returns None when the
+    caller is in no Job, and always on POSIX, which has no Job objects.
+
+    Members that exited before they could be read are skipped. A member whose
+    own creation time cannot be read is reported as a one-element chain with
+    an unknown time, so a PID match against a lease stays indeterminate.
+    Raises AncestryUnavailable when the Job or the process table cannot be read.
+    """
+    if os.name != "nt":
+        return None
+    members = _windows_job_member_pids()
+    if members is None:
+        return None
+    table = _windows_parent_table()
+    times: Dict[int, Optional[int]] = {}
+
+    def creation_time(pid: int) -> Optional[int]:
+        if pid not in times:
+            times[pid] = _windows_creation_time(pid)
+        return times[pid]
+
+    own = os.getpid()
+    walks: List[ProcessAncestry] = []
+    for pid in members:
+        if pid == own or pid not in table:
+            continue  # the caller was walked already; a missing member has exited
+        try:
+            walks.append(_walk_chain(
+                pid, parent_of=table.get, exists=table.__contains__, creation_time=creation_time,
+                max_depth=max_depth,
+            ))
+        except AncestryUnavailable:
+            walks.append(ProcessAncestry((AncestorProcess(pid, None),)))
+    return walks

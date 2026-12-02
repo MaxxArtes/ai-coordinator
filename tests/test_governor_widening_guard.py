@@ -78,6 +78,22 @@ elif mode == "wait_spawn_orphan":
     wait_for_go()
     grandchild = spawn("wait_widen", out + ".orphan")
     Path(out).write_text(json.dumps({"grandchild_pid": grandchild.pid}), encoding="utf-8")
+elif mode == "spawn_orphan":
+    grandchild = spawn("wait_widen", out + ".orphan")
+    Path(out + ".tmp").write_text(json.dumps({"grandchild_pid": grandchild.pid}), encoding="utf-8")
+    os.replace(out + ".tmp", out)
+elif mode == "wait_hold_orphan":
+    # Stays alive (the live governed client) while an exited intermediate leaves an orphan.
+    wait_for_go()
+    middle = spawn("spawn_orphan", out + ".mid")
+    rc = middle.wait(timeout=60)
+    report = json.loads(Path(out + ".mid").read_text(encoding="utf-8"))
+    report.update({"middle_pid": middle.pid, "middle_rc": rc, "pid": os.getpid()})
+    Path(out + ".tmp").write_text(json.dumps(report), encoding="utf-8")
+    os.replace(out + ".tmp", out)
+    deadline = time.monotonic() + 120
+    while not os.path.exists(out + ".stop") and time.monotonic() < deadline:
+        time.sleep(0.05)
 '''
 
 
@@ -416,6 +432,93 @@ def test_orphaned_grandchild_of_an_exited_worker_is_refused(gov, children):
     assert result["pid"] == grandchild_pid
     assert result["refused"], result
     assert lease_id in result["error"]
+
+
+def _wait_json(path, timeout=60):
+    path = Path(path)
+    deadline = time.monotonic() + timeout
+    while not path.exists() and time.monotonic() < deadline:
+        time.sleep(0.05)
+    if not path.exists():
+        logs = sorted(path.parent.glob("*.err"))
+        pytest.fail(f"{path.name} not written; logs: " + " | ".join(p.read_text(encoding="utf-8") for p in logs))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Job Objects are Windows-only")
+def test_orphan_of_an_exited_intermediate_inside_a_live_workers_job_is_refused(gov, children):
+    """Reviewer case: `cmd /c start ...` from a live governed client. The intermediate
+    exits at once, so the orphan's parent chain no longer reaches the worker, but the
+    orphan still runs in the worker's Job."""
+    from ai_coordinator.process import WindowsProcessController
+
+    worker, out = children.spawn("wait_hold_orphan")
+    job = WindowsProcessController.create_job_object(kill_on_close=True)
+    assert job
+    try:
+        # Assigned before it spawns anything: the intermediate and the orphan inherit the Job.
+        assert WindowsProcessController.assign_to_job(job, worker.pid)
+        lease_id = _insert_lease(gov)  # unrelated owner: only the live worker in the Job governs
+        _attach(gov, lease_id, worker.pid)
+        children.go(out)
+        report = _wait_json(out)
+        assert report["pid"] == worker.pid and report["middle_rc"] == 0
+        orphan_out = Path(str(out) + ".mid.orphan")
+        children.go(orphan_out)
+        result = _wait_json(orphan_out)
+        assert result["pid"] == report["grandchild_pid"]
+        assert worker.poll() is None  # the governed worker stayed alive throughout
+        assert result["refused"], result
+        assert "o Job Object do processo chamador contem um processo governado" in result["error"]
+        assert f"o processo pid {worker.pid} e o worker pid {worker.pid} do lease ativo {lease_id}" in result["error"]
+        assert gov.get_config()[0].max_global_concurrent == 4
+    finally:
+        Path(str(out) + ".stop").write_text("stop", encoding="utf-8")
+        try:
+            worker.communicate(timeout=30)
+        finally:
+            WindowsProcessController.close_handle(job)  # KILL_ON_JOB_CLOSE ends any leftover
+
+
+def _member(pid, create_time_ns):
+    return ProcessAncestry((AncestorProcess(pid, create_time_ns),))
+
+
+def test_job_member_attached_to_a_lease_refuses_widening(gov, monkeypatch):
+    governed = FAKE_PID - 4
+    lease_id = _insert_lease(gov, worker=(governed, 777))
+    monkeypatch.setattr(process_ancestry, "walk_caller_job_members",
+                        lambda: [_member(FAKE_PID - 8, 5), _member(governed, 777)])
+    with pytest.raises(GovernorWideningRefused) as refused:
+        gov.update_config(max_global_concurrent=9)
+    assert (f"o Job Object do processo chamador contem um processo governado: o processo pid {governed} "
+            f"e o worker pid {governed} do lease ativo {lease_id}") in str(refused.value)
+    assert gov.update_config(max_global_concurrent=3).max_global_concurrent == 3  # tightening still allowed
+
+
+def test_job_without_governed_members_or_no_job_allows_widening(gov, monkeypatch):
+    _insert_lease(gov, worker=(FAKE_PID - 4, 777))
+    # Same PID, other creation time: a reused PID, not the lease's worker.
+    monkeypatch.setattr(process_ancestry, "walk_caller_job_members", lambda: [_member(FAKE_PID - 4, 778)])
+    assert gov.update_config(max_global_concurrent=5).max_global_concurrent == 5
+    monkeypatch.setattr(process_ancestry, "walk_caller_job_members", lambda: None)
+    assert gov.update_config(max_global_concurrent=6).max_global_concurrent == 6
+
+
+def test_unreadable_job_member_or_job_fails_closed(gov, monkeypatch):
+    _insert_lease(gov, worker=(FAKE_PID - 4, 777))
+    monkeypatch.setattr(process_ancestry, "walk_caller_job_members", lambda: [_member(FAKE_PID - 4, None)])
+    with pytest.raises(GovernorWideningRefused, match="ancestralidade indeterminada"):
+        gov.update_config(max_global_concurrent=9)
+
+    def broken():
+        raise AncestryUnavailable("QueryInformationJobObject(lista de processos) falhou (winerror=5)")
+
+    monkeypatch.setattr(process_ancestry, "walk_caller_job_members", broken)
+    with pytest.raises(GovernorWideningRefused, match="membros do Job Object do processo chamador nao determinados"):
+        gov.update_config(max_global_concurrent=9)
+    assert gov.get_config()[0].max_global_concurrent == 4
+    assert gov.update_config(max_global_concurrent=2).max_global_concurrent == 2
 
 
 # -- ancestry walk ----------------------------------------------------------

@@ -621,10 +621,13 @@ class ResourceGovernor:
     def update_config(self, **updates: Any) -> GovernorConfig:
         """Apply a validated configuration update atomically.
 
-        Widening (see governor_guard) is refused for workers and for any caller
-        descending from a process of an active lease in this DB, and when that
-        cannot be determined; tightening is always allowed. A mixed update with
-        any widening key raises GovernorWideningRefused and applies nothing.
+        Widening (see governor_guard) is refused for workers, for any caller
+        descending from a process of an active lease in this DB or sharing its
+        immediate Job Object with one (Windows), and when that cannot be
+        determined; tightening is always allowed. A mixed update with any
+        widening key raises GovernorWideningRefused and applies nothing. This
+        is defence in depth, not authorization, and older runtimes sharing the
+        DB do not enforce it (see the governor_guard docstring).
 
         Outside this guard by design: _init_schema inserting the default row
         and the additive column migration, which only write documented defaults

@@ -8,7 +8,33 @@ that protect the machine.
 Every update is classified against the current configuration. Tightening is
 always allowed. Widening is refused when the caller declares the worker role or
 descends from a process attached to an active lease of the same governor DB,
-and also when that ancestry cannot be determined (fail closed).
+and also when that ancestry cannot be determined (fail closed). On Windows it is
+also refused when another member of the caller's immediate Job Object is, or
+descends from, such a lease process: an orphan of an exited intermediate
+(``cmd /c start``, ``Start-Process``) has a broken parent chain but still runs
+inside the governed Job next to the client.
+
+Scope and limits (defence in depth, not an authorization boundary):
+
+- It stops accidental or naive widening from inside governed sessions. A
+  same-user process that wants to evade it can: the role is an environment
+  variable the process controls, and Windows lets it create processes outside
+  both the parent chain and the Job (WMI Win32_Process.Create, the Task
+  Scheduler, handing a command to explorer.exe, CreateProcess with
+  PROC_THREAD_ATTRIBUTE_PARENT_PROCESS). Making widening truly operator-only
+  needs a credential governed processes cannot reach; that is an operator
+  decision, not something process ancestry can provide.
+- POSIX has no Job objects: an orphan is reparented to init or a subreaper, so
+  a double fork (``(setsid cmd &)``) leaves the governed tree even while the
+  worker is alive. Only the role check and live ancestors catch it there.
+- Nested Jobs: only the caller's immediate Job is inspected. A client that puts
+  its own children in an inner Job hides the governed Job one level up.
+- Fail closed works both ways: a caller whose immediate Job also holds a
+  governed process (for example an IDE terminal Job that hosts a ``launch``
+  session) is refused even if it is the operator.
+- Only this runtime's update_config enforces the guard. Older runtimes that
+  open the same machine-shared governor DB, or direct SQL on
+  resource_governor_config, still write it unguarded until they are retired.
 """
 from __future__ import annotations
 
@@ -151,12 +177,18 @@ def _comparable_ns(value: int) -> int:
     return value
 
 
-def find_lease_ancestor(ancestry: ProcessAncestry, leases: Iterable[LeaseProcess]) -> Optional[str]:
+def find_lease_ancestor(
+    ancestry: ProcessAncestry,
+    leases: Iterable[LeaseProcess],
+    *,
+    subject: str = "o processo chamador",
+) -> Optional[str]:
     """Return why the walked process counts as governed, or None.
 
     A lease process matches only on PID and creation time. A PID match whose
     creation time cannot be verified on either side is indeterminate and is
-    reported too, so the caller fails closed.
+    reported too, so the caller fails closed. ``subject`` names the walked
+    process in the returned reason.
     """
     by_pid: Dict[int, List[LeaseProcess]] = {}
     for lease in leases:
@@ -171,7 +203,7 @@ def find_lease_ancestor(ancestry: ProcessAncestry, leases: Iterable[LeaseProcess
                         f"pid {lease.pid} sem horario de criacao verificavel")
             if match_process_creation_time(member.create_time_ns, lease.create_time_ns):
                 relation = "e o" if index == 0 else f"descende ({index} nivel(is)) do"
-                return f"o processo chamador {relation} {lease.role} pid {lease.pid} do lease ativo {lease.lease_id}"
+                return f"{subject} {relation} {lease.role} pid {lease.pid} do lease ativo {lease.lease_id}"
             # Same PID, different creation time: a reused PID, not this lease's process.
     dead = ancestry.dangling_parent_pid
     if dead is not None:
@@ -208,3 +240,18 @@ def enforce_widening_authority(db: sqlite3.Connection, keys: Sequence[str]) -> N
     reason = find_lease_ancestor(ancestry, leases)
     if reason:
         raise GovernorWideningRefused(keys, reason)
+    # A broken parent chain (exited intermediate) does not take the caller out
+    # of the governed Job: check the other members of its immediate Job too.
+    try:
+        members = process_ancestry.walk_caller_job_members()
+    except Exception as exc:
+        raise GovernorWideningRefused(
+            keys,
+            f"membros do Job Object do processo chamador nao determinados ({type(exc).__name__}: {exc}) "
+            "com lease(s) ativo(s); recusa por seguranca",
+        ) from exc
+    for member in members or ():
+        pid = member.chain[0].pid
+        reason = find_lease_ancestor(member, leases, subject=f"o processo pid {pid}")
+        if reason:
+            raise GovernorWideningRefused(keys, f"o Job Object do processo chamador contem um processo governado: {reason}")
