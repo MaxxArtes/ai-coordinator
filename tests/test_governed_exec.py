@@ -5,8 +5,10 @@ import sys
 
 import pytest
 
+from ai_coordinator import cli, process
 from ai_coordinator.cli import governed_exec, main
 from ai_coordinator.governor import ResourceGovernorError, SystemSnapshot
+from ai_coordinator.process import JOB_ACCOUNTING_FIELDS
 from ai_coordinator.storage import Store
 
 
@@ -39,14 +41,131 @@ def _active(store):
     return store.governor.status()["active_leases_count"]
 
 
+def _lines(err):
+    return [json.loads(line) for line in err.strip().splitlines()]
+
+
 def test_exec_returns_child_code_reports_admission_and_releases_lease(env, capsys):
     store, proj, _ = env
     code = governed_exec(store, proj, [sys.executable, "-c", "import sys; sys.exit(3)"])
     assert code == 3
-    admitted = json.loads(capsys.readouterr().err.strip().splitlines()[-1])
+    lines = _lines(capsys.readouterr().err)
+    assert [line["governed_exec"] for line in lines] == ["admitted", "finished"]
+    admitted = lines[0]
     assert admitted["governed_exec"] == "admitted" and admitted["weight"] == "heavy"
     assert admitted["containment"] == ("job_object" if os.name == "nt" else "lease_only")
     assert "os_pressure_level" in admitted
+    assert lines[1]["exit_code"] == 3 and lines[1]["lease_id"] == admitted["lease_id"]
+    assert _active(store) == 0
+
+
+# Burns ~0.3 s of CPU and holds 32 MiB of written memory, then exits 7.
+BUSY_CHILD = (
+    "import sys, time\n"
+    "block = b'x' * (32 * 1024 * 1024)\n"
+    "start = time.process_time()\n"
+    "while time.process_time() - start < 0.3:\n"
+    "    pass\n"
+    "sys.exit(7 if len(block) else 1)\n"
+)
+
+
+def test_finished_line_carries_exit_code_duration_and_job_accounting(env, capsys):
+    store, proj, _ = env
+    assert governed_exec(store, proj, [sys.executable, "-c", BUSY_CHILD]) == 7
+    lines = _lines(capsys.readouterr().err)
+    finished = [line for line in lines if line["governed_exec"] == "finished"]
+    assert len(finished) == 1 and finished[0] is lines[-1]
+    done = finished[0]
+    assert done["lease_id"] == lines[0]["lease_id"] and done["exit_code"] == 7
+    assert done["duration_s"] >= 0.3 and done["duration_source"] == "supervisor_monotonic_1s_poll"
+    for key in JOB_ACCOUNTING_FIELDS:
+        assert key in done, key
+    if os.name == "nt":
+        assert done["accounting_unavailable"] is None
+        assert done["accounting_source"] == "QueryInformationJobObject"
+        assert done["accounting_scope"] == "job_lifetime_totals"
+        assert isinstance(done["accounting_observed_at_ms"], int)
+        assert done["cpu_user_s"] + done["cpu_kernel_s"] >= 0.2
+        assert done["total_processes"] >= 1
+        assert done["peak_job_memory_bytes"] >= 32 * 1024 * 1024
+    else:
+        # No Job Object: every accounting field is unknown, never 0.
+        assert done["accounting_unavailable"] == "no_job_object"
+        assert all(done[key] is None for key in JOB_ACCOUNTING_FIELDS)
+        assert done["accounting_source"] is None
+
+
+@pytest.mark.parametrize("failure", ["returns_none", "raises"])
+def test_accounting_failure_never_masks_the_exit_code(env, capsys, monkeypatch, failure):
+    store, proj, _ = env
+
+    def broken(job_handle):
+        if failure == "raises":
+            raise RuntimeError("synthetic accounting failure")
+        return None
+
+    monkeypatch.setattr(process, "query_job_accounting", broken)
+    assert governed_exec(store, proj, [sys.executable, "-c", "import sys; sys.exit(5)"]) == 5
+    done = _lines(capsys.readouterr().err)[-1]
+    assert done["governed_exec"] == "finished" and done["exit_code"] == 5
+    assert all(done[key] is None for key in JOB_ACCOUNTING_FIELDS)
+    if os.name == "nt":
+        expected = "query_failed" if failure == "returns_none" else "query_error: RuntimeError"
+        assert done["accounting_unavailable"] == expected
+    else:
+        assert done["accounting_unavailable"] == "no_job_object"
+    assert _active(store) == 0
+
+
+def test_a_broken_stderr_after_exit_never_masks_the_exit_code(env, monkeypatch):
+    store, proj, _ = env
+    real_dumps = json.dumps
+
+    def dumps(obj, *args, **kwargs):
+        if isinstance(obj, dict) and obj.get("governed_exec") == "finished":
+            raise OSError("synthetic broken stderr")
+        return real_dumps(obj, *args, **kwargs)
+
+    monkeypatch.setattr(cli.json, "dumps", dumps)
+    assert governed_exec(store, proj, [sys.executable, "-c", "import sys; sys.exit(6)"]) == 6
+    assert _active(store) == 0
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Job Object accounting is Windows-only")
+def test_accounting_is_read_before_the_job_handle_is_closed(env, monkeypatch):
+    from ai_coordinator.process import WindowsProcessController
+
+    store, proj, _ = env
+    order = []
+    real_query = process.query_job_accounting
+    real_close = WindowsProcessController.close_handle
+
+    def query(job_handle):
+        order.append(("query", job_handle))
+        return real_query(job_handle)
+
+    def close(handle):
+        order.append(("close", handle))
+        return real_close(handle)
+
+    monkeypatch.setattr(process, "query_job_accounting", query)
+    monkeypatch.setattr(WindowsProcessController, "close_handle", staticmethod(close))
+    assert governed_exec(store, proj, [sys.executable, "-c", "pass"]) == 0
+    assert [step for step, _ in order] == ["query", "close"]
+    assert order[0][1] == order[1][1]  # the same governed Job
+
+
+def test_launch_prints_no_finished_line(env, monkeypatch, capsys):
+    store, proj, _ = env
+    queried = []
+    monkeypatch.setattr(process, "query_job_accounting", lambda job_handle: queried.append(job_handle))
+    monkeypatch.setattr(cli, "scope", lambda *_, **__: {})
+    monkeypatch.setattr(cli, "launcher", lambda *_: [sys.executable, "-c", "import sys; sys.exit(4)"])
+    capsys.readouterr()  # only what launch itself writes counts
+    assert cli.launch(store, {}, "codex", str(proj)) == 4
+    assert capsys.readouterr().err == ""
+    assert queried == []
     assert _active(store) == 0
 
 
@@ -104,7 +223,7 @@ def test_retryable_denial_waits_until_pressure_drops(env, capsys):
     # The snapshot double carries no cpu_source ("unknown"), so the wait is labelled as not measured.
     assert events[0] == {"governed_exec": "waiting", "reason": "heavy_activity_blocked", "retry_in_s": 2.0,
                          "cpu_source": "unknown", "cpu_medida": "nao", "ram_medida": "sim"}
-    assert events[-1]["governed_exec"] == "admitted"
+    assert [event["governed_exec"] for event in events][-2:] == ["admitted", "finished"]
 
 
 def test_wait_is_bounded(env):

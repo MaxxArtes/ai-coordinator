@@ -834,8 +834,9 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
 
     role="coordinator" (launch) gets coordinator_max_subprocesses and is treated
     as an interactive TUI: nothing is written to the terminal while it runs.
-    Any other role keeps worker_max_subprocesses and reports a process-limit hit
-    on stderr as soon as it is seen.
+    Any other role keeps worker_max_subprocesses, reports a process-limit hit
+    on stderr as soon as it is seen and, after the child exits, prints one
+    "finished" line with the Job accounting (read before the Job is closed).
     """
     from .process import ERROR_NOT_ENOUGH_QUOTA
 
@@ -846,10 +847,43 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
     started = False
     lease_processes = None
     limit_event = None
+    spawn_at = None
 
     def _limit_detail(hits):
         return {"lease_id": lease["lease_id"], "limit": lease_processes, "role": role, "hits": hits,
                 "scope": "governed_job"}
+
+    def _report_finished(exit_code, duration_s):
+        # Measurement only: nothing here may raise or change the returned exit code.
+        from .process import JOB_ACCOUNTING_FIELDS
+
+        accounting = None
+        unavailable = None
+        if not job_handle:
+            unavailable = "no_job_object"
+        else:
+            try:
+                from .process import query_job_accounting
+
+                accounting = query_job_accounting(job_handle)
+                if accounting is None:
+                    unavailable = "query_failed"
+            except Exception as exc:
+                accounting = None
+                unavailable = f"query_error: {type(exc).__name__}"
+        line = {
+            "governed_exec": "finished", "lease_id": lease["lease_id"], "exit_code": exit_code,
+            # Supervisor wall clock from spawn until the 1 s poll loop saw the exit,
+            # so it can exceed the child's own lifetime by up to one poll interval.
+            "duration_s": duration_s, "duration_source": "supervisor_monotonic_1s_poll",
+        }
+        for key in JOB_ACCOUNTING_FIELDS:
+            line[key] = accounting.get(key) if accounting else None
+        line["accounting_scope"] = accounting.get("scope") if accounting else None
+        line["accounting_source"] = accounting.get("source") if accounting else None
+        line["accounting_observed_at_ms"] = accounting.get("observed_at_ms") if accounting else None
+        line["accounting_unavailable"] = unavailable
+        print(json.dumps(line), file=sys.stderr, flush=True)
 
     def _check_limit_hits():
         nonlocal limit_event
@@ -897,6 +931,7 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
             popen_kwargs["creationflags"] = CREATE_SUSPENDED
 
         try:
+            spawn_at = time.monotonic()
             proc = subprocess.Popen(cmd, **popen_kwargs)
         except OSError as exc:
             if getattr(exc, "winerror", None) != ERROR_NOT_ENOUGH_QUOTA:
@@ -932,6 +967,7 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
                     gov.rebalance_active_job(job_handle, lease["lease_id"])
                 except Exception:
                     pass
+        exited_at = time.monotonic()
         _check_limit_hits()  # messages queued between the last poll and the exit
         if monitor is not None and monitor.hits:
             more_hits = limit_event is not None and monitor.hits > limit_event["hits"]
@@ -953,7 +989,14 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
             elif more_hits:
                 print(json.dumps({"governed_exec": "job_process_limit_summary", **_limit_detail(monitor.hits)}),
                       file=sys.stderr, flush=True)
-        return int(proc.returncode or 0)
+        exit_code = int(proc.returncode or 0)
+        if not interactive:
+            # Still inside try: the Job handle is closed only in the finally below.
+            try:
+                _report_finished(exit_code, round(exited_at - spawn_at, 3))
+            except Exception:
+                pass
+        return exit_code
     finally:
         try:
             if proc is not None and not started:

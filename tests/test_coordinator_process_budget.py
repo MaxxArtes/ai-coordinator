@@ -684,5 +684,7 @@ def test_degraded_monitor_keeps_full_containment(env, monkeypatch, capsys):
     assert len(degraded) == 1 and degraded[0]["reason"] == "associate_port_failed:5"
     assert _events(store, "job_process_limit") == []
     lines = _stderr_json(capsys.readouterr().err)
-    assert lines[-1]["governed_exec"] == "admitted"
+    # No limit line in between: only the admission and the post-exit summary.
+    assert [line["governed_exec"] for line in lines][-2:] == ["admitted", "finished"]
+    assert lines[-1]["exit_code"] == 40
     assert store.governor.status()["active_leases_count"] == 0
