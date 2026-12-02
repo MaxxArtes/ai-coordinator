@@ -79,11 +79,16 @@ def test_real_probe_uses_native_instantaneous_cpu_source():
     assert snap.probe_duration_ms >= sample_seconds * 1000.0 * 0.9, snap
 
 
-@pytest.mark.skipif(os.path.isfile("/proc/stat"), reason="/proc/stat takes precedence on Linux")
-def test_darwin_cpu_probe_failure_is_labelled_never_silent(monkeypatch):
+def test_ctypes_is_imported_on_every_platform():
+    """Never skipped: the Darwin host_statistics path needs ctypes outside Windows too."""
     from ai_coordinator import governor
 
     assert hasattr(governor, "ctypes"), "ctypes must be importable on every platform"
+
+
+@pytest.mark.skipif(os.path.isfile("/proc/stat"), reason="/proc/stat takes precedence on Linux")
+def test_darwin_cpu_probe_failure_is_labelled_never_silent(monkeypatch):
+    from ai_coordinator import governor
 
     def broken(_sample_seconds):
         raise OSError("host_statistics kern_return=5")

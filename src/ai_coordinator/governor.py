@@ -204,6 +204,9 @@ def _read_darwin_cpu_ticks() -> Tuple[int, int, int, int]:
     rc = lib.host_statistics(host, _DARWIN_HOST_CPU_LOAD_INFO, ctypes.cast(ticks, ctypes.c_void_p), ctypes.byref(count))
     if rc != 0:
         raise OSError(f"host_statistics kern_return={rc}")
+    if count.value != _DARWIN_HOST_CPU_LOAD_INFO_COUNT:
+        # Fewer states than (user, system, idle, nice) would leave stale zeros in the delta.
+        raise OSError(f"host_statistics count={count.value}, expected {_DARWIN_HOST_CPU_LOAD_INFO_COUNT}")
     return int(ticks[0]), int(ticks[1]), int(ticks[2]), int(ticks[3])
 
 
