@@ -37,9 +37,11 @@ Statistics
 ----------
 Per (activity_class, tool, host_key) and per metric:
 
-  n_known     values that are finite numbers >= 0 (bools are not numbers)
+  n_known     values that are finite numbers >= 0 (bools are not numbers;
+              -0.0 is counted as 0.0)
   n_unknown   values missing or None: excluded from the statistics, counted
-  n_invalid   values present but not a finite number >= 0: excluded, counted
+  n_invalid   values present but not a finite number >= 0 (an int too large
+              for a float included): excluded, counted
   median      nearest-rank P50: sorted[ceil(n/2) - 1], so for an even count it
               is the lower middle value; never interpolated, always observed
   p90         nearest-rank P90: sorted[ceil(0.9 n) - 1]; for n < 10 it is the
@@ -115,6 +117,7 @@ BASIS_NO_SAMPLES = "no_samples"
 
 _UNKNOWN = object()
 _INVALID = object()
+_UTF8_BOM = b"\xef\xbb\xbf"
 
 
 # ---------------------------------------------------------------------------
@@ -147,13 +150,24 @@ def confidence_tier(n: int) -> str:
 
 
 def _classify(value: Any) -> Any:
-    """Return the usable number, or the _UNKNOWN / _INVALID sentinel."""
+    """Return the usable number, or the _UNKNOWN / _INVALID sentinel.
+
+    An int too large for a float (JSON allows thousands of digits) is invalid,
+    not an error, and -0.0 becomes 0.0 so the output never depends on which
+    zero came first.
+    """
     if value is None:
         return _UNKNOWN
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return _INVALID
-    if not math.isfinite(value) or value < 0:
+    try:
+        as_float = float(value)
+    except OverflowError:
         return _INVALID
+    if not math.isfinite(as_float) or as_float < 0:
+        return _INVALID
+    if isinstance(value, float) and value == 0:
+        return 0.0
     return value
 
 
@@ -165,7 +179,8 @@ def _metric_value(record: Mapping[str, Any], metric: str) -> Any:
             return _INVALID
         if user is _UNKNOWN or kernel is _UNKNOWN:
             return _UNKNOWN
-        return round(user + kernel, 7)
+        total = _classify(user + kernel)  # two huge floats can add up to infinity
+        return _INVALID if total is _INVALID else round(total, 7)
     return _classify(record.get(metric))
 
 
@@ -419,13 +434,17 @@ def load_jsonl(path: str | os.PathLike[str]) -> tuple[list[dict[str, Any]], dict
     """Read one JSON object per line. Corrupt lines are counted and skipped.
 
     A line is corrupt when it is not UTF-8, not JSON, or not a JSON object.
-    Blank lines are counted separately. Returns (records, stats) with stats
-    keys lines, records, blank, corrupt. A missing file raises OSError.
+    Blank lines are counted separately. A UTF-8 byte order mark at the start
+    of the file (Windows PowerShell 5.1 writes one) is ignored. Returns
+    (records, stats) with stats keys lines, records, blank, corrupt. A missing
+    file raises OSError.
     """
     records: list[dict[str, Any]] = []
     stats = {"lines": 0, "records": 0, "blank": 0, "corrupt": 0}
     with open(path, "rb") as handle:
         for raw in handle:
+            if stats["lines"] == 0 and raw.startswith(_UTF8_BOM):
+                raw = raw[len(_UTF8_BOM):]
             stats["lines"] += 1
             line = raw.strip()
             if not line:
@@ -445,13 +464,16 @@ def load_jsonl(path: str | os.PathLike[str]) -> tuple[list[dict[str, Any]], dict
 
 
 def dump_jsonl(path: str | os.PathLike[str], records: Iterable[Mapping[str, Any]], *, append: bool = True) -> int:
-    """Write records as JSON lines (sorted keys, LF endings). Returns the count.
+    """Write records as UTF-8 JSON lines (sorted keys, LF endings). Returns the count.
 
-    Every record is encoded before the file is opened, so a record that cannot
-    be encoded (NaN, infinity, a non-JSON type) raises without a partial write.
+    Every record is encoded to bytes before the file is opened, so a record
+    that cannot be encoded (NaN, infinity, a non-JSON type, a lone surrogate)
+    raises without a partial write.
     """
-    lines = [json.dumps(dict(record), sort_keys=True, ensure_ascii=False, allow_nan=False) for record in records]
-    with open(path, "a" if append else "w", encoding="utf-8", newline="\n") as handle:
-        for line in lines:
-            handle.write(line + "\n")
+    lines = [
+        (json.dumps(dict(record), sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+        for record in records
+    ]
+    with open(path, "ab" if append else "wb") as handle:
+        handle.write(b"".join(lines))
     return len(lines)

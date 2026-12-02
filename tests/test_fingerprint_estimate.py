@@ -98,6 +98,31 @@ class MetricStatsTests(unittest.TestCase):
         for name in ("median", "p90", "min", "max", "confidence"):
             self.assertIsNone(stats[name], name)
 
+    def test_int_too_large_for_a_float_is_invalid_not_an_error(self):
+        huge = 10**400
+        records = [sample(duration_s=huge), sample(duration_s=0.5), sample(cpu_user_s=huge, cpu_kernel_s=0.1)]
+        stats = fe.metric_stats(records, "duration_s")
+        self.assertEqual((stats["n_known"], stats["n_unknown"], stats["n_invalid"]), (1, 1, 1))
+        self.assertEqual(stats["median"], 0.5)
+        cpu = fe.metric_stats(records, fe.DERIVED_CPU)
+        self.assertEqual((cpu["n_known"], cpu["n_invalid"]), (0, 1))
+        # Two finite floats whose sum overflows to infinity make cpu_s invalid too.
+        overflow = fe.metric_stats([sample(cpu_user_s=1.7e308, cpu_kernel_s=1.7e308)], fe.DERIVED_CPU)
+        self.assertEqual((overflow["n_known"], overflow["n_invalid"]), (0, 1))
+        (summary,) = fe.summarize(records)
+        self.assertEqual(summary["metrics"]["duration_s"]["n_invalid"], 1)
+        self.assertEqual(fe.estimate(records, "git_read", tool="git", host_key=H1)["metrics"]["duration_s"]["n_invalid"], 1)
+
+    def test_negative_zero_is_reported_as_zero_whatever_the_order(self):
+        values = [0.0, -0.0, 1.0]
+        outputs = set()
+        for ordered in (values, list(reversed(values)), [-0.0, 1.0, 0.0]):
+            stats = fe.metric_stats([sample(duration_s=v) for v in ordered], "duration_s")
+            outputs.add(json.dumps(stats, sort_keys=True))
+            self.assertEqual(math.copysign(1.0, stats["min"]), 1.0)
+            self.assertEqual(math.copysign(1.0, stats["median"]), 1.0)
+        self.assertEqual(len(outputs), 1)
+
     def test_real_zero_is_kept_as_measured(self):
         stats = fe.metric_stats([sample(write_bytes=0), sample(write_bytes=0)], "write_bytes")
         self.assertEqual((stats["n_known"], stats["median"], stats["max"]), (2, 0, 0))
@@ -296,6 +321,43 @@ class JsonlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fe.dump_jsonl(path, [sample(duration_s=0.2), sample(duration_s=math.nan)])
             self.assertEqual(path.read_bytes(), before)
+            # A lone surrogate loads from JSON but cannot be written as UTF-8: still all or nothing.
+            source = Path(tmp) / "in.jsonl"
+            source.write_bytes(b'{"activity_class": "git_read", "tool": "\\ud800"}\n')
+            (surrogate,), stats = fe.load_jsonl(source)
+            self.assertEqual(stats["corrupt"], 0)
+            with self.assertRaises(UnicodeEncodeError):
+                fe.dump_jsonl(path, [sample(duration_s=0.2), surrogate])
+            self.assertEqual(path.read_bytes(), before)
+            with self.assertRaises(UnicodeEncodeError):
+                fe.dump_jsonl(path, [sample(duration_s=0.2), surrogate], append=False)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_utf8_bom_at_the_start_of_the_file_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "samples.jsonl"
+            good = [sample(duration_s=0.1), sample(duration_s=0.2)]
+            path.write_bytes(b"\xef\xbb\xbf" + "".join(json.dumps(r) + "\r\n" for r in good).encode("utf-8"))
+            records, stats = fe.load_jsonl(path)
+            self.assertEqual(records, good)
+            self.assertEqual(stats, {"lines": 2, "records": 2, "blank": 0, "corrupt": 0})
+            # Only the file start is a byte order mark; one in the middle is still a corrupt line.
+            path.write_bytes(json.dumps(good[0]).encode("utf-8") + b"\n\xef\xbb\xbf" + json.dumps(good[1]).encode("utf-8") + b"\n")
+            self.assertEqual(fe.load_jsonl(path)[1]["corrupt"], 1)
+
+    def test_huge_integer_line_is_loaded_and_counted_as_invalid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "samples.jsonl"
+            path.write_bytes(
+                (json.dumps(sample(duration_s=0.1)) + "\n").encode("utf-8")
+                + b'{"activity_class": "git_read", "tool": "git", "host_key": "' + H1.encode("utf-8")
+                + b'", "duration_s": 1' + b"0" * 400 + b"}\n"
+            )
+            records, stats = fe.load_jsonl(path)
+            self.assertEqual(stats["corrupt"], 0)
+            (summary,) = fe.summarize(records)
+            self.assertEqual(summary["metrics"]["duration_s"]["n_invalid"], 1)
+            self.assertEqual(summary["metrics"]["duration_s"]["median"], 0.1)
 
 
 class DeterminismTests(unittest.TestCase):
