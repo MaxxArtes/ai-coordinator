@@ -147,10 +147,19 @@ def _walk_chain(
     exists: Callable[[int], bool],
     creation_time: Callable[[int], Optional[int]],
     max_depth: int = DEFAULT_MAX_DEPTH,
+    newer_parent_is_reuse: bool = True,
 ) -> ProcessAncestry:
     """OS-independent walk; the three readers raise AncestryUnavailable on failure.
 
     parent_of returns None when the process is not in the table any more.
+
+    newer_parent_is_reuse: on Windows a parent younger than its child is a PID
+    reused after the real parent exited, which ends the walk. POSIX reparents
+    orphans to an older process instead, so there a younger parent only comes
+    from an untrustworthy clock reading (macOS ps lstart is naive local time:
+    in the repeated DST hour a process can look one hour older than it is; a
+    wall-clock step does the same) or a race with an exiting parent. Callers
+    pass False there and the hop is indeterminate (AncestryUnavailable).
     """
     own_ct = creation_time(start_pid)
     if not own_ct or own_ct <= 0:
@@ -172,6 +181,11 @@ def _walk_chain(
             return ProcessAncestry(tuple(chain), ppid, bound)
         pct = creation_time(ppid)
         if pct is not None and pct > 0 and pct > bound:
+            if not newer_parent_is_reuse:
+                raise AncestryUnavailable(
+                    f"processo pai {ppid} parece mais novo que o descendente {pid}; horario de criacao "
+                    "nao confiavel (fuso/horario de verao, ajuste de relogio ou pai encerrando)"
+                )
             # A parent younger than its child: the real parent exited and the PID was reused.
             return ProcessAncestry(tuple(chain), ppid, bound)
         known = pct if pct is not None and pct > 0 else None
@@ -282,6 +296,7 @@ def walk_process_ancestry(pid: Optional[int] = None, *, max_depth: int = DEFAULT
         exists=_posix_exists,
         creation_time=PosixProcessController.get_creation_time,
         max_depth=max_depth,
+        newer_parent_is_reuse=False,
     )
 
 

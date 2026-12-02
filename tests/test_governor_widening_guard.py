@@ -1,5 +1,6 @@
 """Widening guard: governed callers can tighten governor limits but never widen them."""
 from dataclasses import fields
+import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -570,6 +571,53 @@ def test_walk_fails_closed():
         _walk_chain(100, **_table({100: 1}, {}))
     with pytest.raises(AncestryUnavailable, match="saiu da tabela"):
         _walk_chain(100, **_table({100: 60}, {100: 1000, 60: 900}, alive={100, 60}))
+
+
+def test_posix_walk_treats_a_younger_parent_as_indeterminate_not_as_reuse():
+    table = _table({100: 50, 50: 1}, {100: 1000, 50: 2000})
+    assert _walk_chain(100, **table).dangling_parent_pid == 50  # Windows: reused PID
+    with pytest.raises(AncestryUnavailable, match="processo pai 50 parece mais novo que o descendente 100"):
+        _walk_chain(100, newer_parent_is_reuse=False, **table)
+    # Same second (1 s lstart resolution) is not "younger": the walk goes on.
+    same = _walk_chain(100, newer_parent_is_reuse=False, **_table({100: 50, 50: 0}, {100: 1000, 50: 1000}))
+    assert [m.pid for m in same.chain] == [100, 50]
+
+
+def test_macos_dst_fold_fails_closed_instead_of_open(monkeypatch):
+    """Reviewer case: lease worker created 01:50 EDT (05:50Z), descendant 01:10 EST
+    (06:10Z). Naive lstart with fold=0 puts the descendant at 05:10Z, 40 min before its
+    parent; treated as a reused PID, the walk ended and widening was allowed."""
+    minute = 60 * 1_000_000_000
+    child_ct, parent_ct = 1_000 * minute, 1_040 * minute
+    monkeypatch.setattr(process_ancestry, "os", type("FakeOs", (), {"name": "posix", "getpid": staticmethod(lambda: 4100)}))
+    monkeypatch.setattr(process_ancestry, "_posix_parent_of", {4100: 4000, 4000: 1}.get)
+    monkeypatch.setattr(process_ancestry, "_posix_exists", lambda pid: pid in (4100, 4000, 1))
+    monkeypatch.setattr(process_ancestry.PosixProcessController, "get_creation_time",
+                        staticmethod({4100: child_ct, 4000: parent_ct}.get))
+    with pytest.raises(AncestryUnavailable, match="parece mais novo"):
+        process_ancestry.walk_process_ancestry()
+
+
+def test_ps_lstart_is_read_in_the_c_locale(monkeypatch):
+    """Apple's ps prints lstart with strftime("%c") in the session locale."""
+    from ai_coordinator import process as process_module
+
+    seen = []
+
+    def fake_check_output(cmd, **kwargs):
+        seen.append((cmd, kwargs.get("env", {}).get("LC_ALL")))
+        if kwargs.get("env", {}).get("LC_ALL") == "C":
+            return "Tue Dec  1 21:28:59 2026\n"
+        return "ter  1 dez 21:28:59 2026\n"  # what a pt_BR session prints
+
+    monkeypatch.setattr(process_module.subprocess, "check_output", fake_check_output)
+    expected = int(dt.datetime(2026, 12, 1, 21, 28, 59).timestamp() * 1_000_000_000)
+    assert process_module._ps_lstart_ns(4242) == expected
+    assert seen == [(["ps", "-p", "4242", "-o", "lstart="], "C")]
+    with pytest.raises(ValueError):
+        dt.datetime.strptime("ter  1 dez 21:28:59 2026", process_module._PS_LSTART_FORMAT)
+    monkeypatch.setattr(process_module.subprocess, "check_output", lambda cmd, **kwargs: "\n")
+    assert process_module._ps_lstart_ns(4242) is None
 
 
 def test_dead_parent_matching_an_older_lease_process_is_refused():

@@ -417,6 +417,33 @@ def match_process_creation_time(
     return False
 
 
+_PS_LSTART_FORMAT = "%a %b %d %H:%M:%S %Y"
+
+
+def _ps_lstart_ns(pid: int) -> Optional[int]:
+    """Process start time from ``ps -o lstart=`` (macOS/BSD), in Unix ns.
+
+    Apple's ps calls setlocale(LC_ALL, "") and prints lstart with
+    strftime("%c"), so a pt_BR (or any non-English) session gets localized day
+    and month names that the C-locale format above cannot parse. ps therefore
+    runs with LC_ALL=C; in English locales %c prints the same text, so stored
+    lease identities keep the exact same value. Returns None when ps prints
+    nothing (no such process); parsing errors propagate to the caller.
+    """
+    env = dict(os.environ)
+    env["LC_ALL"] = "C"
+    out = subprocess.check_output(
+        ["ps", "-p", str(pid), "-o", "lstart="],
+        text=True,
+        stderr=subprocess.DEVNULL,
+        env=env,
+    ).strip()
+    if not out:
+        return None
+    parsed_dt = dt.datetime.strptime(out, _PS_LSTART_FORMAT)
+    return int(parsed_dt.timestamp() * 1_000_000_000)
+
+
 # ---------------------------------------------------------------------------
 # Windows Process Controller
 # ---------------------------------------------------------------------------
@@ -974,14 +1001,9 @@ class PosixProcessController:
                 pass
         # Fallback for macOS and non-Linux POSIX using `ps`
         try:
-            out = subprocess.check_output(
-                ["ps", "-p", str(pid), "-o", "lstart="],
-                text=True,
-                stderr=subprocess.DEVNULL,
-            ).strip()
-            if out:
-                parsed_dt = dt.datetime.strptime(out, "%a %b %d %H:%M:%S %Y")
-                return int(parsed_dt.timestamp() * 1_000_000_000)
+            value = _ps_lstart_ns(pid)
+            if value:
+                return value
         except Exception:
             pass
         try:
