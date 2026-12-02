@@ -482,6 +482,128 @@ def test_status_release_and_reclaim_keep_working_with_unknown_telemetry(gov):
     assert gov.probe.calls >= 4
 
 
+def _store_band(gov, band):
+    gov.db.execute("UPDATE resource_governor_config SET last_band=? WHERE id=1", (band,))
+    gov.db.commit()
+
+
+@pytest.mark.parametrize("stored", ["critical", "emergency"])
+def test_rebalance_on_an_unknown_reading_never_lowers_the_stored_band_and_never_raises(gov, stored):
+    _store_band(gov, stored)
+    gov.probe.snap = _cpu_unknown(40.0)  # RAM alone would recover to normal
+    result = gov.rebalance_active_job(None, "lease-x")
+    assert result["band"] == stored and gov.get_config()[1] == stored
+    assert (result["cpu_cap_kept"], result["job_updated"], result["applied_cpu_cap_pct"]) == (True, False, None)
+    assert result["telemetry"]["policy"] == "unknown_telemetry_restricted"
+    assert result["telemetry"]["cpu"]["basis"] == "unknown"
+    gov.probe.snap = OSError("probe broke")
+    result = gov.rebalance_active_job(None)
+    assert result["band"] == stored and result["cpu_cap_kept"] is True
+    assert result["telemetry"]["cpu"]["probe_source"] == "unavailable;probe_error=OSError"
+
+
+def test_rebalance_with_both_metrics_read_follows_the_band_as_before(gov):
+    _store_band(gov, "critical")
+    gov.probe.snap = _snap(40.0, 40.0)
+    result = gov.rebalance_active_job(None)
+    assert (result["band"], result["applied_cpu_cap_pct"], result["cpu_cap_kept"]) == ("normal", 75.0, False)
+    assert result["telemetry"]["policy"] == "measured"
+
+
+class _FakeJob:
+    """Job CPU cap double for rebalance: query_job_cpu_rate and set_job_cpu_rate on handle 4242."""
+
+    def __init__(self, cap):
+        self.cap = cap
+        self.set_calls = []
+
+    def query(self, handle):
+        assert handle == 4242
+        return self.cap
+
+    def set(self, handle, pct):
+        assert handle == 4242
+        self.set_calls.append(pct)
+        self.cap = pct
+        return True
+
+
+@pytest.fixture
+def job(monkeypatch):
+    if os.name != "nt":
+        pytest.skip("rebalance changes a Job only on Windows")
+    fake = _FakeJob(None)
+    monkeypatch.setattr(governor, "query_job_cpu_rate", fake.query)
+    monkeypatch.setattr(governor.WindowsProcessController, "set_job_cpu_rate", staticmethod(fake.set))
+    return fake
+
+
+@pytest.mark.parametrize("stored,cap", [("critical", 25.0), ("emergency", 15.0)])
+@pytest.mark.parametrize("reading", ["cpu_unknown", "ram_unknown"])
+def test_rebalance_keeps_the_job_cap_on_an_unknown_reading(gov, job, stored, cap, reading):
+    # The cap the previous measured rebalance gave this Job in that band, with one active lease.
+    _store_band(gov, stored)
+    job.cap = cap
+    gov.probe.snap = _cpu_unknown(40.0) if reading == "cpu_unknown" else _ram_unknown(30.0)
+    result = gov.rebalance_active_job(4242, "lease-x")
+    assert job.set_calls == []  # neither raised to the restricted 50% nor to the normal 75%
+    assert (result["applied_cpu_cap_pct"], result["cpu_cap_kept"], result["job_updated"]) == (cap, True, False)
+    assert result["band"] == stored
+
+
+@pytest.mark.parametrize("snap,band,cap", [
+    (_cpu_unknown(91.0), "emergency", 15.0),                 # known RAM breaks its reserve
+    (_snap(88.0, cpu_source=ESTIMATE), "restricted", 50.0),  # an estimate showing pressure tightens
+])
+def test_rebalance_lowers_the_cap_when_the_readings_available_show_pressure(gov, job, snap, band, cap):
+    job.cap = 75.0
+    gov.probe.snap = snap
+    result = gov.rebalance_active_job(4242)
+    assert job.set_calls == [cap]
+    assert (result["band"], result["applied_cpu_cap_pct"], result["cpu_cap_kept"]) == (band, cap, False)
+
+
+def test_rebalance_never_raises_the_cap_on_an_estimate_or_a_remembered_reading(gov, job):
+    gov.probe.snap = _snap(90.0, 40.0)  # measured: 90% leaves exactly the 10% reserve (critical)
+    first = gov.rebalance_active_job(4242)
+    assert (first["band"], job.set_calls) == ("critical", [25.0])
+    gov.clock["now"] += 1.0
+    gov.probe.snap = _snap(5.0, cpu_source=ESTIMATE)  # a low estimate is no evidence of headroom
+    assert gov.rebalance_active_job(4242)["cpu_cap_kept"] is True
+    gov.probe.snap = _cpu_unknown(40.0)  # the 92% reading, 1 s old, is remembered
+    remembered = gov.rebalance_active_job(4242)
+    assert remembered["telemetry"]["cpu"]["basis"] == "last_reliable_reading"
+    assert remembered["cpu_cap_kept"] is True and job.set_calls == [25.0]
+    gov.probe.snap = _snap(40.0, 40.0)  # only a measurement loosens again
+    assert gov.rebalance_active_job(4242)["band"] == "normal" and job.set_calls == [25.0, 75.0]
+
+
+def test_rebalance_leaves_a_job_whose_cap_cannot_be_read(gov, job):
+    job.cap = None  # query failed
+    gov.probe.snap = _cpu_unknown(91.0)
+    result = gov.rebalance_active_job(4242)
+    assert result["band"] == "emergency" and job.set_calls == []
+    assert (result["applied_cpu_cap_pct"], result["cpu_cap_kept"]) == (None, True)
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Job Objects are Windows-only")
+def test_query_job_cpu_rate_reads_the_cap_a_job_has():
+    from ai_coordinator.process import ResourceLimits, WindowsProcessController, query_job_cpu_rate
+
+    capped = WindowsProcessController.create_job_object(resource_limits=ResourceLimits(cpu_rate_percent=40.0))
+    plain = WindowsProcessController.create_job_object()
+    try:
+        assert capped and plain
+        assert query_job_cpu_rate(capped) == 40.0
+        assert WindowsProcessController.set_job_cpu_rate(capped, 12.5)
+        assert query_job_cpu_rate(capped) == 12.5
+        assert query_job_cpu_rate(plain) == 100.0  # no rate control
+    finally:
+        WindowsProcessController.close_handle(capped)
+        WindowsProcessController.close_handle(plain)
+    assert query_job_cpu_rate(None) is None and query_job_cpu_rate(0) is None
+
+
 def test_exec_waits_on_cpu_unknown_and_runs_once_the_probe_recovers(tmp_path, capsys):
     proj = tmp_path / "proj"
     proj.mkdir()

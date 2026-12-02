@@ -28,7 +28,7 @@ import uuid
 
 from .governor_guard import GovernorWideningRefused, enforce_widening_authority, widening_keys  # noqa: F401
 from .os_pressure import OsPressureSnapshot, PressureThresholds, assess_os_pressure, probe_os_pressure
-from .process import ProcessSupervisor, WindowsProcessController, safe_process_alive
+from .process import ProcessSupervisor, WindowsProcessController, query_job_cpu_rate, safe_process_alive
 from .telemetry import MetricProvenance
 
 if os.name == "nt":
@@ -758,6 +758,16 @@ def effective_worker_cpu_cap(band: str, config: GovernorConfig) -> Optional[floa
     if band == SaturationBand.ELEVATED:
         return min(cap, 65.0)
     return cap
+
+
+def _per_job_cpu_cap(band: str, config: GovernorConfig, active_count: int) -> float:
+    """CPU cap rebalance_active_job gives one running Job: the band's worker cap shared by the active leases."""
+    base_cap = effective_worker_cpu_cap(band, config)
+    if base_cap is None:
+        base_cap = 100.0
+    if band == SaturationBand.EMERGENCY:
+        return max(5.0, round(min(15.0, base_cap / active_count), 2))
+    return max(5.0, round(base_cap / active_count, 2))
 
 
 # --- Unknown or estimated telemetry (operator decision 02/12, rev 41) -----------
@@ -1917,14 +1927,27 @@ class ResourceGovernor:
     def rebalance_active_job(self, job_handle: Optional[int], lease_id: Optional[str] = None) -> Dict[str, Any]:
         """Dynamically throttle an already-active Win32 Job Object based on current load & active leases.
 
+        One probe, no re-probe (the next call, a second later, is the re-probe);
+        a failing probe never raises here. With CPU and RAM both read by this
+        probe the cap follows the band as before. Otherwise (a metric unknown,
+        only remembered, or CPU a loadavg estimate) the cap the Job has now is
+        kept: it is lowered only when the readings available show a band whose
+        cap is below it, never raised, and left untouched when the Job's cap
+        cannot be read (cpu_cap_kept, operator decision 02/12, rev 41). The
+        stored band is then never lowered either.
+
         probe_duration_ms in the result is the wall time of the probe_fn call
         measured here with time.perf_counter (measurement only, not persisted).
         """
         cfg, prev_band = self.get_config()
         t0 = time.perf_counter()
-        snap = self._probe_fn()
+        snap = self._safe_probe()
         probe_ms = _elapsed_ms(t0)
-        band = classify_saturation_band(snap, cfg, prev_band)
+        view = self._telemetry_view(snap, 0, None)
+        measured = view.policy == TelemetryPolicy.MEASURED
+        evidence_band, band = telemetry_decision_bands(snap, view, cfg, prev_band)
+        if not measured:
+            band = _at_least(band, prev_band)
         self.db.execute(
             "UPDATE resource_governor_config SET last_band=?, updated_at=? WHERE id=1",
             (band, _now_iso()),
@@ -1933,24 +1956,32 @@ class ResourceGovernor:
             1,
             int(self.db.execute("SELECT COUNT(*) FROM resource_governor_leases WHERE status='active'").fetchone()[0]),
         )
-        base_cap = effective_worker_cpu_cap(band, cfg)
-        if base_cap is None:
-            base_cap = 100.0
-        if band == SaturationBand.EMERGENCY:
-            per_job_cap = max(5.0, round(min(15.0, base_cap / active_count), 2))
+        job = os.name == "nt" and bool(job_handle)
+        applied = kept = False
+        if measured:
+            per_job_cap: Optional[float] = _per_job_cpu_cap(band, cfg, active_count)
+            if job:
+                applied = WindowsProcessController.set_job_cpu_rate(job_handle, per_job_cap)
         else:
-            per_job_cap = max(5.0, round(base_cap / active_count, 2))
-
-        applied = False
-        if os.name == "nt" and job_handle:
-            applied = WindowsProcessController.set_job_cpu_rate(job_handle, per_job_cap)
+            # Only what the readings show may lower the cap; the unknown floor alone never moves it.
+            shown, _ = band_shown_by_readings(_decision_snapshot(snap, view), cfg, prev_band)
+            current = query_job_cpu_rate(job_handle) if job else None
+            tighter = None if shown is None else _per_job_cpu_cap(shown, cfg, active_count)
+            if current is not None and tighter is not None and tighter < current:
+                per_job_cap = tighter
+                applied = WindowsProcessController.set_job_cpu_rate(job_handle, tighter)
+            else:
+                per_job_cap, kept = current, True
         if self._owns_db:
             self.db.commit()
         return {
             "band": band,
             "active_leases": active_count,
+            # The cap in force after this call; None when it was kept and could not be read.
             "applied_cpu_cap_pct": per_job_cap,
             "job_updated": applied,
+            "cpu_cap_kept": kept,
+            "telemetry": {**view.to_dict(), "evidence_band": evidence_band},
             "lease_id": lease_id,
             "probe_duration_ms": probe_ms,
             "probe_duration_source": ADMISSION_TIMING_SOURCE,

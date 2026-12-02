@@ -847,6 +847,34 @@ def query_job_process_info(job_handle: Optional[int] = None) -> Optional[dict[st
         return None
 
 
+def query_job_cpu_rate(job_handle: Optional[int]) -> Optional[float]:
+    """The hard CPU rate cap a Job has now, in percent; 100.0 when rate control is off. Never raises.
+
+    None on POSIX, for a missing (None/0) handle, when the query fails, and
+    when the Job uses a rate control this module never sets (weight or
+    min/max rate), so a caller that must not loosen the cap can leave the Job
+    exactly as it is.
+    """
+    if os.name != "nt" or not job_handle:
+        return None
+    try:
+        info = JOBOBJECT_CPU_RATE_CONTROL_INFORMATION()
+        returned = wintypes.DWORD(0)
+        if not _jobdiag_k32.QueryInformationJobObject(
+            job_handle, JobObjectCpuRateControlInformation, ctypes.byref(info), ctypes.sizeof(info),
+            ctypes.byref(returned),
+        ):
+            return None
+        flags = int(info.ControlFlags)
+        if not flags & JOB_OBJECT_CPU_RATE_CONTROL_ENABLE:
+            return 100.0
+        if not flags & JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP:
+            return None
+        return round(int(info.CpuRate) / 100.0, 2)
+    except Exception:
+        return None
+
+
 def query_job_accounting(job_handle: Optional[int]) -> Optional[dict[str, Any]]:
     """Read the CPU, process, I/O and peak-memory accounting of a Job. Never raises.
 
