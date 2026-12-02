@@ -4,14 +4,18 @@ Samples cover disjoint monotonic intervals in one run. Time states come from
 instrumentation at the activity boundary. A provider wait cannot be inferred
 from low CPU. CPU is a percentage of the whole host; memory is bytes of
 working set. Each report carries the coverage of every measured dimension.
+
+Advisory only: no admission path imports this module, and nothing here grants
+or refuses a lease. Budget ceilings come from the Governor's own reserves
+(min_free_cpu_pct, min_free_ram_pct; see GovernorReserves), never from literals.
 """
 from __future__ import annotations
 
 from collections import defaultdict
 from contextlib import contextmanager
-from dataclasses import dataclass, fields
+from dataclasses import asdict, dataclass, fields
 from enum import Enum
-from math import isfinite
+from math import ceil, isfinite
 import os
 from pathlib import Path
 import sys
@@ -233,35 +237,147 @@ def _fit(profiles, budgets):
             "unknown": unknown, "exceeded": exceeded}
 
 
-def _validate_budgets(budgets):
+def _is_number(value) -> bool:
+    return not isinstance(value, bool) and isinstance(value, (int, float)) and isfinite(value)
+
+
+@dataclass(frozen=True)
+class GovernorReserves:
+    """The share of the host the Governor keeps free, as ceilings for fingerprint budgets.
+
+    cpu_ceiling_pct = 100 - min_free_cpu_pct. ram_ceiling_bytes = total RAM minus
+    the reserve, rounded the way the Governor rounds its own RAM floor; it is None
+    (unknown, not 0) when total RAM is not known, and then RAM budgets are not
+    capped. Reading only: building one never opens the Governor database.
+    """
+
+    min_free_cpu_pct: float
+    min_free_ram_pct: float
+    ram_total_bytes: int | None = None
+    source: str = "GovernorConfig.defaults"
+
+    def __post_init__(self):
+        for name in ("min_free_cpu_pct", "min_free_ram_pct"):
+            value = getattr(self, name)
+            if not _is_number(value) or not 0 <= value <= 100:
+                raise ValueError(f"{name} invalido para o fingerprint: {value!r}")
+        total = self.ram_total_bytes
+        if total is not None and (isinstance(total, bool) or not isinstance(total, int) or total <= 0):
+            raise ValueError(f"ram_total_bytes invalido para o fingerprint: {total!r}")
+
+    @property
+    def cpu_ceiling_pct(self) -> float:
+        return 100.0 - float(self.min_free_cpu_pct)
+
+    @property
+    def ram_ceiling_bytes(self) -> int | None:
+        if self.ram_total_bytes is None:
+            return None
+        return self.ram_total_bytes - ceil(self.ram_total_bytes * self.min_free_ram_pct / 100)
+
+    def to_dict(self) -> dict:
+        return {**asdict(self), "cpu_ceiling_pct": self.cpu_ceiling_pct, "ram_ceiling_bytes": self.ram_ceiling_bytes}
+
+    @classmethod
+    def defaults(cls) -> "GovernorReserves":
+        """The Governor's documented default reserves (GovernorConfig), total RAM unknown."""
+        from .governor import GovernorConfig
+
+        cfg = GovernorConfig()
+        return cls(cfg.min_free_cpu_pct, cfg.min_free_ram_pct, None, "GovernorConfig.defaults")
+
+    @classmethod
+    def from_config(cls, config, ram_total_mb: int | None = None) -> "GovernorReserves":
+        """From a GovernorConfig (or anything with min_free_cpu_pct/min_free_ram_pct)."""
+        total = int(ram_total_mb) * 2**20 if _is_number(ram_total_mb) and ram_total_mb > 0 else None
+        return cls(float(config.min_free_cpu_pct), float(config.min_free_ram_pct), total, "GovernorConfig")
+
+    @classmethod
+    def from_status(cls, status: dict) -> "GovernorReserves":
+        """From a ResourceGovernor.status() dict, e.g. saved `governor status` output.
+
+        Total RAM counts only when ram_total_mb > 0 and its provenance is not
+        unknown (a status without RAM labels, from an older runtime, is unknown).
+        """
+        reserves = status["reserves"]
+        system = status.get("system") or {}
+        total_mb = system.get("ram_total_mb")
+        known = _is_number(total_mb) and total_mb > 0 and _status_provenance(system, "ram") != "unknown"
+        total = int(total_mb) * 2**20 if known else None
+        return cls(float(reserves["min_free_cpu_pct"]), float(reserves["min_free_ram_pct"]), total, "governor_status")
+
+
+def _status_provenance(system: dict, dimension: str) -> str:
+    """{dimension}_provenance of a status()["system"] dict, else derived from its source label."""
+    label = system.get(f"{dimension}_provenance")
+    if label is None:
+        from .governor import provenance_of
+
+        label = provenance_of(system.get(f"{dimension}_source"))
+    return label
+
+
+def remaining_budgets_from_status(status: dict) -> dict:
+    """CPU and RAM left above the Governor's reserves, from a status() dict.
+
+    cpu_host_pct = cpu_free_pct - min_free_cpu_pct; ram_bytes = the Governor's own
+    uncommitted RAM (available minus reserve minus forward reservations). A
+    dimension whose provenance is unknown is left out, never set to 0, so budget
+    validation refuses it instead of planning against a guess.
+    """
+    reserves = status["reserves"]
+    system = status.get("system") or {}
+    budgets: dict = {}
+    cpu_free = system.get("cpu_free_pct")
+    if _is_number(cpu_free) and _status_provenance(system, "cpu") != "unknown":
+        budgets["cpu_host_pct"] = max(0.0, float(cpu_free) - float(reserves["min_free_cpu_pct"]))
+    uncommitted = reserves.get("uncommitted_ram_mib")
+    if _is_number(uncommitted) and _status_provenance(system, "ram") != "unknown":
+        budgets["ram_bytes"] = max(0, int(uncommitted)) * 2**20
+    return budgets
+
+
+def _validate_budgets(budgets, reserves: GovernorReserves | None = None):
+    reserves = reserves or GovernorReserves.defaults()
     valid = {field.name for field in fields(Usage)}
     if not isinstance(budgets, dict) or not {"cpu_host_pct", "ram_bytes"} <= budgets.keys() <= valid:
         raise ValueError("known CPU and RAM budgets are required")
     for name, limit in budgets.items():
-        if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not isfinite(limit) or limit < 0:
+        if not _is_number(limit) or limit < 0:
             raise ValueError(f"invalid budget for {name}")
-        if name == "cpu_host_pct" and limit > 90:
-            raise ValueError("CPU budget must preserve at least 10% of host capacity")
+    if budgets["cpu_host_pct"] > reserves.cpu_ceiling_pct:
+        raise ValueError(
+            f"orcamento de CPU {budgets['cpu_host_pct']}% invade a reserva do governor: preserve ao menos "
+            f"{reserves.min_free_cpu_pct}% do host (teto {reserves.cpu_ceiling_pct}%, fonte {reserves.source})"
+        )
+    ram_ceiling = reserves.ram_ceiling_bytes
+    if ram_ceiling is not None and budgets["ram_bytes"] > ram_ceiling:
+        raise ValueError(
+            f"orcamento de RAM {budgets['ram_bytes']} bytes invade a reserva do governor: preserve ao menos "
+            f"{reserves.min_free_ram_pct}% da RAM (teto {ram_ceiling} bytes, fonte {reserves.source})"
+        )
 
 
-def assess_overlap(profiles, budgets: dict[str, float]):
+def assess_overlap(profiles, budgets: dict[str, float], reserves: GovernorReserves | None = None):
     """Compare sampled peaks against caller-provided remaining budgets, after reserves.
 
-    An opportunity is a simulation only. Dependencies, identity, quotas, authorization
-    and live Governor admission still apply when an execution is proposed.
+    Budgets above the Governor's reserve ceilings (reserves, default: the
+    GovernorConfig defaults) are refused. An opportunity is a simulation only.
+    Dependencies, identity, quotas, authorization and live Governor admission
+    still apply when an execution is proposed.
     """
     profiles = list(profiles)
-    _validate_budgets(budgets)
+    _validate_budgets(budgets, reserves)
     if len(profiles) < 2:
         raise ValueError("overlap requires at least two profiles")
     return _fit(profiles, budgets)
 
 
-def ready_wave(plan, profiles, budgets, slots):
+def ready_wave(plan, profiles, budgets, slots, reserves: GovernorReserves | None = None):
     """Simulate a wave of independent DAG stages under residual budgets and backpressure."""
     from .dag import DagError, PlanRevision, get_ready_nodes
 
-    _validate_budgets(budgets)
+    _validate_budgets(budgets, reserves)
     if type(slots) is not int or slots < 0:
         raise ValueError("remaining slots must be a nonnegative integer")
     if not isinstance(plan.get("nodes"), dict):
@@ -306,14 +422,27 @@ def ready_wave(plan, profiles, budgets, slots):
             "deferred": deferred, "observed_path_seconds": path_s}
 
 
-def read_report(path):
+def read_report(path, governor_status: dict | None = None):
+    """Summarize a JSON file of intervals, offline.
+
+    governor_status (a saved ResourceGovernor.status() dict) supplies the reserve
+    ceilings and, when the file has a plan but no remaining_budgets, the budgets
+    left above the reserves. Without it the GovernorConfig default reserves
+    apply. Files written before these options load unchanged.
+    """
     import json
 
     data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    reserves = GovernorReserves.from_status(governor_status) if governor_status else GovernorReserves.defaults()
     profiles = fingerprints(Interval.from_dict(row) for row in data["intervals"])
-    result = {"schema_version": 1, "advisory_only": True, "profiles": profiles}
+    result = {"schema_version": 1, "advisory_only": True, "profiles": profiles, "reserves": reserves.to_dict()}
     if "overlap_budgets" in data:
-        result["overlap"] = assess_overlap(profiles, data["overlap_budgets"])
+        result["overlap"] = assess_overlap(profiles, data["overlap_budgets"], reserves)
     if "plan" in data:
-        result["wave"] = ready_wave(data["plan"], profiles, data["remaining_budgets"], data["remaining_slots"])
+        if "remaining_budgets" in data or not governor_status:
+            budgets, budget_source = data["remaining_budgets"], "report_file"
+        else:
+            budgets, budget_source = remaining_budgets_from_status(governor_status), "governor_status"
+        result["wave"] = ready_wave(data["plan"], profiles, budgets, data["remaining_slots"], reserves)
+        result["wave"]["budget_source"] = budget_source
     return result

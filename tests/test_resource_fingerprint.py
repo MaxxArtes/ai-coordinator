@@ -1,5 +1,6 @@
 from dataclasses import asdict, replace
 import json
+import math
 import sys
 
 import pytest
@@ -7,7 +8,8 @@ import pytest
 from ai_coordinator import cli
 from ai_coordinator.atb import TransitionContext, TransitionKind, evaluate_transition_buffer
 from ai_coordinator.resource_fingerprint import (
-    ActivityState, Interval, Usage, assess_overlap, fingerprints, observe_process, ready_wave,
+    ActivityState, GovernorReserves, Interval, Usage, assess_overlap, fingerprints, observe_process, read_report,
+    ready_wave, remaining_budgets_from_status,
 )
 
 
@@ -117,3 +119,154 @@ def test_atb_service_identity_and_hardware_are_independent_gates():
     assert "service_identity_or_lease_unverified" in evaluate_transition_buffer(ctx).eliminatory_failures
     assert "hardware_compatibility_unverified" in evaluate_transition_buffer(
         replace(ctx, kind=TransitionKind.HARDWARE_SWITCH)).eliminatory_failures
+
+
+# --- Budget ceilings come from the Governor's reserves, not from literals ---------------------------
+
+MIB = 2**20
+
+
+def _status(cpu_free=70.0, uncommitted_mib=4096, ram_total_mb=16384, min_cpu=10.0, min_ram=10.0,
+            cpu_provenance="measured", ram_provenance="measured"):
+    """The shape of ResourceGovernor.status() that the fingerprint reads."""
+    return {"reserves": {"min_free_cpu_pct": min_cpu, "min_free_ram_pct": min_ram,
+                         "uncommitted_ram_mib": uncommitted_mib},
+            "system": {"cpu_free_pct": cpu_free, "ram_total_mb": ram_total_mb,
+                       "cpu_provenance": cpu_provenance, "ram_provenance": ram_provenance}}
+
+
+def test_cpu_ceiling_follows_the_governor_min_free_cpu_pct():
+    from ai_coordinator.governor import GovernorConfig
+
+    profiles = fingerprints([interval(), interval(run="next", stage="remote")])
+    defaults = GovernorReserves.defaults()
+    assert (defaults.min_free_cpu_pct, defaults.cpu_ceiling_pct) == (GovernorConfig().min_free_cpu_pct, 90.0)
+    assert assess_overlap(profiles, {"cpu_host_pct": 90, "ram_bytes": 400})["fits_sampled_budgets"]
+    with pytest.raises(ValueError, match="reserva do governor"):
+        assess_overlap(profiles, {"cpu_host_pct": 90.5, "ram_bytes": 400})
+    strict = GovernorReserves.from_config(GovernorConfig(min_free_cpu_pct=25.0))
+    assert strict.cpu_ceiling_pct == 75.0 and strict.source == "GovernorConfig"
+    assert assess_overlap(profiles, {"cpu_host_pct": 75, "ram_bytes": 400}, strict)["fits_sampled_budgets"]
+    with pytest.raises(ValueError, match="25.0%"):
+        assess_overlap(profiles, {"cpu_host_pct": 76, "ram_bytes": 400}, strict)
+    loose = GovernorReserves.from_config(GovernorConfig(min_free_cpu_pct=5.0))
+    assert assess_overlap(profiles, {"cpu_host_pct": 95, "ram_bytes": 400}, loose)["fits_sampled_budgets"]
+
+
+def test_ram_ceiling_needs_a_known_total_and_follows_min_free_ram_pct():
+    from ai_coordinator.governor import GovernorConfig
+
+    profiles = fingerprints([interval(), interval(run="next", stage="remote")])
+    reserves = GovernorReserves.from_config(GovernorConfig(min_free_ram_pct=10.0), ram_total_mb=1024)
+    ceiling = 1024 * MIB - math.ceil(1024 * MIB * 10 / 100)  # the Governor's own floor rounding
+    assert reserves.ram_total_bytes == 1024 * MIB and reserves.ram_ceiling_bytes == ceiling
+    assert assess_overlap(profiles, {"cpu_host_pct": 40, "ram_bytes": ceiling}, reserves)["fits_sampled_budgets"]
+    with pytest.raises(ValueError, match="RAM"):
+        assess_overlap(profiles, {"cpu_host_pct": 40, "ram_bytes": ceiling + 1}, reserves)
+    unknown_total = GovernorReserves.from_config(GovernorConfig(min_free_ram_pct=10.0))
+    assert unknown_total.ram_total_bytes is None and unknown_total.ram_ceiling_bytes is None
+    assert assess_overlap(profiles, {"cpu_host_pct": 40, "ram_bytes": 10**15}, unknown_total)
+    with pytest.raises(ValueError):
+        GovernorReserves(min_free_cpu_pct=-1, min_free_ram_pct=10)
+    with pytest.raises(ValueError):
+        GovernorReserves(min_free_cpu_pct=10, min_free_ram_pct=10, ram_total_bytes=0)
+
+
+def test_reserves_from_a_real_governor_status(tmp_path):
+    import sqlite3
+
+    from ai_coordinator.governor import ResourceGovernor, SystemSnapshot
+
+    def snap(ram_source):
+        return SystemSnapshot(cpu_used_pct=30.0, cpu_free_pct=70.0, ram_used_pct=40.0, ram_free_pct=60.0,
+                              ram_total_mb=16384, ram_avail_mb=9830, disk_free_gb=100.0, disk_used_pct=50.0,
+                              observed_at="2026-12-01T21:00:00.000000Z", probe_duration_ms=1.0,
+                              cpu_source="GetSystemTimes", ram_source=ram_source)
+
+    current = {"snap": snap("GlobalMemoryStatusEx")}
+    mem = sqlite3.connect(":memory:")
+    db_path = tmp_path / "gov" / "governor.sqlite"
+    db_path.parent.mkdir(parents=True)
+    gov = ResourceGovernor(mem, tmp_path, shared_db_path=db_path, probe_fn=lambda: current["snap"])
+    mem.close()
+    try:
+        gov.update_config(min_free_cpu_pct=20.0, min_free_ram_pct=15.0)
+        status = gov.status()
+        reserves = GovernorReserves.from_status(status)
+        assert (reserves.min_free_cpu_pct, reserves.min_free_ram_pct) == (20.0, 15.0)
+        assert reserves.cpu_ceiling_pct == 80.0 and reserves.source == "governor_status"
+        assert reserves.ram_total_bytes == 16384 * MIB
+        budgets = remaining_budgets_from_status(status)
+        assert budgets == {"cpu_host_pct": 50.0, "ram_bytes": status["reserves"]["uncommitted_ram_mib"] * MIB}
+        current["snap"] = snap("unavailable;GlobalMemoryStatusEx_failed;winerror=5")
+        failed = gov.status()
+        assert GovernorReserves.from_status(failed).ram_total_bytes is None
+        assert "ram_bytes" not in remaining_budgets_from_status(failed)
+    finally:
+        gov.close()
+
+
+def test_unknown_status_readings_are_left_out_never_zero():
+    budgets = remaining_budgets_from_status(_status(cpu_provenance="unknown"))
+    assert budgets == {"ram_bytes": 4096 * MIB}
+    assert remaining_budgets_from_status(_status(ram_provenance="unknown")) == {"cpu_host_pct": 60.0}
+    older = _status()
+    del older["system"]["cpu_provenance"], older["system"]["ram_provenance"]
+    older["system"]["cpu_source"] = "loadavg_estimate"  # an older status: CPU labelled, RAM not
+    assert remaining_budgets_from_status(older) == {"cpu_host_pct": 60.0}
+    assert GovernorReserves.from_status(older).ram_total_bytes is None
+    meta = {"activity": "review", "stage": "local", "scope": "process"}
+    plan = {"task_id": "x", "revision": 1, "nodes": {"a": {"title": "a", "metadata": meta}}, "edges": []}
+    with pytest.raises(ValueError, match="known CPU and RAM budgets"):
+        ready_wave(plan, fingerprints([interval()]), budgets, 1)
+
+
+# What df47a50 wrote for asdict(interval()): no reserves, no tick fields.
+OLDER_REPORT = {"intervals": [{
+    "run": "run-1", "activity": "review", "stage": "local", "start_s": 2.0, "end_s": 3.0, "state": "productive",
+    "scope": "process", "quality": None,
+    "usage": {"cpu_host_pct": 20, "ram_bytes": 200, "gpu_pct": None, "vram_bytes": None,
+              "disk_read_bytes_s": None, "disk_write_bytes_s": None, "network_rx_bytes_s": None,
+              "network_tx_bytes_s": None, "descendants": None},
+}], "overlap_budgets": {"cpu_host_pct": 40, "ram_bytes": 400}}
+
+
+def test_older_report_json_loads_with_default_reserves(tmp_path):
+    source = tmp_path / "older.json"
+    source.write_text(json.dumps(OLDER_REPORT), encoding="utf-8")
+    with pytest.raises(ValueError, match="at least two profiles"):
+        read_report(source)  # one profile: the overlap check refuses, exactly as before
+    single = dict(OLDER_REPORT)
+    del single["overlap_budgets"]
+    source.write_text(json.dumps(single), encoding="utf-8")
+    report = read_report(source)
+    profile, = report["profiles"]
+    assert profile["metrics"]["cpu_host_pct"] == {"mean": 20, "peak": 20, "coverage": 1}
+    assert report["reserves"]["source"] == "GovernorConfig.defaults" and report["reserves"]["cpu_ceiling_pct"] == 90.0
+    assert report["schema_version"] == 1 and report["advisory_only"] is True
+
+
+def test_cli_reads_reserves_and_budgets_from_a_saved_governor_status(tmp_path, monkeypatch, capsys):
+    meta = {"activity": "review", "stage": "local", "scope": "process"}
+    data = {"intervals": OLDER_REPORT["intervals"], "remaining_slots": 2,
+            "plan": {"task_id": "x", "revision": 1, "nodes": {"a": {"title": "a", "metadata": meta}}, "edges": []}}
+    source, status_file = tmp_path / "sample.json", tmp_path / "status.json"
+    source.write_text(json.dumps(data), encoding="utf-8")
+    status_file.write_text(json.dumps(_status(cpu_free=70.0, min_cpu=40.0)), encoding="utf-8")
+    root = tmp_path / "must-not-exist"
+    monkeypatch.setattr(sys, "argv", ["ai-coordinator", "--root", str(root), "resource-fingerprint",
+                                      "--file", str(source), "--governor-status", str(status_file)])
+    assert cli.main() == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["reserves"]["source"] == "governor_status" and report["reserves"]["cpu_ceiling_pct"] == 60.0
+    assert report["wave"]["budget_source"] == "governor_status" and report["wave"]["proposed"] == ["a"]
+    assert not root.exists()
+
+
+def test_no_admission_module_imports_the_fingerprint():
+    from pathlib import Path
+
+    from ai_coordinator import governor, governor_guard, os_pressure, process
+
+    for module in (governor, governor_guard, os_pressure, process):
+        assert "resource_fingerprint" not in Path(module.__file__).read_text(encoding="utf-8"), module.__name__

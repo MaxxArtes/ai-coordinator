@@ -1121,6 +1121,11 @@ def parser():
     sub = p.add_subparsers(dest="command", required=True)
     fingerprint = sub.add_parser("resource-fingerprint", help="Summarize activity-stage intervals offline")
     fingerprint.add_argument("--file", required=True, help="JSON file with intervals and optional overlap budgets")
+    fingerprint.add_argument(
+        "--governor-status",
+        help="Saved 'governor status' JSON: reserve ceilings (min_free_cpu_pct/min_free_ram_pct) and remaining "
+             "budgets come from it; read offline, the governor database is never opened",
+    )
     n = sub.add_parser("new"); n.add_argument("--project", required=True); n.add_argument("--goal", required=True); n.add_argument("--ai-memory-workstream-id"); n.add_argument("--flight-plan")
     c = sub.add_parser("context"); c.add_argument("--project", required=True)
     b = sub.add_parser("bootstrap"); b.add_argument("--project", required=True)
@@ -1276,7 +1281,10 @@ def main():
     if args.command == "resource-fingerprint":
         from .resource_fingerprint import read_report
         try:
-            emit(read_report(args.file))
+            status = None
+            if args.governor_status:
+                status = json.loads(Path(args.governor_status).read_text(encoding="utf-8-sig"))
+            emit(read_report(args.file, governor_status=status))
         except (KeyError, OSError, TypeError, ValueError) as exc:
             print(f"Invalid resource fingerprint: {exc}", file=sys.stderr)
             return 2
