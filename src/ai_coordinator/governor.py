@@ -102,6 +102,12 @@ class SaturationBand:
     EMERGENCY = "emergency"    # >= 95% or reserve breached
 
 
+# cpu_used_pct or ram_used_pct at or above this is the EMERGENCY band whatever
+# the configured reserves (classify_saturation_band). Named so offline budget
+# ceilings read the same value instead of repeating the literal.
+EMERGENCY_USED_PCT = 95.0
+
+
 @dataclass(frozen=True)
 class SystemSnapshot:
     """Observed machine-wide resource utilization (governed + external)."""
@@ -552,8 +558,8 @@ def classify_saturation_band(
     if (
         snapshot.cpu_free_pct < config.min_free_cpu_pct
         or snapshot.ram_free_pct < config.min_free_ram_pct
-        or snapshot.cpu_used_pct >= 95.0
-        or snapshot.ram_used_pct >= 95.0
+        or snapshot.cpu_used_pct >= EMERGENCY_USED_PCT
+        or snapshot.ram_used_pct >= EMERGENCY_USED_PCT
     ):
         return SaturationBand.EMERGENCY
 

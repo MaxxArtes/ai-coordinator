@@ -9,7 +9,7 @@ from ai_coordinator import cli
 from ai_coordinator.atb import TransitionContext, TransitionKind, evaluate_transition_buffer
 from ai_coordinator.resource_fingerprint import (
     ActivityState, GovernorReserves, Interval, Usage, assess_overlap, fingerprints, observe_process, read_report,
-    ready_wave, remaining_budgets_from_status,
+    ready_wave, remaining_budget_provenance, remaining_budgets_from_status,
 )
 
 
@@ -78,14 +78,23 @@ def test_desktop_tree_rejects_pid_reuse_stale_and_excludes_system_network():
             Usage.from_tree_snapshot(snapshot, root_identity=identity, now_ms=ts)
 
 
+def _isolated_global_governor_dir(monkeypatch, tmp_path):
+    """Where any ResourceGovernor would open the shared DB under pytest (resolve_global_governor_db mkdirs it)."""
+    shared = tmp_path / "global_governor"
+    monkeypatch.setenv("AI_COORDINATOR_GLOBAL_GOVERNOR_DIR", str(shared))
+    return shared
+
+
 def test_normal_cli_entry_has_no_database_side_effects(tmp_path, monkeypatch, capsys):
     source = tmp_path / "sample.json"
     source.write_text(json.dumps({"intervals":[asdict(interval())]}), encoding="utf-8")
     root = tmp_path / "must-not-exist"
+    shared = _isolated_global_governor_dir(monkeypatch, tmp_path)
     monkeypatch.setattr(sys, "argv", ["ai-coordinator", "--root", str(root), "resource-fingerprint", "--file", str(source)])
     assert cli.main() == 0
     assert json.loads(capsys.readouterr().out)["profiles"][0]["activity"] == "review"
     assert not root.exists()
+    assert not shared.exists()  # the shared governor DB was never opened either
 
 
 def test_advisory_wave_prefers_longest_observed_path_and_respects_dependencies():
@@ -153,12 +162,31 @@ def test_cpu_ceiling_follows_the_governor_min_free_cpu_pct():
     assert assess_overlap(profiles, {"cpu_host_pct": 95, "ram_bytes": 400}, loose)["fits_sampled_budgets"]
 
 
+def _governor_ram_headroom_mib(total_mb, min_free_ram_pct):
+    """What ResourceGovernor._ram_headroom leaves with every MiB available and nothing reserved."""
+    from ai_coordinator.governor import GovernorConfig, ResourceGovernor, SystemSnapshot
+
+    snap = SystemSnapshot(cpu_used_pct=10.0, cpu_free_pct=90.0, ram_used_pct=0.0, ram_free_pct=100.0,
+                          ram_total_mb=total_mb, ram_avail_mb=total_mb, disk_free_gb=1.0, disk_used_pct=1.0,
+                          observed_at="2026-12-02T00:00:00.000000Z", probe_duration_ms=1.0)
+    return ResourceGovernor._ram_headroom(snap, GovernorConfig(min_free_ram_pct=min_free_ram_pct), 0)
+
+
+@pytest.mark.parametrize("total_mb,pct", [(1024, 10.0), (16001, 10.0), (16384, 15.0), (7919, 33.3)])
+def test_ram_ceiling_rounds_in_whole_mib_like_the_governor(total_mb, pct):
+    from ai_coordinator.governor import GovernorConfig
+
+    reserves = GovernorReserves.from_config(GovernorConfig(min_free_ram_pct=pct), ram_total_mb=total_mb)
+    assert reserves.ram_ceiling_bytes == _governor_ram_headroom_mib(total_mb, pct) * MIB
+
+
 def test_ram_ceiling_needs_a_known_total_and_follows_min_free_ram_pct():
     from ai_coordinator.governor import GovernorConfig
 
     profiles = fingerprints([interval(), interval(run="next", stage="remote")])
     reserves = GovernorReserves.from_config(GovernorConfig(min_free_ram_pct=10.0), ram_total_mb=1024)
-    ceiling = 1024 * MIB - math.ceil(1024 * MIB * 10 / 100)  # the Governor's own floor rounding
+    ceiling = _governor_ram_headroom_mib(1024, 10.0) * MIB  # the Governor's own floor, in whole MiB
+    assert ceiling == (1024 - math.ceil(1024 * 10 / 100)) * MIB == 921 * MIB
     assert reserves.ram_total_bytes == 1024 * MIB and reserves.ram_ceiling_bytes == ceiling
     assert assess_overlap(profiles, {"cpu_host_pct": 40, "ram_bytes": ceiling}, reserves)["fits_sampled_budgets"]
     with pytest.raises(ValueError, match="RAM"):
@@ -221,6 +249,71 @@ def test_unknown_status_readings_are_left_out_never_zero():
         ready_wave(plan, fingerprints([interval()]), budgets, 1)
 
 
+def test_ceilings_never_pass_the_governor_emergency_line():
+    from ai_coordinator.governor import (
+        EMERGENCY_USED_PCT, GovernorConfig, SaturationBand, SystemSnapshot, classify_saturation_band,
+    )
+
+    # The line is the Governor's own: at it, the band is EMERGENCY even with no reserve at all.
+    no_reserve = GovernorConfig(min_free_cpu_pct=0.0, min_free_ram_pct=0.0)
+
+    def band(cpu_used, ram_used=40.0):
+        snap = SystemSnapshot(cpu_used_pct=cpu_used, cpu_free_pct=100.0 - cpu_used, ram_used_pct=ram_used,
+                              ram_free_pct=100.0 - ram_used, ram_total_mb=1000, ram_avail_mb=1000,
+                              disk_free_gb=1.0, disk_used_pct=1.0, observed_at="x", probe_duration_ms=1.0)
+        return classify_saturation_band(snap, no_reserve)
+
+    assert band(EMERGENCY_USED_PCT) == band(10.0, EMERGENCY_USED_PCT) == SaturationBand.EMERGENCY
+    assert band(EMERGENCY_USED_PCT - 0.5) == SaturationBand.CRITICAL
+
+    profiles = fingerprints([interval(), interval(run="next", stage="remote")])
+    loose = GovernorReserves.from_config(no_reserve, ram_total_mb=1000)
+    assert loose.cpu_reserve_pct == 100.0 - EMERGENCY_USED_PCT and loose.cpu_ceiling_pct == EMERGENCY_USED_PCT
+    assert assess_overlap(profiles, {"cpu_host_pct": 95, "ram_bytes": 400}, loose)["fits_sampled_budgets"]
+    with pytest.raises(ValueError, match="linha de emergencia"):
+        assess_overlap(profiles, {"cpu_host_pct": 96, "ram_bytes": 400}, loose)
+    # RAM: 5% of 1000 MiB = 50 MiB stays free although min_free_ram_pct is 0.
+    assert loose.ram_reserve_mib == 50 and loose.ram_ceiling_bytes == 950 * MIB
+    with pytest.raises(ValueError, match="RAM"):
+        assess_overlap(profiles, {"cpu_host_pct": 40, "ram_bytes": 950 * MIB + 1}, loose)
+    assert loose.to_dict()["emergency_used_pct"] == EMERGENCY_USED_PCT
+
+    # Remaining budgets stop at the line too: 60% free with no reserve leaves 55%, not 60%.
+    # RAM: the floor for 2% of 1000 MiB is 20 MiB, the line keeps 50, so 30 more come off.
+    status = _status(cpu_free=60.0, min_cpu=0.0, min_ram=2.0, ram_total_mb=1000, uncommitted_mib=500)
+    assert remaining_budgets_from_status(status) == {"cpu_host_pct": 55.0, "ram_bytes": 470 * MIB}
+    # Where the reserve is the larger share (the defaults), nothing changes.
+    assert remaining_budgets_from_status(_status()) == {"cpu_host_pct": 60.0, "ram_bytes": 4096 * MIB}
+
+
+def test_estimated_budgets_are_labelled_in_the_wave(tmp_path):
+    # macOS fallback: host_processor_info failed, so CPU comes from the 1-minute loadavg.
+    status = _status(cpu_free=70.0)
+    del status["system"]["cpu_provenance"], status["system"]["ram_provenance"]
+    status["system"]["cpu_source"] = "loadavg_estimate;host_processor_info_error=OSError"
+    status["system"]["ram_source"] = "vm_stat"
+    assert remaining_budget_provenance(status) == {
+        "cpu_host_pct": {"provenance": "estimated", "source": "loadavg_estimate;host_processor_info_error=OSError"},
+        "ram_bytes": {"provenance": "measured", "source": "vm_stat"},
+    }
+    # Unknown dimensions are left out of the budgets, and so out of their provenance.
+    assert remaining_budget_provenance(_status(cpu_provenance="unknown")) == {
+        "ram_bytes": {"provenance": "measured", "source": None}}
+    meta = {"activity": "review", "stage": "local", "scope": "process"}
+    data = {"intervals": OLDER_REPORT["intervals"], "remaining_slots": 1,
+            "plan": {"task_id": "x", "revision": 1, "nodes": {"a": {"title": "a", "metadata": meta}}, "edges": []}}
+    source = tmp_path / "plan.json"
+    source.write_text(json.dumps(data), encoding="utf-8")
+    wave = read_report(source, governor_status=status)["wave"]
+    assert wave["budget_source"] == "governor_status"
+    assert wave["budget_provenance"]["cpu_host_pct"]["provenance"] == "estimated"
+    # Budgets written in the report file have no provenance this module can know.
+    data["remaining_budgets"] = {"cpu_host_pct": 40, "ram_bytes": 400}
+    source.write_text(json.dumps(data), encoding="utf-8")
+    wave = read_report(source, governor_status=status)["wave"]
+    assert wave["budget_source"] == "report_file" and wave["budget_provenance"] is None
+
+
 # What df47a50 wrote for asdict(interval()): no reserves, no tick fields.
 OLDER_REPORT = {"intervals": [{
     "run": "run-1", "activity": "review", "stage": "local", "start_s": 2.0, "end_s": 3.0, "state": "productive",
@@ -254,13 +347,17 @@ def test_cli_reads_reserves_and_budgets_from_a_saved_governor_status(tmp_path, m
     source.write_text(json.dumps(data), encoding="utf-8")
     status_file.write_text(json.dumps(_status(cpu_free=70.0, min_cpu=40.0)), encoding="utf-8")
     root = tmp_path / "must-not-exist"
+    shared = _isolated_global_governor_dir(monkeypatch, tmp_path)
     monkeypatch.setattr(sys, "argv", ["ai-coordinator", "--root", str(root), "resource-fingerprint",
                                       "--file", str(source), "--governor-status", str(status_file)])
     assert cli.main() == 0
     report = json.loads(capsys.readouterr().out)
     assert report["reserves"]["source"] == "governor_status" and report["reserves"]["cpu_ceiling_pct"] == 60.0
     assert report["wave"]["budget_source"] == "governor_status" and report["wave"]["proposed"] == ["a"]
+    assert report["wave"]["budget_provenance"] == {"cpu_host_pct": {"provenance": "measured", "source": None},
+                                                   "ram_bytes": {"provenance": "measured", "source": None}}
     assert not root.exists()
+    assert not shared.exists()  # read offline: the shared governor DB was never opened
 
 
 def test_no_admission_module_imports_the_fingerprint():
@@ -344,7 +441,7 @@ def test_caller_errors_raise_before_the_body_runs():
 @pytest.mark.parametrize("tick,source,sub_tick,confidence", [
     (10.0, "test_tick", True, "low"),
     (1e-9, "test_tick", False, "normal"),
-    (None, "unavailable;test_reason", None, "normal"),
+    (None, "unavailable;test_reason", None, "unknown"),
 ])
 def test_sub_tick_intervals_are_kept_and_marked(monkeypatch, tick, source, sub_tick, confidence):
     from ai_coordinator import resource_fingerprint as rf
@@ -354,13 +451,42 @@ def test_sub_tick_intervals_are_kept_and_marked(monkeypatch, tick, source, sub_t
     with observe_process(events, run="r", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
         sum(range(1000))
     sample, = events
+    duration = sample.end_s - sample.start_s
     assert (sample.sub_tick, sample.confidence) == (sub_tick, confidence)
     assert (sample.timer_tick_s, sample.timer_tick_source) == (tick, source)
     assert sample.usage.cpu_host_pct is not None  # the value is kept either way
     profile, = fingerprints(events)
-    assert profile["sub_tick_intervals"] == (1 if sub_tick else 0)
-    assert profile["low_confidence_s"] == (sample.end_s - sample.start_s if sub_tick else 0)
+    if sub_tick is None:
+        # Never checked against the tick: unknown, not "0 sub-tick intervals".
+        assert profile["sub_tick_intervals"] is None and profile["low_confidence_s"] is None
+        assert profile["sub_tick_unchecked_intervals"] == 1 and profile["sub_tick_unchecked_s"] == duration
+    else:
+        assert profile["sub_tick_intervals"] == (1 if sub_tick else 0)
+        assert profile["low_confidence_s"] == (duration if sub_tick else 0)
+        assert profile["sub_tick_unchecked_intervals"] == 0 and profile["sub_tick_unchecked_s"] == 0
     assert profile["metrics"]["cpu_host_pct"]["coverage"] == 1
+
+
+def test_one_unchecked_interval_makes_the_group_sub_tick_summary_unknown():
+    checked = interval(sub_tick=True, confidence="low", timer_tick_s=10.0, timer_tick_source="test")
+    unchecked = interval(start_s=3., end_s=5.)  # no tick labels: confidence "unknown"
+    assert unchecked.confidence == "unknown"
+    profile, = fingerprints([checked, unchecked])
+    assert profile["sub_tick_intervals"] is None and profile["low_confidence_s"] is None
+    assert profile["sub_tick_unchecked_intervals"] == 1 and profile["sub_tick_unchecked_s"] == 2
+
+
+def test_older_interval_files_load_as_unchecked():
+    # df47a50: no tick fields at all.
+    report_row, = OLDER_REPORT["intervals"]
+    assert Interval.from_dict(report_row).confidence == "unknown"
+    # 8a22f77 with an unknown tick wrote sub_tick null and confidence "normal".
+    unknown_tick = {**report_row, "sub_tick": None, "confidence": "normal", "timer_tick_s": None,
+                    "timer_tick_source": "unavailable;sysconf_SC_CLK_TCK_error=ValueError"}
+    loaded = Interval.from_dict(unknown_tick)
+    assert (loaded.sub_tick, loaded.confidence) == (None, "unknown")
+    profile, = fingerprints([loaded])
+    assert profile["sub_tick_intervals"] is None and profile["sub_tick_unchecked_intervals"] == 1
 
 
 def test_real_os_timer_tick_is_labelled():
@@ -383,8 +509,15 @@ def test_sub_tick_requires_low_confidence_and_valid_labels():
         interval(sub_tick=1, confidence="low")
     with pytest.raises(ValueError):
         interval(timer_tick_s=0)
+    # "unknown" goes with an unchecked interval, and only with one.
+    with pytest.raises(ValueError, match="unknown"):
+        interval(confidence="normal")
+    with pytest.raises(ValueError, match="unknown"):
+        interval(sub_tick=False, confidence="unknown")
     flagged = interval(sub_tick=True, confidence="low", timer_tick_s=0.015625, timer_tick_source="test")
     assert Interval.from_dict(json.loads(json.dumps(asdict(flagged)))) == flagged
+    checked = interval(sub_tick=False, confidence="normal", timer_tick_s=0.015625, timer_tick_source="test")
+    assert Interval.from_dict(json.loads(json.dumps(asdict(checked)))) == checked
 
 
 # --- Job accounting (process.query_job_accounting) as a fingerprint interval -------------------------

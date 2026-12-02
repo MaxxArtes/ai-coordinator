@@ -7,7 +7,8 @@ working set. Each report carries the coverage of every measured dimension.
 
 Advisory only: no admission path imports this module, and nothing here grants
 or refuses a lease. Budget ceilings come from the Governor's own reserves
-(min_free_cpu_pct, min_free_ram_pct; see GovernorReserves), never from literals.
+(min_free_cpu_pct, min_free_ram_pct) and its fixed emergency line
+(EMERGENCY_USED_PCT); see GovernorReserves. Never from literals.
 """
 from __future__ import annotations
 
@@ -99,7 +100,8 @@ class Usage:
                 raise ValueError(f"integer required: {field.name}")
 
 
-CONFIDENCE_LEVELS = ("normal", "low")
+# "unknown" goes with sub_tick None: the interval was never checked against the tick.
+CONFIDENCE_LEVELS = ("normal", "low", "unknown")
 
 
 @dataclass(frozen=True)
@@ -117,9 +119,10 @@ class Interval:
     # tick, so an interval shorter than one tick has a coarse CPU share: it is
     # kept, flagged sub_tick=True with confidence "low", never dropped.
     # sub_tick None = not checked (tick unknown, or a file written before these
-    # fields existed); timer_tick_s is in seconds, timer_tick_source names it.
+    # fields existed), and its confidence is "unknown", never "normal";
+    # timer_tick_s is in seconds, timer_tick_source names it.
     sub_tick: bool | None = None
-    confidence: str = "normal"
+    confidence: str = "unknown"
     timer_tick_s: float | None = None
     timer_tick_source: str | None = None
 
@@ -140,12 +143,18 @@ class Interval:
             raise ValueError(f"confidence invalida: {self.confidence!r}; permitidos {CONFIDENCE_LEVELS}")
         if self.sub_tick is True and self.confidence != "low":
             raise ValueError("intervalo sub-tick deve ter confidence 'low'")
+        if (self.sub_tick is None) != (self.confidence == "unknown"):
+            raise ValueError("confidence 'unknown' vale so (e sempre) para intervalo sem verificacao de tick")
         if self.timer_tick_s is not None and (not _is_number(self.timer_tick_s) or self.timer_tick_s <= 0):
             raise ValueError("timer_tick_s deve ser positivo ou None")
 
     @classmethod
     def from_dict(cls, data):
-        return cls(**{**data, "state": ActivityState(data["state"]), "usage": Usage(**data["usage"])})
+        data = {**data, "state": ActivityState(data["state"]), "usage": Usage(**data["usage"])}
+        if data.get("sub_tick") is None and data.get("confidence", "normal") == "normal":
+            # Older files: no tick fields at all, or an unknown tick written as "normal".
+            data["confidence"] = "unknown"
+        return cls(**data)
 
 
 _TIMER_TICK: tuple[float | None, str] | None = None
@@ -199,8 +208,8 @@ def _tick_labels(duration_s: float) -> dict:
     """Interval timer-tick fields for one measured duration: flagged, never dropped."""
     tick, source = os_timer_tick()
     sub_tick = None if tick is None else duration_s < tick
-    return {"sub_tick": sub_tick, "confidence": "low" if sub_tick else "normal",
-            "timer_tick_s": tick, "timer_tick_source": source}
+    confidence = "unknown" if sub_tick is None else ("low" if sub_tick else "normal")
+    return {"sub_tick": sub_tick, "confidence": confidence, "timer_tick_s": tick, "timer_tick_source": source}
 
 
 _PSAPI_QUERY = None
@@ -395,14 +404,21 @@ def _summary(group):
             "peak": max((value for value, _ in observations), default=None),
             "coverage": measured / elapsed,
         }
+    unchecked = [row for row in group if row.sub_tick is None]
+    checked = not unchecked
     return {
         "activity": group[0].activity, "stage": group[0].stage, "scope": group[0].scope,
         "runs": len({row.run for row in group}), "intervals": len(group), "observed_s": elapsed,
         "state_seconds": dict(states), "metrics": metrics, "quality_samples": len(scores),
         "mean_quality": sum(scores) / len(scores) if scores else None,
         # Sub-tick intervals stay in every metric above; these say how much of it is coarse.
-        "sub_tick_intervals": sum(1 for row in group if row.sub_tick),
-        "low_confidence_s": sum(row.end_s - row.start_s for row in group if row.confidence == "low"),
+        # Unknown (None), not 0, while any interval of the group was never checked
+        # against the tick; the unchecked_* fields say how much of it that is.
+        "sub_tick_intervals": sum(1 for row in group if row.sub_tick) if checked else None,
+        "low_confidence_s": (sum(row.end_s - row.start_s for row in group if row.confidence == "low")
+                             if checked else None),
+        "sub_tick_unchecked_intervals": len(unchecked),
+        "sub_tick_unchecked_s": sum(row.end_s - row.start_s for row in unchecked),
     }
 
 
@@ -435,14 +451,33 @@ def _is_number(value) -> bool:
     return not isinstance(value, bool) and isinstance(value, (int, float)) and isfinite(value)
 
 
+_MIB = 2**20
+
+
+def _emergency_used_pct() -> float:
+    from .governor import EMERGENCY_USED_PCT
+
+    return float(EMERGENCY_USED_PCT)
+
+
 @dataclass(frozen=True)
 class GovernorReserves:
     """The share of the host the Governor keeps free, as ceilings for fingerprint budgets.
 
-    cpu_ceiling_pct = 100 - min_free_cpu_pct. ram_ceiling_bytes = total RAM minus
-    the reserve, rounded the way the Governor rounds its own RAM floor; it is None
-    (unknown, not 0) when total RAM is not known, and then RAM budgets are not
-    capped. Reading only: building one never opens the Governor database.
+    Two Governor rules keep a share free: the configured reserve (min_free_*_pct)
+    and the fixed EMERGENCY line (used >= governor.EMERGENCY_USED_PCT refuses
+    every lease whatever the reserve). The effective reserve is the larger one:
+      cpu_reserve_pct = max(min_free_cpu_pct, 100 - EMERGENCY_USED_PCT)
+      cpu_ceiling_pct = 100 - cpu_reserve_pct
+      ram_reserve_mib = max(ceil(total_mib * min_free_ram_pct / 100),
+                            ceil(total_mib * (100 - EMERGENCY_USED_PCT) / 100))
+      ram_ceiling_bytes = (total_mib - ram_reserve_mib) MiB
+    The first RAM term is the Governor's own floor (_ram_headroom), in whole MiB
+    of ram_total_mb. A summed peak exactly at a ceiling set by the emergency line
+    is at that line, which the Governor counts as EMERGENCY (>=).
+    ram_ceiling_bytes is None (unknown, not 0) when total RAM is not known, and
+    then RAM budgets are not capped. Reading only: building one never opens the
+    Governor database.
     """
 
     min_free_cpu_pct: float
@@ -460,17 +495,42 @@ class GovernorReserves:
             raise ValueError(f"ram_total_bytes invalido para o fingerprint: {total!r}")
 
     @property
+    def cpu_reserve_pct(self) -> float:
+        return max(float(self.min_free_cpu_pct), 100.0 - _emergency_used_pct())
+
+    @property
     def cpu_ceiling_pct(self) -> float:
-        return 100.0 - float(self.min_free_cpu_pct)
+        return 100.0 - self.cpu_reserve_pct
+
+    @property
+    def ram_total_mib(self) -> int | None:
+        """Whole MiB, as the Governor's ram_total_mb; None when total RAM is unknown."""
+        return None if self.ram_total_bytes is None else self.ram_total_bytes // _MIB
+
+    @property
+    def ram_floor_mib(self) -> int | None:
+        """The Governor's own RAM floor for min_free_ram_pct (ResourceGovernor._ram_headroom)."""
+        total = self.ram_total_mib
+        return None if total is None else ceil(total * self.min_free_ram_pct / 100)
+
+    @property
+    def ram_reserve_mib(self) -> int | None:
+        total = self.ram_total_mib
+        if total is None:
+            return None
+        return max(self.ram_floor_mib, ceil(total * (100.0 - _emergency_used_pct()) / 100))
 
     @property
     def ram_ceiling_bytes(self) -> int | None:
-        if self.ram_total_bytes is None:
+        total = self.ram_total_mib
+        if total is None:
             return None
-        return self.ram_total_bytes - ceil(self.ram_total_bytes * self.min_free_ram_pct / 100)
+        return max(0, total - self.ram_reserve_mib) * _MIB
 
     def to_dict(self) -> dict:
-        return {**asdict(self), "cpu_ceiling_pct": self.cpu_ceiling_pct, "ram_ceiling_bytes": self.ram_ceiling_bytes}
+        return {**asdict(self), "emergency_used_pct": _emergency_used_pct(),
+                "cpu_reserve_pct": self.cpu_reserve_pct, "cpu_ceiling_pct": self.cpu_ceiling_pct,
+                "ram_reserve_mib": self.ram_reserve_mib, "ram_ceiling_bytes": self.ram_ceiling_bytes}
 
     @classmethod
     def defaults(cls) -> "GovernorReserves":
@@ -483,7 +543,7 @@ class GovernorReserves:
     @classmethod
     def from_config(cls, config, ram_total_mb: int | None = None) -> "GovernorReserves":
         """From a GovernorConfig (or anything with min_free_cpu_pct/min_free_ram_pct)."""
-        total = int(ram_total_mb) * 2**20 if _is_number(ram_total_mb) and ram_total_mb > 0 else None
+        total = int(ram_total_mb) * _MIB if _is_number(ram_total_mb) and ram_total_mb > 0 else None
         return cls(float(config.min_free_cpu_pct), float(config.min_free_ram_pct), total, "GovernorConfig")
 
     @classmethod
@@ -497,7 +557,7 @@ class GovernorReserves:
         system = status.get("system") or {}
         total_mb = system.get("ram_total_mb")
         known = _is_number(total_mb) and total_mb > 0 and _status_provenance(system, "ram") != "unknown"
-        total = int(total_mb) * 2**20 if known else None
+        total = int(total_mb) * _MIB if known else None
         return cls(float(reserves["min_free_cpu_pct"]), float(reserves["min_free_ram_pct"]), total, "governor_status")
 
 
@@ -511,24 +571,46 @@ def _status_provenance(system: dict, dimension: str) -> str:
     return label
 
 
+_BUDGET_DIMENSIONS = {"cpu_host_pct": "cpu", "ram_bytes": "ram"}
+
+
 def remaining_budgets_from_status(status: dict) -> dict:
     """CPU and RAM left above the Governor's reserves, from a status() dict.
 
-    cpu_host_pct = cpu_free_pct - min_free_cpu_pct; ram_bytes = the Governor's own
-    uncommitted RAM (available minus reserve minus forward reservations). A
-    dimension whose provenance is unknown is left out, never set to 0, so budget
-    validation refuses it instead of planning against a guess.
+    cpu_host_pct = cpu_free_pct - cpu_reserve_pct (see GovernorReserves);
+    ram_bytes = the Governor's own uncommitted RAM (available minus its floor
+    minus forward reservations), less the extra the emergency line keeps free
+    when that is larger than the floor. A dimension whose provenance is unknown
+    is left out, never set to 0, so budget validation refuses it instead of
+    planning against a guess; so is RAM while total RAM is unknown. An estimated
+    reading (e.g. CPU from loadavg) is kept: remaining_budget_provenance labels it.
     """
-    reserves = status["reserves"]
+    reserves = GovernorReserves.from_status(status)
     system = status.get("system") or {}
     budgets: dict = {}
     cpu_free = system.get("cpu_free_pct")
     if _is_number(cpu_free) and _status_provenance(system, "cpu") != "unknown":
-        budgets["cpu_host_pct"] = max(0.0, float(cpu_free) - float(reserves["min_free_cpu_pct"]))
-    uncommitted = reserves.get("uncommitted_ram_mib")
-    if _is_number(uncommitted) and _status_provenance(system, "ram") != "unknown":
-        budgets["ram_bytes"] = max(0, int(uncommitted)) * 2**20
+        budgets["cpu_host_pct"] = max(0.0, float(cpu_free) - reserves.cpu_reserve_pct)
+    uncommitted = status["reserves"].get("uncommitted_ram_mib")
+    if (_is_number(uncommitted) and _status_provenance(system, "ram") != "unknown"
+            and reserves.ram_total_mib is not None):
+        extra_mib = max(0, reserves.ram_reserve_mib - reserves.ram_floor_mib)
+        budgets["ram_bytes"] = max(0, int(uncommitted) - extra_mib) * _MIB
     return budgets
+
+
+def remaining_budget_provenance(status: dict) -> dict:
+    """{budget: {"provenance", "source"}} for each budget remaining_budgets_from_status returns.
+
+    provenance is telemetry.MetricProvenance ("measured" or "estimated" here, as
+    unknown dimensions are left out); source is the status *_source label, or
+    None when the status does not carry one (older runtime).
+    """
+    system = status.get("system") or {}
+    return {name: {"provenance": _status_provenance(system, dimension),
+                   "source": system.get(f"{dimension}_source")}
+            for name, dimension in _BUDGET_DIMENSIONS.items()
+            if name in remaining_budgets_from_status(status)}
 
 
 def _validate_budgets(budgets, reserves: GovernorReserves | None = None):
@@ -542,13 +624,15 @@ def _validate_budgets(budgets, reserves: GovernorReserves | None = None):
     if budgets["cpu_host_pct"] > reserves.cpu_ceiling_pct:
         raise ValueError(
             f"orcamento de CPU {budgets['cpu_host_pct']}% invade a reserva do governor: preserve ao menos "
-            f"{reserves.min_free_cpu_pct}% do host (teto {reserves.cpu_ceiling_pct}%, fonte {reserves.source})"
+            f"{reserves.cpu_reserve_pct}% do host (min_free_cpu_pct {reserves.min_free_cpu_pct}%, linha de "
+            f"emergencia {_emergency_used_pct()}%; teto {reserves.cpu_ceiling_pct}%, fonte {reserves.source})"
         )
     ram_ceiling = reserves.ram_ceiling_bytes
     if ram_ceiling is not None and budgets["ram_bytes"] > ram_ceiling:
         raise ValueError(
             f"orcamento de RAM {budgets['ram_bytes']} bytes invade a reserva do governor: preserve ao menos "
-            f"{reserves.min_free_ram_pct}% da RAM (teto {ram_ceiling} bytes, fonte {reserves.source})"
+            f"{reserves.ram_reserve_mib} MiB (min_free_ram_pct {reserves.min_free_ram_pct}%, linha de "
+            f"emergencia {_emergency_used_pct()}%; teto {ram_ceiling} bytes, fonte {reserves.source})"
         )
 
 
@@ -635,8 +719,12 @@ def read_report(path, governor_status: dict | None = None):
     if "plan" in data:
         if "remaining_budgets" in data or not governor_status:
             budgets, budget_source = data["remaining_budgets"], "report_file"
+            provenance = None  # written by the file's author: not known here
         else:
             budgets, budget_source = remaining_budgets_from_status(governor_status), "governor_status"
+            provenance = remaining_budget_provenance(governor_status)
         result["wave"] = ready_wave(data["plan"], profiles, budgets, data["remaining_slots"], reserves)
         result["wave"]["budget_source"] = budget_source
+        # Per budget: measured, or estimated (e.g. a loadavg CPU figure, not an instantaneous reading).
+        result["wave"]["budget_provenance"] = provenance
     return result
