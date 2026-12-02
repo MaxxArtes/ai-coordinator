@@ -556,17 +556,21 @@ def job(monkeypatch):
     return fake
 
 
-@pytest.mark.parametrize("stored,cap", [("critical", 25.0), ("emergency", 15.0)])
+@pytest.mark.parametrize("stored,cap,band", [
+    ("normal", 75.0, "restricted"),  # the stored band rises to the floor, the running Job is not squeezed
+    ("critical", 25.0, "critical"),
+    ("emergency", 15.0, "emergency"),
+])
 @pytest.mark.parametrize("reading", ["cpu_unknown", "ram_unknown"])
-def test_rebalance_keeps_the_job_cap_on_an_unknown_reading(gov, job, stored, cap, reading):
+def test_rebalance_keeps_the_job_cap_on_an_unknown_reading(gov, job, stored, cap, band, reading):
     # The cap the previous measured rebalance gave this Job in that band, with one active lease.
     _store_band(gov, stored)
     job.cap = cap
     gov.probe.snap = _cpu_unknown(40.0) if reading == "cpu_unknown" else _ram_unknown(30.0)
     result = gov.rebalance_active_job(4242, "lease-x")
-    assert job.set_calls == []  # neither raised to the restricted 50% nor to the normal 75%
+    assert job.set_calls == []  # neither raised nor lowered to the restricted 50% or the normal 75%
     assert (result["applied_cpu_cap_pct"], result["cpu_cap_kept"], result["job_updated"]) == (cap, True, False)
-    assert result["band"] == stored
+    assert result["band"] == band and gov.get_config()[1] == band
 
 
 @pytest.mark.parametrize("snap,band,cap", [
