@@ -847,13 +847,27 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
     started = False
     lease_processes = None
     limit_event = None
-    spawn_at = None
+    run_started_at = None
 
     def _limit_detail(hits):
         return {"lease_id": lease["lease_id"], "limit": lease_processes, "role": role, "hits": hits,
                 "scope": "governed_job"}
 
-    def _report_finished(exit_code, duration_s):
+    def _child_lifetime():
+        # (seconds, source, scope) of the root process from the kernel; None + "unavailable;..." otherwise.
+        if os.name != "nt":
+            return None, "unavailable;posix", None
+        try:
+            from .process import query_process_lifetime
+
+            lifetime = query_process_lifetime(getattr(proc, "_handle", None))
+        except Exception as exc:
+            return None, f"unavailable;query_error={type(exc).__name__}", None
+        if lifetime is None:
+            return None, "unavailable;query_failed", None
+        return lifetime.get("lifetime_s"), lifetime.get("source"), lifetime.get("scope")
+
+    def _report_finished(exit_code, duration_s, exit_seen_ms):
         # Measurement only: nothing here may raise or change the returned exit code.
         from .process import JOB_ACCOUNTING_FIELDS
 
@@ -871,11 +885,21 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
             except Exception as exc:
                 accounting = None
                 unavailable = f"query_error: {type(exc).__name__}"
+        lifetime_s, lifetime_source, lifetime_scope = _child_lifetime()
         line = {
             "governed_exec": "finished", "lease_id": lease["lease_id"], "exit_code": exit_code,
-            # Supervisor wall clock from spawn until the 1 s poll loop saw the exit,
-            # so it can exceed the child's own lifetime by up to one poll interval.
-            "duration_s": duration_s, "duration_source": "supervisor_monotonic_1s_poll",
+            # Supervisor monotonic clock from just after the child was resumed (POSIX:
+            # spawned) until the poll loop saw it exit. Biased high: besides up to one
+            # 1 s poll sleep it includes the loop work after each sleep (the limit-hit
+            # diagnostic write, the rebalance probe and its commit), and each of those
+            # DB steps can wait up to the governor's 20 s busy_timeout while another
+            # runtime holds the shared DB. Not a CPU-utilisation denominator.
+            "duration_s": duration_s, "duration_source": "supervisor_monotonic_resume_to_exit_seen",
+            "duration_observed_at_ms": exit_seen_ms,
+            # Kernel creation-to-exit time of the root process (Windows): exact to the
+            # system clock granularity, includes the suspended start, not descendants.
+            "child_lifetime_s": lifetime_s, "child_lifetime_source": lifetime_source,
+            "child_lifetime_scope": lifetime_scope,
         }
         for key in JOB_ACCOUNTING_FIELDS:
             line[key] = accounting.get(key) if accounting else None
@@ -931,7 +955,6 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
             popen_kwargs["creationflags"] = CREATE_SUSPENDED
 
         try:
-            spawn_at = time.monotonic()
             proc = subprocess.Popen(cmd, **popen_kwargs)
         except OSError as exc:
             if getattr(exc, "winerror", None) != ERROR_NOT_ENOUGH_QUOTA:
@@ -958,6 +981,8 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
             gov.attach_worker(lease["lease_id"], proc.pid, birth)
             if not WindowsProcessController.resume_process(proc_handle):
                 raise OSError("O Windows recusou retomar o cliente protegido")
+        # After resume: the suspended attach phase (a shared-DB write) is not child runtime.
+        run_started_at = time.monotonic()
         started = True
         while proc.poll() is None:
             time.sleep(1.0)
@@ -968,6 +993,7 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
                 except Exception:
                     pass
         exited_at = time.monotonic()
+        exit_seen_ms = int(time.time() * 1000)
         _check_limit_hits()  # messages queued between the last poll and the exit
         if monitor is not None and monitor.hits:
             more_hits = limit_event is not None and monitor.hits > limit_event["hits"]
@@ -993,7 +1019,7 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
         if not interactive:
             # Still inside try: the Job handle is closed only in the finally below.
             try:
-                _report_finished(exit_code, round(exited_at - spawn_at, 3))
+                _report_finished(exit_code, round(exited_at - run_started_at, 3), exit_seen_ms)
             except Exception:
                 pass
         return exit_code

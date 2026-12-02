@@ -25,13 +25,14 @@ CHILD = (
 )
 
 
-def _run_in_new_job(code):
+def _run_in_new_job(code, *args):
     """Run a child inside a fresh Job (suspended, assigned, resumed) and return the open Job handle."""
     from ai_coordinator.process import CREATE_SUSPENDED, WindowsProcessController
 
     job = WindowsProcessController.create_job_object(kill_on_close=True)
     assert job
-    proc = subprocess.Popen([sys.executable, "-I", "-S", "-c", code], creationflags=CREATE_SUSPENDED)
+    proc = subprocess.Popen([sys.executable, "-I", "-S", "-c", code, *map(str, args)],
+                            creationflags=CREATE_SUSPENDED)
     try:
         assert WindowsProcessController.assign_to_job(job, proc.pid, proc_handle=proc._handle)
         assert WindowsProcessController.resume_process(proc._handle)
@@ -64,6 +65,61 @@ def test_reads_cpu_processes_and_peak_memory_of_a_finished_job():
     assert info["peak_process_memory_bytes"] >= 64 * MIB
     for key in ("read_bytes", "write_bytes", "read_ops", "write_ops"):
         assert isinstance(info[key], int) and info[key] >= 0
+
+
+# Writes a known 4 MiB payload to a file with one unbuffered write, then reads it back.
+IO_PAYLOAD = 4 * MIB
+IO_CHILD = (
+    "import sys\n"
+    f"payload = bytes(range(256)) * ({IO_PAYLOAD} // 256)\n"
+    "with open(sys.argv[1], 'wb', buffering=0) as f:\n"
+    "    assert f.write(payload) == len(payload)\n"
+    "with open(sys.argv[1], 'rb', buffering=0) as f:\n"
+    "    assert f.read() == payload\n"
+)
+
+
+@windows_only
+def test_io_counters_see_a_known_payload_in_bytes_and_operations(tmp_path):
+    from ai_coordinator.process import WindowsProcessController
+
+    job = _run_in_new_job(IO_CHILD, tmp_path / "payload.bin")
+    try:
+        info = query_job_accounting(job)
+    finally:
+        WindowsProcessController.close_handle(job)
+    assert info is not None
+    # Lower bounds only (interpreter start-up adds its own I/O), but byte counts and
+    # operation counts must land in their own fields: a swap or a wrong offset fails here.
+    assert info["write_bytes"] >= IO_PAYLOAD and info["read_bytes"] >= IO_PAYLOAD
+    assert info["write_ops"] >= 1 and info["read_ops"] >= 1
+    assert info["write_bytes"] > info["write_ops"] and info["read_bytes"] > info["read_ops"]
+    assert info["read_ops"] < IO_PAYLOAD and info["write_ops"] < IO_PAYLOAD
+
+
+@windows_only
+def test_process_lifetime_is_read_only_after_exit():
+    from ai_coordinator.process import PROCESS_LIFETIME_SCOPE, query_process_lifetime
+
+    proc = subprocess.Popen([sys.executable, "-I", "-S", "-c", "import time; time.sleep(0.5)"])
+    try:
+        # ExitTime is undefined while the process runs: unknown, not a guess.
+        assert query_process_lifetime(proc._handle) is None
+        assert proc.wait(timeout=60) == 0
+        lifetime = query_process_lifetime(proc._handle)
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait(timeout=10)
+    assert lifetime is not None
+    assert lifetime["lifetime_s"] >= 0.45  # slept 0.5 s; FILETIME has system-clock granularity
+    assert lifetime["source"] == "GetProcessTimes" and lifetime["scope"] == PROCESS_LIFETIME_SCOPE
+    assert isinstance(lifetime["observed_at_ms"], int)
+
+
+@pytest.mark.parametrize("handle", [None, 0])
+def test_process_lifetime_without_a_handle_is_none(handle):
+    assert process.query_process_lifetime(handle) is None
 
 
 @windows_only

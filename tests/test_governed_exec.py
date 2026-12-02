@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import time
 
 import pytest
 
@@ -78,10 +79,16 @@ def test_finished_line_carries_exit_code_duration_and_job_accounting(env, capsys
     assert len(finished) == 1 and finished[0] is lines[-1]
     done = finished[0]
     assert done["lease_id"] == lines[0]["lease_id"] and done["exit_code"] == 7
-    assert done["duration_s"] >= 0.3 and done["duration_source"] == "supervisor_monotonic_1s_poll"
+    assert done["duration_s"] >= 0.25
+    assert done["duration_source"] == "supervisor_monotonic_resume_to_exit_seen"
+    assert isinstance(done["duration_observed_at_ms"], int)
     for key in JOB_ACCOUNTING_FIELDS:
         assert key in done, key
     if os.name == "nt":
+        # The child burned >= 0.3 s of CPU on one thread, so it lived at least that long.
+        assert done["child_lifetime_s"] >= 0.25
+        assert done["child_lifetime_source"] == "GetProcessTimes"
+        assert done["child_lifetime_scope"] == process.PROCESS_LIFETIME_SCOPE
         assert done["accounting_unavailable"] is None
         assert done["accounting_source"] == "QueryInformationJobObject"
         assert done["accounting_scope"] == "job_lifetime_totals"
@@ -94,6 +101,60 @@ def test_finished_line_carries_exit_code_duration_and_job_accounting(env, capsys
         assert done["accounting_unavailable"] == "no_job_object"
         assert all(done[key] is None for key in JOB_ACCOUNTING_FIELDS)
         assert done["accounting_source"] is None
+        assert done["child_lifetime_s"] is None and done["child_lifetime_source"] == "unavailable;posix"
+
+
+def _wait_at_least(seconds):
+    deadline = time.perf_counter() + seconds
+    while time.perf_counter() < deadline:
+        time.sleep(0.01)
+
+
+ATTACH_DELAY_S = 4.0
+
+
+@pytest.mark.skipif(os.name != "nt", reason="the suspended attach phase exists only with a Job Object")
+def test_duration_starts_after_resume_and_lifetime_covers_the_suspended_start(env, capsys, monkeypatch):
+    store, proj, _ = env
+    real_attach = store.governor.attach_worker
+
+    def slow_attach(*args, **kwargs):
+        # Stands in for a shared governor DB held by another runtime while the child is suspended.
+        _wait_at_least(ATTACH_DELAY_S)
+        return real_attach(*args, **kwargs)
+
+    monkeypatch.setattr(store.governor, "attach_worker", slow_attach)
+    assert governed_exec(store, proj, [sys.executable, "-I", "-S", "-c", "pass"]) == 0
+    done = _lines(capsys.readouterr().err)[-1]
+    assert done["governed_exec"] == "finished"
+    # The suspended attach phase is not child runtime: the supervisor clock starts after resume.
+    assert done["duration_s"] < ATTACH_DELAY_S
+    # The kernel lifetime starts at CreateProcess (suspended), so it does include that phase.
+    assert done["child_lifetime_s"] >= ATTACH_DELAY_S - 0.1
+    assert done["child_lifetime_scope"] == process.PROCESS_LIFETIME_SCOPE
+
+
+@pytest.mark.parametrize("failure", ["returns_none", "raises"])
+def test_lifetime_failure_is_unknown_and_never_masks_the_exit_code(env, capsys, monkeypatch, failure):
+    store, proj, _ = env
+
+    def broken(proc_handle):
+        if failure == "raises":
+            raise RuntimeError("synthetic lifetime failure")
+        return None
+
+    monkeypatch.setattr(process, "query_process_lifetime", broken)
+    assert governed_exec(store, proj, [sys.executable, "-c", "import sys; sys.exit(9)"]) == 9
+    done = _lines(capsys.readouterr().err)[-1]
+    assert done["governed_exec"] == "finished" and done["exit_code"] == 9
+    assert done["child_lifetime_s"] is None and done["child_lifetime_scope"] is None
+    if os.name == "nt":
+        expected = ("unavailable;query_failed" if failure == "returns_none"
+                    else "unavailable;query_error=RuntimeError")
+        assert done["child_lifetime_source"] == expected
+    else:
+        assert done["child_lifetime_source"] == "unavailable;posix"
+    assert _active(store) == 0
 
 
 @pytest.mark.parametrize("failure", ["returns_none", "raises"])

@@ -262,6 +262,19 @@ if os.name == "nt":
     ]
     _jobdiag_k32.IsProcessInJob.restype = wintypes.BOOL
 
+    # Root-process lifetime for the governed exec "finished" line (query_process_lifetime).
+    _jobdiag_k32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    _jobdiag_k32.WaitForSingleObject.restype = wintypes.DWORD
+
+    _jobdiag_k32.GetProcessTimes.argtypes = [
+        wintypes.HANDLE,
+        ctypes.POINTER(FILETIME),   # CreationTime
+        ctypes.POINTER(FILETIME),   # ExitTime
+        ctypes.POINTER(FILETIME),   # KernelTime
+        ctypes.POINTER(FILETIME),   # UserTime
+    ]
+    _jobdiag_k32.GetProcessTimes.restype = wintypes.BOOL
+
 # Win32 ERROR_NOT_ENOUGH_QUOTA: what CreateProcess reports when the new process
 # would push a Job past its ActiveProcessLimit (other quota exhaustion can share it).
 ERROR_NOT_ENOUGH_QUOTA = 1816
@@ -892,6 +905,49 @@ def query_job_accounting(job_handle: Optional[int]) -> Optional[dict[str, Any]]:
         data["source"] = "QueryInformationJobObject"
         data["observed_at_ms"] = int(time.time() * 1000)
         return data
+    except Exception:
+        return None
+
+
+PROCESS_LIFETIME_SOURCE = "GetProcessTimes"
+# CREATE_SUSPENDED sets CreationTime when the process object is created, so the
+# lifetime includes the suspended start (Job assignment, lease attach) as well.
+PROCESS_LIFETIME_SCOPE = "root_process_create_to_exit_including_suspended_start"
+
+
+def query_process_lifetime(proc_handle: Optional[int]) -> Optional[dict[str, Any]]:
+    """Kernel creation-to-exit time of one exited process, in seconds. Never raises.
+
+    Reads CreationTime and ExitTime with GetProcessTimes on an open process
+    handle (e.g. Popen._handle). Both are system-clock FILETIMEs, so the value
+    has the system clock's update granularity (about one timer tick). It covers
+    this one process only, not descendants that outlive it.
+
+    Returns {"lifetime_s", "source", "scope", "observed_at_ms"}, or None on
+    POSIX, for a missing handle, while the process is still running (ExitTime is
+    undefined until it exits) and when the query fails.
+    """
+    if os.name != "nt" or not proc_handle:
+        return None
+    try:
+        if _jobdiag_k32.WaitForSingleObject(proc_handle, 0) != WAIT_OBJECT_0:
+            return None
+        created, exited, kernel_time, user_time = FILETIME(), FILETIME(), FILETIME(), FILETIME()
+        if not _jobdiag_k32.GetProcessTimes(
+            proc_handle, ctypes.byref(created), ctypes.byref(exited), ctypes.byref(kernel_time),
+            ctypes.byref(user_time),
+        ):
+            return None
+        start = (int(created.dwHighDateTime) << 32) + int(created.dwLowDateTime)
+        end = (int(exited.dwHighDateTime) << 32) + int(exited.dwLowDateTime)
+        if not start or not end or end < start:
+            return None
+        return {
+            "lifetime_s": round((end - start) / 1e7, 3),
+            "source": PROCESS_LIFETIME_SOURCE,
+            "scope": PROCESS_LIFETIME_SCOPE,
+            "observed_at_ms": int(time.time() * 1000),
+        }
     except Exception:
         return None
 
