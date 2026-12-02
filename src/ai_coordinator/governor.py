@@ -62,6 +62,8 @@ class ResourceGovernorError(ValueError):
         super().__init__(message)
         self.reason = reason
         self.snapshot = snapshot or {}
+        # 'denied' event row still to be written by acquire_lease (see _record_denial).
+        self.denied_event: Optional[Tuple[Any, ...]] = None
 
 
 class SaturationBand:
@@ -131,6 +133,10 @@ _ADDITIVE_CONFIG_COLUMNS: Tuple[Tuple[str, str], ...] = (
 
 # Event types accepted by ResourceGovernor.record_diagnostic_event.
 DIAGNOSTIC_EVENT_TYPES = frozenset({"job_process_limit", "job_process_limit_degraded"})
+
+# SystemSnapshot.cpu_source values that are instantaneous native measurements;
+# anything else (loadavg_estimate;..., unavailable;..., unknown) is not.
+NATIVE_CPU_SOURCES = frozenset({"GetSystemTimes", "proc_stat", "host_statistics"})
 
 
 def _now_iso() -> str:
@@ -770,6 +776,9 @@ class ResourceGovernor:
         manages_transaction = not self.db.in_transaction
         if manages_transaction:
             self.db.execute("BEGIN IMMEDIATE")
+            # A refusal discards everything after this point (band, reclaim) as
+            # before, but keeps its 'denied' row; see _record_denial.
+            self.db.execute("SAVEPOINT admission_attempt")
         try:
             res = self._acquire_lease_locked(
                 task_id=task_id,
@@ -781,14 +790,44 @@ class ResourceGovernor:
                 parent_lease_id=parent_lease_id,
                 reserved_ram_mib=reserved_ram_mib,
                 os_pressure=os_pressure,
+                defer_denied_event=manages_transaction,
             )
             if manages_transaction:
                 self.db.commit()
             return res
+        except ResourceGovernorError as exc:
+            if manages_transaction:
+                self._record_denial(exc)
+            raise
         except Exception:
             if manages_transaction:
                 self.db.rollback()
             raise
+
+    def _record_denial(self, exc: ResourceGovernorError) -> None:
+        """Undo the refused attempt and persist only its 'denied' row, under the same write lock.
+
+        Before, the row was rolled back together with the attempt and never
+        reached the DB. 'denied' rows are not counted by admission or rate
+        limiting, and last_band stays as it was before the attempt, so no
+        admission decision changes. A failure here never hides the refusal.
+        """
+        try:
+            self.db.execute("ROLLBACK TO SAVEPOINT admission_attempt")
+            self.db.execute("RELEASE SAVEPOINT admission_attempt")
+            if exc.denied_event is not None:
+                self.db.execute(
+                    "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
+                    "VALUES ('denied', ?, ?, ?, ?, ?, ?)",
+                    exc.denied_event,
+                )
+                exc.denied_event = None
+            self.db.commit()
+        except sqlite3.Error:
+            try:
+                self.db.rollback()
+            except sqlite3.Error:
+                pass
 
     def _acquire_lease_locked(
         self,
@@ -802,6 +841,7 @@ class ResourceGovernor:
         parent_lease_id: Optional[str] = None,
         reserved_ram_mib: int = 0,
         os_pressure: Optional[Dict[str, Any]] = None,
+        defer_denied_event: bool = False,
     ) -> Dict[str, Any]:
         now_ts = time.time()
         cfg, prev_band = self.get_config()
@@ -817,18 +857,29 @@ class ResourceGovernor:
             self.db.execute("SELECT COUNT(*) FROM resource_governor_leases WHERE status='active'").fetchone()[0]
         )
         eff_cap = effective_concurrency_cap(band, cfg)
+        cpu_source = str(getattr(snap, "cpu_source", "") or "unknown")
 
         def _deny(reason: str, msg: str) -> None:
-            self.db.execute(
-                "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
-                "VALUES ('denied', ?, ?, ?, ?, ?, ?)",
-                (band, snap.cpu_used_pct, snap.ram_used_pct, active_count, f"{reason}: {msg}", now_ts),
-            )
-            raise ResourceGovernorError(
+            # Name the reason and where the CPU figure came from, so an estimate
+            # (loadavg_estimate;...) is never presented as a measurement here.
+            measured = "sim" if cpu_source in NATIVE_CPU_SOURCES else "nao"
+            message = f"{msg} [motivo={reason} | cpu_source={cpu_source} | cpu_medida={measured}]"
+            event = (band, snap.cpu_used_pct, snap.ram_used_pct, active_count, f"{reason}: {message}", now_ts)
+            if not defer_denied_event:
+                self.db.execute(
+                    "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
+                    "VALUES ('denied', ?, ?, ?, ?, ?, ?)",
+                    event,
+                )
+            error = ResourceGovernorError(
                 reason,
-                msg,
-                {"band": band, "active_leases": active_count, "system": snap.to_dict(), "os_pressure": os_pressure},
+                message,
+                {"band": band, "active_leases": active_count, "system": snap.to_dict(), "os_pressure": os_pressure,
+                 "cpu_source": cpu_source},
             )
+            if defer_denied_event:
+                error.denied_event = event
+            raise error
 
         if delegation_depth > cfg.max_delegation_depth:
             _deny(
