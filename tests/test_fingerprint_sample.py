@@ -318,43 +318,73 @@ class RecorderRunTests(unittest.TestCase):
 class RecorderFallbackWaitTests(unittest.TestCase):
     """A root that does not exit after termination never leaks the command into a traceback.
 
-    The termination calls are patched to no-ops and the fallback wait is
-    shortened; the child is always inside the private Job, so closing the Job
-    (KILL_ON_JOB_CLOSE) still kills it when main() returns.
+    Each case runs in its own interpreter: loading process.py a second time
+    inside the pytest process would re-set argtypes on the shared
+    ctypes.windll.kernel32 functions and break ai_coordinator.process for the
+    other tests. The driver patches the termination call to a no-op and
+    shortens the fallback wait; the child is always inside the private Job,
+    so closing the Job (KILL_ON_JOB_CLOSE) still kills it when main() returns.
     """
 
     MARKER = "arg-marker-7c41"
+    DRIVER = textwrap.dedent(
+        """
+        import importlib.util, json, sys
+        from unittest import mock
+        script, mode, out, *command = sys.argv[1:]
+        spec = importlib.util.spec_from_file_location("fingerprint_sample_driver", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        proc_mod = module.load_process_module()
+        controller = proc_mod.WindowsProcessController
+        real_assign = controller.assign_to_job
 
-    def setUp(self):
-        self.module = load_script_module()
-        patcher = mock.patch.dict(sys.modules)
-        patcher.start()
-        self.addCleanup(patcher.stop)
-        sys.modules.pop(PRIVATE_MODULE, None)
-        self.proc_mod = self.module.load_process_module()
-        self.controller = self.proc_mod.WindowsProcessController
+        def assign_but_report_failure(job, pid, proc_handle=None):
+            real_assign(job, pid, proc_handle=proc_handle)  # in the Job: closing it still kills the child
+            return False
+
+        patches = {
+            "timeout": [mock.patch.object(controller, "terminate_job", return_value=True)],
+            "resume": [mock.patch.object(controller, "resume_process", return_value=False),
+                       mock.patch.object(controller, "terminate_job", return_value=True)],
+            "assign": [mock.patch.object(controller, "assign_to_job", side_effect=assign_but_report_failure),
+                       mock.patch.object(proc_mod.kernel32, "TerminateProcess", return_value=1)],
+        }[mode]
+        options = ["--timeout-s", "0.5"] if mode == "timeout" else []
+        mocks = [p.start() for p in patches]
+        with mock.patch.object(module, "FALLBACK_WAIT_S", 0.3):
+            code = module.main(["--out", out, "--activity-class", "a", "--tool", "t",
+                                "--child-output", "devnull", *options, "--", *command])
+        calls = [m.call_count for m in mocks]
+        for p in patches:
+            p.stop()
+        print(json.dumps({"code": code, "calls": calls}))
+        """
+    )
+
+    def _drive(self, mode: str) -> tuple[dict, str, Path]:
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.out = Path(tmp.name) / "samples.jsonl"
-
-    def _main(self, *options: str, command: list[str]) -> tuple[int, str]:
-        stderr = io.StringIO()
-        argv = ["--out", str(self.out), "--activity-class", "a", "--tool", "t", "--child-output", "devnull", *options]
-        with mock.patch.object(self.module, "FALLBACK_WAIT_S", 0.3), contextlib.redirect_stderr(stderr):
-            code = self.module.main([*argv, "--", *command])
-        return code, stderr.getvalue()
-
-    def sleeper(self) -> list[str]:
-        return [sys.executable, "-I", "-c", "import time; time.sleep(30)", "--token", self.MARKER]
+        out = Path(tmp.name) / "samples.jsonl"
+        sleeper = [sys.executable, "-I", "-c", "import time; time.sleep(30)", "--token", self.MARKER]
+        started = time.monotonic()
+        # -B: -I ignores PYTHONDONTWRITEBYTECODE, and exec_module would leave scripts/__pycache__.
+        done = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", self.DRIVER, str(SCRIPT), mode, str(out), *sleeper],
+            capture_output=True, text=True, timeout=120,
+        )
+        self.assertLess(time.monotonic() - started, 60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = json.loads(done.stdout.strip().splitlines()[-1])
+        self.assertNotIn(self.MARKER, done.stdout + done.stderr)
+        self.assertNotIn("Traceback", done.stderr)
+        return report, done.stderr, out
 
     def test_timeout_with_unseen_exit_records_unknowns_and_returns_124(self):
-        started = time.monotonic()
-        with mock.patch.object(self.controller, "terminate_job", return_value=True) as terminate:
-            code, stderr = self._main("--timeout-s", "0.5", command=self.sleeper())
-        self.assertLess(time.monotonic() - started, 20)
-        self.assertEqual(code, self.module.EXIT_TIMEOUT, stderr)
-        terminate.assert_called_once()
-        raw = self.out.read_text(encoding="utf-8")
+        report, stderr, out = self._drive("timeout")
+        self.assertEqual(report["code"], 124, stderr)
+        self.assertEqual(report["calls"], [1])  # terminate_job was called once, and did nothing
+        raw = out.read_text(encoding="utf-8")
         (record,) = [json.loads(line) for line in raw.splitlines()]
         self.assertIs(record["timed_out"], True)
         self.assertIsNone(record["exit_code"])
@@ -364,35 +394,22 @@ class RecorderFallbackWaitTests(unittest.TestCase):
         self.assertIsNone(record["child_lifetime_s"])  # the root was still running when read
         self.assertGreaterEqual(record["active_processes_at_read"], 1)
         self.assertNotIn(self.MARKER, raw)
-        self.assertNotIn(self.MARKER, stderr)
-        self.assertNotIn("Traceback", stderr)
 
     def test_resume_failure_with_unseen_exit_is_a_setup_failure(self):
-        with mock.patch.object(self.controller, "resume_process", return_value=False), \
-                mock.patch.object(self.controller, "terminate_job", return_value=True):
-            code, stderr = self._main(command=self.sleeper())
-        self.assertEqual(code, self.module.EXIT_SETUP_FAILED, stderr)
+        report, stderr, out = self._drive("resume")
+        self.assertEqual(report["code"], 70, stderr)
+        self.assertEqual(report["calls"], [1, 1])
         self.assertIn("could not resume", stderr)
         self.assertIn("had not exited", stderr)
-        self.assertNotIn(self.MARKER, stderr)
-        self.assertFalse(self.out.exists())
+        self.assertFalse(out.exists())
 
     def test_assign_failure_with_unseen_exit_is_a_setup_failure(self):
-        real_assign = self.controller.assign_to_job
-
-        def assign_but_report_failure(job, pid, proc_handle=None):
-            real_assign(job, pid, proc_handle=proc_handle)  # in the Job, so closing it still kills the child
-            return False
-
-        with mock.patch.object(self.controller, "assign_to_job", side_effect=assign_but_report_failure), \
-                mock.patch.object(self.proc_mod.kernel32, "TerminateProcess", return_value=1) as terminate:
-            code, stderr = self._main(command=self.sleeper())
-        self.assertEqual(code, self.module.EXIT_SETUP_FAILED, stderr)
-        terminate.assert_called_once()
+        report, stderr, out = self._drive("assign")
+        self.assertEqual(report["code"], 70, stderr)
+        self.assertEqual(report["calls"], [1, 1])
         self.assertIn("could not assign", stderr)
         self.assertIn("had not exited", stderr)
-        self.assertNotIn(self.MARKER, stderr)
-        self.assertFalse(self.out.exists())
+        self.assertFalse(out.exists())
 
 
 @unittest.skipUnless(os.name == "nt", "the recorder measures through Windows Job Objects")
