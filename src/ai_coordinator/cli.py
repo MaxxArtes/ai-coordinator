@@ -1041,6 +1041,8 @@ def _run_under_lease(gov, lease, cmd, *, cwd, env, kill_on_close=True, job_memor
 _RETRYABLE_DENIALS = frozenset({
     "saturation_emergency", "heavy_activity_blocked", "concurrency_limit",
     "rate_limit_exceeded", "ram_reservation_limit",
+    # Unknown or estimated telemetry (governor.TELEMETRY_DENIALS): a later probe may succeed.
+    "cpu_unknown", "ram_unknown", "cpu_estimate_insufficient",
 })
 
 
@@ -1094,16 +1096,20 @@ def governed_exec(store, project, argv, *, weight="heavy", task_id=None, reserve
                 raise
             # Same provenance as the refusal bracket, so an estimate-driven wait is labelled throughout.
             snapshot = exc.snapshot or {}
+            telemetry = snapshot.get("telemetry") or {}
             print(json.dumps({"governed_exec": "waiting", "reason": exc.reason,
                               "retry_in_s": round(min(delay, remaining), 1),
                               "cpu_source": snapshot.get("cpu_source"), "cpu_medida": snapshot.get("cpu_medida"),
-                              "ram_medida": snapshot.get("ram_medida")}), file=sys.stderr, flush=True)
+                              "ram_medida": snapshot.get("ram_medida"),
+                              "cpu_base": (telemetry.get("cpu") or {}).get("basis"),
+                              "ram_base": (telemetry.get("ram") or {}).get("basis")}), file=sys.stderr, flush=True)
             sleep(min(delay, remaining))
             delay = min(delay * 1.5, 15.0)
     pressure = lease.get("os_pressure") or {}
     print(json.dumps({"governed_exec": "admitted", "lease_id": lease["lease_id"], "band": lease["band"],
                       "weight": weight, "containment": "job_object" if os.name == "nt" else "lease_only",
-                      "os_pressure_level": pressure.get("level")}), file=sys.stderr, flush=True)
+                      "os_pressure_level": pressure.get("level"),
+                      "telemetry_policy": lease.get("telemetry_policy")}), file=sys.stderr, flush=True)
     return _run_under_lease(gov, lease, list(argv), cwd=str(directory), env=os.environ.copy(),
                             job_memory_limit_mib=job_memory_limit_mib, max_processes=max_processes)
 

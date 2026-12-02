@@ -281,9 +281,11 @@ def test_retryable_denial_waits_until_pressure_drops(env, capsys):
                          sleep=fake_sleep, clock=lambda: clock["t"])
     assert code == 0
     events = [json.loads(line) for line in capsys.readouterr().err.strip().splitlines()]
-    # The snapshot double carries no cpu_source ("unknown"), so the wait is labelled as not measured.
+    # The snapshot double carries no cpu_source ("unknown"), so the wait is labelled as not measured;
+    # its numbers are taken as given, so both bases are this probe.
     assert events[0] == {"governed_exec": "waiting", "reason": "heavy_activity_blocked", "retry_in_s": 2.0,
-                         "cpu_source": "unknown", "cpu_medida": "nao", "ram_medida": "sim"}
+                         "cpu_source": "unknown", "cpu_medida": "nao", "ram_medida": "sim",
+                         "cpu_base": "current_probe", "ram_base": "current_probe"}
     assert [event["governed_exec"] for event in events][-2:] == ["admitted", "finished"]
 
 

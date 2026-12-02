@@ -11,7 +11,7 @@ authority.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import ctypes
 import datetime as dt
 import json
@@ -84,8 +84,11 @@ class ResourceGovernorError(ValueError):
 #   lock_hold_ms          time inside BEGIN IMMEDIATE, until COMMIT (or the denial commit)
 #   system_probe_ms       the CPU/RAM/disk probe call (probe_fn)
 #   os_pressure_probe_ms  the consultative OS pressure probe call
+#   telemetry_reprobe_ms  the bounded re-probe after an unknown CPU/RAM reading,
+#                         pauses included (None when no re-probe ran)
 ADMISSION_TIMING_KEYS: Tuple[str, ...] = (
     "admission_ms", "lock_wait_ms", "lock_hold_ms", "system_probe_ms", "os_pressure_probe_ms",
+    "telemetry_reprobe_ms",
 )
 ADMISSION_TIMING_SOURCE = "time.perf_counter"
 
@@ -638,8 +641,10 @@ def classify_saturation_band(
 ) -> str:
     """Classify machine load into bands with hysteresis to avoid oscillation.
 
-    Reads the numbers only. A metric that is None (unknown) is left out: it
-    neither raises nor lowers the band.
+    Reads the numbers only. A metric that is None (unknown) is no evidence of
+    headroom: it is left out of the thresholds and the band is then at least
+    RESTRICTED (operator decision 02/12, rev 41). A known metric at the
+    emergency line or below its reserve still gives EMERGENCY.
     """
     known = []
     for used, free, reserve in (
@@ -653,8 +658,13 @@ def classify_saturation_band(
         if free < reserve or used >= EMERGENCY_USED_PCT:
             return SaturationBand.EMERGENCY
         known.append(used)
+    if not known:
+        return SaturationBand.RESTRICTED
+    band = _band_from_peak(max(known), config, previous_band)
+    return band if len(known) == 2 else _at_least(band, SaturationBand.RESTRICTED)
 
-    peak = max(known, default=0.0)
+
+def _band_from_peak(peak: float, config: GovernorConfig, previous_band: str) -> str:
     if peak >= 90.0:
         return SaturationBand.CRITICAL
     if peak >= 85.0:
@@ -668,6 +678,20 @@ def classify_saturation_band(
         if peak >= (75.0 - margin):
             return SaturationBand.ELEVATED
     return SaturationBand.NORMAL
+
+
+_BAND_SEVERITY = {
+    SaturationBand.NORMAL: 0,
+    SaturationBand.ELEVATED: 1,
+    SaturationBand.RESTRICTED: 2,
+    SaturationBand.CRITICAL: 3,
+    SaturationBand.EMERGENCY: 4,
+}
+
+
+def _at_least(band: str, floor: str) -> str:
+    """The stricter of two bands (a label this table does not know counts as the strictest)."""
+    return band if _BAND_SEVERITY.get(band, len(_BAND_SEVERITY)) >= _BAND_SEVERITY[floor] else floor
 
 
 def effective_concurrency_cap(band: str, config: GovernorConfig) -> int:
@@ -694,6 +718,227 @@ def effective_worker_cpu_cap(band: str, config: GovernorConfig) -> Optional[floa
     if band == SaturationBand.ELEVATED:
         return min(cap, 65.0)
     return cap
+
+
+# --- Unknown or estimated telemetry (operator decision 02/12, rev 41) -----------
+# CPU or RAM that could not be read is never taken as 0% used. When admission
+# needs a metric that is unknown it:
+#   1. re-probes, bounded by TELEMETRY_REPROBE_MAX_EXTRA extra probes and the
+#      TELEMETRY_REPROBE_PAUSES_S pauses before them, never starting a pause that
+#      would take the re-probe past TELEMETRY_REPROBE_BUDGET_S (one probe already
+#      started may still end past it; defaults: 0.15 s of pauses plus two probes);
+#   2. falls back to the last NATIVE reading of that metric taken by this
+#      governor instance, only while it is younger than LAST_RELIABLE_READING_TTL_S
+#      (monotonic clock), labelled basis "last_reliable_reading" with its age_ms;
+#   3. otherwise refuses medium and heavy with a retryable reason (cpu_unknown,
+#      ram_unknown) and admits light only as if the band were at least RESTRICTED
+#      (its concurrency and CPU caps), flagging the lease; a RAM reservation
+#      always needs known RAM;
+#   4. puts the reason, sources, basis and age in the result, the refusal and
+#      the event detail.
+# A loadavg CPU estimate is never a precise percentage: it may only tighten. The
+# band is at least RESTRICTED (a stricter band the estimate itself shows stands)
+# and heavy is refused with cpu_estimate_insufficient unless the estimate shows
+# pressure (then heavy_activity_blocked or saturation_emergency, as measured).
+# release_lease and reclaim never probe; status and rebalance report unknown
+# readings explicitly and no probe failure escapes as an exception. The values
+# are proposals awaiting operator tuning.
+TELEMETRY_REPROBE_MAX_EXTRA = 2
+TELEMETRY_REPROBE_PAUSES_S: Tuple[float, ...] = (0.05, 0.1)
+TELEMETRY_REPROBE_BUDGET_S = 0.5
+LAST_RELIABLE_READING_TTL_S = 10.0
+
+# Refusals of the policy above; all retryable (cli._RETRYABLE_DENIALS).
+CPU_UNKNOWN = "cpu_unknown"
+RAM_UNKNOWN = "ram_unknown"
+CPU_ESTIMATE_INSUFFICIENT = "cpu_estimate_insufficient"
+TELEMETRY_DENIALS = frozenset({CPU_UNKNOWN, RAM_UNKNOWN, CPU_ESTIMATE_INSUFFICIENT})
+
+
+class TelemetryBasis:
+    """What a decision read for one metric."""
+
+    CURRENT_PROBE = "current_probe"                  # this call's probe or one of its re-probes
+    LAST_RELIABLE_READING = "last_reliable_reading"  # remembered native reading within the TTL
+    LOADAVG_ESTIMATE = "loadavg_estimate"            # CPU only; may tighten, never loosen
+    UNKNOWN = "unknown"                              # nothing usable
+
+
+class TelemetryPolicy:
+    """How admission treated the readings, worst first."""
+
+    UNKNOWN_RESTRICTED = "unknown_telemetry_restricted"
+    ESTIMATE_RESTRICTED = "estimate_restricted"
+    LAST_RELIABLE_READING = "last_reliable_reading"
+    MEASURED = "measured"
+
+
+@dataclass(frozen=True)
+class MetricEvidence:
+    """One metric as a decision sees it. used_pct is None when it is unknown."""
+
+    basis: str
+    used_pct: Optional[float]
+    source: str                           # label of the reading behind used_pct
+    probe_source: str                     # label the current probe returned
+    age_ms: Optional[int] = None          # basis last_reliable_reading only
+    expired_age_ms: Optional[int] = None  # unknown although a reading older than the TTL exists
+    total_mb: Optional[int] = None        # RAM only
+    avail_mb: Optional[int] = None        # RAM only
+
+    def to_dict(self, *, ram: bool) -> Dict[str, Any]:
+        out = asdict(self)
+        if not ram:
+            del out["total_mb"], out["avail_mb"]
+        return out
+
+
+@dataclass(frozen=True)
+class TelemetryView:
+    """CPU and RAM evidence of one decision, with the re-probes it took."""
+
+    cpu: MetricEvidence
+    ram: MetricEvidence
+    reprobes: int = 0
+    reprobe_ms: Optional[float] = None
+
+    @property
+    def policy(self) -> str:
+        bases = (self.cpu.basis, self.ram.basis)
+        if TelemetryBasis.UNKNOWN in bases:
+            return TelemetryPolicy.UNKNOWN_RESTRICTED
+        if self.cpu.basis == TelemetryBasis.LOADAVG_ESTIMATE:
+            return TelemetryPolicy.ESTIMATE_RESTRICTED
+        if TelemetryBasis.LAST_RELIABLE_READING in bases:
+            return TelemetryPolicy.LAST_RELIABLE_READING
+        return TelemetryPolicy.MEASURED
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "policy": self.policy,
+            "cpu": self.cpu.to_dict(ram=False),
+            "ram": self.ram.to_dict(ram=True),
+            "reprobes": self.reprobes,
+            "reprobe_ms": self.reprobe_ms,
+            "last_reliable_ttl_s": LAST_RELIABLE_READING_TTL_S,
+        }
+
+    def note(self, *, with_cpu_source: bool) -> str:
+        """Compact "k=v | ..." text for denial brackets and event details; "" when nothing is degraded."""
+        parts = []
+        if self.policy != TelemetryPolicy.MEASURED:
+            parts.append(f"telemetria={self.policy}")
+        for name, evidence in (("cpu", self.cpu), ("ram", self.ram)):
+            if evidence.basis == TelemetryBasis.CURRENT_PROBE:
+                continue
+            parts.append(f"{name}_base={evidence.basis}")
+            if name == "ram" or with_cpu_source:
+                parts.append(f"{name}_source={evidence.probe_source}")
+            if evidence.basis == TelemetryBasis.LAST_RELIABLE_READING:
+                parts.append(f"{name}_fonte_base={evidence.source}")
+                parts.append(f"{name}_idade_ms={evidence.age_ms}")
+            if evidence.expired_age_ms is not None:
+                parts.append(f"{name}_leitura_expirada_ms={evidence.expired_age_ms}")
+        if self.reprobes:
+            parts.append(f"ressondagens={self.reprobes}")
+        return " | ".join(parts)
+
+
+def _decision_snapshot(snap: SystemSnapshot, view: TelemetryView) -> SystemSnapshot:
+    """The numbers a decision reads (internal: never reported as the probe's result).
+
+    The current probe (and a loadavg estimate) keep the probe's own numbers; a
+    remembered reading replaces them, with its own source label; an unknown
+    metric becomes None.
+    """
+    changes: Dict[str, Any] = {}
+    cpu, ram = view.cpu, view.ram
+    if cpu.basis in (TelemetryBasis.UNKNOWN, TelemetryBasis.LAST_RELIABLE_READING):
+        changes["cpu_used_pct"] = cpu.used_pct
+        changes["cpu_free_pct"] = None if cpu.used_pct is None else round(max(0.0, 100.0 - cpu.used_pct), 2)
+        changes["cpu_source"] = cpu.source
+    if ram.basis != TelemetryBasis.CURRENT_PROBE:
+        changes["ram_used_pct"] = ram.used_pct
+        changes["ram_free_pct"] = None if ram.used_pct is None else round(max(0.0, 100.0 - ram.used_pct), 2)
+        changes["ram_total_mb"] = ram.total_mb
+        changes["ram_avail_mb"] = ram.avail_mb
+        changes["ram_source"] = ram.source
+    return replace(snap, **changes) if changes else snap
+
+
+def telemetry_decision_bands(
+    snap: SystemSnapshot, view: TelemetryView, config: GovernorConfig, previous_band: str,
+) -> Tuple[str, str]:
+    """(evidence_band, band) of one decision. Pure.
+
+    evidence_band classifies the decision numbers (an unknown metric already
+    puts it at RESTRICTED or above); band also lifts a loadavg estimate to at
+    least RESTRICTED, so an estimate can tighten but never loosen.
+    """
+    evidence = classify_saturation_band(_decision_snapshot(snap, view), config, previous_band)
+    if view.cpu.basis == TelemetryBasis.LOADAVG_ESTIMATE:
+        return evidence, _at_least(evidence, SaturationBand.RESTRICTED)
+    return evidence, evidence
+
+
+def telemetry_refusal(weight: str, view: TelemetryView, evidence_band: str, reserved_ram_mib: int = 0) -> Optional[str]:
+    """Reason the unknown/estimated telemetry policy refuses this request, or None. Pure.
+
+    Any weight other than "light" counts as needing the metric.
+    """
+    light = weight == "light"
+    if view.cpu.basis == TelemetryBasis.UNKNOWN and not light:
+        return CPU_UNKNOWN
+    if view.ram.basis == TelemetryBasis.UNKNOWN and (not light or reserved_ram_mib > 0):
+        return RAM_UNKNOWN
+    if (view.cpu.basis == TelemetryBasis.LOADAVG_ESTIMATE and weight not in ("light", "medium")
+            and evidence_band in (SaturationBand.NORMAL, SaturationBand.ELEVATED)):
+        return CPU_ESTIMATE_INSUFFICIENT
+    return None
+
+
+def _telemetry_refusal_message(reason: str, weight: str, view: TelemetryView, reserved_ram_mib: int) -> str:
+    ttl = f"{LAST_RELIABLE_READING_TTL_S:g}"
+    if reason == CPU_UNKNOWN:
+        return (f"CPU desconhecida (sonda: {view.cpu.probe_source}) e sem leitura confiavel nos ultimos {ttl} s; "
+                f"atividade '{weight}' aguarda nova medicao")
+    if reason == RAM_UNKNOWN:
+        if weight == "light":
+            return (f"Reserva de RAM de {reserved_ram_mib} MiB exige RAM conhecida (sonda: {view.ram.probe_source}); "
+                    f"sem leitura confiavel nos ultimos {ttl} s")
+        return (f"RAM desconhecida (sonda: {view.ram.probe_source}) e sem leitura confiavel nos ultimos {ttl} s; "
+                f"atividade '{weight}' aguarda nova medicao")
+    return (f"CPU apenas estimada ({view.cpu.probe_source}: {_pct_text(view.cpu.used_pct)}), "
+            f"insuficiente para atividade '{weight}'; aguarda medicao nativa")
+
+
+def _unavailable_snapshot(reason: str, duration_ms: float) -> SystemSnapshot:
+    """What a probe that raised stands for: every reading unknown, labelled with the error."""
+    label = f"unavailable;{reason}"[:240]
+    return SystemSnapshot(
+        cpu_used_pct=None, cpu_free_pct=None, ram_used_pct=None, ram_free_pct=None,
+        ram_total_mb=None, ram_avail_mb=None, disk_free_gb=None, disk_used_pct=None,
+        observed_at=_now_iso(), probe_duration_ms=duration_ms,
+        cpu_source=label, ram_source=label, disk_source=label,
+    )
+
+
+def _needs_reprobe(snap: SystemSnapshot) -> bool:
+    return cpu_reading(snap)[1] == READING_UNKNOWN or ram_reading(snap)[3] == READING_UNKNOWN
+
+
+def _merge_readings(previous: SystemSnapshot, latest: SystemSnapshot) -> SystemSnapshot:
+    """Per metric, the latest reading that is not unknown (else the latest failure label)."""
+    cpu_from = latest if cpu_reading(latest)[1] != READING_UNKNOWN or cpu_reading(previous)[1] == READING_UNKNOWN \
+        else previous
+    ram_from = latest if ram_reading(latest)[3] != READING_UNKNOWN or ram_reading(previous)[3] == READING_UNKNOWN \
+        else previous
+    return replace(
+        latest,
+        cpu_used_pct=cpu_from.cpu_used_pct, cpu_free_pct=cpu_from.cpu_free_pct, cpu_source=cpu_from.cpu_source,
+        ram_used_pct=ram_from.ram_used_pct, ram_free_pct=ram_from.ram_free_pct, ram_total_mb=ram_from.ram_total_mb,
+        ram_avail_mb=ram_from.ram_avail_mb, ram_source=ram_from.ram_source,
+    )
 
 
 def resolve_global_governor_db(fallback_root: Path) -> Path:
@@ -756,6 +1001,12 @@ class ResourceGovernor:
         self._probe_fn = probe_fn or (lambda: probe_system_snapshot(self.root))
         self._os_pressure_fn = os_pressure_fn or probe_os_pressure
         self._os_pressure_thresholds = os_pressure_thresholds or PressureThresholds()
+        # Unknown-telemetry state of this instance (see TELEMETRY_REPROBE_* above):
+        # the last native reading per metric, and the clock/sleep the re-probe and
+        # the TTL use (replaceable in tests).
+        self._last_reliable: Dict[str, Dict[str, Any]] = {}
+        self._clock: Callable[[], float] = time.monotonic
+        self._sleep: Callable[[float], None] = time.sleep
         self._init_schema()
 
     def _os_pressure_advisory(self) -> Dict[str, Any]:
@@ -782,6 +1033,98 @@ class ResourceGovernor:
                 "measured": [],
                 "handles_kind": None,
             }
+
+    def _safe_probe(self) -> SystemSnapshot:
+        """probe_fn whose failure is an unknown snapshot, never an exception; remembers native readings."""
+        t0 = time.perf_counter()
+        try:
+            snap = self._probe_fn()
+        except Exception as exc:
+            snap = _unavailable_snapshot(f"probe_error={type(exc).__name__}", _elapsed_ms(t0))
+        self._remember_reliable(snap)
+        return snap
+
+    def _remember_reliable(self, snap: SystemSnapshot) -> None:
+        at = self._clock()
+        cpu_used, cpu_kind = cpu_reading(snap)
+        if cpu_kind == READING_NATIVE:
+            self._last_reliable["cpu"] = {"used_pct": cpu_used, "source": snap.cpu_source, "at": at}
+        ram_used, total_mb, avail_mb, ram_kind = ram_reading(snap)
+        if ram_kind == READING_NATIVE:
+            self._last_reliable["ram"] = {"used_pct": ram_used, "total_mb": total_mb, "avail_mb": avail_mb,
+                                          "source": snap.ram_source, "at": at}
+
+    def _remembered(self, metric: str) -> Tuple[Optional[Dict[str, Any]], Optional[int]]:
+        """(reading, age_ms) of the last native reading; the reading is None once it is past the TTL."""
+        last = self._last_reliable.get(metric)
+        if last is None:
+            return None, None
+        age_s = self._clock() - last["at"]
+        age_ms = int(round(age_s * 1000))
+        if 0.0 <= age_s <= LAST_RELIABLE_READING_TTL_S:
+            return last, age_ms
+        return None, age_ms
+
+    def _read_telemetry(
+        self, *, reprobe: bool, timing: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[SystemSnapshot, TelemetryView]:
+        """Probe once (plus the bounded re-probe when asked and a metric is unknown) and build the view.
+
+        The re-probe runs where the caller runs the probe: inside BEGIN IMMEDIATE
+        for admission, as the single probe always has (band, active count and
+        decision come from one serialized view). It runs only when a metric came
+        back unknown, so a healthy probe holds the write lock exactly as long as
+        before; a failing one adds at most the TELEMETRY_REPROBE_* budget, and
+        other writers wait under busy_timeout (20 s).
+        """
+        t0 = time.perf_counter()
+        snap = self._safe_probe()
+        if timing is not None:
+            timing["system_probe_ms"] = _elapsed_ms(t0)
+        reprobes, reprobe_ms = 0, None
+        if reprobe and _needs_reprobe(snap):
+            t1 = time.perf_counter()
+            started = self._clock()
+            for pause in TELEMETRY_REPROBE_PAUSES_S[:TELEMETRY_REPROBE_MAX_EXTRA]:
+                if self._clock() - started + pause > TELEMETRY_REPROBE_BUDGET_S:
+                    break
+                self._sleep(pause)
+                snap = _merge_readings(snap, self._safe_probe())
+                reprobes += 1
+                if not _needs_reprobe(snap):
+                    break
+            reprobe_ms = _elapsed_ms(t1)
+            if timing is not None:
+                timing["telemetry_reprobe_ms"] = reprobe_ms
+        return snap, self._telemetry_view(snap, reprobes, reprobe_ms)
+
+    def _telemetry_view(self, snap: SystemSnapshot, reprobes: int, reprobe_ms: Optional[float]) -> TelemetryView:
+        cpu_used, cpu_kind = cpu_reading(snap)
+        cpu_label = str(getattr(snap, "cpu_source", "") or "unknown")
+        if cpu_kind in (READING_NATIVE, READING_GIVEN):
+            cpu = MetricEvidence(TelemetryBasis.CURRENT_PROBE, cpu_used, cpu_label, cpu_label)
+        elif cpu_kind == READING_ESTIMATE:
+            cpu = MetricEvidence(TelemetryBasis.LOADAVG_ESTIMATE, cpu_used, cpu_label, cpu_label)
+        else:
+            last, age_ms = self._remembered("cpu")
+            if last is not None:
+                cpu = MetricEvidence(TelemetryBasis.LAST_RELIABLE_READING, last["used_pct"], last["source"],
+                                     cpu_label, age_ms=age_ms)
+            else:
+                cpu = MetricEvidence(TelemetryBasis.UNKNOWN, None, cpu_label, cpu_label, expired_age_ms=age_ms)
+        ram_used, total_mb, avail_mb, ram_kind = ram_reading(snap)
+        ram_label = str(getattr(snap, "ram_source", "") or "unknown")
+        if ram_kind != READING_UNKNOWN:
+            ram = MetricEvidence(TelemetryBasis.CURRENT_PROBE, ram_used, ram_label, ram_label,
+                                 total_mb=total_mb, avail_mb=avail_mb)
+        else:
+            last, age_ms = self._remembered("ram")
+            if last is not None:
+                ram = MetricEvidence(TelemetryBasis.LAST_RELIABLE_READING, last["used_pct"], last["source"],
+                                     ram_label, age_ms=age_ms, total_mb=last["total_mb"], avail_mb=last["avail_mb"])
+            else:
+                ram = MetricEvidence(TelemetryBasis.UNKNOWN, None, ram_label, ram_label, expired_age_ms=age_ms)
+        return TelemetryView(cpu, ram, reprobes, reprobe_ms)
 
     def close(self) -> None:
         if self._owns_db:
@@ -1008,14 +1351,22 @@ class ResourceGovernor:
         return reclaimed
 
     def status(self) -> Dict[str, Any]:
-        """Return non-mutating operational status (reclaims dead leases on read)."""
+        """Return non-mutating operational status (reclaims dead leases on read).
+
+        One probe, no re-probe; a failing probe never raises here. "band" is the
+        band admission would use (unknown or estimated telemetry lifts it to at
+        least restricted); "system" is the raw probe result, unknown readings
+        null; "telemetry" names the basis of each metric and the weights the
+        telemetry and band rules admit now (rate and concurrency limits aside).
+        """
         cfg, prev_band = self.get_config()
         external_transaction = self.db.in_transaction
         reclaimed = self.reclaim_abandoned_leases()
         if not external_transaction and self.db.in_transaction:
             self.db.commit()
-        snap = self._probe_fn()
-        band = classify_saturation_band(snap, cfg, prev_band)
+        snap, view = self._read_telemetry(reprobe=False)
+        evidence_band, band = telemetry_decision_bands(snap, view, cfg, prev_band)
+        decision = _decision_snapshot(snap, view)
         active = self.db.execute(
             "SELECT l.lease_id, task_id, run_id, project, profile, activity_weight, owner_pid, owner_create_time, "
             "worker_pid, worker_create_time, delegation_depth, COALESCE(r.reserved_mib,0) AS reserved_ram_mib "
@@ -1023,12 +1374,19 @@ class ResourceGovernor:
             "WHERE l.status='active'"
         ).fetchall()
         reserved = sum(row["reserved_ram_mib"] for row in active)
-        headroom = self._ram_headroom(snap, cfg, reserved)
+        headroom = self._ram_headroom(decision, cfg, reserved)
+        weights = [
+            weight for weight in ("light", "medium", "heavy")
+            if band != SaturationBand.EMERGENCY
+            and telemetry_refusal(weight, view, evidence_band) is None
+            and not (weight == "heavy" and band in (SaturationBand.RESTRICTED, SaturationBand.CRITICAL))
+        ]
         return {
             "band": band,
             "previous_band": prev_band,
-            "admitting": band != SaturationBand.EMERGENCY and len(active) < effective_concurrency_cap(band, cfg)
-            and (not reserved or bool(headroom)),
+            # Unknown RAM (headroom None) does not block a lease without reservation, as in admission.
+            "admitting": bool(weights) and len(active) < effective_concurrency_cap(band, cfg)
+            and (not reserved or headroom is None or headroom > 0),
             "effective_concurrency_cap": effective_concurrency_cap(band, cfg),
             "effective_worker_cpu_cap_pct": effective_worker_cpu_cap(band, cfg),
             "active_leases_count": len(active),
@@ -1038,14 +1396,15 @@ class ResourceGovernor:
                 "min_free_cpu_pct": cfg.min_free_cpu_pct,
                 "min_free_ram_pct": cfg.min_free_ram_pct,
                 # None: the reading is unknown, so whether the reserve is met is unknown too.
-                "cpu_reserve_met": _reserve_met(snap.cpu_free_pct, cfg.min_free_cpu_pct),
-                "ram_reserve_met": _reserve_met(snap.ram_free_pct, cfg.min_free_ram_pct),
+                "cpu_reserve_met": _reserve_met(decision.cpu_free_pct, cfg.min_free_cpu_pct),
+                "ram_reserve_met": _reserve_met(decision.ram_free_pct, cfg.min_free_ram_pct),
                 "reserved_ram_mib": reserved,
                 "uncommitted_ram_mib": headroom,
             },
             "config": cfg.to_dict(),
             # Sources plus their MetricProvenance (cpu/ram/disk_provenance); labels only.
             "system": {**snap.to_dict(), **snapshot_provenance(snap)},
+            "telemetry": {**view.to_dict(), "evidence_band": evidence_band, "admitting_weights": weights},
             "os_pressure": self._os_pressure_advisory(),
         }
 
@@ -1181,11 +1540,10 @@ class ResourceGovernor:
         now_ts = time.time()
         cfg, prev_band = self.get_config()
         self.reclaim_abandoned_leases(now_ts)
-        t0 = time.perf_counter()
-        snap = self._probe_fn()
-        if timing is not None:
-            timing["system_probe_ms"] = _elapsed_ms(t0)
-        band = classify_saturation_band(snap, cfg, prev_band)
+        # Probe plus the bounded re-probe when CPU or RAM came back unknown; see TELEMETRY_REPROBE_*.
+        snap, view = self._read_telemetry(reprobe=True, timing=timing)
+        evidence_band, band = telemetry_decision_bands(snap, view, cfg, prev_band)
+        decision = _decision_snapshot(snap, view)
         self.db.execute(
             "UPDATE resource_governor_config SET last_band=?, updated_at=? WHERE id=1",
             (band, _now_iso()),
@@ -1199,15 +1557,18 @@ class ResourceGovernor:
         # Event columns only: an unknown reading is stored as UNKNOWN_SAMPLE_PCT, never 0.
         known_cpu, known_ram, _ = _known_sample(snap)
         event_cpu, event_ram = _stored_pct(known_cpu), _stored_pct(known_ram)
+        telemetry = view.to_dict()
 
         def _deny(reason: str, msg: str) -> None:
             # Name the reason and where the CPU and RAM figures came from, so an
             # estimate (loadavg_estimate;...) or a failed RAM probe (ram_total_mb=0)
-            # is never presented as a measurement here.
+            # is never presented as a measurement here; a degraded basis (unknown,
+            # remembered reading with its age, estimate, re-probes) is named too.
             measured = "sim" if cpu_source in NATIVE_CPU_SOURCES else "nao"
             ram_measured = "sim" if known_ram is not None else "nao"
+            note = view.note(with_cpu_source=False)
             message = (f"{msg} [motivo={reason} | cpu_source={cpu_source} | cpu_medida={measured}"
-                       f" | ram_medida={ram_measured}]")
+                       f" | ram_medida={ram_measured}{' | ' + note if note else ''}]")
             event = (band, event_cpu, event_ram, active_count, f"{reason}: {message}", now_ts)
             if not defer_denied_event:
                 self.db.execute(
@@ -1219,7 +1580,8 @@ class ResourceGovernor:
                 reason,
                 message,
                 {"band": band, "active_leases": active_count, "system": snap.to_dict(), "os_pressure": os_pressure,
-                 "cpu_source": cpu_source, "cpu_medida": measured, "ram_medida": ram_measured},
+                 "cpu_source": cpu_source, "cpu_medida": measured, "ram_medida": ram_measured,
+                 "telemetry": telemetry},
             )
             if defer_denied_event:
                 error.denied_event = event
@@ -1244,17 +1606,22 @@ class ResourceGovernor:
             )
 
         if band == SaturationBand.EMERGENCY:
+            # Pressure shown by a known reading (or by an estimate) denies, whatever else is unknown.
             _deny(
                 "saturation_emergency",
-                f"Contencao emergencial ativa (CPU usada {_pct_text(snap.cpu_used_pct)}, "
-                f"RAM usada {_pct_text(snap.ram_used_pct)})",
+                f"Contencao emergencial ativa (CPU usada {_pct_text(decision.cpu_used_pct)}, "
+                f"RAM usada {_pct_text(decision.ram_used_pct)})",
             )
+
+        refusal = telemetry_refusal(activity_weight, view, evidence_band, reserved_ram_mib)
+        if refusal is not None:
+            _deny(refusal, _telemetry_refusal_message(refusal, activity_weight, view, reserved_ram_mib))
 
         if band in (SaturationBand.RESTRICTED, SaturationBand.CRITICAL) and activity_weight == "heavy":
             _deny(
                 "heavy_activity_blocked",
-                f"Atividade pesada bloqueada na faixa '{band}' (CPU {_pct_text(snap.cpu_used_pct)}, "
-                f"RAM {_pct_text(snap.ram_used_pct)})",
+                f"Atividade pesada bloqueada na faixa '{band}' (CPU {_pct_text(decision.cpu_used_pct)}, "
+                f"RAM {_pct_text(decision.ram_used_pct)})",
             )
 
         if active_count >= eff_cap:
@@ -1267,13 +1634,12 @@ class ResourceGovernor:
             "SELECT COALESCE(SUM(reserved_mib), 0) FROM resource_governor_ram_reservations "
             "JOIN resource_governor_leases USING (lease_id) WHERE status='active'"
         ).fetchone()[0]
-        headroom = self._ram_headroom(snap, cfg, reserved)
-        # Unknown RAM has no headroom to grant from: same decision as the 0 it used to be.
-        fit = headroom or 0
-        if reserved_ram_mib > fit or (reserved and not fit):
-            _deny("ram_reservation_limit",
-                  f"RAM solicitada: {reserved_ram_mib} MiB, disponivel: "
-                  f"{'desconhecida' if headroom is None else f'{headroom} MiB'}")
+        headroom = self._ram_headroom(decision, cfg, reserved)
+        # headroom None (RAM unknown) only reaches here for light work without a
+        # reservation (telemetry_refusal refused the rest): it is admitted at the
+        # restricted floor even while other leases hold reservations.
+        if headroom is not None and (reserved_ram_mib > headroom or (reserved and not headroom)):
+            _deny("ram_reservation_limit", f"RAM solicitada: {reserved_ram_mib} MiB, disponivel: {headroom} MiB")
         lease_id = uuid.uuid4().hex[:16]
         owner_pid = os.getpid()
         owner_ident = ProcessSupervisor.capture_identity(owner_pid)
@@ -1304,10 +1670,14 @@ class ResourceGovernor:
                 "INSERT INTO resource_governor_ram_reservations(lease_id, reserved_mib) VALUES (?,?)",
                 (lease_id, reserved_ram_mib),
             )
+        # The lease's record of a degraded admission (unknown telemetry, remembered
+        # reading, estimate, re-probes); a measured admission keeps "lease=<id>".
+        note = view.note(with_cpu_source=True)
         self.db.execute(
             "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
             "VALUES ('acquired', ?, ?, ?, ?, ?, ?)",
-            (band, event_cpu, event_ram, active_count + 1, f"lease={lease_id}", now_ts),
+            (band, event_cpu, event_ram, active_count + 1,
+             f"lease={lease_id}" + (f" [{note}]" if note else ""), now_ts),
         )
         if os_pressure and os_pressure.get("level") not in (None, "normal"):
             dims = ",".join(sorted(sig["dimension"] for sig in os_pressure.get("signals", []))) or "probe"
@@ -1325,6 +1695,9 @@ class ResourceGovernor:
             "worker_max_subprocesses": cfg.worker_max_subprocesses,
             "coordinator_max_subprocesses": cfg.coordinator_max_subprocesses,
             "os_pressure": os_pressure,
+            "telemetry": telemetry,
+            "telemetry_policy": view.policy,
+            "admitted_under_unknown_telemetry": view.policy == TelemetryPolicy.UNKNOWN_RESTRICTED,
         }
 
     def attach_worker(self, lease_id: str, worker_pid: int, worker_create_time: Optional[int]) -> None:

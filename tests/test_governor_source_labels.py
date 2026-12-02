@@ -139,16 +139,20 @@ def _failed_ram(cpu_used):
                    ram_used_pct=None, ram_free_pct=None, ram_total_mb=None, ram_avail_mb=None)
 
 
-def test_failed_memory_reading_is_left_out_of_the_band(gov):
+def test_failed_memory_reading_is_no_evidence_of_headroom(gov):
     cfg = GovernorConfig()
-    for cpu_used in (30.0, 80.0, 88.0, 92.0, 97.0):
-        failed = _failed_ram(cpu_used)
-        cpu_only = replace(failed, ram_used_pct=None, ram_free_pct=None)
-        assert classify_saturation_band(failed, cfg) == classify_saturation_band(cpu_only, cfg)
+    # Unknown RAM is left out of the thresholds and lifts the band to at least restricted;
+    # a known CPU still decides anything stricter.
+    # 90% leaves exactly the 10% CPU reserve (critical); 92% breaks it (emergency).
+    for cpu_used, band in ((30.0, "restricted"), (80.0, "restricted"), (88.0, "restricted"),
+                           (90.0, "critical"), (92.0, "emergency"), (97.0, "emergency")):
+        assert classify_saturation_band(_failed_ram(cpu_used), cfg) == band
 
     gov.current["snap"] = _failed_ram(80.0)
     status = gov.status()
-    assert status["band"] == classify_saturation_band(gov.current["snap"], cfg) == "elevated"
+    assert status["band"] == classify_saturation_band(gov.current["snap"], cfg) == "restricted"
+    assert status["telemetry"]["ram"]["basis"] == "unknown"
+    assert status["telemetry"]["admitting_weights"] == ["light"]
     assert status["system"]["ram_source"] == "unavailable;GlobalMemoryStatusEx_failed;winerror=5"
     assert status["system"]["ram_provenance"] == MetricProvenance.UNKNOWN
     assert status["system"]["cpu_provenance"] == MetricProvenance.MEASURED

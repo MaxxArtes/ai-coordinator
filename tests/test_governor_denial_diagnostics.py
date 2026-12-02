@@ -74,23 +74,39 @@ def test_emergency_on_an_estimated_cpu_names_reason_and_source(gov):
     assert not gov.db.in_transaction
 
 
-@pytest.mark.parametrize("source,measured", [
-    (ESTIMATE, "nao"),
-    ("unavailable;loadavg_error=AttributeError", "nao"),
-    ("unknown", "nao"),
-    ("GetSystemTimes", "sim"),
-    ("proc_stat", "sim"),
-    ("host_processor_info", "sim"),
+@pytest.mark.parametrize("source,measured,tail", [
+    # An estimate showing pressure denies like a measurement (it may tighten).
+    (ESTIMATE, "nao", " | telemetria=estimate_restricted | cpu_base=loadavg_estimate]"),
+    ("unknown", "nao", "]"),  # snapshot built without a probe: numbers taken as given
+    ("GetSystemTimes", "sim", "]"),
+    ("proc_stat", "sim", "]"),
+    ("host_processor_info", "sim", "]"),
 ])
-def test_the_source_label_never_changes_the_decision(gov, source, measured):
+def test_a_reading_at_the_emergency_line_denies_whatever_its_label(gov, source, measured, tail):
+    gov._sleep = lambda seconds: None
     gov.current["snap"] = _snap(97.0, source)
     with pytest.raises(ResourceGovernorError) as denied:
         gov.acquire_lease(task_id="t", project="lab")
     assert denied.value.reason == "saturation_emergency"
-    assert f"| cpu_source={source} | cpu_medida={measured} | ram_medida=sim]" in str(denied.value)
+    assert str(denied.value).endswith(f"| cpu_source={source} | cpu_medida={measured} | ram_medida=sim{tail}")
     gov.current["snap"] = _snap(20.0, source)
     lease = gov.acquire_lease(task_id="t", project="lab")
+    # A low estimate is not evidence of headroom: at most the restricted band.
+    assert lease["band"] == ("restricted" if source == ESTIMATE else "normal")
     gov.release_lease(lease["lease_id"])
+
+
+def test_an_unavailable_cpu_is_unknown_never_its_number(gov):
+    gov._sleep = lambda seconds: None
+    source = "unavailable;loadavg_error=AttributeError"
+    for cpu_used in (97.0, 20.0, 0.0):  # whatever number an older probe left beside the label
+        gov.current["snap"] = _snap(cpu_used, source)
+        with pytest.raises(ResourceGovernorError) as denied:
+            gov.acquire_lease(task_id="t", project="lab")
+        assert denied.value.reason == "cpu_unknown"
+        assert str(denied.value).endswith(
+            f"| cpu_source={source} | cpu_medida=nao | ram_medida=sim"
+            " | telemetria=unknown_telemetry_restricted | cpu_base=unknown | ressondagens=2]")
 
 
 def test_concurrency_refusal_with_a_native_measurement(gov):
@@ -127,32 +143,38 @@ def _rows(gov, event_type):
 
 
 def test_failed_ram_probe_is_labelled_in_the_refusal_and_stored_as_unknown(gov):
-    # sysctl/vm_stat timeout or GlobalMemoryStatusEx failure: the probe returns (0, 0, 0.0).
+    # sysctl/vm_stat timeout or GlobalMemoryStatusEx failure (an older probe left (0, 0, 0.0)).
+    gov._sleep = lambda seconds: None
     gov.current["snap"] = _snap(20.0, "GetSystemTimes", ram_used=0.0, ram_total_mb=0)
     with pytest.raises(ResourceGovernorError) as denied:
-        gov.acquire_lease(task_id="t", project="lab", reserved_ram_mib=512)
-    assert denied.value.reason == "ram_reservation_limit"
-    assert str(denied.value) == ("RAM solicitada: 512 MiB, disponivel: desconhecida "
-                                 "[motivo=ram_reservation_limit | cpu_source=GetSystemTimes | cpu_medida=sim"
-                                 " | ram_medida=nao]")
+        gov.acquire_lease(task_id="t", project="lab", activity_weight="light", reserved_ram_mib=512)
+    assert denied.value.reason == "ram_unknown"
+    assert str(denied.value) == ("Reserva de RAM de 512 MiB exige RAM conhecida (sonda: unknown); "
+                                 "sem leitura confiavel nos ultimos 10 s "
+                                 "[motivo=ram_unknown | cpu_source=GetSystemTimes | cpu_medida=sim"
+                                 " | ram_medida=nao | telemetria=unknown_telemetry_restricted | ram_base=unknown"
+                                 " | ram_source=unknown | ressondagens=2]")
     assert denied.value.snapshot["ram_medida"] == "nao"
+    assert denied.value.snapshot["telemetry"]["ram"]["basis"] == "unknown"
     assert _rows(gov, "denied") == [(20.0, UNKNOWN_SAMPLE_PCT)]
 
 
 def test_unknown_cpu_is_stored_as_unknown_in_denied_and_acquired_rows(gov):
+    gov._sleep = lambda seconds: None
     unavailable = "unavailable;GetSystemTimes_failed"
     gov.current["snap"] = _snap(0.0, unavailable, ram_used=96.0)
     with pytest.raises(ResourceGovernorError) as denied:
         gov.acquire_lease(task_id="t", project="lab")
-    assert denied.value.reason == "saturation_emergency"  # decided by RAM, exactly as before
-    assert "cpu_medida=nao | ram_medida=sim]" in str(denied.value)
+    assert denied.value.reason == "saturation_emergency"  # proven by RAM, so it wins over cpu_unknown
+    assert "cpu_medida=nao | ram_medida=sim | telemetria=unknown_telemetry_restricted" in str(denied.value)
     assert _rows(gov, "denied") == [(UNKNOWN_SAMPLE_PCT, 96.0)]
 
     gov.current["snap"] = _snap(0.0, unavailable)
-    first = gov.acquire_lease(task_id="unknown-cpu", project="lab")  # same admission decision as before
+    first = gov.acquire_lease(task_id="unknown-cpu", project="lab", activity_weight="light")
+    assert first["admitted_under_unknown_telemetry"] is True
+    gov.release_lease(first["lease_id"])
     gov.current["snap"] = _snap(0.0, "GetSystemTimes")
     second = gov.acquire_lease(task_id="idle-cpu", project="lab")
     # A measured 0% CPU is a valid reading, distinct from the sentinel.
     assert _rows(gov, "acquired") == [(UNKNOWN_SAMPLE_PCT, 40.0), (0.0, 40.0)]
-    for lease in (first, second):
-        gov.release_lease(lease["lease_id"])
+    gov.release_lease(second["lease_id"])
