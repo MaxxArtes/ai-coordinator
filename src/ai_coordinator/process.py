@@ -100,8 +100,9 @@ if os.name == "nt":
             ("IoInfo", IO_COUNTERS),
             ("ProcessMemoryLimit", ctypes.c_size_t),
             ("JobMemoryLimit", ctypes.c_size_t),
-            ("PeakProcessMemoryLimit", ctypes.c_size_t),
-            ("PeakJobMemoryLimit", ctypes.c_size_t),
+            # Documented names: peak committed memory observed, not limits.
+            ("PeakProcessMemoryUsed", ctypes.c_size_t),
+            ("PeakJobMemoryUsed", ctypes.c_size_t),
         ]
 
     class JOBOBJECT_CPU_RATE_CONTROL_INFORMATION(ctypes.Structure):
@@ -184,6 +185,7 @@ if os.name == "nt":
     JobObjectBasicAccountingInformation = 1
     JobObjectBasicLimitInformation = 2
     JobObjectAssociateCompletionPortInformation = 7
+    JobObjectBasicAndIoAccountingInformation = 8
 
     class JOBOBJECT_BASIC_ACCOUNTING_INFORMATION(ctypes.Structure):
         _fields_ = [
@@ -195,6 +197,12 @@ if os.name == "nt":
             ("TotalProcesses", wintypes.DWORD),
             ("ActiveProcesses", wintypes.DWORD),
             ("TotalTerminatedProcesses", wintypes.DWORD),
+        ]
+
+    class JOBOBJECT_BASIC_AND_IO_ACCOUNTING_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ("BasicInfo", JOBOBJECT_BASIC_ACCOUNTING_INFORMATION),
+            ("IoInfo", IO_COUNTERS),
         ]
 
     class JOBOBJECT_ASSOCIATE_COMPLETION_PORT(ctypes.Structure):
@@ -258,6 +266,15 @@ if os.name == "nt":
 # would push a Job past its ActiveProcessLimit (other quota exhaustion can share it).
 ERROR_NOT_ENOUGH_QUOTA = 1816
 JOB_OBJECT_MSG_ACTIVE_PROCESS_LIMIT = 3
+
+# Measured fields of query_job_accounting, in order. Defined on every platform so
+# callers can emit the same (all-None) keys where no Job exists.
+JOB_ACCOUNTING_FIELDS: Tuple[str, ...] = (
+    "cpu_user_s", "cpu_kernel_s",
+    "total_processes", "active_processes", "terminated_processes",
+    "read_bytes", "write_bytes", "read_ops", "write_ops",
+    "peak_process_memory_bytes", "peak_job_memory_bytes",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -813,6 +830,68 @@ def query_job_process_info(job_handle: Optional[int] = None) -> Optional[dict[st
             info["active_processes"] = int(accounting.ActiveProcesses)
             info["total_processes"] = int(accounting.TotalProcesses)
         return info or None
+    except Exception:
+        return None
+
+
+def query_job_accounting(job_handle: Optional[int]) -> Optional[dict[str, Any]]:
+    """Read the CPU, process, I/O and peak-memory accounting of a Job. Never raises.
+
+    Two QueryInformationJobObject reads: class 8 (basic + I/O accounting) and
+    class 9 (extended limit information, for the peak memory fields). Every
+    value is a total over the Job's lifetime, exited processes included:
+
+      cpu_user_s / cpu_kernel_s   CPU time in seconds (100 ns ticks / 1e7)
+      total_processes             processes ever associated with the Job
+      active_processes            processes associated at observed_at_ms
+      terminated_processes        processes terminated for a limit violation
+      read_bytes / write_bytes    bytes transferred by read/write I/O
+      read_ops / write_ops        read/write I/O operation counts
+      peak_process_memory_bytes   peak committed memory of any one process
+      peak_job_memory_bytes       peak committed memory of the whole Job
+
+    A field whose query failed is None, never 0. Returns None on POSIX, for a
+    missing (None/0) handle and when neither query works (bad handle, access
+    denied). job_handle=None does not mean "the caller's own Job" here.
+    """
+    if os.name != "nt" or not job_handle:
+        return None
+    try:
+        data: dict[str, Any] = dict.fromkeys(JOB_ACCOUNTING_FIELDS)
+        read_any = False
+        returned = wintypes.DWORD(0)
+        accounting = JOBOBJECT_BASIC_AND_IO_ACCOUNTING_INFORMATION()
+        if _jobdiag_k32.QueryInformationJobObject(
+            job_handle, JobObjectBasicAndIoAccountingInformation, ctypes.byref(accounting),
+            ctypes.sizeof(accounting), ctypes.byref(returned),
+        ):
+            basic, io = accounting.BasicInfo, accounting.IoInfo
+            data.update(
+                cpu_user_s=int(basic.TotalUserTime) / 1e7,
+                cpu_kernel_s=int(basic.TotalKernelTime) / 1e7,
+                total_processes=int(basic.TotalProcesses),
+                active_processes=int(basic.ActiveProcesses),
+                terminated_processes=int(basic.TotalTerminatedProcesses),
+                read_bytes=int(io.ReadTransferCount),
+                write_bytes=int(io.WriteTransferCount),
+                read_ops=int(io.ReadOperationCount),
+                write_ops=int(io.WriteOperationCount),
+            )
+            read_any = True
+        limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+        if _jobdiag_k32.QueryInformationJobObject(
+            job_handle, JobObjectExtendedLimitInformation, ctypes.byref(limits),
+            ctypes.sizeof(limits), ctypes.byref(returned),
+        ):
+            data["peak_process_memory_bytes"] = int(limits.PeakProcessMemoryUsed)
+            data["peak_job_memory_bytes"] = int(limits.PeakJobMemoryUsed)
+            read_any = True
+        if not read_any:
+            return None
+        data["scope"] = "job_lifetime_totals"
+        data["source"] = "QueryInformationJobObject"
+        data["observed_at_ms"] = int(time.time() * 1000)
+        return data
     except Exception:
         return None
 
