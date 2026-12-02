@@ -64,6 +64,27 @@ class ResourceGovernorError(ValueError):
         self.snapshot = snapshot or {}
         # 'denied' event row still to be written by acquire_lease (see _record_denial).
         self.denied_event: Optional[Tuple[Any, ...]] = None
+        # Admission self-timing filled in by acquire_lease (see ADMISSION_TIMING_KEYS).
+        self.timing: Dict[str, Any] = {}
+
+
+# Admission self-timing. Each value is wall time in milliseconds measured with
+# time.perf_counter by the governor around its own phases; a phase that did not
+# run (or whose lock belongs to the caller's transaction) stays None, never 0.
+# It is returned to the caller only and never written to the shared DB.
+#   admission_ms          whole acquire_lease call, refusal path included
+#   lock_wait_ms          time BEGIN IMMEDIATE blocked before the write lock was granted
+#   lock_hold_ms          time inside BEGIN IMMEDIATE, until COMMIT (or the denial commit)
+#   system_probe_ms       the CPU/RAM/disk probe call (probe_fn)
+#   os_pressure_probe_ms  the consultative OS pressure probe call
+ADMISSION_TIMING_KEYS: Tuple[str, ...] = (
+    "admission_ms", "lock_wait_ms", "lock_hold_ms", "system_probe_ms", "os_pressure_probe_ms",
+)
+ADMISSION_TIMING_SOURCE = "time.perf_counter"
+
+
+def _elapsed_ms(t0: float) -> float:
+    return round((time.perf_counter() - t0) * 1000.0, 3)
 
 
 class SaturationBand:
@@ -846,14 +867,27 @@ class ResourceGovernor:
         parent_lease_id: Optional[str] = None,
         reserved_ram_mib: int = 0,
     ) -> Dict[str, Any]:
-        """Atomically evaluate saturation, cascade limits, and acquire an execution lease."""
+        """Atomically evaluate saturation, cascade limits, and acquire an execution lease.
+
+        The result (and, on a refusal, exc.snapshot and exc.timing) carries the
+        admission self-timing described at ADMISSION_TIMING_KEYS. Timing is
+        measurement only: no decision reads it and nothing of it is persisted.
+        """
         if type(reserved_ram_mib) is not int or reserved_ram_mib < 0:
             raise ValueError("reserved_ram_mib must be a non-negative integer")
+        started = time.perf_counter()
+        timing: Dict[str, Any] = dict.fromkeys(ADMISSION_TIMING_KEYS)
         # Probed before BEGIN IMMEDIATE so the global admission lock is not held by L2 sampling.
+        t0 = time.perf_counter()
         os_pressure = self._os_pressure_advisory()
+        timing["os_pressure_probe_ms"] = _elapsed_ms(t0)
         manages_transaction = not self.db.in_transaction
+        locked_at = 0.0
         if manages_transaction:
+            t0 = time.perf_counter()
             self.db.execute("BEGIN IMMEDIATE")
+            locked_at = time.perf_counter()
+            timing["lock_wait_ms"] = round((locked_at - t0) * 1000.0, 3)
             # A refusal discards everything after this point (band, reclaim) as
             # before, but keeps its 'denied' row; see _record_denial.
             self.db.execute("SAVEPOINT admission_attempt")
@@ -869,18 +903,36 @@ class ResourceGovernor:
                 reserved_ram_mib=reserved_ram_mib,
                 os_pressure=os_pressure,
                 defer_denied_event=manages_transaction,
+                timing=timing,
             )
             if manages_transaction:
                 self.db.commit()
+                timing["lock_hold_ms"] = _elapsed_ms(locked_at)
+            res.update(self._finish_admission_timing(timing, started, manages_transaction))
             return res
         except ResourceGovernorError as exc:
             if manages_transaction:
                 self._record_denial(exc)
+                timing["lock_hold_ms"] = _elapsed_ms(locked_at)
+            exc.timing = self._finish_admission_timing(timing, started, manages_transaction)
+            exc.snapshot.update(exc.timing)
             raise
         except Exception:
             if manages_transaction:
                 self.db.rollback()
             raise
+
+    @staticmethod
+    def _finish_admission_timing(timing: Dict[str, Any], started: float, manages_transaction: bool) -> Dict[str, Any]:
+        out = dict(timing)
+        out["admission_ms"] = _elapsed_ms(started)
+        # "caller_transaction": the write lock was taken by the caller, so its wait
+        # and hold are not this call's to measure (both stay None).
+        out["lock_scope"] = "admission" if manages_transaction else "caller_transaction"
+        out["timing_unit"] = "ms"
+        out["timing_source"] = ADMISSION_TIMING_SOURCE
+        out["timing_observed_at_ms"] = int(time.time() * 1000)
+        return out
 
     def _record_denial(self, exc: ResourceGovernorError) -> None:
         """Undo the refused attempt and persist only its 'denied' row, under the same write lock.
@@ -920,11 +972,15 @@ class ResourceGovernor:
         reserved_ram_mib: int = 0,
         os_pressure: Optional[Dict[str, Any]] = None,
         defer_denied_event: bool = False,
+        timing: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         now_ts = time.time()
         cfg, prev_band = self.get_config()
         self.reclaim_abandoned_leases(now_ts)
+        t0 = time.perf_counter()
         snap = self._probe_fn()
+        if timing is not None:
+            timing["system_probe_ms"] = _elapsed_ms(t0)
         band = classify_saturation_band(snap, cfg, prev_band)
         self.db.execute(
             "UPDATE resource_governor_config SET last_band=?, updated_at=? WHERE id=1",
@@ -1157,9 +1213,15 @@ class ResourceGovernor:
             self.db.commit()
 
     def rebalance_active_job(self, job_handle: Optional[int], lease_id: Optional[str] = None) -> Dict[str, Any]:
-        """Dynamically throttle an already-active Win32 Job Object based on current load & active leases."""
+        """Dynamically throttle an already-active Win32 Job Object based on current load & active leases.
+
+        probe_duration_ms in the result is the wall time of the probe_fn call
+        measured here with time.perf_counter (measurement only, not persisted).
+        """
         cfg, prev_band = self.get_config()
+        t0 = time.perf_counter()
         snap = self._probe_fn()
+        probe_ms = _elapsed_ms(t0)
         band = classify_saturation_band(snap, cfg, prev_band)
         self.db.execute(
             "UPDATE resource_governor_config SET last_band=?, updated_at=? WHERE id=1",
@@ -1188,4 +1250,6 @@ class ResourceGovernor:
             "applied_cpu_cap_pct": per_job_cap,
             "job_updated": applied,
             "lease_id": lease_id,
+            "probe_duration_ms": probe_ms,
+            "probe_duration_source": ADMISSION_TIMING_SOURCE,
         }
