@@ -656,6 +656,11 @@ class ResourceGovernor:
                     "coordinator_max_subprocesses deve ser um inteiro entre 1 e "
                     f"{COORDINATOR_MAX_SUBPROCESSES_CEILING}"
                 )
+        if "worker_max_subprocesses" in updates:
+            value = updates["worker_max_subprocesses"]
+            # 0 or less would create every worker/exec Job without ActiveProcessLimit.
+            if type(value) is not int or value < 1:
+                raise ValueError("worker_max_subprocesses deve ser um inteiro >= 1")
         for k in ("min_free_cpu_pct", "min_free_ram_pct"):
             if k in updates and not (0.0 <= float(updates[k]) <= 90.0):
                 raise ValueError(f"{k} deve estar entre 0 e 90")

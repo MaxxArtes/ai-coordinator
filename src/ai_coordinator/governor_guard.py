@@ -43,6 +43,13 @@ LOWER_IS_WIDER = frozenset({
     "rate_window_seconds",
     "hysteresis_margin_pct",
 })
+# Process budgets where 0 or less means "no cap": the Job (and RLIMIT_NPROC on
+# POSIX) only gets a process limit when the budget is > 0, so such a value is the
+# widest one, never a tightening. update_config rejects it; a stored one can
+# still come from an older runtime sharing the DB.
+UNCAPPED_AT_OR_BELOW_ZERO = frozenset({
+    "worker_max_subprocesses",
+})
 
 REFUSAL_PREFIX = "ampliacao_recusada:"
 
@@ -79,6 +86,10 @@ def classify_update(key: str, current: Any, new: Any) -> str:
     cur, nxt = _number(current), _number(new)
     if cur is None or nxt is None:
         return WIDENING
+    if key in UNCAPPED_AT_OR_BELOW_ZERO and (cur <= 0 or nxt <= 0):
+        if cur <= 0 and nxt <= 0:
+            return UNCHANGED  # uncapped either way
+        return WIDENING if nxt <= 0 else TIGHTENING  # capped -> uncapped widens
     if nxt == cur:
         return UNCHANGED
     wider = nxt > cur if key in HIGHER_IS_WIDER else nxt < cur

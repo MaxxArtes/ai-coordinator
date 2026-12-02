@@ -182,6 +182,12 @@ def children(tmp_path, gov):
     ("max_delegations_per_window", 12, 13, WIDENING),
     ("worker_max_subprocesses", 16, 32, WIDENING),
     ("worker_max_subprocesses", 16, 8, TIGHTENING),
+    # 0 or less leaves the Job without ActiveProcessLimit: uncapped, the widest value.
+    ("worker_max_subprocesses", 16, 0, WIDENING),
+    ("worker_max_subprocesses", 16, -1, WIDENING),
+    ("worker_max_subprocesses", 0, 16, TIGHTENING),
+    ("worker_max_subprocesses", -1, 1, TIGHTENING),
+    ("worker_max_subprocesses", 0, -5, UNCHANGED),
     ("coordinator_max_subprocesses", 64, 65, WIDENING),
     ("coordinator_max_subprocesses", 64, 8, TIGHTENING),
     ("worker_cpu_cap_pct", 75.0, 80.0, WIDENING),
@@ -304,6 +310,22 @@ def test_pid_reuse_never_matches_and_unverifiable_identity_fails_closed(gov):
     with pytest.raises(GovernorWideningRefused, match="ancestralidade indeterminada"):
         gov.update_config(max_global_concurrent=8)
     assert gov.get_config()[0].max_global_concurrent == 7
+
+
+@pytest.mark.parametrize("value", [0, -1, True, 8.0, "16", None])
+def test_worker_process_budget_must_be_a_positive_int_for_everyone(gov, value):
+    # Not even the operator may store a budget that removes the Job process cap.
+    with pytest.raises(ValueError, match="worker_max_subprocesses deve ser um inteiro >= 1"):
+        gov.update_config(worker_max_subprocesses=value)
+    assert gov.get_config()[0].worker_max_subprocesses == 16
+
+
+def test_governed_caller_may_put_back_a_cap_left_at_zero_by_an_older_runtime(gov, monkeypatch):
+    # An unguarded runtime sharing the DB stored 0 (no cap); restoring one is a tightening.
+    gov.db.execute("UPDATE resource_governor_config SET worker_max_subprocesses=0 WHERE id=1")
+    gov.db.commit()
+    monkeypatch.setenv("AI_COORDINATOR_ROLE", "worker")
+    assert gov.update_config(worker_max_subprocesses=16).worker_max_subprocesses == 16
 
 
 def test_ancestry_failure_refuses_widening_and_keeps_tightening(gov, monkeypatch):
