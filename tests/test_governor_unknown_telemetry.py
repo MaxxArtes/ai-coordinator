@@ -201,6 +201,24 @@ def test_a_reprobe_that_recovers_decides_on_the_new_reading(gov):
         gov.release_lease(lease["lease_id"])
 
 
+def test_a_reprobe_keeps_each_metric_from_the_probe_that_read_it(gov):
+    # First probe: CPU read, RAM failed. Re-probe: RAM read, CPU failed. Both count as read now.
+    readings = iter([_ram_unknown(33.0), _cpu_unknown(44.0)])
+    gov.probe.snap = lambda: next(readings)
+    lease = gov.acquire_lease(task_id="t", project="lab", activity_weight="heavy")
+    try:
+        telemetry = lease["telemetry"]
+        assert gov.probe.calls == 2 and telemetry["reprobes"] == 1
+        assert (telemetry["cpu"]["basis"], telemetry["ram"]["basis"]) == ("current_probe", "current_probe")
+        assert (telemetry["cpu"]["used_pct"], telemetry["ram"]["used_pct"]) == (33.0, 44.0)
+        assert lease["telemetry_policy"] == "measured"
+        [(cpu_col, ram_col, detail)] = _events(gov, "acquired")
+        assert (cpu_col, ram_col) == (33.0, 44.0)
+        assert detail == f"lease={lease['lease_id']} [ressondagens=1]"
+    finally:
+        gov.release_lease(lease["lease_id"])
+
+
 def test_a_healthy_probe_is_not_reprobed(gov):
     lease = gov.acquire_lease(task_id="t", project="lab", activity_weight="heavy")
     assert gov.probe.calls == 1 and gov.slept == []

@@ -97,7 +97,10 @@ def test_darwin_cpu_probe_failure_is_labelled_never_silent(monkeypatch):
     monkeypatch.setattr(governor, "_sample_darwin_cpu", broken)
     value, source = governor._sample_posix_cpu_detailed(0.02)
     # A loadavg estimate where os.getloadavg exists; unknown (None, never 0) where it does not (Windows).
-    assert value is None or 0.0 <= value <= 100.0
+    if source.startswith("unavailable;"):
+        assert value is None
+    else:
+        assert source.startswith("loadavg_estimate;") and 0.0 <= value <= 100.0
     assert source != "host_processor_info"
     assert "host_processor_info_error=OSError: host_processor_info kern_return=5" in source
 
