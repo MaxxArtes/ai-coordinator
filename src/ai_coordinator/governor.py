@@ -29,6 +29,7 @@ import uuid
 from .governor_guard import GovernorWideningRefused, enforce_widening_authority, widening_keys  # noqa: F401
 from .os_pressure import OsPressureSnapshot, PressureThresholds, assess_os_pressure, probe_os_pressure
 from .process import ProcessSupervisor, WindowsProcessController, safe_process_alive
+from .telemetry import MetricProvenance
 
 if os.name == "nt":
     import ctypes.wintypes as wintypes
@@ -53,6 +54,12 @@ if os.name == "nt":
         ]
 
     _kernel32 = ctypes.windll.kernel32
+
+    # Private binding with a declared prototype, so setting argtypes here never
+    # changes the shared ctypes.windll.kernel32 function other modules call.
+    _memstat_k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    _memstat_k32.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(_MEMORYSTATUSEX)]
+    _memstat_k32.GlobalMemoryStatusEx.restype = wintypes.BOOL
 
 
 class ResourceGovernorError(ValueError):
@@ -112,6 +119,12 @@ class SystemSnapshot:
     platform: str = "windows" if os.name == "nt" else "posix"
     authority_scope: str = "governed_processes_only"
     cpu_source: str = "unknown"
+    # Where ram_* and disk_* came from, as cpu_source does for cpu_*. A failed
+    # probe keeps the numbers it always returned (zeros) and says so here with
+    # "unavailable;<reason>"; "unknown" means the snapshot was built without a
+    # probe (test doubles, older callers). See provenance_of.
+    ram_source: str = "unknown"
+    disk_source: str = "unknown"
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -169,6 +182,47 @@ _UNKNOWN_SAMPLE_KEYS = ("cpu_used_pct", "ram_used_pct", "probe_error")
 # SystemSnapshot.cpu_source values that are instantaneous native measurements;
 # anything else (loadavg_estimate;..., unavailable;..., unknown) is not.
 NATIVE_CPU_SOURCES = frozenset({"GetSystemTimes", "proc_stat", "host_processor_info"})
+# SystemSnapshot.ram_source / disk_source values that are direct OS readings.
+NATIVE_RAM_SOURCES = frozenset({"GlobalMemoryStatusEx", "/proc/meminfo", "vm_stat"})
+NATIVE_DISK_SOURCES = frozenset({"shutil.disk_usage"})
+_MEASURED_SOURCES = NATIVE_CPU_SOURCES | NATIVE_RAM_SOURCES | NATIVE_DISK_SOURCES
+
+
+def provenance_of(source: Optional[str]) -> str:
+    """Map a SystemSnapshot *_source label onto telemetry.MetricProvenance. Pure.
+
+    A source is "<head>[;<qualifier>...]":
+      measured   head is a native source above and no qualifier ends in "_estimate"
+      estimated  head ends in "_estimate" (loadavg_estimate;...) or a native head
+                 carries an "_estimate" qualifier (/proc/meminfo;MemFree_estimate)
+      unknown    "unavailable;...", "unknown", empty or None, and any label this
+                 table does not know (never promoted to measured)
+    Labelling only: no admission decision, band or reserve reads it.
+    """
+    text = source.strip() if isinstance(source, str) else ""
+    head, _, rest = text.partition(";")
+    if not head or head in ("unavailable", "unknown"):
+        return MetricProvenance.UNKNOWN
+    if head.endswith("_estimate"):
+        return MetricProvenance.ESTIMATED
+    if head in _MEASURED_SOURCES:
+        if any(part.endswith("_estimate") for part in rest.split(";")):
+            return MetricProvenance.ESTIMATED
+        return MetricProvenance.MEASURED
+    return MetricProvenance.UNKNOWN
+
+
+def snapshot_provenance(snap: Any) -> Dict[str, str]:
+    """{cpu,ram,disk}_provenance of one probe result, from its *_source labels.
+
+    getattr keeps probe_fn doubles without the newer fields working: a missing
+    label is unknown provenance, never measured.
+    """
+    return {
+        "cpu_provenance": provenance_of(getattr(snap, "cpu_source", None)),
+        "ram_provenance": provenance_of(getattr(snap, "ram_source", None)),
+        "disk_provenance": provenance_of(getattr(snap, "disk_source", None)),
+    }
 
 
 def _known_sample(snap: Any) -> Tuple[Optional[float], Optional[float], list]:
@@ -354,18 +408,70 @@ def _sample_posix_cpu(sample_seconds: float = 0.12) -> float:
     return _sample_posix_cpu_detailed(sample_seconds)[0]
 
 
-def _sample_memory() -> Tuple[int, int, float]:
+_MEMINFO_PATH = Path("/proc/meminfo")
+
+
+def _sample_windows_memory() -> Tuple[int, int, float]:
+    """(total_mb, avail_mb, used_pct) from GlobalMemoryStatusEx; OSError names the failure."""
+    mem = _MEMORYSTATUSEX(dwLength=ctypes.sizeof(_MEMORYSTATUSEX))
+    if not _memstat_k32.GlobalMemoryStatusEx(ctypes.byref(mem)):
+        raise OSError(f"GlobalMemoryStatusEx_failed;winerror={ctypes.get_last_error()}")
+    if mem.ullTotalPhys <= 0:
+        raise OSError("GlobalMemoryStatusEx_zero_total")
+    total_mb = int(mem.ullTotalPhys // (1024 * 1024))
+    avail_mb = int(mem.ullAvailPhys // (1024 * 1024))
+    used_pct = round(100.0 * (1.0 - (mem.ullAvailPhys / mem.ullTotalPhys)), 2)
+    return total_mb, avail_mb, used_pct
+
+
+def _sample_darwin_memory() -> Tuple[int, int, float]:
+    """(total_mb, avail_mb, used_pct) from sysctl hw.memsize and vm_stat; raises on failure."""
+    total_bytes = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=2).strip())
+    vm_out = subprocess.check_output(["vm_stat"], text=True, timeout=2)
+    page_size = 4096
+    pages: Dict[str, int] = {}
+    for line in vm_out.splitlines():
+        if "page size of" in line:
+            for tok in line.split():
+                if tok.isdigit():
+                    page_size = int(tok)
+                    break
+        elif ":" in line:
+            k, v = line.split(":", 1)
+            num = v.strip().rstrip(".")
+            if num.isdigit():
+                pages[k.strip()] = int(num)
+    free_pages = (
+        pages.get("Pages free", 0)
+        + pages.get("Pages inactive", 0)
+        + pages.get("Pages speculative", 0)
+    )
+    avail_bytes = free_pages * page_size
+    total_mb = total_bytes // (1024 * 1024)
+    avail_mb = min(total_mb, avail_bytes // (1024 * 1024))
+    used_pct = round(100.0 * (1.0 - (avail_mb / total_mb)), 2) if total_mb > 0 else 0.0
+    return total_mb, avail_mb, max(0.0, min(100.0, used_pct))
+
+
+def _sample_memory_detailed() -> Tuple[int, int, float, str]:
+    """Return (total_mb, avail_mb, used_pct, ram_source).
+
+    The numbers are exactly what this probe always returned, including
+    (0, 0, 0.0) when no source works; only the label is new. ram_source is
+    "GlobalMemoryStatusEx", "/proc/meminfo" (MemAvailable),
+    "/proc/meminfo;MemFree_estimate" (old kernels without MemAvailable: MemFree
+    understates what is available), "vm_stat", or "unavailable;<reasons>".
+    An unreadable /proc/meminfo still raises, as before.
+    """
+    reasons = []
     if os.name == "nt":
-        mem = _MEMORYSTATUSEX(dwLength=ctypes.sizeof(_MEMORYSTATUSEX))
-        if _kernel32.GlobalMemoryStatusEx(ctypes.byref(mem)) and mem.ullTotalPhys > 0:
-            total_mb = int(mem.ullTotalPhys // (1024 * 1024))
-            avail_mb = int(mem.ullAvailPhys // (1024 * 1024))
-            used_pct = round(100.0 * (1.0 - (mem.ullAvailPhys / mem.ullTotalPhys)), 2)
-            return total_mb, avail_mb, used_pct
-    meminfo = Path("/proc/meminfo")
-    if meminfo.is_file():
+        try:
+            return (*_sample_windows_memory(), "GlobalMemoryStatusEx")
+        except OSError as exc:
+            reasons.append(str(exc) or type(exc).__name__)
+    if _MEMINFO_PATH.is_file():
         vals: Dict[str, int] = {}
-        for line in meminfo.read_text(encoding="utf-8").splitlines():
+        for line in _MEMINFO_PATH.read_text(encoding="utf-8").splitlines():
             if ":" in line:
                 k, rest = line.split(":", 1)
                 num = rest.strip().split()[0]
@@ -375,37 +481,25 @@ def _sample_memory() -> Tuple[int, int, float]:
         avail_kb = vals.get("MemAvailable", vals.get("MemFree", 0))
         if tot_kb > 0:
             used_pct = round(100.0 * (1.0 - (avail_kb / tot_kb)), 2)
-            return tot_kb // 1024, avail_kb // 1024, used_pct
+            source = "/proc/meminfo" if "MemAvailable" in vals else "/proc/meminfo;MemFree_estimate"
+            return tot_kb // 1024, avail_kb // 1024, used_pct, source
+        reasons.append("proc_meminfo_no_MemTotal")
     if sys.platform == "darwin":
         try:
-            total_bytes = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=2).strip())
-            vm_out = subprocess.check_output(["vm_stat"], text=True, timeout=2)
-            page_size = 4096
-            pages: Dict[str, int] = {}
-            for line in vm_out.splitlines():
-                if "page size of" in line:
-                    for tok in line.split():
-                        if tok.isdigit():
-                            page_size = int(tok)
-                            break
-                elif ":" in line:
-                    k, v = line.split(":", 1)
-                    num = v.strip().rstrip(".")
-                    if num.isdigit():
-                        pages[k.strip()] = int(num)
-            free_pages = (
-                pages.get("Pages free", 0)
-                + pages.get("Pages inactive", 0)
-                + pages.get("Pages speculative", 0)
-            )
-            avail_bytes = free_pages * page_size
-            total_mb = total_bytes // (1024 * 1024)
-            avail_mb = min(total_mb, avail_bytes // (1024 * 1024))
-            used_pct = round(100.0 * (1.0 - (avail_mb / total_mb)), 2) if total_mb > 0 else 0.0
-            return total_mb, avail_mb, max(0.0, min(100.0, used_pct))
-        except Exception:
-            pass
-    return 0, 0, 0.0
+            total_mb, avail_mb, used_pct = _sample_darwin_memory()
+        except Exception as exc:  # labelled below; never silently swallowed
+            reasons.append(f"vm_stat_error={type(exc).__name__}")
+        else:
+            if total_mb > 0:
+                return total_mb, avail_mb, used_pct, "vm_stat"
+            reasons.append("vm_stat_zero_total")
+    if not reasons:
+        reasons.append("no_memory_source")
+    return 0, 0, 0.0, ("unavailable;" + ";".join(reasons))[:240]
+
+
+def _sample_memory() -> Tuple[int, int, float]:
+    return _sample_memory_detailed()[:3]
 
 
 def probe_system_snapshot(
@@ -419,14 +513,18 @@ def probe_system_snapshot(
         cpu_used, cpu_source = _sample_windows_cpu_detailed(cpu_sample_seconds)
     else:
         cpu_used, cpu_source = _sample_posix_cpu_detailed(cpu_sample_seconds)
-    total_mb, avail_mb, ram_used = _sample_memory()
+    total_mb, avail_mb, ram_used, ram_source = _sample_memory_detailed()
+    disk_source = "shutil.disk_usage"
     try:
         du = shutil.disk_usage(str(disk_path))
         disk_free_gb = round(du.free / (1024 ** 3), 2)
         disk_used_pct = round((du.used / du.total) * 100.0, 2) if du.total > 0 else 0.0
-    except Exception:
+        if du.total <= 0:
+            disk_source = "unavailable;disk_usage_zero_total"
+    except Exception as exc:
         disk_free_gb = 0.0
         disk_used_pct = 0.0
+        disk_source = f"unavailable;disk_usage_error={type(exc).__name__}"
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return SystemSnapshot(
         cpu_used_pct=cpu_used,
@@ -440,6 +538,8 @@ def probe_system_snapshot(
         observed_at=_now_iso(),
         probe_duration_ms=elapsed_ms,
         cpu_source=cpu_source,
+        ram_source=ram_source,
+        disk_source=disk_source,
     )
 
 
@@ -845,7 +945,8 @@ class ResourceGovernor:
                 "uncommitted_ram_mib": headroom,
             },
             "config": cfg.to_dict(),
-            "system": snap.to_dict(),
+            # Sources plus their MetricProvenance (cpu/ram/disk_provenance); labels only.
+            "system": {**snap.to_dict(), **snapshot_provenance(snap)},
             "os_pressure": self._os_pressure_advisory(),
         }
 
