@@ -361,14 +361,21 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
 
         script_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts", "verify_baseline_integrity.py"))
 
+        # The verifier prints Portuguese text through plain print(), so its stdio
+        # encoding follows the host (locale code page, PYTHONIOENCODING, UTF-8
+        # mode). Pin the child to UTF-8 and decode it as UTF-8: text=True alone
+        # decoded with the locale code page (cp1252 here), a UTF-8 child output
+        # failed to decode and stdout came back None.
+        child_env = os.environ.copy()
+        child_env["PYTHONIOENCODING"] = "utf-8"
+        utf8_child = {"capture_output": True, "encoding": "utf-8", "env": child_env}
+
         # Case A: Secure authentication via environment variable (--key-env)
-        env_copy = os.environ.copy()
+        env_copy = dict(child_env)
         env_copy["TEST_AUDIT_HMAC_KEY"] = self.hmac_secret
         res_env = subprocess.run(
             [sys.executable, script_path, "--report", report_path, "--key-env", "TEST_AUDIT_HMAC_KEY"],
-            capture_output=True,
-            text=True,
-            env=env_copy,
+            **{**utf8_child, "env": env_copy},
         )
         self.assertEqual(res_env.returncode, 0)
         self.assertIn("Integridade estrutural e autenticidade criptográfica confirmadas", res_env.stdout)
@@ -376,8 +383,7 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
         # Case B: Secure authentication via protected file (--key-file) with cross-check
         res_file = subprocess.run(
             [sys.executable, script_path, "--report", report_path, "--key-file", key_file_path, "--cross-check"],
-            capture_output=True,
-            text=True,
+            **utf8_child,
         )
         self.assertEqual(res_file.returncode, 0)
         self.assertIn("Integridade estrutural e autenticidade criptográfica confirmadas", res_file.stdout)
@@ -387,8 +393,7 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
         res_stdin = subprocess.run(
             [sys.executable, script_path, "--report", report_path, "--key-stdin"],
             input=self.hmac_secret,
-            capture_output=True,
-            text=True,
+            **utf8_child,
         )
         self.assertEqual(res_stdin.returncode, 0)
         self.assertIn("Integridade estrutural e autenticidade criptográfica confirmadas", res_stdin.stdout)
@@ -396,8 +401,7 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
         # Case D: Structural integrity mode without key (must NOT claim authenticity)
         res_no_key = subprocess.run(
             [sys.executable, script_path, "--report", report_path],
-            capture_output=True,
-            text=True,
+            **utf8_child,
         )
         self.assertEqual(res_no_key.returncode, 0)
         self.assertIn("Integridade estrutural confirmada (SHA-256)", res_no_key.stdout)
@@ -411,8 +415,7 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
             json.dump(tampered_verdict_dict, f, indent=2)
         res_verdict = subprocess.run(
             [sys.executable, script_path, "--report", report_path, "--key-file", key_file_path],
-            capture_output=True,
-            text=True,
+            **utf8_child,
         )
         self.assertEqual(res_verdict.returncode, 1)
         self.assertIn("REPROVADO", res_verdict.stderr)
@@ -424,8 +427,7 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
             json.dump(tampered_sig_dict, f, indent=2)
         res_sig = subprocess.run(
             [sys.executable, script_path, "--report", report_path, "--key-file", key_file_path],
-            capture_output=True,
-            text=True,
+            **utf8_child,
         )
         self.assertEqual(res_sig.returncode, 1)
         self.assertIn("REPROVADO", res_sig.stderr)
@@ -436,8 +438,7 @@ class TestPhase4CBaselineExecution(unittest.TestCase):
             json.dump({"run_id": "malformed_missing_results"}, f)
         res_empty = subprocess.run(
             [sys.executable, script_path, "--report", report_path],
-            capture_output=True,
-            text=True,
+            **utf8_child,
         )
         self.assertEqual(res_empty.returncode, 1)
         self.assertIn("REPROVADO", res_empty.stderr)
