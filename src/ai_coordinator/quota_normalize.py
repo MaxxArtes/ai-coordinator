@@ -26,17 +26,26 @@ One record per window. Field rules:
 * ``freshness``: renewed when reset_at is not in the future (the numbers describe a window that has
   already ended). Otherwise fresh (age <= 15 min), aging (<= 6 h) or stale (older). It is unknown when
   the sample time is missing, invalid or in the future. 15 min and 6 h are the adapters' own
-  AVISO_COTA_VELHO_MIN and AVISO_COTA_IDADE_MAX_H defaults.
+  AVISO_COTA_VELHO_MIN and AVISO_COTA_IDADE_MAX_H defaults. For status-line sources the sample time is
+  the last render, so the age is taken from the last change of the numbers (see RENDER_TIME_SOURCES
+  and ``freshness_basis``).
 * ``confidence``: see SOURCE_CONFIDENCE.
 * ``exhausted``: True while an ``esgotada`` marker is valid (until its ``ate``; without one, 24 h
   after ``em``, as in aviso_cota_comum.esgotada_valida), or when used_percent is 100 in a live window.
-  None for a malformed marker. The marker text is not copied, because it may hold the last assistant
-  message.
+  A live window at 100% also exhausts the other windows of its pool (same reading and model group),
+  with basis ``sibling_exhausted`` and ``exhausted_by`` naming that window: one exhausted window blocks
+  every request of the pool, as aviso_cota_comum.avaliar judges a reading by its worst live window.
+  None for a malformed marker or an unreadable reading. The marker text is not copied, because it may
+  hold the last assistant message.
 * ``shares_quota_with``: ``{other profile of the same harness: "shared" | "independent" |
   "unknown"}``. shared means the same account hash. independent means both hashes are known and
   differ. Anything else is unknown, never independent.
-* ``superseded_by``: another profile of the same account has a newer sample of the same quota group.
-  That newer reading describes the shared quota (aviso_cota_comum.sucessores uses the same rule).
+* ``superseded_by``: another profile has a newer sample of the same quota group, so the older record
+  may describe a quota that has moved on. ``superseded_basis`` is ``same_account`` when both account
+  hashes match (aviso_cota_comum.sucessores uses the same rule), or ``same_reset_unknown_account``
+  when neither profile records an account and the window resets at the same time (within
+  RESET_MATCH_S), which is evidence of one shared quota. Two independent accounts that started a
+  window in the same two minutes also match; that only withholds confirmation, it never grants it.
 
 Model names never define a quota. Records follow the windows and groups the adapter reports. Two
 models share a record unless the adapter reports separate buckets for them. An exhaustion marker that
@@ -73,6 +82,8 @@ DEFAULT_PREPARE_COST_PCT = 5.0
 PREPARE_LEAD_MINUTES = 10.0
 PROJECTION_WINDOW_MINUTES = 10
 MIN_PROJECTION_SPAN_S = 60       # aviso_cota_comum._ritmo needs at least 60 s between points
+# Projection bases that measure no pace. Advice below the target then says the pace is unknown.
+UNKNOWN_PACE_BASES = frozenset({"no_history", "insufficient_points", "stale_history"})
 
 # Confidence by (harness, adapter "fonte"), from the installed adapters:
 #   high    AGY "usage": quota_guard runs `agy -p /usage`, an active query the server answers.
@@ -98,6 +109,25 @@ SOURCE_CONFIDENCE = {
 }
 ACCOUNT_TRACKING_HARNESSES = frozenset({"claude"})
 
+# Sources whose sample time is the last status-line render, not the age of the numbers. statusline_cota
+# rewrites observado_em on every refresh that does not lower the numbers (consolidar accepts a tie), so
+# an idle session keeps a one-minute-old observado_em on numbers that may be hours old. quota_guard's
+# statusline mode sets observed_at on every render too. For these, freshness comes from the last time
+# the numbers changed in historico (freshness_basis "last_value_change"; a change in any window of the
+# reading proves the client heard from the server then). When historico holds none of the current
+# numbers their age is unknown: freshness keeps the render time (freshness_basis "render_time") and the
+# confidence drops to low. historico keeps 30 min, so an unchanged run that fills it reads as aging.
+RENDER_TIME_SOURCES = frozenset({("claude", "statusline"), ("agy", "statusline")})
+
+# Windows that are a separate pool rather than a request limit of the plan. Claude's spend_limit is the
+# extra-usage spending cap: reaching it ends extra usage, not plan usage, and an exhausted plan window
+# may still be covered by extra usage. Exhaustion therefore never spreads to or from it.
+SEPARATE_POOL_WINDOWS = frozenset({("claude", "spend_limit")})
+
+# Keys the directory loader adds to a reading. They are removed from file content first, so a file
+# cannot pose as invalid or inject an error text.
+_LOADER_KEYS = ("_invalid", "_error", "_files")
+
 _KIND_BY_ID = {"five_hour": "five_hour", "seven_day": "weekly", "w300": "five_hour",
                "w10080": "weekly", "w1440": "daily"}
 _KIND_BY_BUCKET_WINDOW = {"5h": "five_hour", "weekly": "weekly", "daily": "daily", "day": "daily"}
@@ -109,7 +139,10 @@ _SAFE = re.compile(r"[^A-Za-z0-9_.-]")
 def _number(value: Any) -> float | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    value = float(value)
+    try:
+        value = float(value)
+    except (OverflowError, ValueError):
+        return None  # an integer too large for a float is out of range: unknown
     return value if isfinite(value) else None
 
 
@@ -180,12 +213,15 @@ def _window_kind(window_id: str | None, bucket_window: str | None, group: str | 
     return "other"
 
 
-def _freshness(sampled: float | None, reset: float | None, t: float) -> str:
+def _freshness(sampled: float | None, reset: float | None, t: float,
+               values_since: float | None = None) -> str:
+    """Freshness of one window. ``values_since``, when known, dates the numbers instead of ``sampled``."""
     if sampled is None or sampled - t > FUTURE_TOLERANCE_S:
         return "unknown"
     if reset is not None and reset <= t:
         return "renewed"
-    age = max(0.0, t - sampled)
+    dated = sampled if values_since is None else min(sampled, values_since)
+    age = max(0.0, t - dated)
     if age <= FRESH_MAX_S:
         return "fresh"
     if age <= AGING_MAX_S:
@@ -193,13 +229,52 @@ def _freshness(sampled: float | None, reset: float | None, t: float) -> str:
     return "stale"
 
 
+def _same_reset(point_reset: float | None, reset: float | None) -> bool:
+    if reset is None:
+        return point_reset is None
+    return point_reset is not None and abs(point_reset - reset) <= RESET_MATCH_S
+
+
+def _values_since(windows: Any, history: list[tuple[float, str, float, float | None]],
+                  sampled: float | None) -> float | None:
+    """When the reading's current numbers were first seen, from its historico; None without evidence.
+
+    Per window, it walks the history back from the newest point while the numbers (used percent and
+    reset) equal the current ones. The oldest point of that unchanged run dates the window; if even the
+    newest point differs, the numbers changed at the sample itself. A run that reaches the oldest
+    retained point is only a lower bound on the age. The reading takes the most recent date over its
+    windows, since a change in any window proves the client heard from the server then.
+    """
+    if sampled is None or not isinstance(windows, list):
+        return None
+    points = [p for p in history if p[0] <= sampled + FUTURE_TOLERANCE_S]
+    latest = None
+    for window in windows:
+        if not isinstance(window, dict):
+            continue
+        window_id, used = _text(window.get("id")), _number(window.get("usado_pct"))
+        reset = _epoch(window.get("reset_epoch"))
+        mine = sorted((p for p in points if p[1] == window_id), key=lambda p: p[0], reverse=True)
+        if window_id is None or used is None or not 0.0 <= used <= 100.0 or not mine:
+            continue
+        since = sampled
+        for when, _, value, point_reset in mine:
+            if value != used or not _same_reset(point_reset, reset):
+                break
+            since = min(when, sampled)
+        latest = since if latest is None else max(latest, since)
+    return latest
+
+
 def _confidence(harness: str | None, source: str | None, account: str | None,
-                usable: bool) -> str:
+                usable: bool, age_unverified: bool = False) -> str:
     if not usable:
         return "none"
     level = SOURCE_CONFIDENCE.get((harness or "", source or ""), "low")
     if harness in ACCOUNT_TRACKING_HARNESSES and account is None:
         level = "low"
+    if age_unverified:
+        level = "low"  # a status-line render time without history does not date the numbers
     return level
 
 
@@ -253,10 +328,12 @@ def _blank(harness: str | None, profile: str | None) -> dict:
         "quota_group": None, "model_group": None, "window_kind": "other", "label": None,
         "used_percent": None, "remaining_percent": None, "quota_limit": None,
         "sampled_at": None, "sampled_epoch": None, "age_seconds": None,
+        "values_since": None, "values_since_epoch": None, "freshness_basis": None,
         "reset_at": None, "reset_epoch": None, "source": None,
         "freshness": "unknown", "confidence": "none",
         "exhausted": None, "exhausted_until": None, "exhausted_basis": None, "exhausted_model": None,
-        "shares_quota_with": {}, "superseded_by": None, "files": [], "error": None,
+        "exhausted_by": None,
+        "shares_quota_with": {}, "superseded_by": None, "superseded_basis": None, "files": [], "error": None,
     }
 
 
@@ -296,19 +373,25 @@ def normalize(reading: Any, now: Any, peers: Iterable[Any] | None = None) -> lis
         reading_errors.append(reading["_error"])
     marker = _exhaustion(reading.get("esgotada"), t)
     relations = _relations(harness, profile, account, peers)
+    windows = reading.get("janelas")
+    values_since, freshness_basis = None, "sample_time"
+    if (harness, source) in RENDER_TIME_SOURCES:
+        values_since = _values_since(windows, _history(reading.get("historico")), sampled)
+        freshness_basis = "render_time" if values_since is None else "last_value_change"
 
     def base() -> dict:
         record = _blank(harness, profile)
         record.update({"account_hash": account, "source": source, "files": list(files),
                        "sampled_at": _iso(sampled), "sampled_epoch": sampled,
                        "age_seconds": None if sampled is None else round(max(0.0, t - sampled), 1),
+                       "values_since": _iso(values_since), "values_since_epoch": values_since,
+                       "freshness_basis": freshness_basis,
                        "shares_quota_with": dict(relations), **marker})
         return record
 
-    windows = reading.get("janelas")
     if not isinstance(windows, list) or not windows:
         record = base()
-        record["freshness"] = _freshness(sampled, None, t)
+        record["freshness"] = _freshness(sampled, None, t, values_since)
         record["error"] = "; ".join(reading_errors + ["reading has no windows"])
         return [record]
 
@@ -326,7 +409,9 @@ def normalize(reading: Any, now: Any, peers: Iterable[Any] | None = None) -> lis
         raw_used = window.get("usado_pct")
         used = _number(raw_used)
         if used is None:
-            errors.append("missing usado_pct" if raw_used is None else "non-numeric usado_pct")
+            numeric = isinstance(raw_used, (int, float)) and not isinstance(raw_used, bool)
+            errors.append("missing usado_pct" if raw_used is None
+                          else "invalid usado_pct" if numeric else "non-numeric usado_pct")
         elif not 0.0 <= used <= 100.0:
             errors.append(f"usado_pct out of range: {used:g}")
             used = None
@@ -337,7 +422,7 @@ def normalize(reading: Any, now: Any, peers: Iterable[Any] | None = None) -> lis
         limit = _number(window.get("limite"))
         if limit is None:
             limit = _number(window.get("quota_limit"))
-        freshness = _freshness(sampled, reset, t)
+        freshness = _freshness(sampled, reset, t, values_since)
         record.update({
             "window_id": window_id,
             "quota_group": (f"{group}/{window_id}" if group and window_id else window_id),
@@ -350,19 +435,39 @@ def normalize(reading: Any, now: Any, peers: Iterable[Any] | None = None) -> lis
             "reset_at": _iso(reset), "reset_epoch": reset,
             "freshness": freshness,
         })
-        record["confidence"] = _confidence(harness, source, account, not errors and freshness != "unknown")
+        record["confidence"] = _confidence(harness, source, account, not errors and freshness != "unknown",
+                                           age_unverified=freshness_basis == "render_time")
         if used is not None and used >= 100.0 and freshness != "renewed" and record["exhausted"] is not True:
             record.update({"exhausted": True, "exhausted_until": _iso(reset), "exhausted_basis": "used_100"})
         record["error"] = "; ".join(errors) or None
         records.append(record)
+    _spread_exhaustion(harness, records)
     return records
+
+
+def _spread_exhaustion(harness: str | None, records: list[dict]) -> None:
+    """A live window at 100% blocks every request of its pool: the other windows of the same reading and
+    model group become exhausted too (basis sibling_exhausted), until the blocking window that resets
+    last. SEPARATE_POOL_WINDOWS neither spread nor receive it."""
+    blockers = [r for r in records if r["exhausted_basis"] == "used_100"
+                and (harness, r["window_id"]) not in SEPARATE_POOL_WINDOWS]
+    for record in records:
+        if record["exhausted"] is True or (harness, record["window_id"]) in SEPARATE_POOL_WINDOWS:
+            continue
+        mine = [b for b in blockers if b["model_group"] == record["model_group"]]
+        if not mine:
+            continue
+        # An unknown reset may last longest, so it wins.
+        last = max(mine, key=lambda b: float("inf") if b["reset_epoch"] is None else b["reset_epoch"])
+        record.update({"exhausted": True, "exhausted_until": last["exhausted_until"],
+                       "exhausted_basis": "sibling_exhausted", "exhausted_by": last["quota_group"]})
 
 
 def capacity_confirmed(record: Any) -> bool:
     """True only for a fresh, usable, high/medium confidence record that is not exhausted.
 
-    Anything old, renewed, unknown, contradictory (malformed marker, superseded by a newer reading of
-    the same account) or exhausted is False.
+    Anything old, renewed, unknown, contradictory (malformed marker, superseded by a newer sample of
+    the same quota) or exhausted, directly or through another window of its pool, is False.
     """
     if not isinstance(record, dict):
         return False
@@ -442,6 +547,7 @@ def _load(directory: str | os.PathLike[str]) -> tuple[list[dict], str | None]:
             readings.append({"_error": error or "reading is not a JSON object", "_files": [name],
                              "harness": harness, "perfil": profile, "_invalid": True})
             continue
+        data = {key: value for key, value in data.items() if key not in _LOADER_KEYS}
         named_h, named_p = _text(data.get("harness")), _text(data.get("perfil")) or "padrao"
         if harness and named_h and (harness != _safe(named_h) or (profile and profile != _safe(named_p))):
             data = dict(data, _error=f"file name says {harness}/{profile} but content says {named_h}/{named_p}")
@@ -472,8 +578,8 @@ def _records(readings: list[dict], t: float) -> list[tuple[dict, list]]:
     out: list[tuple[dict, list]] = []
     for reading in readings:
         if reading.get("_invalid"):
-            out.append((error_record(reading["_error"], reading.get("harness"), reading.get("perfil"),
-                                     reading.get("_files")), []))
+            out.append((error_record(reading.get("_error") or "invalid reading", reading.get("harness"),
+                                     reading.get("perfil"), reading.get("_files")), []))
             continue
         others = [p for p, r in zip(peers, readings) if r is not reading]
         history = _history(reading.get("historico"))
@@ -483,12 +589,15 @@ def _records(readings: list[dict], t: float) -> list[tuple[dict, list]]:
     return out
 
 
+def _usable_sample(record: dict) -> bool:
+    return (record["quota_group"] is not None and record["sampled_epoch"] is not None
+            and record["used_percent"] is not None and record["confidence"] != "none")
+
+
 def _mark_superseded(records: list[dict]) -> None:
     newest: dict[tuple, dict] = {}
     for record in records:
-        if record["account_hash"] is None or record["quota_group"] is None or record["sampled_epoch"] is None:
-            continue
-        if record["used_percent"] is None or record["confidence"] == "none":
+        if record["account_hash"] is None or not _usable_sample(record):
             continue
         key = (record["harness"], record["account_hash"], record["quota_group"])
         best = newest.get(key)
@@ -500,7 +609,23 @@ def _mark_superseded(records: list[dict]) -> None:
         best = newest.get((record["harness"], record["account_hash"], record["quota_group"]))
         if (best is not None and best is not record and best["profile"] != record["profile"]
                 and (record["sampled_epoch"] is None or best["sampled_epoch"] > record["sampled_epoch"])):
-            record["superseded_by"] = best["profile"]
+            record.update({"superseded_by": best["profile"], "superseded_basis": "same_account"})
+    # Without account hashes, the same quota group resetting at the same time in two profiles of one
+    # harness is the evidence left that they draw on one quota. The newer sample then wins.
+    unknown = [r for r in records if r["account_hash"] is None and r["reset_epoch"] is not None
+               and _usable_sample(r)]
+    for record in records:
+        if (record["superseded_by"] or record["account_hash"] is not None or record["quota_group"] is None
+                or record["reset_epoch"] is None):
+            continue
+        newer = [o for o in unknown
+                 if o["harness"] == record["harness"] and o["profile"] != record["profile"]
+                 and o["quota_group"] == record["quota_group"]
+                 and abs(o["reset_epoch"] - record["reset_epoch"]) <= RESET_MATCH_S
+                 and (record["sampled_epoch"] is None or o["sampled_epoch"] > record["sampled_epoch"])]
+        if newer:
+            best = max(newer, key=lambda o: o["sampled_epoch"])
+            record.update({"superseded_by": best["profile"], "superseded_basis": "same_reset_unknown_account"})
 
 
 def read_readings(directory: str | os.PathLike[str], now: Any = None) -> list[dict]:
@@ -524,10 +649,12 @@ def project_reserve_eta(history: Any, now: Any, reserve_pct: float = DEFAULT_RES
 
     Pure and deterministic. It uses the reading's ``historico`` points ``[t, window_id, used_pct,
     reset]`` of one window and one reset only (the latest point's when not given), fits a
-    least-squares line to the points of the last ``window_minutes`` before ``now``, and extends it
-    from the latest point. When it cannot project, eta_at and minutes_to_target are None and
-    ``basis`` says why: no_history, renewed, insufficient_points, flat_or_decreasing,
-    reset_before_target or invalid_target.
+    least-squares line to the points of the ``window_minutes`` that end at the latest point (as
+    aviso_cota_comum._ritmo does), extends it from the latest point and counts minutes_to_target from
+    ``now`` (0 when the projected crossing is already past). When it cannot project, eta_at and
+    minutes_to_target are None and ``basis`` says why: no_history, renewed, insufficient_points,
+    stale_history (the latest point is older than FRESH_MAX_S, so its pace says nothing about now),
+    flat_or_decreasing, reset_before_target or invalid_target.
     """
     t = _now_epoch(now)
     target = 100.0 - float(reserve_pct) - float(prepare_cost_pct)
@@ -550,20 +677,19 @@ def project_reserve_eta(history: Any, now: Any, reserve_pct: float = DEFAULT_RES
     if reset is not None and reset <= t:
         return {**out, "basis": "renewed"}
 
-    def same_window(point_reset: float | None) -> bool:
-        if reset is None:
-            return point_reset is None
-        return point_reset is not None and abs(point_reset - reset) <= RESET_MATCH_S
-
-    recent = sorted((p for p in same_id if same_window(p[3]) and t - p[0] <= window_minutes * 60),
-                    key=lambda p: p[0])
-    out["points"] = len(recent)
-    if not recent:
+    same = sorted((p for p in same_id if _same_reset(p[3], reset)), key=lambda p: p[0])
+    if not same:
         return {**out, "basis": "insufficient_points"}
-    last_t, last_used = recent[-1][0], recent[-1][2]
+    last_t, last_used = same[-1][0], same[-1][2]
+    # The window ends at the latest point, not at now: a reading a few minutes old keeps its pace.
+    recent = [p for p in same if last_t - p[0] <= window_minutes * 60]
+    out["points"] = len(recent)
     out["last_used_pct"] = last_used
     if last_used >= target:
+        # Usage within one window and reset does not go down, so an old point at the target still holds.
         return {**out, "basis": "at_or_above_target", "eta_at": _iso(last_t), "minutes_to_target": 0.0}
+    if t - last_t > FRESH_MAX_S:
+        return {**out, "basis": "stale_history"}
     if len(recent) < 2 or recent[-1][0] - recent[0][0] < MIN_PROJECTION_SPAN_S:
         return {**out, "basis": "insufficient_points"}
     t0 = recent[0][0]
@@ -595,7 +721,8 @@ def should_prepare_pause(record: Any, history: Any, now: Any, *, costly_work: bo
       4. not confirmed capacity (see capacity_confirmed): unknown. Prepare when the work is costly,
          because nothing proves there is room to finish it. Do not prepare when it is cheap.
       5. projected to reach the target within lead_minutes: prepare.
-      6. otherwise: no. The reason carries the projection basis.
+      6. otherwise: no. The reason carries the projection basis, and says "pace unknown" when the
+         projection measured no pace (UNKNOWN_PACE_BASES).
     Unknown data is never answered silently: those reasons start with "unknown".
     """
     t = _now_epoch(now)
@@ -613,7 +740,8 @@ def should_prepare_pause(record: Any, history: Any, now: Any, *, costly_work: bo
 
     if rec.get("exhausted") is True:
         until = rec.get("exhausted_until")
-        return answer(True, "exhausted", "quota exhausted" + (f" until {until}" if until else ""))
+        by = f" (window {rec['exhausted_by']} of the same pool is at 100%)" if rec.get("exhausted_by") else ""
+        return answer(True, "exhausted", "quota exhausted" + (f" until {until}" if until else "") + by)
     if rec.get("freshness") == "renewed":
         return answer(bool(costly_work), "unknown_renewed",
                       "unknown: the window renewed after this reading; current usage not measured"
@@ -629,10 +757,16 @@ def should_prepare_pause(record: Any, history: Any, now: Any, *, costly_work: bo
             why.append(f"freshness {rec.get('freshness')}")
         if rec.get("confidence") not in ("high", "medium"):
             why.append(f"confidence {rec.get('confidence')}")
-        if rec.get("exhausted") is None:
+        if rec.get("freshness_basis") == "render_time":
+            why.append("age of the numbers unknown (status-line render time, no history)")
+        if rec.get("exhausted_basis") == "malformed_marker":
             why.append("exhaustion marker malformed")
+        elif rec.get("exhausted") is None:
+            why.append("exhaustion unknown")
         if rec.get("superseded_by"):
-            why.append(f"superseded by profile {rec['superseded_by']}")
+            why.append(f"superseded by profile {rec['superseded_by']}"
+                       + (" (same reset, account unknown)"
+                          if rec.get("superseded_basis") == "same_reset_unknown_account" else ""))
         if rec.get("error"):
             why.append(f"error: {rec['error']}")
         detail = ", ".join(why) or "capacity not confirmed"
@@ -642,6 +776,9 @@ def should_prepare_pause(record: Any, history: Any, now: Any, *, costly_work: bo
     if projection["basis"] == "projected" and minutes is not None and minutes <= lead_minutes:
         return answer(True, "eta_within_lead",
                       f"projected to reach {target:g}% in {minutes:g} min (lead {lead_minutes:g} min)")
+    if projection["basis"] in UNKNOWN_PACE_BASES:
+        return answer(False, "below_target",
+                      f"used {used:g}% < target {target:g}%; pace unknown (projection {projection['basis']})")
     return answer(False, "below_target",
                   f"used {used:g}% < target {target:g}%; projection {projection['basis']}"
                   + (f", {minutes:g} min to target" if minutes is not None else ""))
@@ -701,7 +838,8 @@ def format_status(report: dict) -> str:
                  f"reset {row['reset_at'] or '?'}",
                  "capacity confirmed" if row["capacity_confirmed"] else "capacity NOT confirmed"]
         if row["exhausted"]:
-            parts.append(f"exhausted until {row['exhausted_until'] or '?'}")
+            parts.append(f"exhausted until {row['exhausted_until'] or '?'}"
+                         + (f" (by {row['exhausted_by']})" if row.get("exhausted_by") else ""))
         projection = row["projection"]
         parts.append(f"eta {projection['basis']}" + (f" {projection['minutes_to_target']:g} min"
                                                      if projection["minutes_to_target"] is not None else ""))

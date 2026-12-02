@@ -39,12 +39,14 @@ def write(directory: Path, name: str, data) -> Path:
 
 def claude(profile="carvalima", conta="1559a1a356", observed=NOW - 60, five=33.0, week=21.0,
            five_reset=NOW + 5400, week_reset=NOW + 500000, historico=None, esgotada=None):
+    if historico is None:  # statusline_cota always appends the current numbers at observado_em
+        historico = [[observed, "five_hour", five, five_reset], [observed, "seven_day", week, week_reset]]
     return {"harness": "claude", "perfil": profile, "observado_em": observed, "fonte": "statusline",
             "conta": conta, "userprofile": "C:\\synthetic\\.env-" + profile, "appdata": "C:\\synthetic",
             "versao_cliente": "2.1.0", "session_id": "00000000-0000-0000-0000-000000000000",
             "janelas": [{"id": "five_hour", "rotulo": "janela de 5 h", "usado_pct": five, "reset_epoch": five_reset},
                         {"id": "seven_day", "rotulo": "janela semanal", "usado_pct": week, "reset_epoch": week_reset}],
-            "historico": historico or [], "esgotada": esgotada,
+            "historico": historico, "esgotada": esgotada,
             "sessoes": {"s1": {"bruto": {"five_hour": [five, five_reset]}, "visto": observed}}}
 
 
@@ -320,6 +322,7 @@ def test_same_account_profiles_share_and_older_reading_is_superseded(tmp_path):
     assert old["five_hour"]["shares_quota_with"] == {"max": "shared"}
     assert new["five_hour"]["shares_quota_with"] == {"carvalima": "shared"}
     assert old["five_hour"]["superseded_by"] == "max" and new["five_hour"]["superseded_by"] is None
+    assert old["five_hour"]["superseded_basis"] == "same_account"
     assert not qn.capacity_confirmed(old["five_hour"]) and qn.capacity_confirmed(new["five_hour"])
 
 
@@ -461,7 +464,6 @@ def test_projection_flat_or_decreasing(values):
     [],
     [[NOW - 10, "five_hour", 50.0, NOW + 5400]],
     [[NOW - 40, "five_hour", 50.0, NOW + 5400], [NOW - 10, "five_hour", 52.0, NOW + 5400]],
-    [[NOW - 3000, "five_hour", 10.0, NOW + 5400], [NOW - 2400, "five_hour", 50.0, NOW + 5400]],
 ])
 def test_projection_too_few_points(history):
     proj = qn.project_reserve_eta(history, NOW, window_id="five_hour", reset_epoch=NOW + 5400)
@@ -667,3 +669,231 @@ def test_quota_module_stays_out_of_admission_routing_workers_and_launch():
             assert source.count("open(") == source.count(".open(encoding=\"utf-8\")")
         else:
             assert forbidden not in source
+
+
+# ------------------------------------------------------------------ review follow-up: pool exhaustion
+
+def test_window_at_100_exhausts_the_other_windows_of_its_pool():
+    five, week = qn.normalize(claude(five=20.0, week=100.0), NOW)
+    assert week["exhausted"] is True and week["exhausted_basis"] == "used_100"
+    assert five["exhausted"] is True and five["exhausted_basis"] == "sibling_exhausted"
+    assert five["exhausted_by"] == "seven_day" and five["exhausted_until"] == iso(NOW + 500000)
+    assert five["used_percent"] == 20.0 and not qn.capacity_confirmed(five)
+    advice = qn.should_prepare_pause(five, [], NOW, costly_work=False)
+    assert advice["prepare"] is True and advice["rule"] == "exhausted" and "seven_day" in advice["reason"]
+    w300, w10080 = qn.normalize(codex(w300=12.0, w10080=100.0), NOW)
+    assert w300["exhausted_basis"] == "sibling_exhausted" and w300["exhausted_by"] == "w10080"
+    assert not qn.capacity_confirmed(w300)
+
+
+def test_renewed_window_at_100_does_not_spread():
+    five, week = qn.normalize(claude(five=20.0, week=100.0, week_reset=NOW - 1), NOW)
+    assert week["freshness"] == "renewed" and week["exhausted"] is False
+    assert five["exhausted"] is False and qn.capacity_confirmed(five)
+
+
+def test_claude_spend_limit_is_a_separate_pool():
+    reading = claude(five=30.0)
+    reading["janelas"].append({"id": "spend_limit", "rotulo": "limite de gasto", "usado_pct": 100.0,
+                               "reset_epoch": NOW + 900000})
+    five, week, spend = qn.normalize(reading, NOW)
+    assert spend["exhausted"] is True and spend["exhausted_basis"] == "used_100"
+    assert five["exhausted"] is False and week["exhausted"] is False and qn.capacity_confirmed(five)
+    reading = claude(five=100.0)
+    reading["janelas"].append({"id": "spend_limit", "usado_pct": 40.0, "reset_epoch": NOW + 900000})
+    five, week, spend = qn.normalize(reading, NOW)
+    assert week["exhausted_basis"] == "sibling_exhausted" and spend["exhausted"] is False
+
+
+def test_agy_bucket_at_100_exhausts_only_its_model_group(tmp_path):
+    d = tmp_path / "cota"
+    cache = agy_cache()
+    cache["buckets"]["3p-5h"].update({"disabled": False, "remaining_fraction": 0.9, "reset_time": iso(NOW + 9000)})
+    write(d, "agy-quota-cache-padrao.json", cache)
+    records = by_group(qn.read_readings(d, NOW))
+    sibling = records["Claude and GPT models/3p-5h"]
+    assert sibling["used_percent"] == 10.0 and sibling["exhausted"] is True
+    assert sibling["exhausted_basis"] == "sibling_exhausted"
+    assert sibling["exhausted_by"] == "Claude and GPT models/3p-weekly"
+    assert sibling["exhausted_until"] == iso(NOW + 130000) and not qn.capacity_confirmed(sibling)
+    gemini = records["Gemini Models/gemini-weekly"]
+    assert gemini["exhausted"] is False and qn.capacity_confirmed(gemini)
+
+
+# ------------------------------------------------------------------ review follow-up: status-line age
+
+def flat_history(observed, minutes, five=46.0, week=23.0, five_reset=NOW + 9000, week_reset=NOW + 200000):
+    out = []
+    for k in range(minutes - 1, -1, -1):  # one tick per minute, oldest first, as anexar_historico writes
+        out.append([observed - 60 * k, "five_hour", five, five_reset])
+        out.append([observed - 60 * k, "seven_day", week, week_reset])
+    return out
+
+
+def test_status_line_render_time_does_not_date_unchanged_numbers():
+    hist = flat_history(NOW - 20, 30)
+    five, week = qn.normalize(claude(observed=NOW - 20, five=46.0, week=23.0, five_reset=NOW + 9000,
+                                     week_reset=NOW + 200000, historico=hist), NOW)
+    assert five["age_seconds"] == 20.0 and five["freshness_basis"] == "last_value_change"
+    assert five["values_since"] == iso(NOW - 20 - 29 * 60)
+    assert five["freshness"] == "aging" and week["freshness"] == "aging"
+    assert not qn.capacity_confirmed(five)
+    advice = qn.should_prepare_pause(five, hist, NOW)
+    assert advice["prepare"] is True and advice["rule"] == "unknown_costly" and "freshness aging" in advice["reason"]
+
+
+def test_a_change_in_any_window_dates_the_whole_reading():
+    hist = flat_history(NOW - 20, 30)
+    for point in hist[-6:]:  # the last three ticks
+        if point[1] == "seven_day":
+            point[2] = 24.0
+    five, week = qn.normalize(claude(observed=NOW - 20, five=46.0, week=24.0, five_reset=NOW + 9000,
+                                     week_reset=NOW + 200000, historico=hist), NOW)
+    assert five["values_since"] == iso(NOW - 20 - 2 * 60)
+    assert five["freshness"] == "fresh" and qn.capacity_confirmed(five) and qn.capacity_confirmed(week)
+
+
+def test_status_line_reading_without_history_has_unverified_age():
+    records = qn.normalize(claude(historico=[]), NOW)
+    assert all(r["freshness_basis"] == "render_time" and r["values_since"] is None for r in records)
+    assert all(r["freshness"] == "fresh" and r["confidence"] == "low" for r in records)
+    assert not any(qn.capacity_confirmed(r) for r in records)
+    reason = qn.should_prepare_pause(records[0], [], NOW)["reason"]
+    assert reason.startswith("unknown") and "age of the numbers unknown" in reason
+    assert {r["freshness_basis"] for r in qn.normalize(codex(), NOW)} == {"sample_time"}
+
+
+def test_agy_status_line_cache_is_dated_by_its_history(tmp_path):
+    d = tmp_path / "cota"
+    cache = agy_cache(observed=NOW - 10)
+    cache["source"] = "statusline"
+    write(d, "agy-quota-cache-padrao.json", cache)
+    assert {r["freshness_basis"] for r in qn.read_readings(d, NOW)} == {"render_time"}
+    cache["historico"] = [[NOW - 10 - 60 * k, "gemini-5h", 75.0, NOW + 3000] for k in range(29, -1, -1)]
+    write(d, "agy-quota-cache-padrao.json", cache)
+    five = by_group(qn.read_readings(d, NOW))["Gemini Models/gemini-5h"]
+    assert five["freshness_basis"] == "last_value_change" and five["freshness"] == "aging"
+    assert five["confidence"] == "medium" and not qn.capacity_confirmed(five)
+
+
+# ------------------------------------------------------------------ review follow-up: projection anchor
+
+def test_fresh_reading_twelve_minutes_old_keeps_its_pace():
+    hist = rising(start=71.0, end=NOW - 720)  # 71..80 %, NOW-1260..NOW-720
+    record = qn.normalize(claude(observed=NOW - 720, five=80.0, historico=hist), NOW)[0]
+    assert record["freshness"] == "fresh" and qn.capacity_confirmed(record)
+    advice = qn.should_prepare_pause(record, qn._history(hist), NOW)
+    projection = advice["projection"]
+    assert projection["basis"] == "projected" and projection["points"] == 10
+    assert projection["minutes_to_target"] == 0.0  # at 1 %/min it crossed 85 % about 7 min ago
+    assert datetime.fromisoformat(projection["eta_at"]).timestamp() < NOW
+    assert advice["prepare"] is True and advice["rule"] == "eta_within_lead"
+
+
+def test_projection_from_history_older_than_the_fresh_limit_is_stale():
+    hist = [[NOW - 3000, "five_hour", 10.0, NOW + 5400], [NOW - 2400, "five_hour", 50.0, NOW + 5400]]
+    proj = qn.project_reserve_eta(hist, NOW, window_id="five_hour", reset_epoch=NOW + 5400)
+    assert proj["basis"] == "stale_history" and proj["eta_at"] is None and proj["minutes_to_target"] is None
+    above = [[NOW - 3000, "five_hour", 80.0, NOW + 5400], [NOW - 2400, "five_hour", 90.0, NOW + 5400]]
+    proj = qn.project_reserve_eta(above, NOW, window_id="five_hour", reset_epoch=NOW + 5400)
+    assert proj["basis"] == "at_or_above_target" and proj["minutes_to_target"] == 0.0
+
+
+def test_confirmed_capacity_without_a_pace_says_the_pace_is_unknown():
+    record, history = fresh_five(80.0)
+    advice = qn.should_prepare_pause(record, history, NOW)
+    assert advice["prepare"] is False and advice["rule"] == "below_target"
+    assert "pace unknown (projection no_history)" in advice["reason"]
+
+
+# ------------------------------------------------------------------ review follow-up: unknown accounts
+
+def test_profiles_without_account_that_reset_together_supersede_the_older_sample(tmp_path):
+    d = tmp_path / "cota"
+    old, new = agy_cache(observed=NOW - 600), agy_cache(observed=NOW - 30)
+    old["buckets"]["gemini-5h"]["remaining_fraction"] = 0.80
+    new["buckets"]["gemini-5h"]["remaining_fraction"] = 0.20
+    write(d, "agy-quota-cache-padrao.json", old)
+    write(d, "agy-quota-cache-carvalima.json", new)
+    records = qn.read_readings(d, NOW)
+    g5 = "Gemini Models/gemini-5h"
+    padrao, carvalima = by_group(records, "agy", "padrao")[g5], by_group(records, "agy", "carvalima")[g5]
+    assert padrao["superseded_by"] == "carvalima" and padrao["superseded_basis"] == "same_reset_unknown_account"
+    assert padrao["shares_quota_with"] == {"carvalima": "unknown"}  # evidence, not proof
+    assert not qn.capacity_confirmed(padrao)
+    assert carvalima["superseded_by"] is None and qn.capacity_confirmed(carvalima)
+    reason = qn.should_prepare_pause(padrao, [], NOW)["reason"]
+    assert reason.startswith("unknown") and "superseded by profile carvalima (same reset, account unknown)" in reason
+
+
+def test_profiles_without_account_and_different_resets_stay_apart(tmp_path):
+    d = tmp_path / "cota"
+    old, new = agy_cache(observed=NOW - 600), agy_cache(observed=NOW - 30)
+    for bucket in new["buckets"].values():
+        if bucket["reset_time"]:
+            bucket["reset_time"] = iso(datetime.fromisoformat(bucket["reset_time"]).timestamp() + 600)
+    write(d, "agy-quota-cache-padrao.json", old)
+    write(d, "agy-quota-cache-carvalima.json", new)
+    assert all(r["superseded_by"] is None for r in qn.read_readings(d, NOW))
+
+
+def test_codex_profiles_with_the_same_reset_supersede_the_older_sample(tmp_path):
+    d = tmp_path / "cota"
+    write(d, "leitura-codex-padrao.json", codex("padrao", observed=NOW - 300))
+    write(d, "leitura-codex-max.json", codex("max", observed=NOW - 60))
+    records = qn.read_readings(d, NOW)
+    assert {r["superseded_by"] for r in records if r["profile"] == "padrao"} == {"max"}
+    assert all(r["superseded_by"] is None and qn.capacity_confirmed(r) for r in records if r["profile"] == "max")
+
+
+# ------------------------------------------------------------------ review follow-up: robustness
+
+def test_unreadable_record_reason_does_not_invent_a_malformed_marker():
+    record = qn.error_record("unreadable or invalid JSON (JSONDecodeError)", "codex", "padrao")
+    reason = qn.should_prepare_pause(record, [], NOW)["reason"]
+    assert "marker malformed" not in reason and "exhaustion unknown" in reason
+    malformed = qn.normalize(codex(esgotada={"ate": NOW + 600}), NOW)[0]
+    assert "exhaustion marker malformed" in qn.should_prepare_pause(malformed, [], NOW)["reason"]
+
+
+def test_reading_file_cannot_pose_as_loader_metadata(tmp_path):
+    d = tmp_path / "cota"
+    forged = claude()
+    forged["_invalid"] = True
+    write(d, "leitura-claude-carvalima.json", forged)
+    injected = codex()
+    injected.update({"_error": "INJECTED TEXT", "_files": ["elsewhere.json"]})
+    write(d, "leitura-codex-padrao.json", injected)
+    records = qn.read_readings(d, NOW)
+    assert len(qn.status_report(d, NOW)["records"]) == len(records) == 4
+    assert all(r["error"] is None for r in records) and "INJECTED" not in json.dumps(records)
+    assert {tuple(r["files"]) for r in records if r["harness"] == "codex"} == {("leitura-codex-padrao.json",)}
+
+
+@pytest.mark.parametrize("field", ["usado_pct", "observado_em", "reset_epoch", "historico", "esgotada"])
+def test_integers_too_large_for_a_float_are_unknown_not_a_crash(tmp_path, field):
+    huge = 10 ** 400
+    reading = codex()
+    if field == "usado_pct":
+        reading["janelas"][0]["usado_pct"] = huge
+    elif field == "observado_em":
+        reading["observado_em"] = huge
+    elif field == "reset_epoch":
+        reading["janelas"][0]["reset_epoch"] = huge
+    elif field == "historico":
+        reading["historico"] = [[huge, "w300", 10.0, huge], [NOW - 60, "w300", huge, NOW + 7000]]
+    else:
+        reading["esgotada"] = {"em": huge, "ate": huge}
+    d = tmp_path / "cota"
+    write(d, "leitura-codex-padrao.json", reading)
+    rows = qn.status_report(d, NOW)["records"]
+    assert len(rows) == 2
+    w300 = rows[0]
+    expected_error = {"usado_pct": "invalid usado_pct", "observado_em": "observado_em",
+                      "reset_epoch": "invalid reset_epoch"}.get(field)
+    if expected_error:
+        assert expected_error in w300["error"] and not w300["capacity_confirmed"]
+    elif field == "esgotada":
+        assert w300["exhausted_basis"] == "malformed_marker" and not w300["capacity_confirmed"]
+    else:
+        assert w300["projection"]["basis"] == "no_history" and w300["capacity_confirmed"]
