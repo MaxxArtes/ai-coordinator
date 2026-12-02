@@ -134,6 +134,14 @@ _ADDITIVE_CONFIG_COLUMNS: Tuple[Tuple[str, str], ...] = (
 # Event types accepted by ResourceGovernor.record_diagnostic_event.
 DIAGNOSTIC_EVENT_TYPES = frozenset({"job_process_limit", "job_process_limit_degraded"})
 
+# resource_governor_events.cpu_used_pct/ram_used_pct are REAL NOT NULL and older
+# runtimes read them, so the schema stays as is: a reading that is unknown (probe
+# failed, CPU source "unavailable;...", RAM total 0) is stored as this sentinel,
+# never a valid percentage, and the JSON detail carries "cpu_used_pct": null /
+# "ram_used_pct": null plus "probe_error". Unknown is never written as 0.
+UNKNOWN_SAMPLE_PCT = -1.0
+_UNKNOWN_SAMPLE_KEYS = ("cpu_used_pct", "ram_used_pct", "probe_error")
+
 # SystemSnapshot.cpu_source values that are instantaneous native measurements;
 # anything else (loadavg_estimate;..., unavailable;..., unknown) is not.
 NATIVE_CPU_SOURCES = frozenset({"GetSystemTimes", "proc_stat", "host_statistics"})
@@ -1000,11 +1008,30 @@ class ResourceGovernor:
         if event_type not in DIAGNOSTIC_EVENT_TYPES:
             raise ValueError(f"Tipo de evento de diagnostico invalido: {event_type}")
         _, band = self.get_config()
+        cpu_used: Optional[float] = None
+        ram_used: Optional[float] = None
+        problems = []
         try:
             snap = self._probe_fn()
-            cpu_used, ram_used = snap.cpu_used_pct, snap.ram_used_pct
-        except Exception:
-            cpu_used, ram_used = 0.0, 0.0
+        except Exception as exc:
+            problems.append(type(exc).__name__)
+        else:
+            cpu_source = str(getattr(snap, "cpu_source", "") or "")
+            if cpu_source.startswith("unavailable"):
+                problems.append(f"cpu_source={cpu_source}")
+            else:
+                cpu_used = snap.cpu_used_pct
+            if (getattr(snap, "ram_total_mb", 0) or 0) <= 0:
+                problems.append("ram_total_mb=0")
+            else:
+                ram_used = snap.ram_used_pct
+        payload = dict(detail)
+        if cpu_used is None:
+            payload["cpu_used_pct"] = None
+        if ram_used is None:
+            payload["ram_used_pct"] = None
+        if problems:
+            payload["probe_error"] = "; ".join(problems)
         active = int(
             self.db.execute("SELECT COUNT(*) FROM resource_governor_leases WHERE status='active'").fetchone()[0]
         )
@@ -1012,19 +1039,44 @@ class ResourceGovernor:
         cur = self.db.execute(
             "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
             "VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (event_type, band, cpu_used, ram_used, active, json.dumps(detail, sort_keys=True), time.time()),
+            (
+                event_type,
+                band,
+                UNKNOWN_SAMPLE_PCT if cpu_used is None else cpu_used,
+                UNKNOWN_SAMPLE_PCT if ram_used is None else ram_used,
+                active,
+                json.dumps(payload, sort_keys=True),
+                time.time(),
+            ),
         )
         if self._owns_db or not external_transaction:
             self.db.commit()
         return cur.lastrowid
 
     def update_diagnostic_event(self, event_id: int, detail: Dict[str, Any]) -> None:
-        """Rewrite the detail of a diagnostic row (e.g. the final hit count of a lease)."""
+        """Rewrite the detail of a diagnostic row (e.g. the final hit count of a lease).
+
+        The unknown-sample markers written by record_diagnostic_event are kept,
+        so a row stored with UNKNOWN_SAMPLE_PCT never loses its explanation.
+        """
         external_transaction = self.db.in_transaction
+        types = sorted(DIAGNOSTIC_EVENT_TYPES)
+        type_filter = "event_type IN (" + ",".join("?" for _ in types) + ")"
+        payload = dict(detail)
+        row = self.db.execute(
+            f"SELECT detail FROM resource_governor_events WHERE id=? AND {type_filter}", (event_id, *types)
+        ).fetchone()
+        try:
+            previous = json.loads(row[0]) if row and row[0] else {}
+        except ValueError:
+            previous = {}
+        if isinstance(previous, dict):
+            for key in _UNKNOWN_SAMPLE_KEYS:
+                if key in previous and key not in payload:
+                    payload[key] = previous[key]
         self.db.execute(
-            "UPDATE resource_governor_events SET detail=? WHERE id=? AND event_type IN ("
-            + ",".join("?" for _ in DIAGNOSTIC_EVENT_TYPES) + ")",
-            (json.dumps(detail, sort_keys=True), event_id, *sorted(DIAGNOSTIC_EVENT_TYPES)),
+            f"UPDATE resource_governor_events SET detail=? WHERE id=? AND {type_filter}",
+            (json.dumps(payload, sort_keys=True), event_id, *types),
         )
         if self._owns_db or not external_transaction:
             self.db.commit()
