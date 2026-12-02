@@ -144,7 +144,7 @@ _UNKNOWN_SAMPLE_KEYS = ("cpu_used_pct", "ram_used_pct", "probe_error")
 
 # SystemSnapshot.cpu_source values that are instantaneous native measurements;
 # anything else (loadavg_estimate;..., unavailable;..., unknown) is not.
-NATIVE_CPU_SOURCES = frozenset({"GetSystemTimes", "proc_stat", "host_statistics"})
+NATIVE_CPU_SOURCES = frozenset({"GetSystemTimes", "proc_stat", "host_processor_info"})
 
 
 def _now_iso() -> str:
@@ -177,63 +177,97 @@ def _sample_windows_cpu(sample_seconds: float = 0.2) -> float:
     return _sample_windows_cpu_detailed(sample_seconds)[0]
 
 
-# Darwin: host_statistics(HOST_CPU_LOAD_INFO) exposes cumulative per-state ticks
-# (user, system, idle, nice), so two reads give instantaneous machine-wide CPU.
-_DARWIN_HOST_CPU_LOAD_INFO = 3
-_DARWIN_HOST_CPU_LOAD_INFO_COUNT = 4
+# Darwin: host_processor_info(PROCESSOR_CPU_LOAD_INFO) returns cumulative
+# per-CPU ticks (user, system, idle, nice), so two reads give instantaneous
+# machine-wide CPU. host_statistics(HOST_CPU_LOAD_INFO) is not used: xnu
+# rate-limits it for non-platform binaries (python.org, Homebrew) to 2..10
+# calls per second machine-wide and then silently returns the cached previous
+# answer, so a second probe in the same second saw a zero delta and fell back
+# to the loadavg estimate. host_processor_info is not rate-limited.
+_DARWIN_PROCESSOR_CPU_LOAD_INFO = 2
+_DARWIN_CPU_STATE_MAX = 4  # user, system, idle, nice
 _DARWIN_CPU_STATE_IDLE = 2
 _DARWIN_LIBSYSTEM_PATH = "/usr/lib/libSystem.B.dylib"
-_darwin_host_handles: Optional[Tuple[Any, int]] = None
+_darwin_host_handles: Optional[Tuple[Any, int, int]] = None
 
 
-def _darwin_host_cpu_handles() -> Tuple[Any, int]:
-    """Load libSystem once with explicit prototypes and cache the host port.
+def _darwin_host_cpu_handles() -> Tuple[Any, int, int]:
+    """Load libSystem once with explicit prototypes; cache (lib, host port, task port).
 
-    Caching the port avoids leaking a send right per sample. A concurrent first
-    call can at worst resolve the same host port twice, which is harmless.
+    Caching the host port avoids leaking a send right per sample. A concurrent
+    first call can at worst resolve the same host port twice, which is harmless.
     """
     global _darwin_host_handles
     if _darwin_host_handles is None:
         lib = ctypes.CDLL(_DARWIN_LIBSYSTEM_PATH, use_errno=True)
         lib.mach_host_self.argtypes = []
-        lib.mach_host_self.restype = ctypes.c_uint32
-        lib.host_statistics.argtypes = [
-            ctypes.c_uint32,
-            ctypes.c_int,
-            ctypes.c_void_p,
-            ctypes.POINTER(ctypes.c_uint32),
+        lib.mach_host_self.restype = ctypes.c_uint32  # host_t (mach_port_t)
+        lib.host_processor_info.argtypes = [
+            ctypes.c_uint32,                                   # host_t
+            ctypes.c_int,                                      # processor_flavor_t
+            ctypes.POINTER(ctypes.c_uint32),                   # natural_t *out_processor_count
+            ctypes.POINTER(ctypes.POINTER(ctypes.c_int32)),    # processor_info_array_t *
+            ctypes.POINTER(ctypes.c_uint32),                   # mach_msg_type_number_t *
         ]
-        lib.host_statistics.restype = ctypes.c_int
+        lib.host_processor_info.restype = ctypes.c_int         # kern_return_t
+        lib.vm_deallocate.argtypes = [
+            ctypes.c_uint32,                                   # vm_map_t (mach_port_t)
+            ctypes.c_size_t,                                   # vm_address_t (uintptr_t)
+            ctypes.c_size_t,                                   # vm_size_t
+        ]
+        lib.vm_deallocate.restype = ctypes.c_int
+        # mach_task_self() is a macro over this exported global.
+        task = int(ctypes.c_uint32.in_dll(lib, "mach_task_self_").value)
         host = int(lib.mach_host_self())
-        if host == 0:
-            raise OSError("mach_host_self returned MACH_PORT_NULL")
-        _darwin_host_handles = (lib, host)
+        if host == 0 or task == 0:
+            raise OSError("mach_host_self/mach_task_self_ returned MACH_PORT_NULL")
+        _darwin_host_handles = (lib, host, task)
     return _darwin_host_handles
 
 
-def _read_darwin_cpu_ticks() -> Tuple[int, int, int, int]:
-    lib, host = _darwin_host_cpu_handles()
-    ticks = (ctypes.c_uint32 * _DARWIN_HOST_CPU_LOAD_INFO_COUNT)()
-    count = ctypes.c_uint32(_DARWIN_HOST_CPU_LOAD_INFO_COUNT)
-    rc = lib.host_statistics(host, _DARWIN_HOST_CPU_LOAD_INFO, ctypes.cast(ticks, ctypes.c_void_p), ctypes.byref(count))
+def _read_darwin_cpu_ticks() -> Tuple[Tuple[int, int, int, int], ...]:
+    """Per-CPU (user, system, idle, nice) tick counters, as unsigned 32-bit values."""
+    lib, host, task = _darwin_host_cpu_handles()
+    cpu_count = ctypes.c_uint32(0)
+    info = ctypes.POINTER(ctypes.c_int32)()
+    info_count = ctypes.c_uint32(0)
+    rc = lib.host_processor_info(
+        host, _DARWIN_PROCESSOR_CPU_LOAD_INFO, ctypes.byref(cpu_count), ctypes.byref(info), ctypes.byref(info_count)
+    )
     if rc != 0:
-        raise OSError(f"host_statistics kern_return={rc}")
-    if count.value != _DARWIN_HOST_CPU_LOAD_INFO_COUNT:
-        # Fewer states than (user, system, idle, nice) would leave stale zeros in the delta.
-        raise OSError(f"host_statistics count={count.value}, expected {_DARWIN_HOST_CPU_LOAD_INFO_COUNT}")
-    return int(ticks[0]), int(ticks[1]), int(ticks[2]), int(ticks[3])
+        raise OSError(f"host_processor_info kern_return={rc}")
+    if not info:
+        raise OSError("host_processor_info returned no array")
+    try:
+        cpus, values = int(cpu_count.value), int(info_count.value)
+        if cpus <= 0 or values != cpus * _DARWIN_CPU_STATE_MAX:
+            # Fewer states than (user, system, idle, nice) per CPU would read past the array.
+            raise OSError(f"host_processor_info cpus={cpus} count={values}, expected {_DARWIN_CPU_STATE_MAX} per cpu")
+        return tuple(
+            tuple(int(info[cpu * _DARWIN_CPU_STATE_MAX + state]) & 0xFFFFFFFF for state in range(_DARWIN_CPU_STATE_MAX))
+            for cpu in range(cpus)
+        )
+    finally:
+        # The array is out-of-line memory mapped into this task by the kernel.
+        lib.vm_deallocate(
+            task, ctypes.cast(info, ctypes.c_void_p).value, int(info_count.value) * ctypes.sizeof(ctypes.c_int32)
+        )
 
 
 def _sample_darwin_cpu(sample_seconds: float) -> float:
     first = _read_darwin_cpu_ticks()
     time.sleep(max(0.02, sample_seconds))
     second = _read_darwin_cpu_ticks()
-    # natural_t counters are 32-bit and may wrap; take each delta modulo 2**32.
-    deltas = [(b - a) % (1 << 32) for a, b in zip(first, second)]
-    dtot = sum(deltas)
+    if len(first) != len(second):
+        raise OSError(f"host_processor_info cpu count changed {len(first)} -> {len(second)}")
+    dtot = didle = 0
+    for before, after in zip(first, second):
+        # natural_t counters are 32-bit and may wrap; take each delta modulo 2**32.
+        deltas = [(b - a) % (1 << 32) for a, b in zip(before, after)]
+        dtot += sum(deltas)
+        didle += deltas[_DARWIN_CPU_STATE_IDLE]
     if dtot <= 0:
-        raise OSError("host_statistics reported no tick delta")
-    didle = deltas[_DARWIN_CPU_STATE_IDLE]
+        raise OSError("host_processor_info reported no tick delta")
     return round(min(100.0, max(0.0, ((dtot - didle) / dtot) * 100.0)), 2)
 
 
@@ -256,9 +290,9 @@ def _sample_posix_cpu_detailed(sample_seconds: float = 0.12) -> Tuple[float, str
     fallback_reason = ""
     if sys.platform == "darwin":
         try:
-            return _sample_darwin_cpu(sample_seconds), "host_statistics"
+            return _sample_darwin_cpu(sample_seconds), "host_processor_info"
         except Exception as exc:  # labelled below; never silently swallowed
-            fallback_reason = f";host_statistics_error={type(exc).__name__}: {exc}"[:240]
+            fallback_reason = f";host_processor_info_error={type(exc).__name__}: {exc}"[:240]
     try:
         load1 = os.getloadavg()[0]
         cores = os.cpu_count() or 1

@@ -65,11 +65,11 @@ def test_forward_memory_reservations_share_budget_and_release(tmp_path):
 
 def test_real_probe_uses_native_instantaneous_cpu_source():
     """Regression (macOS CI 46717391009): ctypes was imported only on Windows, so the
-    Darwin host_statistics path raised NameError silently and loadavg/cores (>=1 on a
+    Darwin native CPU path raised NameError silently and loadavg/cores (>=1 on a
     busy runner) was reported as 100% CPU, forcing the emergency band."""
     sample_seconds = 0.1
     snap = probe_system_snapshot(cpu_sample_seconds=sample_seconds)
-    expected = {"win32": "GetSystemTimes", "darwin": "host_statistics"}.get(
+    expected = {"win32": "GetSystemTimes", "darwin": "host_processor_info"}.get(
         sys.platform, "proc_stat" if os.path.isfile("/proc/stat") else None
     )
     if expected is None:
@@ -80,7 +80,7 @@ def test_real_probe_uses_native_instantaneous_cpu_source():
 
 
 def test_ctypes_is_imported_on_every_platform():
-    """Never skipped: the Darwin host_statistics path needs ctypes outside Windows too."""
+    """Never skipped: the Darwin host_processor_info path needs ctypes outside Windows too."""
     from ai_coordinator import governor
 
     assert hasattr(governor, "ctypes"), "ctypes must be importable on every platform"
@@ -91,14 +91,14 @@ def test_darwin_cpu_probe_failure_is_labelled_never_silent(monkeypatch):
     from ai_coordinator import governor
 
     def broken(_sample_seconds):
-        raise OSError("host_statistics kern_return=5")
+        raise OSError("host_processor_info kern_return=5")
 
     monkeypatch.setattr(governor.sys, "platform", "darwin")
     monkeypatch.setattr(governor, "_sample_darwin_cpu", broken)
     value, source = governor._sample_posix_cpu_detailed(0.02)
     assert 0.0 <= value <= 100.0
-    assert source != "host_statistics"
-    assert "host_statistics_error=OSError: host_statistics kern_return=5" in source
+    assert source != "host_processor_info"
+    assert "host_processor_info_error=OSError: host_processor_info kern_return=5" in source
 
 
 def test_saturation_bands_and_hysteresis():

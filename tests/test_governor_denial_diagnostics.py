@@ -80,7 +80,7 @@ def test_emergency_on_an_estimated_cpu_names_reason_and_source(gov):
     ("unknown", "nao"),
     ("GetSystemTimes", "sim"),
     ("proc_stat", "sim"),
-    ("host_statistics", "sim"),
+    ("host_processor_info", "sim"),
 ])
 def test_the_source_label_never_changes_the_decision(gov, source, measured):
     gov.current["snap"] = _snap(97.0, source)
