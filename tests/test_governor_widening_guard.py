@@ -443,7 +443,17 @@ def _wait_json(path, timeout=60):
     if not path.exists():
         logs = sorted(path.parent.glob("*.err"))
         pytest.fail(f"{path.name} not written; logs: " + " | ".join(p.read_text(encoding="utf-8") for p in logs))
-    return json.loads(path.read_text(encoding="utf-8"))
+    # The writer publishes with os.replace, but on Windows a freshly renamed file
+    # can still be held without read sharing for a moment (for example by an
+    # antivirus scan), which surfaces as PermissionError. Retry for a bounded time.
+    read_deadline = max(deadline, time.monotonic() + 5.0)
+    while True:
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except PermissionError:
+            if time.monotonic() >= read_deadline:
+                raise
+            time.sleep(0.05)
 
 
 @pytest.mark.skipif(os.name != "nt", reason="Job Objects are Windows-only")
