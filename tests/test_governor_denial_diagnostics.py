@@ -132,7 +132,7 @@ def test_failed_ram_probe_is_labelled_in_the_refusal_and_stored_as_unknown(gov):
     with pytest.raises(ResourceGovernorError) as denied:
         gov.acquire_lease(task_id="t", project="lab", reserved_ram_mib=512)
     assert denied.value.reason == "ram_reservation_limit"
-    assert str(denied.value) == ("RAM solicitada: 512 MiB, disponivel: 0 MiB "
+    assert str(denied.value) == ("RAM solicitada: 512 MiB, disponivel: desconhecida "
                                  "[motivo=ram_reservation_limit | cpu_source=GetSystemTimes | cpu_medida=sim"
                                  " | ram_medida=nao]")
     assert denied.value.snapshot["ram_medida"] == "nao"

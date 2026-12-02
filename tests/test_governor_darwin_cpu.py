@@ -112,7 +112,7 @@ def test_fallback_without_loadavg_is_labelled_unavailable(monkeypatch):
     _feed(monkeypatch, (7, 7, 7, 7), (7, 7, 7, 7))
     _as_darwin(monkeypatch, loadavg=None)
     value, source = governor._sample_posix_cpu_detailed(0.12)
-    assert value == 0.0
+    assert value is None  # unknown, never 0
     assert source.startswith("unavailable;loadavg_error=OSError")
     assert "host_processor_info_error=OSError: host_processor_info reported no tick delta" in source
 

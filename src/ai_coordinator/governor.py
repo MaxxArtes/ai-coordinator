@@ -110,25 +110,32 @@ EMERGENCY_USED_PCT = 95.0
 
 @dataclass(frozen=True)
 class SystemSnapshot:
-    """Observed machine-wide resource utilization (governed + external)."""
+    """Observed machine-wide resource utilization (governed + external).
 
-    cpu_used_pct: float
-    cpu_free_pct: float
-    ram_used_pct: float
-    ram_free_pct: float
-    ram_total_mb: int
-    ram_avail_mb: int
-    disk_free_gb: float
-    disk_used_pct: float
+    A reading the probe could not take is None, never 0: CPU None with
+    cpu_source "unavailable;<reason>", RAM None (ram_* all None) with
+    ram_source "unavailable;<reason>", disk None with disk_source
+    "unavailable;<reason>". A 0 here is a real reading.
+    """
+
+    cpu_used_pct: Optional[float]
+    cpu_free_pct: Optional[float]
+    ram_used_pct: Optional[float]
+    ram_free_pct: Optional[float]
+    ram_total_mb: Optional[int]
+    ram_avail_mb: Optional[int]
+    disk_free_gb: Optional[float]
+    disk_used_pct: Optional[float]
     observed_at: str
     probe_duration_ms: float
     platform: str = "windows" if os.name == "nt" else "posix"
     authority_scope: str = "governed_processes_only"
     cpu_source: str = "unknown"
     # Where ram_* and disk_* came from, as cpu_source does for cpu_*. A failed
-    # probe keeps the numbers it always returned (zeros) and says so here with
-    # "unavailable;<reason>"; "unknown" means the snapshot was built without a
-    # probe (test doubles, older callers). See provenance_of.
+    # probe returns None and says why here with "unavailable;<reason>";
+    # "unknown" means the snapshot was built without a probe (test doubles,
+    # older callers), whose numbers are taken as given. See provenance_of and
+    # cpu_reading/ram_reading.
     ram_source: str = "unknown"
     disk_source: str = "unknown"
 
@@ -231,29 +238,104 @@ def snapshot_provenance(snap: Any) -> Dict[str, str]:
     }
 
 
+def _is_reading(value: Any) -> bool:
+    """A finite number (bool excluded): the only thing a decision may read as a reading."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+# Reading kinds returned by cpu_reading / ram_reading.
+#   native    a native source (NATIVE_CPU_SOURCES / NATIVE_RAM_SOURCES)
+#   estimate  CPU from loadavg ("loadavg_estimate;..."): never a precise percentage
+#   given     snapshot built without a probe (source label "unknown": test doubles,
+#             older probe_fn callers); its numbers are taken as given, as before.
+#             probe_system_snapshot always labels, so production never yields it.
+#   unknown   "unavailable;...", a missing/invalid number, or a label this table
+#             does not know (never promoted to a reading)
+READING_NATIVE = "native"
+READING_ESTIMATE = "estimate"
+READING_GIVEN = "given"
+READING_UNKNOWN = "unknown"
+
+
+def _source_head(source: Any) -> str:
+    return (source.strip() if isinstance(source, str) else "").partition(";")[0].strip() or "unknown"
+
+
+def cpu_reading(snap: Any) -> Tuple[Optional[float], str]:
+    """(cpu_used_pct or None, reading kind) of one probe result. Pure."""
+    head = _source_head(getattr(snap, "cpu_source", None))
+    value = getattr(snap, "cpu_used_pct", None)
+    if head == "unavailable" or not _is_reading(value):
+        return None, READING_UNKNOWN
+    if head.endswith("_estimate"):
+        return float(value), READING_ESTIMATE
+    if head in NATIVE_CPU_SOURCES:
+        return float(value), READING_NATIVE
+    if head == "unknown":
+        return float(value), READING_GIVEN
+    return None, READING_UNKNOWN
+
+
+def ram_reading(snap: Any) -> Tuple[Optional[float], Optional[int], Optional[int], str]:
+    """(ram_used_pct, ram_total_mb, ram_avail_mb, reading kind) of one probe result. Pure.
+
+    RAM is unknown when its label is "unavailable;...", the total is not a
+    positive number, or used/available are not readings; then all three are
+    None. "/proc/meminfo;MemFree_estimate" counts as native: MemFree understates
+    what is available, so it can only make a decision stricter.
+    """
+    head = _source_head(getattr(snap, "ram_source", None))
+    used = getattr(snap, "ram_used_pct", None)
+    total = getattr(snap, "ram_total_mb", None)
+    avail = getattr(snap, "ram_avail_mb", None)
+    if (head == "unavailable" or not _is_reading(used) or not _is_reading(total) or total <= 0
+            or not _is_reading(avail) or avail < 0):
+        return None, None, None, READING_UNKNOWN
+    if head in NATIVE_RAM_SOURCES:
+        kind = READING_NATIVE
+    elif head == "unknown":
+        kind = READING_GIVEN
+    else:
+        return None, None, None, READING_UNKNOWN
+    return float(used), int(total), int(avail), kind
+
+
 def _known_sample(snap: Any) -> Tuple[Optional[float], Optional[float], list]:
     """(cpu_used_pct or None, ram_used_pct or None, problems) of one probe result.
 
-    The probe does not raise on failure: it returns labelled zeros (CPU 0.0 with
-    "unavailable;...", RAM 0.0 with ram_total_mb=0). Those are unknown, not 0.
+    The probe does not raise on failure: it returns None with an
+    "unavailable;..." label (older runtimes and test doubles: labelled zeros,
+    RAM with ram_total_mb=0). Those are unknown, not 0. A loadavg estimate is
+    kept as its value; the detail and the denial text carry its label.
     """
     problems = []
-    cpu_used: Optional[float] = None
-    ram_used: Optional[float] = None
-    cpu_source = str(getattr(snap, "cpu_source", "") or "")
-    if cpu_source.startswith("unavailable"):
-        problems.append(f"cpu_source={cpu_source}")
-    else:
-        cpu_used = snap.cpu_used_pct
-    if (getattr(snap, "ram_total_mb", 0) or 0) <= 0:
-        problems.append("ram_total_mb=0")
-    else:
-        ram_used = snap.ram_used_pct
+    cpu_used, cpu_kind = cpu_reading(snap)
+    if cpu_kind == READING_UNKNOWN:
+        problems.append(f"cpu_source={getattr(snap, 'cpu_source', None)}")
+    ram_used, _, _, ram_kind = ram_reading(snap)
+    if ram_kind == READING_UNKNOWN:
+        ram_source = str(getattr(snap, "ram_source", "") or "")
+        total = getattr(snap, "ram_total_mb", None)
+        if ram_source.startswith("unavailable"):
+            problems.append(f"ram_source={ram_source}")
+        elif not _is_reading(total) or total <= 0:
+            problems.append(f"ram_total_mb={total}")
+        else:
+            problems.append(f"ram_source={ram_source or None}")
     return cpu_used, ram_used, problems
 
 
 def _stored_pct(value: Optional[float]) -> float:
     return UNKNOWN_SAMPLE_PCT if value is None else value
+
+
+def _reserve_met(free_pct: Optional[float], reserve_pct: float) -> Optional[bool]:
+    return None if free_pct is None else free_pct >= reserve_pct
+
+
+def _pct_text(value: Optional[float]) -> str:
+    """User-facing percentage; an unknown reading is named, never printed as 0 or None."""
+    return "desconhecida" if value is None else f"{value}%"
 
 
 def _now_iso() -> str:
@@ -264,25 +346,25 @@ def _filetime_to_int(ft: Any) -> int:
     return (int(ft.dwHighDateTime) << 32) + int(ft.dwLowDateTime)
 
 
-def _sample_windows_cpu_detailed(sample_seconds: float = 0.2) -> Tuple[float, str]:
+def _sample_windows_cpu_detailed(sample_seconds: float = 0.2) -> Tuple[Optional[float], str]:
     idle1, kern1, user1 = _FILETIME(), _FILETIME(), _FILETIME()
     if not _kernel32.GetSystemTimes(ctypes.byref(idle1), ctypes.byref(kern1), ctypes.byref(user1)):
-        return 0.0, "unavailable;GetSystemTimes_failed"
+        return None, "unavailable;GetSystemTimes_failed"
     time.sleep(max(0.05, sample_seconds))
     idle2, kern2, user2 = _FILETIME(), _FILETIME(), _FILETIME()
     if not _kernel32.GetSystemTimes(ctypes.byref(idle2), ctypes.byref(kern2), ctypes.byref(user2)):
-        return 0.0, "unavailable;GetSystemTimes_failed"
+        return None, "unavailable;GetSystemTimes_failed"
     d_idle = _filetime_to_int(idle2) - _filetime_to_int(idle1)
     d_kern = _filetime_to_int(kern2) - _filetime_to_int(kern1)
     d_user = _filetime_to_int(user2) - _filetime_to_int(user1)
     total = d_kern + d_user
     if total <= 0:
-        return 0.0, "unavailable;GetSystemTimes_no_delta"
+        return None, "unavailable;GetSystemTimes_no_delta"
     busy = max(0, total - d_idle)
     return round(min(100.0, max(0.0, (busy / total) * 100.0)), 2), "GetSystemTimes"
 
 
-def _sample_windows_cpu(sample_seconds: float = 0.2) -> float:
+def _sample_windows_cpu(sample_seconds: float = 0.2) -> Optional[float]:
     return _sample_windows_cpu_detailed(sample_seconds)[0]
 
 
@@ -380,8 +462,8 @@ def _sample_darwin_cpu(sample_seconds: float) -> float:
     return round(min(100.0, max(0.0, ((dtot - didle) / dtot) * 100.0)), 2)
 
 
-def _sample_posix_cpu_detailed(sample_seconds: float = 0.12) -> Tuple[float, str]:
-    """Return (cpu_used_pct, source). Fallbacks are labelled, never silent."""
+def _sample_posix_cpu_detailed(sample_seconds: float = 0.12) -> Tuple[Optional[float], str]:
+    """Return (cpu_used_pct, source). Fallbacks are labelled, never silent; no source is (None, "unavailable;...")."""
     stat_path = Path("/proc/stat")
     if stat_path.is_file():
         def _read_cpu() -> Tuple[int, int]:
@@ -407,10 +489,10 @@ def _sample_posix_cpu_detailed(sample_seconds: float = 0.12) -> Tuple[float, str
         cores = os.cpu_count() or 1
         return round(min(100.0, max(0.0, (load1 / cores) * 100.0)), 2), "loadavg_estimate" + fallback_reason
     except Exception as exc:
-        return 0.0, f"unavailable;loadavg_error={type(exc).__name__}" + fallback_reason
+        return None, f"unavailable;loadavg_error={type(exc).__name__}" + fallback_reason
 
 
-def _sample_posix_cpu(sample_seconds: float = 0.12) -> float:
+def _sample_posix_cpu(sample_seconds: float = 0.12) -> Optional[float]:
     return _sample_posix_cpu_detailed(sample_seconds)[0]
 
 
@@ -459,12 +541,11 @@ def _sample_darwin_memory() -> Tuple[int, int, float]:
     return total_mb, avail_mb, max(0.0, min(100.0, used_pct))
 
 
-def _sample_memory_detailed() -> Tuple[int, int, float, str]:
+def _sample_memory_detailed() -> Tuple[Optional[int], Optional[int], Optional[float], str]:
     """Return (total_mb, avail_mb, used_pct, ram_source).
 
-    The numbers are exactly what this probe always returned, including
-    (0, 0, 0.0) when no source works; only the label is new. ram_source is
-    "GlobalMemoryStatusEx", "/proc/meminfo" (MemAvailable),
+    When no source works the numbers are (None, None, None): unknown, never 0.
+    ram_source is "GlobalMemoryStatusEx", "/proc/meminfo" (MemAvailable),
     "/proc/meminfo;MemFree_estimate" (old kernels without MemAvailable: MemFree
     understates what is available), "vm_stat", or "unavailable;<reasons>".
     An unreadable /proc/meminfo still raises, as before.
@@ -501,10 +582,10 @@ def _sample_memory_detailed() -> Tuple[int, int, float, str]:
             reasons.append("vm_stat_zero_total")
     if not reasons:
         reasons.append("no_memory_source")
-    return 0, 0, 0.0, ("unavailable;" + ";".join(reasons))[:240]
+    return None, None, None, ("unavailable;" + ";".join(reasons))[:240]
 
 
-def _sample_memory() -> Tuple[int, int, float]:
+def _sample_memory() -> Tuple[Optional[int], Optional[int], Optional[float]]:
     return _sample_memory_detailed()[:3]
 
 
@@ -521,22 +602,23 @@ def probe_system_snapshot(
         cpu_used, cpu_source = _sample_posix_cpu_detailed(cpu_sample_seconds)
     total_mb, avail_mb, ram_used, ram_source = _sample_memory_detailed()
     disk_source = "shutil.disk_usage"
+    disk_free_gb: Optional[float] = None
+    disk_used_pct: Optional[float] = None
     try:
         du = shutil.disk_usage(str(disk_path))
-        disk_free_gb = round(du.free / (1024 ** 3), 2)
-        disk_used_pct = round((du.used / du.total) * 100.0, 2) if du.total > 0 else 0.0
-        if du.total <= 0:
+        if du.total > 0:
+            disk_free_gb = round(du.free / (1024 ** 3), 2)
+            disk_used_pct = round((du.used / du.total) * 100.0, 2)
+        else:
             disk_source = "unavailable;disk_usage_zero_total"
     except Exception as exc:
-        disk_free_gb = 0.0
-        disk_used_pct = 0.0
         disk_source = f"unavailable;disk_usage_error={type(exc).__name__}"
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return SystemSnapshot(
         cpu_used_pct=cpu_used,
-        cpu_free_pct=round(max(0.0, 100.0 - cpu_used), 2),
+        cpu_free_pct=None if cpu_used is None else round(max(0.0, 100.0 - cpu_used), 2),
         ram_used_pct=ram_used,
-        ram_free_pct=round(max(0.0, 100.0 - ram_used), 2),
+        ram_free_pct=None if ram_used is None else round(max(0.0, 100.0 - ram_used), 2),
         ram_total_mb=total_mb,
         ram_avail_mb=avail_mb,
         disk_free_gb=disk_free_gb,
@@ -554,16 +636,25 @@ def classify_saturation_band(
     config: GovernorConfig,
     previous_band: str = SaturationBand.NORMAL,
 ) -> str:
-    """Classify machine load into bands with hysteresis to avoid oscillation."""
-    if (
-        snapshot.cpu_free_pct < config.min_free_cpu_pct
-        or snapshot.ram_free_pct < config.min_free_ram_pct
-        or snapshot.cpu_used_pct >= EMERGENCY_USED_PCT
-        or snapshot.ram_used_pct >= EMERGENCY_USED_PCT
-    ):
-        return SaturationBand.EMERGENCY
+    """Classify machine load into bands with hysteresis to avoid oscillation.
 
-    peak = max(snapshot.cpu_used_pct, snapshot.ram_used_pct)
+    Reads the numbers only. A metric that is None (unknown) is left out: it
+    neither raises nor lowers the band.
+    """
+    known = []
+    for used, free, reserve in (
+        (snapshot.cpu_used_pct, snapshot.cpu_free_pct, config.min_free_cpu_pct),
+        (snapshot.ram_used_pct, snapshot.ram_free_pct, config.min_free_ram_pct),
+    ):
+        if used is None:
+            continue
+        if free is None:
+            free = 100.0 - used
+        if free < reserve or used >= EMERGENCY_USED_PCT:
+            return SaturationBand.EMERGENCY
+        known.append(used)
+
+    peak = max(known, default=0.0)
     if peak >= 90.0:
         return SaturationBand.CRITICAL
     if peak >= 85.0:
@@ -937,7 +1028,7 @@ class ResourceGovernor:
             "band": band,
             "previous_band": prev_band,
             "admitting": band != SaturationBand.EMERGENCY and len(active) < effective_concurrency_cap(band, cfg)
-            and (not reserved or headroom > 0),
+            and (not reserved or bool(headroom)),
             "effective_concurrency_cap": effective_concurrency_cap(band, cfg),
             "effective_worker_cpu_cap_pct": effective_worker_cpu_cap(band, cfg),
             "active_leases_count": len(active),
@@ -946,8 +1037,9 @@ class ResourceGovernor:
             "reserves": {
                 "min_free_cpu_pct": cfg.min_free_cpu_pct,
                 "min_free_ram_pct": cfg.min_free_ram_pct,
-                "cpu_reserve_met": snap.cpu_free_pct >= cfg.min_free_cpu_pct,
-                "ram_reserve_met": snap.ram_free_pct >= cfg.min_free_ram_pct,
+                # None: the reading is unknown, so whether the reserve is met is unknown too.
+                "cpu_reserve_met": _reserve_met(snap.cpu_free_pct, cfg.min_free_cpu_pct),
+                "ram_reserve_met": _reserve_met(snap.ram_free_pct, cfg.min_free_ram_pct),
                 "reserved_ram_mib": reserved,
                 "uncommitted_ram_mib": headroom,
             },
@@ -958,10 +1050,14 @@ class ResourceGovernor:
         }
 
     @staticmethod
-    def _ram_headroom(snap: SystemSnapshot, cfg: GovernorConfig, reserved: int) -> int:
+    def _ram_headroom(snap: SystemSnapshot, cfg: GovernorConfig, reserved: int) -> Optional[int]:
+        """Uncommitted RAM in MiB, or None when RAM is unknown (never 0 for unknown)."""
+        _, total_mb, avail_mb, kind = ram_reading(snap)
+        if kind == READING_UNKNOWN or total_mb is None or avail_mb is None:
+            return None
         # Conservative advance reservations stay charged until exit, even after allocation.
-        floor = math.ceil(snap.ram_total_mb * cfg.min_free_ram_pct / 100)
-        return max(0, snap.ram_avail_mb - floor - reserved)
+        floor = math.ceil(total_mb * cfg.min_free_ram_pct / 100)
+        return max(0, avail_mb - floor - reserved)
 
     def acquire_lease(
         self,
@@ -1150,13 +1246,15 @@ class ResourceGovernor:
         if band == SaturationBand.EMERGENCY:
             _deny(
                 "saturation_emergency",
-                f"Contencao emergencial ativa (CPU usada {snap.cpu_used_pct}%, RAM usada {snap.ram_used_pct}%)",
+                f"Contencao emergencial ativa (CPU usada {_pct_text(snap.cpu_used_pct)}, "
+                f"RAM usada {_pct_text(snap.ram_used_pct)})",
             )
 
         if band in (SaturationBand.RESTRICTED, SaturationBand.CRITICAL) and activity_weight == "heavy":
             _deny(
                 "heavy_activity_blocked",
-                f"Atividade pesada bloqueada na faixa '{band}' (CPU {snap.cpu_used_pct}%, RAM {snap.ram_used_pct}%)",
+                f"Atividade pesada bloqueada na faixa '{band}' (CPU {_pct_text(snap.cpu_used_pct)}, "
+                f"RAM {_pct_text(snap.ram_used_pct)})",
             )
 
         if active_count >= eff_cap:
@@ -1170,8 +1268,12 @@ class ResourceGovernor:
             "JOIN resource_governor_leases USING (lease_id) WHERE status='active'"
         ).fetchone()[0]
         headroom = self._ram_headroom(snap, cfg, reserved)
-        if reserved_ram_mib > headroom or (reserved and not headroom):
-            _deny("ram_reservation_limit", f"RAM solicitada: {reserved_ram_mib} MiB, disponivel: {headroom} MiB")
+        # Unknown RAM has no headroom to grant from: same decision as the 0 it used to be.
+        fit = headroom or 0
+        if reserved_ram_mib > fit or (reserved and not fit):
+            _deny("ram_reservation_limit",
+                  f"RAM solicitada: {reserved_ram_mib} MiB, disponivel: "
+                  f"{'desconhecida' if headroom is None else f'{headroom} MiB'}")
         lease_id = uuid.uuid4().hex[:16]
         owner_pid = os.getpid()
         owner_ident = ProcessSupervisor.capture_identity(owner_pid)

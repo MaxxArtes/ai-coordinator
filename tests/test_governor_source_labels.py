@@ -1,6 +1,6 @@
 """RAM and disk figures of the system probe name their source; provenance derives from it.
 
-Labelling only: the numbers, the band and admission are unchanged.
+A reading the probe could not take is None (unknown), never 0.
 """
 from dataclasses import replace
 import os
@@ -115,11 +115,11 @@ def _break_every_memory_source(monkeypatch, tmp_path):
     monkeypatch.setattr(governor, "_MEMINFO_PATH", tmp_path / "no-meminfo")
 
 
-def test_memory_probe_failure_is_labelled_unavailable_with_unchanged_numbers(monkeypatch, tmp_path):
+def test_memory_probe_failure_is_labelled_unavailable_and_unknown(monkeypatch, tmp_path):
     _break_every_memory_source(monkeypatch, tmp_path)
     total_mb, avail_mb, used_pct, source = governor._sample_memory_detailed()
-    assert (total_mb, avail_mb, used_pct) == (0, 0, 0.0)  # what the probe always returned
-    assert governor._sample_memory() == (0, 0, 0.0)
+    assert (total_mb, avail_mb, used_pct) == (None, None, None)  # unknown, never 0
+    assert governor._sample_memory() == (None, None, None)
     assert source.startswith("unavailable;"), source
     if os.name == "nt":
         assert "GlobalMemoryStatusEx_failed;winerror=5" in source
@@ -129,27 +129,32 @@ def test_memory_probe_failure_is_labelled_unavailable_with_unchanged_numbers(mon
 
     snap = real_probe_system_snapshot(tmp_path, cpu_sample_seconds=0.05)
     assert snap.ram_source == source
-    assert (snap.ram_total_mb, snap.ram_avail_mb, snap.ram_used_pct, snap.ram_free_pct) == (0, 0, 0.0, 100.0)
+    assert (snap.ram_total_mb, snap.ram_avail_mb, snap.ram_used_pct, snap.ram_free_pct) == (None, None, None, None)
     assert snapshot_provenance(snap)["ram_provenance"] == MetricProvenance.UNKNOWN
 
 
-def test_failed_memory_label_leaves_the_band_unchanged(gov):
+def _failed_ram(cpu_used):
+    return replace(_snap(cpu_used=cpu_used, cpu_source="GetSystemTimes",
+                         ram_source="unavailable;GlobalMemoryStatusEx_failed;winerror=5"),
+                   ram_used_pct=None, ram_free_pct=None, ram_total_mb=None, ram_avail_mb=None)
+
+
+def test_failed_memory_reading_is_left_out_of_the_band(gov):
     cfg = GovernorConfig()
     for cpu_used in (30.0, 80.0, 88.0, 92.0, 97.0):
-        failed = _snap(cpu_used=cpu_used, ram_used=0.0, ram_total_mb=0, cpu_source="GetSystemTimes",
-                       ram_source="unavailable;GlobalMemoryStatusEx_failed;winerror=5")
-        unlabelled = replace(failed, ram_source="unknown")
-        assert classify_saturation_band(failed, cfg) == classify_saturation_band(unlabelled, cfg)
+        failed = _failed_ram(cpu_used)
+        cpu_only = replace(failed, ram_used_pct=None, ram_free_pct=None)
+        assert classify_saturation_band(failed, cfg) == classify_saturation_band(cpu_only, cfg)
 
-    gov.current["snap"] = _snap(cpu_used=80.0, ram_used=0.0, ram_total_mb=0, cpu_source="GetSystemTimes",
-                                ram_source="unavailable;GlobalMemoryStatusEx_failed;winerror=5")
+    gov.current["snap"] = _failed_ram(80.0)
     status = gov.status()
-    expected_band = classify_saturation_band(replace(gov.current["snap"], ram_source="unknown"), cfg)
-    assert status["band"] == expected_band == "elevated"
+    assert status["band"] == classify_saturation_band(gov.current["snap"], cfg) == "elevated"
     assert status["system"]["ram_source"] == "unavailable;GlobalMemoryStatusEx_failed;winerror=5"
     assert status["system"]["ram_provenance"] == MetricProvenance.UNKNOWN
     assert status["system"]["cpu_provenance"] == MetricProvenance.MEASURED
-    assert status["system"]["ram_used_pct"] == 0.0 and status["system"]["ram_total_mb"] == 0
+    # Unknown stays unknown in every reader, never 0.
+    assert status["system"]["ram_used_pct"] is None and status["system"]["ram_total_mb"] is None
+    assert status["reserves"]["ram_reserve_met"] is None and status["reserves"]["uncommitted_ram_mib"] is None
 
 
 def test_status_exposes_every_source_and_its_provenance(gov):
@@ -186,12 +191,12 @@ def test_proc_meminfo_without_memtotal_is_unavailable(monkeypatch, tmp_path):
     meminfo.write_text("MemFree: 4096000 kB\n", encoding="utf-8")
     monkeypatch.setattr(governor, "_MEMINFO_PATH", meminfo)
     *numbers, source = governor._sample_memory_detailed()
-    assert tuple(numbers) == (0, 0, 0.0)
+    assert tuple(numbers) == (None, None, None)
     assert source.startswith("unavailable;") and "proc_meminfo_no_MemTotal" in source
 
 
-def test_disk_probe_failure_is_labelled_with_unchanged_numbers(tmp_path):
+def test_disk_probe_failure_is_labelled_and_unknown(tmp_path):
     snap = real_probe_system_snapshot(tmp_path / "missing" / "dir", cpu_sample_seconds=0.05)
-    assert (snap.disk_free_gb, snap.disk_used_pct) == (0.0, 0.0)
+    assert (snap.disk_free_gb, snap.disk_used_pct) == (None, None)
     assert snap.disk_source == "unavailable;disk_usage_error=FileNotFoundError"
     assert provenance_of(snap.disk_source) == MetricProvenance.UNKNOWN

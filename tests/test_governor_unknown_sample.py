@@ -1,4 +1,5 @@
 """Diagnostic events never record an unknown CPU/RAM reading as 0."""
+from dataclasses import replace
 import json
 import sqlite3
 
@@ -79,6 +80,21 @@ def test_labelled_unavailable_readings_are_unknown_too(gov):
     cpu, ram, detail = _row(gov, event_id)
     assert (cpu, ram) == (25.0, UNKNOWN_SAMPLE_PCT)
     assert detail == {"lease_id": "z", "ram_used_pct": None, "probe_error": "ram_total_mb=0"}
+
+
+def test_none_readings_of_a_failed_probe_store_the_sentinel(gov):
+    # What probe_system_snapshot returns when GetSystemTimes and GlobalMemoryStatusEx fail.
+    gov.probe["fn"] = lambda: replace(
+        _snap(cpu_source="unavailable;GetSystemTimes_failed"),
+        cpu_used_pct=None, cpu_free_pct=None, ram_used_pct=None, ram_free_pct=None,
+        ram_total_mb=None, ram_avail_mb=None, ram_source="unavailable;GlobalMemoryStatusEx_failed;winerror=5",
+    )
+    event_id = gov.record_diagnostic_event("job_process_limit", {"lease_id": "n"})
+    cpu, ram, detail = _row(gov, event_id)
+    assert (cpu, ram) == (UNKNOWN_SAMPLE_PCT, UNKNOWN_SAMPLE_PCT)
+    assert detail == {"lease_id": "n", "cpu_used_pct": None, "ram_used_pct": None,
+                      "probe_error": "cpu_source=unavailable;GetSystemTimes_failed; "
+                                     "ram_source=unavailable;GlobalMemoryStatusEx_failed;winerror=5"}
 
 
 def test_a_real_reading_is_stored_as_is_with_an_untouched_detail(gov):
