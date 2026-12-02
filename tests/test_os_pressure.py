@@ -74,3 +74,69 @@ def test_counts_without_os_limit_are_observed_unless_threshold_is_explicit():
 def test_invalid_thresholds_are_rejected(kwargs):
     with pytest.raises(ValueError):
         PressureThresholds(**kwargs)
+
+
+# --- "handles" is a different quantity per platform: Windows handles vs POSIX open fds ---------------
+
+def test_real_probe_names_which_handles_quantity_it_counts():
+    from ai_coordinator import os_pressure
+
+    first = probe_os_pressure()
+    if os.name == "nt":
+        assert first.handles_kind == os_pressure.HANDLES_KIND_WINDOWS == "windows_handles"
+        assert first.sources["handles"] == "GetPerformanceInfo"
+    elif first.handles is not None:
+        assert first.handles_kind == os_pressure.HANDLES_KIND_POSIX_FDS == "posix_open_fds"
+        assert first.sources["handles"] == "proc_sys_fs_file_nr(open_fds)"
+    else:
+        assert first.handles_kind is None
+    assert first.to_dict()["handles_kind"] == first.handles_kind
+
+
+def _fake_proc(monkeypatch, tmp_path, file_nr_text=None):
+    from ai_coordinator import os_pressure
+
+    file_nr = tmp_path / "file-nr"
+    if file_nr_text is not None:
+        file_nr.write_text(file_nr_text, encoding="utf-8")
+    missing = tmp_path / "missing"
+    monkeypatch.setattr(os_pressure, "Path",
+                        lambda p: file_nr if p == "/proc/sys/fs/file-nr" else missing)
+
+
+def test_linux_handles_are_labelled_as_open_file_descriptors(monkeypatch, tmp_path):
+    from ai_coordinator import os_pressure
+
+    _fake_proc(monkeypatch, tmp_path, "5120\t0\t9223372036854775807\n")
+    values, sources = {}, {}
+    os_pressure._probe_linux(values, sources)
+    assert values["handles"] == 5120 and values["handles_kind"] == "posix_open_fds"
+    assert sources["handles"] == "proc_sys_fs_file_nr(open_fds)"
+    assert "commit_error" in sources and "commit_used_bytes" not in values  # other dimensions stay unknown
+
+
+def test_unreadable_file_nr_leaves_handles_and_its_kind_unknown(monkeypatch, tmp_path):
+    from ai_coordinator import os_pressure
+
+    _fake_proc(monkeypatch, tmp_path, None)
+    values, sources = {}, {}
+    os_pressure._probe_linux(values, sources)
+    assert "handles" not in values and "handles_kind" not in values
+    assert sources["handles_error"] == "proc_sys_fs_file_nr(open_fds) FileNotFoundError"
+
+
+@pytest.mark.parametrize("platform,kind", [("windows", "windows_handles"), ("linux", "posix_open_fds")])
+def test_handles_signal_and_assessment_carry_the_quantity(platform, kind):
+    snapshot = OsPressureSnapshot(platform=platform, observed_at_ms=1, probe_duration_ms=1.0,
+                                  handles=200_000, handles_kind=kind)
+    result = assess_os_pressure(snapshot, PressureThresholds(handles_warn=150_000))
+    assert result["handles_kind"] == kind and result["level"] == "warn"
+    assert result["signals"] == [{"dimension": "handles", "level": "warn", "value": 200_000,
+                                  "threshold": 150_000, "kind": kind}]
+
+
+def test_unknown_handles_have_no_kind_and_thresholds_document_the_difference():
+    result = assess_os_pressure(snap())
+    assert result["handles_kind"] is None and "handles" in result["unknown"]
+    doc = " ".join(PressureThresholds.__doc__.split())
+    assert "handles_warn is platform-specific" in doc

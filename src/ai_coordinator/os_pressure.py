@@ -10,6 +10,16 @@ Every reading names its source; a dimension the platform cannot measure is
 ``None`` with source ``unavailable`` and is reported as unknown, never as zero.
 Assessment is advisory only: counts without an OS-published limit are only
 assessed against thresholds the caller configures explicitly.
+
+The ``handles`` dimension is a different quantity per platform, named by
+``handles_kind``:
+  windows_handles  Windows: open handles to kernel objects of every type
+                   (files, events, keys, sections, threads, ...), system-wide,
+                   from GetPerformanceInfo.HandleCount.
+  posix_open_fds   Linux: open file descriptions in use, system-wide, from
+                   /proc/sys/fs/file-nr (allocated - unused). File descriptors
+                   sharing one description (dup, fork) count once.
+The two are not comparable, so a handles_warn threshold is platform-specific.
 """
 from __future__ import annotations
 
@@ -22,6 +32,10 @@ from typing import Dict, Optional
 
 COUNT_FIELDS = ("handles", "threads", "processes", "console_hosts")
 _CONSOLE_HOST_IMAGES = frozenset({"conhost.exe", "openconsole.exe"})
+# OsPressureSnapshot.handles_kind values (see the module docstring).
+HANDLES_KIND_WINDOWS = "windows_handles"
+HANDLES_KIND_POSIX_FDS = "posix_open_fds"
+HANDLES_SOURCE_LINUX = "proc_sys_fs_file_nr(open_fds)"
 
 
 @dataclass(frozen=True)
@@ -37,6 +51,9 @@ class OsPressureSnapshot:
     processes: Optional[int] = None
     console_hosts: Optional[int] = None
     sources: Dict[str, str] = field(default_factory=dict)
+    # Which quantity "handles" counts: HANDLES_KIND_WINDOWS or
+    # HANDLES_KIND_POSIX_FDS; None when handles is unknown.
+    handles_kind: Optional[str] = None
 
     @property
     def commit_used_pct(self) -> Optional[float]:
@@ -57,7 +74,12 @@ class OsPressureSnapshot:
 
 @dataclass(frozen=True)
 class PressureThresholds:
-    """Advisory thresholds. ``None`` means "observe only, do not assess"."""
+    """Advisory thresholds. ``None`` means "observe only, do not assess".
+
+    handles_warn is platform-specific: on Windows it is compared with kernel
+    object handles, on Linux with open file descriptions (handles_kind). A value
+    tuned on one platform means nothing on the other; set it per platform.
+    """
 
     commit_warn_pct: float = 85.0
     commit_critical_pct: float = 95.0
@@ -99,6 +121,7 @@ def _probe_windows(values: dict, sources: dict) -> None:
             commit_limit_bytes=int(info.CommitLimit) * int(info.PageSize),
             commit_limit_enforced=True,
             handles=int(info.HandleCount),
+            handles_kind=HANDLES_KIND_WINDOWS,
             threads=int(info.ThreadCount),
             processes=int(info.ProcessCount),
         )
@@ -176,11 +199,13 @@ def _probe_linux(values: dict, sources: dict) -> None:
     except OSError as exc:
         sources["processes_error"] = f"proc_scandir {type(exc).__name__}"
     try:
+        # Open file descriptions system-wide, not Windows handles (see the module docstring).
         allocated, unused, _maximum = (int(x) for x in Path("/proc/sys/fs/file-nr").read_text().split()[:3])
         values["handles"] = allocated - unused
-        sources["handles"] = "proc_file_nr"
+        values["handles_kind"] = HANDLES_KIND_POSIX_FDS
+        sources["handles"] = HANDLES_SOURCE_LINUX
     except (OSError, ValueError) as exc:
-        sources["handles_error"] = f"proc_file_nr {type(exc).__name__}"
+        sources["handles_error"] = f"{HANDLES_SOURCE_LINUX} {type(exc).__name__}"
 
 
 def probe_os_pressure() -> OsPressureSnapshot:
@@ -233,7 +258,10 @@ def assess_os_pressure(snapshot: OsPressureSnapshot, thresholds: PressureThresho
         elif limit is None:
             observed_only.append(name)
         elif value >= limit:
-            signals.append({"dimension": name, "level": "warn", "value": value, "threshold": limit})
+            signal = {"dimension": name, "level": "warn", "value": value, "threshold": limit}
+            if name == "handles":
+                signal["kind"] = snapshot.handles_kind  # Windows handles and POSIX fds differ
+            signals.append(signal)
             if level == "normal":
                 level = "warn"
     return {
@@ -244,4 +272,5 @@ def assess_os_pressure(snapshot: OsPressureSnapshot, thresholds: PressureThresho
         "observed_only": observed_only,
         "platform": snapshot.platform,
         "observed_at_ms": snapshot.observed_at_ms,
+        "handles_kind": snapshot.handles_kind,
     }

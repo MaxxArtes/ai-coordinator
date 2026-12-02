@@ -683,6 +683,7 @@ class ResourceGovernor:
                 "unknown": ["os_pressure_probe"],
                 "observed_only": [],
                 "measured": [],
+                "handles_kind": None,
             }
 
     def close(self) -> None:
