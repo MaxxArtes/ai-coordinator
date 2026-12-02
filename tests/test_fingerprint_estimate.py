@@ -74,7 +74,7 @@ class MetricStatsTests(unittest.TestCase):
         stats = fe.metric_stats(records, "cpu_user_s")
         self.assertEqual((stats["n_known"], stats["n_unknown"], stats["n_invalid"]), (3, 2, 0))
         self.assertEqual((stats["median"], stats["p90"], stats["min"], stats["max"]), (0.3, 0.5, 0.1, 0.5))
-        self.assertEqual(stats["confidence"], "medium")
+        self.assertEqual(stats["confidence"], "low")
 
     def test_invalid_values_are_excluded_and_counted(self):
         records = [
@@ -140,10 +140,12 @@ class MetricStatsTests(unittest.TestCase):
 
 class ConfidenceTests(unittest.TestCase):
     def test_tiers(self):
-        self.assertEqual([fe.confidence_tier(n) for n in (0, 1, 2)], ["low"] * 3)
-        self.assertEqual([fe.confidence_tier(n) for n in (3, 5, 9)], ["medium"] * 3)
+        # Three samples are low confidence: medium starts at five.
+        self.assertEqual([fe.confidence_tier(n) for n in (0, 1, 2, 3, 4)], ["low"] * 5)
+        self.assertEqual([fe.confidence_tier(n) for n in (5, 7, 9)], ["medium"] * 3)
         self.assertEqual([fe.confidence_tier(n) for n in (10, 11, 500)], ["high"] * 3)
         self.assertIn("proposal", fe.CONFIDENCE_RULE)
+        self.assertIn("low n<5", fe.CONFIDENCE_RULE)
 
     def test_group_tier_uses_n_and_metric_tier_uses_n_known(self):
         records = [sample(duration_s=0.1 * i, cpu_user_s=(0.01 if i < 2 else None)) for i in range(10)]
@@ -153,8 +155,8 @@ class ConfidenceTests(unittest.TestCase):
         self.assertEqual(summary["metrics"]["duration_s"]["confidence"], "high")
         self.assertEqual(summary["metrics"]["cpu_user_s"]["n_known"], 2)
         self.assertEqual(summary["metrics"]["cpu_user_s"]["confidence"], "low")
-        summaries = fe.summarize(records[:3])
-        self.assertEqual(summaries[0]["confidence"], "medium")
+        self.assertEqual(fe.summarize(records[:5])[0]["confidence"], "medium")
+        self.assertEqual(fe.summarize(records[:3])[0]["confidence"], "low")
         self.assertEqual(fe.summarize(records[:2])[0]["confidence"], "low")
 
 
@@ -254,10 +256,12 @@ class EstimateFallbackTests(unittest.TestCase):
 
     def test_a_different_host_is_never_used_without_other_host_basis(self):
         records = [sample(host_key=H2, duration_s=1.0), sample(host_key=H2, tool="libgit2", duration_s=2.0)]
-        for tool in ("git", "libgit2", "unknown-tool", None):
+        for tool in ("git", "libgit2", "unknown-tool", None, fe.ANY):
             result = fe.estimate(records, "git_read", tool=tool, host_key=H1)
             self.assertNotIn(H1, result["used_host_keys"])
             self.assertEqual(result["basis"], fe.BASIS_OTHER_HOST, tool)
+            self.assertEqual(result["provenance"], "estimated", tool)
+            self.assertIn("host_key", result["dropped"], tool)
 
     def test_no_samples_returns_none_values(self):
         records = [sample(duration_s=1.0)]
@@ -276,10 +280,130 @@ class EstimateFallbackTests(unittest.TestCase):
     def test_unconstrained_tool_and_host_pool_and_list_what_was_used(self):
         records = [sample(duration_s=1.0), sample(host_key=H2, tool="libgit2", duration_s=3.0)]
         result = fe.estimate(records, "git_read")
-        self.assertEqual(result["basis"], fe.BASIS_EXACT)
+        self.assertEqual(result["basis"], fe.BASIS_POOLED)
+        self.assertEqual(result["provenance"], "estimated")
+        self.assertEqual(result["pooled"], ["tool", "host_key"])
+        self.assertEqual(result["unconstrained"], ["tool", "host_key"])
+        self.assertEqual((result["tool"], result["host_key"]), (None, None))
         self.assertEqual(result["n"], 2)
         self.assertEqual(result["used_host_keys"], sorted([H1, H2]))
         self.assertEqual(result["used_tools"], ["git", "libgit2"])
+
+    def test_unconstrained_dimension_with_one_value_stays_exact(self):
+        records = [sample(duration_s=1.0), sample(duration_s=2.0), sample(activity_class="other", host_key=H2)]
+        result = fe.estimate(records, "git_read", tool="git", host_key=fe.ANY)
+        self.assertEqual(result["basis"], fe.BASIS_EXACT)
+        self.assertEqual(result["provenance"], "measured")
+        self.assertEqual((result["pooled"], result["unconstrained"]), ([], ["host_key"]))
+        self.assertEqual(result["used_host_keys"], [H1])
+
+    def test_unconstrained_host_never_passes_mixed_hardware_off_as_measured(self):
+        records = [sample(duration_s=0.1)] * 3 + [sample(host_key=H2, duration_s=10.0)] * 3
+        result = fe.estimate(records, "git_read", tool="git", host_key=fe.ANY)
+        self.assertEqual(result["basis"], fe.BASIS_POOLED)
+        self.assertEqual(result["provenance"], "estimated")
+        self.assertEqual(result["pooled"], ["host_key"])
+        self.assertEqual(result["dropped"], [])
+        self.assertEqual(result["used_host_keys"], sorted([H1, H2]))
+
+    def test_none_host_key_means_unknown_host_as_in_summarize(self):
+        # Two known hosts: a query for the unknown host gets ONE other host, labelled.
+        records = [sample(duration_s=0.1)] * 3 + [sample(host_key=H2, duration_s=10.0)] * 3
+        result = fe.estimate(records, "git_read", tool="git", host_key=None)
+        self.assertEqual(result["basis"], fe.BASIS_OTHER_HOST)
+        self.assertEqual(result["provenance"], "estimated")
+        self.assertEqual(result["dropped"], ["host_key"])
+        self.assertEqual(len(result["used_host_keys"]), 1)
+        self.assertEqual(result["n"], 3)
+        self.assertEqual(result["unconstrained"], [])
+        # An unknown-host record is the exact key for host_key=None, with the same n as summarize.
+        mixed = [sample(host_key=None, duration_s=5.0)] + [sample(duration_s=0.1)] * 3
+        exact = fe.estimate(mixed, "git_read", tool="git", host_key=None)
+        self.assertEqual(exact["basis"], fe.BASIS_EXACT)
+        self.assertEqual(exact["used_host_keys"], [None])
+        group = next(s for s in fe.summarize(mixed) if s["host_key"] is None)
+        self.assertEqual((exact["n"], exact["metrics"]["duration_s"]["median"]), (group["n"], 5.0))
+        # Likewise tool=None matches only records without a tool.
+        tools = [sample(tool=None, duration_s=4.0), sample(duration_s=0.1)]
+        by_unknown_tool = fe.estimate(tools, "git_read", tool=None, host_key=H1)
+        self.assertEqual((by_unknown_tool["basis"], by_unknown_tool["used_tools"]), (fe.BASIS_EXACT, [None]))
+
+    def test_query_values_must_be_str_none_or_any(self):
+        with self.assertRaises(TypeError):
+            fe.estimate([sample()], "git_read", tool=5)
+        with self.assertRaises(TypeError):
+            fe.estimate([sample()], "git_read", host_key=["H1"])
+        self.assertIs(fe.ANY, type(fe.ANY)())
+        self.assertEqual(repr(fe.ANY), "ANY")
+
+
+class OutcomeTests(unittest.TestCase):
+    def test_run_outcome(self):
+        self.assertEqual(fe.run_outcome(sample(exit_code=0)), fe.OUTCOME_OK)
+        self.assertEqual(fe.run_outcome(sample(exit_code=0, timed_out=False)), fe.OUTCOME_OK)
+        self.assertEqual(fe.run_outcome(sample(exit_code=2)), fe.OUTCOME_FAILED)
+        self.assertEqual(fe.run_outcome(sample(exit_code=-1073741510)), fe.OUTCOME_FAILED)
+        self.assertEqual(fe.run_outcome(sample(exit_code=0, timed_out=True)), fe.OUTCOME_TIMED_OUT)
+        self.assertEqual(fe.run_outcome(sample(exit_code=None, timed_out=True)), fe.OUTCOME_TIMED_OUT)
+        for record in (sample(), sample(exit_code=None), sample(exit_code="0"), sample(exit_code=True)):
+            self.assertEqual(fe.run_outcome(record), fe.OUTCOME_UNKNOWN, record)
+
+    def _mixed(self):
+        return [
+            sample(duration_s=2.0, exit_code=0),
+            sample(duration_s=2.1, exit_code=0),
+            sample(duration_s=600.0, exit_code=1, timed_out=True),
+            sample(duration_s=0.05, exit_code=2),
+            sample(duration_s=2.2),  # no exit code: kept as unknown outcome
+        ]
+
+    def test_estimate_leaves_failed_and_timed_out_runs_out_and_counts_them(self):
+        result = fe.estimate(self._mixed(), "git_read", tool="git", host_key=H1)
+        self.assertEqual(result["basis"], fe.BASIS_EXACT)
+        self.assertEqual(result["n"], 3)
+        stats = result["metrics"]["duration_s"]
+        self.assertEqual((stats["min"], stats["median"], stats["max"]), (2.0, 2.1, 2.2))
+        self.assertEqual(result["outcomes"], {"ok": 2, "unknown": 1, "failed": 0, "timed_out": 0})
+        self.assertEqual(result["excluded"], {"failed": 1, "timed_out": 1})
+        self.assertIs(result["include_unsuccessful"], False)
+        self.assertIn("timed_out", result["exclusion_rule"])
+
+    def test_include_unsuccessful_keeps_every_run_and_says_so(self):
+        result = fe.estimate(self._mixed(), "git_read", tool="git", host_key=H1, include_unsuccessful=True)
+        self.assertEqual(result["n"], 5)
+        self.assertEqual(result["metrics"]["duration_s"]["max"], 600.0)
+        self.assertEqual(result["outcomes"], {"ok": 2, "unknown": 1, "failed": 1, "timed_out": 1})
+        self.assertEqual(result["excluded"], {"failed": 0, "timed_out": 0})
+        self.assertIs(result["include_unsuccessful"], True)
+
+    def test_summarize_excludes_by_default_and_keeps_an_all_excluded_key(self):
+        records = self._mixed() + [sample(host_key=H2, duration_s=9.0, timed_out=True, exit_code=1)]
+        summaries = {s["host_key"]: s for s in fe.summarize(records)}
+        self.assertEqual(summaries[H1]["n"], 3)
+        self.assertEqual(summaries[H1]["excluded"], {"failed": 1, "timed_out": 1})
+        only_timeouts = summaries[H2]
+        self.assertEqual(only_timeouts["n"], 0)
+        self.assertIsNone(only_timeouts["confidence"])
+        self.assertEqual(only_timeouts["provenance"], "unknown")
+        self.assertEqual(only_timeouts["excluded"], {"failed": 0, "timed_out": 1})
+        self.assertIsNone(only_timeouts["metrics"]["duration_s"]["median"])
+        everything = {s["host_key"]: s for s in fe.summarize(records, include_unsuccessful=True)}
+        self.assertEqual((everything[H1]["n"], everything[H2]["n"]), (5, 1))
+
+    def test_unsuccessful_runs_at_the_exact_key_do_not_block_the_fallback(self):
+        records = [
+            sample(duration_s=600.0, timed_out=True, exit_code=1),
+            sample(tool="libgit2", duration_s=0.4, exit_code=0),
+        ]
+        result = fe.estimate(records, "git_read", tool="git", host_key=H1)
+        self.assertEqual(result["basis"], fe.BASIS_BROADER)
+        self.assertEqual(result["n"], 1)
+        # The timed-out git run matches the broader step (same host), so it is counted there.
+        self.assertEqual(result["excluded"], {"failed": 0, "timed_out": 1})
+        none = fe.estimate(records[:1], "git_read", tool="git", host_key=H1)
+        self.assertEqual(none["basis"], fe.BASIS_NO_SAMPLES)
+        self.assertEqual((none["n"], none["provenance"], none["confidence"]), (0, "unknown", None))
+        self.assertEqual(none["excluded"], {"failed": 0, "timed_out": 1})
 
 
 class JsonlTests(unittest.TestCase):
@@ -375,25 +499,34 @@ class DeterminismTests(unittest.TestCase):
                     cpu_user_s=None if i % 4 == 0 else i / 100,
                     cpu_kernel_s=i / 1000,
                     total_processes=1 if i % 2 else 1.0,
+                    exit_code=(0, 0, 1, None, 0)[i % 5],
+                    timed_out=(i % 7 == 6),
+                    write_bytes=(0.0, -0.0, 0)[i % 3],
                 )
             )
         records.append(sample(activity_class="python_startup", tool="python"))
         records.append("garbage")
         return records
 
+    QUERIES = (
+        {"tool": "git", "host_key": H3},
+        {"tool": "git", "host_key": H1},
+        {"tool": fe.ANY, "host_key": fe.ANY},
+        {"tool": None, "host_key": None},
+        {"tool": "libgit2", "host_key": fe.ANY, "include_unsuccessful": True},
+    )
+
     def test_summarize_and_estimate_are_order_independent(self):
         base = self._records()
         expected_summary = json.dumps(fe.summarize(base), sort_keys=True)
-        expected_estimate = json.dumps(fe.estimate(base, "git_read", tool="git", host_key=H3), sort_keys=True)
+        expected_estimates = [json.dumps(fe.estimate(base, "git_read", **q), sort_keys=True) for q in self.QUERIES]
         rng = random.Random(4053)
         for _ in range(25):
             shuffled = list(base)
             rng.shuffle(shuffled)
             self.assertEqual(json.dumps(fe.summarize(shuffled), sort_keys=True), expected_summary)
-            self.assertEqual(
-                json.dumps(fe.estimate(shuffled, "git_read", tool="git", host_key=H3), sort_keys=True),
-                expected_estimate,
-            )
+            for query, expected in zip(self.QUERIES, expected_estimates):
+                self.assertEqual(json.dumps(fe.estimate(shuffled, "git_read", **query), sort_keys=True), expected)
 
     def test_same_input_same_output(self):
         base = self._records()

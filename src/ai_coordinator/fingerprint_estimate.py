@@ -20,6 +20,8 @@ One dict per measured run (scripts/fingerprint_sample.py writes them):
   version          str or None: git SHA or tool version; reported, not keyed
   observed_at      ISO 8601 with a UTC offset; naive or unparseable values
                    are left out of first/last observed (and counted)
+  exit_code        int or None; timed_out  bool. Together they give the run's
+                   outcome (see Outcomes).
 
 Measured fields, each possibly None (= not measured):
 
@@ -52,9 +54,21 @@ Per (activity_class, tool, host_key) and per metric:
 A metric with no known value has None for every statistic: unknown is never
 reported as zero.
 
-Confidence tiers (a proposal, not calibrated): "low" for n < 3, "medium" for
-3 to 9, "high" for n >= 10. The group-level tier uses n (records); the
-per-metric tier uses n_known.
+Confidence tiers (a proposal, not calibrated): "low" for n < 5, "medium" for
+5 to 9, "high" for n >= 10. The group-level tier uses n (records in the
+statistics; None when n is 0); the per-metric tier uses n_known.
+
+Outcomes
+--------
+Each run is "ok" (exit_code 0, not timed out), "failed" (an int exit_code
+other than 0), "timed_out" (timed_out is true, whatever the exit code) or
+"unknown" (no usable exit_code and not timed out, e.g. hand-made records).
+By default failed and timed-out runs are left out of the statistics, because
+a run cut off by a timeout or ended by an error does not show what the
+activity consumes, and they are counted under "excluded". ``outcomes``
+counts the runs that are in the statistics. ``include_unsuccessful=True``
+keeps every run in the statistics; their outcomes then show in
+``outcomes`` (and a timed-out value is only a lower bound).
 
 Determinism: every result depends only on the multiset of records, never on
 their order (values are sorted, ties in observed_at are broken by the string,
@@ -66,9 +80,9 @@ import datetime as dt
 import json
 import math
 import os
-from typing import Any, Iterable, Mapping, Optional, Sequence
+from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 
-SCHEMA = "fingerprint_estimate/1"
+SCHEMA = "fingerprint_estimate/2"
 
 MEASURED_FIELDS: tuple[str, ...] = (
     "cpu_user_s",
@@ -108,12 +122,41 @@ METRIC_UNITS: dict[str, str] = {
 }
 
 PERCENTILE_METHOD = "nearest_rank"
-CONFIDENCE_RULE = "proposal (uncalibrated): low n<3, medium 3-9, high n>=10"
+CONFIDENCE_RULE = "proposal (uncalibrated): low n<5, medium 5-9, high n>=10"
+
+OUTCOME_OK = "ok"
+OUTCOME_FAILED = "failed"
+OUTCOME_TIMED_OUT = "timed_out"
+OUTCOME_UNKNOWN = "unknown"
+OUTCOMES: tuple[str, ...] = (OUTCOME_OK, OUTCOME_UNKNOWN, OUTCOME_FAILED, OUTCOME_TIMED_OUT)
+UNSUCCESSFUL: tuple[str, ...] = (OUTCOME_FAILED, OUTCOME_TIMED_OUT)
+EXCLUSION_RULE = (
+    "runs with timed_out=true or a non-zero exit_code are left out of the statistics and counted in "
+    "'excluded' unless include_unsuccessful; runs without an exit_code are kept as outcome 'unknown'"
+)
 
 BASIS_EXACT = "exact_key"
+BASIS_POOLED = "pooled_key"
 BASIS_BROADER = "fallback_broader_key"
 BASIS_OTHER_HOST = "other_host"
 BASIS_NO_SAMPLES = "no_samples"
+
+
+class _AnyValue:
+    """Type of ANY: the estimate() default that leaves tool or host_key unconstrained."""
+
+    _instance: Optional["_AnyValue"] = None
+
+    def __new__(cls) -> "_AnyValue":
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def __repr__(self) -> str:
+        return "ANY"
+
+
+ANY = _AnyValue()
 
 _UNKNOWN = object()
 _INVALID = object()
@@ -142,11 +185,35 @@ def nearest_rank(values: Sequence[Any], percentile: int) -> Any:
 
 def confidence_tier(n: int) -> str:
     """Confidence label for ``n`` samples (proposal; see CONFIDENCE_RULE)."""
-    if n < 3:
+    if n < 5:
         return "low"
     if n < 10:
         return "medium"
     return "high"
+
+
+def run_outcome(record: Mapping[str, Any]) -> str:
+    """Return "ok", "failed", "timed_out" or "unknown" (see Outcomes in the module docstring)."""
+    if record.get("timed_out") is True:
+        return OUTCOME_TIMED_OUT
+    code = record.get("exit_code")
+    if isinstance(code, bool) or not isinstance(code, int):
+        return OUTCOME_UNKNOWN
+    return OUTCOME_OK if code == 0 else OUTCOME_FAILED
+
+
+def split_by_outcome(
+    records: Iterable[Mapping[str, Any]], *, include_unsuccessful: bool = False
+) -> tuple[list[Mapping[str, Any]], list[Mapping[str, Any]]]:
+    """(kept, excluded): failed and timed-out runs are excluded unless include_unsuccessful."""
+    kept: list[Mapping[str, Any]] = []
+    excluded: list[Mapping[str, Any]] = []
+    for record in records:
+        if not include_unsuccessful and run_outcome(record) in UNSUCCESSFUL:
+            excluded.append(record)
+        else:
+            kept.append(record)
+    return kept, excluded
 
 
 def _classify(value: Any) -> Any:
@@ -257,8 +324,25 @@ def metric_stats(records: Sequence[Mapping[str, Any]], metric: str) -> dict[str,
     }
 
 
-def summarize_records(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Summary of a set of usable records (no key fields; see summarize)."""
+def _outcome_counts(records: Iterable[Mapping[str, Any]], names: Sequence[str]) -> dict[str, int]:
+    counts = {name: 0 for name in names}
+    for record in records:
+        outcome = run_outcome(record)
+        if outcome in counts:
+            counts[outcome] += 1
+    return counts
+
+
+def summarize_records(
+    records: Sequence[Mapping[str, Any]],
+    excluded: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
+    """Summary of usable records (no key fields; see summarize).
+
+    ``records`` are the runs in the statistics; ``excluded`` are runs left out
+    of them (see split_by_outcome) and are only counted. With no record in the
+    statistics, confidence is None and provenance "unknown".
+    """
     instants: list[tuple[dt.datetime, str]] = []
     n_observed_unknown = 0
     stages: set[str] = set()
@@ -280,15 +364,18 @@ def summarize_records(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     n = len(records)
     return {
         "n": n,
-        "confidence": confidence_tier(n),
+        "confidence": confidence_tier(n) if n else None,
         "confidence_rule": CONFIDENCE_RULE,
-        "provenance": "measured",
+        "provenance": "measured" if n else "unknown",
         "percentile_method": PERCENTILE_METHOD,
         "first_observed": instants[0][1] if instants else None,
         "last_observed": instants[-1][1] if instants else None,
         "n_observed_at_unknown": n_observed_unknown,
         "stages": sorted(stages),
         "versions": sorted(versions),
+        "outcomes": _outcome_counts(records, OUTCOMES),
+        "excluded": _outcome_counts(excluded, UNSUCCESSFUL),
+        "exclusion_rule": EXCLUSION_RULE,
         "metrics": {metric: metric_stats(records, metric) for metric in METRICS},
     }
 
@@ -298,10 +385,14 @@ def unusable_count(samples: Iterable[Any]) -> int:
     return sum(1 for record in samples if not is_usable(record))
 
 
-def summarize(samples: Iterable[Any]) -> list[dict[str, Any]]:
+def summarize(samples: Iterable[Any], *, include_unsuccessful: bool = False) -> list[dict[str, Any]]:
     """One summary per (activity_class, tool, host_key), sorted by key.
 
-    Unusable records are skipped (see unusable_count).
+    Unusable records are skipped (see unusable_count). A missing tool or
+    host_key is its own key (None = unknown). Failed and timed-out runs are
+    left out of the statistics and counted under "excluded" unless
+    include_unsuccessful; a key whose runs were all excluded still appears,
+    with n = 0 and every statistic None.
     """
     groups: dict[tuple[str, Optional[str], Optional[str]], list[Mapping[str, Any]]] = {}
     for record in samples:
@@ -310,8 +401,14 @@ def summarize(samples: Iterable[Any]) -> list[dict[str, Any]]:
     result = []
     for key in sorted(groups, key=_group_sort_key):
         activity_class, tool, host_key = key
-        summary = {"activity_class": activity_class, "tool": tool, "host_key": host_key}
-        summary.update(summarize_records(groups[key]))
+        kept, excluded = split_by_outcome(groups[key], include_unsuccessful=include_unsuccessful)
+        summary = {
+            "activity_class": activity_class,
+            "tool": tool,
+            "host_key": host_key,
+            "include_unsuccessful": include_unsuccessful,
+        }
+        summary.update(summarize_records(kept, excluded))
         result.append(summary)
     return result
 
@@ -320,108 +417,132 @@ def summarize(samples: Iterable[Any]) -> list[dict[str, Any]]:
 # Estimate with explicit fallback
 # ---------------------------------------------------------------------------
 
-def _pick_other_host(records: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
-    """Records of the single other host with most samples (ties: smallest key; None last)."""
-    by_host: dict[Optional[str], list[Mapping[str, Any]]] = {}
+def _host_of(record: Mapping[str, Any]) -> Optional[str]:
+    return _text_or_none(record.get("host_key"))
+
+
+def _tool_of(record: Mapping[str, Any]) -> Optional[str]:
+    return _text_or_none(record.get("tool"))
+
+
+def _pick_other_host(records: Sequence[Mapping[str, Any]]) -> Optional[str]:
+    """The single other host with most samples (ties: smallest key; None last)."""
+    counts: dict[Optional[str], int] = {}
     for record in records:
-        by_host.setdefault(_text_or_none(record.get("host_key")), []).append(record)
-    best = min(by_host, key=lambda host: (-len(by_host[host]), _sort_key(host)))
-    return by_host[best]
+        host = _host_of(record)
+        counts[host] = counts.get(host, 0) + 1
+    return min(counts, key=lambda host: (-counts[host], _sort_key(host)))
 
 
-def _empty_metrics() -> dict[str, Any]:
-    return {metric: metric_stats([], metric) for metric in METRICS}
+def _query_value(value: Any, name: str) -> Any:
+    """ANY stays ANY; a str is matched exactly ("" means unknown, as in record_key); None = unknown."""
+    if value is ANY or value is None:
+        return value
+    if not isinstance(value, str):
+        raise TypeError(f"{name} must be a str, None (unknown) or ANY, not {type(value).__name__}")
+    return _text_or_none(value)
 
 
 def estimate(
     samples: Iterable[Any],
     activity_class: str,
-    tool: Optional[str] = None,
-    host_key: Optional[str] = None,
+    tool: Any = ANY,
+    host_key: Any = ANY,
+    *,
+    include_unsuccessful: bool = False,
 ) -> dict[str, Any]:
     """Estimate the consumption of ``activity_class`` from the most specific data.
 
-    Search order (the first step with at least one record wins):
+    ``tool`` and ``host_key`` take a str (matched exactly), None (matches the
+    records whose value is unknown, the same group summarize reports as None)
+    or ANY, the default, which leaves the dimension unconstrained.
 
-      1. exact_key            same activity_class, tool and host_key. A tool or
-                              host_key passed as None is not constrained, so
-                              its records are pooled (listed in used_tools /
-                              used_host_keys).
-      2. fallback_broader_key same host_key, any tool (only when tool was given)
+    Search order over the runs kept by split_by_outcome (the first step with
+    at least one record wins):
+
+      1. exact_key            same activity_class, tool and host_key. When an
+         or pooled_key        ANY dimension spans more than one value in the
+                              selected records, the basis is pooled_key and
+                              "pooled" names the dimension (e.g. several hosts
+                              mixed): that is an estimate, not a measurement
+                              of one key.
+      2. fallback_broader_key same host_key, any tool (only when tool is not ANY)
       3. other_host           same tool, a different host_key (only when
-                              host_key was given)
-      4. other_host           any tool, a different host_key (tool and host_key
-                              both given); "dropped" lists both dimensions
+                              host_key is not ANY; with host_key None, every
+                              known host is a different host)
+      4. other_host           any tool, a different host_key (neither is ANY);
+                              "dropped" lists both dimensions
 
     For other_host the records come from ONE other host: the one with most
-    samples (ties: smallest host_key; an unknown host_key goes last), so
+    kept samples (ties: smallest host_key; an unknown host_key goes last), so
     hardware is never mixed. When nothing matches, the basis is "no_samples",
     provenance "unknown" and every statistic is None (never zero).
 
-    provenance is "measured" for exact_key, "estimated" when a broader key or
-    another host stands in for the request, "unknown" for no_samples.
+    provenance is "measured" for exact_key, "estimated" for pooled_key, a
+    broader key or another host, "unknown" for no_samples. "excluded" counts
+    the failed and timed-out runs that matched the chosen step (for
+    no_samples, the exact key) but were left out of the statistics.
     """
-    usable = [record for record in samples if is_usable(record)]
-    same_class = [record for record in usable if record["activity_class"] == activity_class]
+    tool = _query_value(tool, "tool")
+    host_key = _query_value(host_key, "host_key")
+    same_class = [r for r in samples if is_usable(r) and r["activity_class"] == activity_class]
+    kept, excluded = split_by_outcome(same_class, include_unsuccessful=include_unsuccessful)
 
     def tool_ok(record: Mapping[str, Any]) -> bool:
-        return tool is None or _text_or_none(record.get("tool")) == tool
+        return tool is ANY or _tool_of(record) == tool
 
     def host_ok(record: Mapping[str, Any]) -> bool:
-        return host_key is None or _text_or_none(record.get("host_key")) == host_key
+        return host_key is ANY or _host_of(record) == host_key
 
-    selected: list[Mapping[str, Any]] = []
-    basis = BASIS_NO_SAMPLES
-    dropped: list[str] = []
+    def exact_ok(record: Mapping[str, Any]) -> bool:
+        return tool_ok(record) and host_ok(record)
 
-    exact = [record for record in same_class if tool_ok(record) and host_ok(record)]
-    if exact:
-        selected, basis = exact, BASIS_EXACT
-    elif tool is not None and (broader := [r for r in same_class if host_ok(r)]):
-        selected, basis, dropped = broader, BASIS_BROADER, ["tool"]
-    elif host_key is not None:
-        other_hosts = [r for r in same_class if not host_ok(r)]
-        same_tool_elsewhere = [r for r in other_hosts if tool_ok(r)]
-        if same_tool_elsewhere:
-            selected, basis, dropped = _pick_other_host(same_tool_elsewhere), BASIS_OTHER_HOST, ["host_key"]
-        elif tool is not None and other_hosts:
-            selected, basis, dropped = _pick_other_host(other_hosts), BASIS_OTHER_HOST, ["tool", "host_key"]
+    def choose() -> tuple[Callable[[Mapping[str, Any]], bool], str, list[str]]:
+        if any(exact_ok(r) for r in kept):
+            return exact_ok, BASIS_EXACT, []
+        if tool is not ANY and any(host_ok(r) for r in kept):
+            return host_ok, BASIS_BROADER, ["tool"]
+        if host_key is not ANY:
+            elsewhere = [r for r in kept if not host_ok(r)]
+            same_tool = [r for r in elsewhere if tool_ok(r)]
+            if same_tool:
+                best = _pick_other_host(same_tool)
+                return (lambda r: _host_of(r) == best and tool_ok(r)), BASIS_OTHER_HOST, ["host_key"]
+            if tool is not ANY and elsewhere:
+                best = _pick_other_host(elsewhere)
+                return (lambda r: _host_of(r) == best), BASIS_OTHER_HOST, ["tool", "host_key"]
+        return exact_ok, BASIS_NO_SAMPLES, []
 
+    predicate, basis, dropped = choose()
+    selected = [r for r in kept if predicate(r)]
+    excluded_here = [r for r in excluded if predicate(r)]
+
+    used_tools = sorted({_tool_of(r) for r in selected}, key=_sort_key)
+    used_hosts = sorted({_host_of(r) for r in selected}, key=_sort_key)
+    pooled = [
+        name
+        for name, wanted, used in (("tool", tool, used_tools), ("host_key", host_key, used_hosts))
+        if wanted is ANY and len(used) > 1
+    ]
+    if basis == BASIS_EXACT and pooled:
+        basis = BASIS_POOLED
+
+    summary = summarize_records(selected, excluded_here)
+    summary.pop("provenance")
     result: dict[str, Any] = {
         "schema": SCHEMA,
         "activity_class": activity_class,
-        "tool": tool,
-        "host_key": host_key,
+        "tool": None if tool is ANY else tool,
+        "host_key": None if host_key is ANY else host_key,
+        "unconstrained": [name for name, wanted in (("tool", tool), ("host_key", host_key)) if wanted is ANY],
         "basis": basis,
         "dropped": dropped,
+        "pooled": pooled,
+        "provenance": {BASIS_EXACT: "measured", BASIS_NO_SAMPLES: "unknown"}.get(basis, "estimated"),
+        "used_tools": used_tools,
+        "used_host_keys": used_hosts,
+        "include_unsuccessful": include_unsuccessful,
     }
-    if not selected:
-        result.update(
-            provenance="unknown",
-            used_tools=[],
-            used_host_keys=[],
-            n=0,
-            confidence=None,
-            confidence_rule=CONFIDENCE_RULE,
-            percentile_method=PERCENTILE_METHOD,
-            first_observed=None,
-            last_observed=None,
-            n_observed_at_unknown=0,
-            stages=[],
-            versions=[],
-            metrics=_empty_metrics(),
-        )
-        return result
-
-    summary = summarize_records(selected)
-    used_tools = sorted({_text_or_none(r.get("tool")) for r in selected}, key=_sort_key)
-    used_hosts = sorted({_text_or_none(r.get("host_key")) for r in selected}, key=_sort_key)
-    result.update(
-        provenance="measured" if basis == BASIS_EXACT else "estimated",
-        used_tools=used_tools,
-        used_host_keys=used_hosts,
-    )
-    summary.pop("provenance")
     result.update(summary)
     return result
 
