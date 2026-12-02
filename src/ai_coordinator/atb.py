@@ -24,6 +24,10 @@ class TransitionKind(str, Enum):
     UNEXPECTED_FAILURE = "unexpected_failure"
     PLAN_REVISION_CHANGE = "plan_revision_change"
     COMPROMISED_CONTEXT = "compromised_context"
+    HARDWARE_SWITCH = "hardware_switch"
+    SERVICE_REUSE = "service_reuse"
+    QUOTA_PAUSE = "quota_pause"
+    RESOURCE_PAUSE = "resource_pause"
 
 
 class PurgeIntensity(str, Enum):
@@ -54,6 +58,10 @@ class TransitionContext:
     untrusted_data_framed: bool = True
     sandbox_validated: bool = False
     expected_base_revision_matched: bool = True
+    checkpoint_verified: bool = False
+    hardware_compatible: bool = False
+    service_identity_verified: bool = False
+    service_lease_verified: bool = False
 
 
 @dataclass(frozen=True)
@@ -77,6 +85,10 @@ _INTENSITY_BY_KIND = {
     TransitionKind.UNEXPECTED_FAILURE: PurgeIntensity.FULL_RECONCILIATION,
     TransitionKind.PLAN_REVISION_CHANGE: PurgeIntensity.RIGOROUS,
     TransitionKind.COMPROMISED_CONTEXT: PurgeIntensity.QUARANTINE,
+    TransitionKind.HARDWARE_SWITCH: PurgeIntensity.ADAPTIVE,
+    TransitionKind.SERVICE_REUSE: PurgeIntensity.RIGOROUS,
+    TransitionKind.QUOTA_PAUSE: PurgeIntensity.SELECTIVE,
+    TransitionKind.RESOURCE_PAUSE: PurgeIntensity.SELECTIVE,
 }
 
 
@@ -88,6 +100,24 @@ def evaluate_transition_buffer(ctx: TransitionContext) -> TransitionDecision:
     """
     failures = []
     actions = ["preserve_confirmed_state_and_invariants"]
+    switching = ctx.kind in (TransitionKind.HARDWARE_SWITCH, TransitionKind.SERVICE_REUSE)
+    pausing = ctx.kind in (TransitionKind.QUOTA_PAUSE, TransitionKind.RESOURCE_PAUSE)
+    if switching or pausing:
+        actions.append("prepare_context_from_verified_checkpoint")
+        if not ctx.checkpoint_verified or not ctx.expected_base_revision_matched:
+            failures.append("unverified_transition_checkpoint")
+        if ctx.unrevoked_prior_tokens > 0:
+            failures.append("unfenced_transition")
+    if ctx.kind == TransitionKind.HARDWARE_SWITCH:
+        actions.append("validate_artifact_format_and_target_capacity")
+        if not ctx.hardware_compatible:
+            failures.append("hardware_compatibility_unverified")
+    if ctx.kind == TransitionKind.SERVICE_REUSE:
+        actions.append("reconcile_service_identity_lease_and_scope")
+        if not ctx.service_identity_verified or not ctx.service_lease_verified:
+            failures.append("service_identity_or_lease_unverified")
+    if pausing:
+        actions.extend(("release_idle_services_cooperatively", "require_fresh_admission_before_resume"))
 
     if ctx.prior_revision_active_writers > 0:
         failures.append("prior_revision_still_writing")
