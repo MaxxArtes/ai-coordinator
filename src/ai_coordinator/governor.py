@@ -766,7 +766,8 @@ def effective_worker_cpu_cap(band: str, config: GovernorConfig) -> Optional[floa
 #      ram_unknown) and admits light only as if the band were at least RESTRICTED,
 #      or CRITICAL when the stored band was CRITICAL or EMERGENCY (its concurrency
 #      and CPU caps; see unknown_metric_floor), flagging the lease; a RAM
-#      reservation always needs known RAM;
+#      reservation (and admission next to reservations other leases hold)
+#      always needs RAM read by this admission, never a remembered reading;
 #   4. puts the reason, sources, basis and age in the result, the refusal and
 #      the event detail.
 # A loadavg CPU estimate is never a precise percentage: it may only tighten. The
@@ -918,12 +919,16 @@ def telemetry_decision_bands(
 def telemetry_refusal(weight: str, view: TelemetryView, evidence_band: str, reserved_ram_mib: int = 0) -> Optional[str]:
     """Reason the unknown/estimated telemetry policy refuses this request, or None. Pure.
 
-    Any weight other than "light" counts as needing the metric.
+    Any weight other than "light" counts as needing the metric. A RAM
+    reservation needs RAM read by this admission's probe (or its re-probe): a
+    remembered reading never backs one (P4: old data may deny, never grant).
     """
     light = weight == "light"
     if view.cpu.basis == TelemetryBasis.UNKNOWN and not light:
         return CPU_UNKNOWN
-    if view.ram.basis == TelemetryBasis.UNKNOWN and (not light or reserved_ram_mib > 0):
+    if view.ram.basis == TelemetryBasis.UNKNOWN and not light:
+        return RAM_UNKNOWN
+    if reserved_ram_mib > 0 and view.ram.basis != TelemetryBasis.CURRENT_PROBE:
         return RAM_UNKNOWN
     if (view.cpu.basis == TelemetryBasis.LOADAVG_ESTIMATE and weight not in ("light", "medium")
             and evidence_band in (SaturationBand.NORMAL, SaturationBand.ELEVATED)):
@@ -937,11 +942,11 @@ def _telemetry_refusal_message(reason: str, weight: str, view: TelemetryView, re
         return (f"CPU desconhecida (sonda: {view.cpu.probe_source}) e sem leitura confiavel nos ultimos {ttl} s; "
                 f"atividade '{weight}' aguarda nova medicao")
     if reason == RAM_UNKNOWN:
-        if weight == "light":
-            return (f"Reserva de RAM de {reserved_ram_mib} MiB exige RAM conhecida (sonda: {view.ram.probe_source}); "
-                    f"sem leitura confiavel nos ultimos {ttl} s")
-        return (f"RAM desconhecida (sonda: {view.ram.probe_source}) e sem leitura confiavel nos ultimos {ttl} s; "
-                f"atividade '{weight}' aguarda nova medicao")
+        if view.ram.basis == TelemetryBasis.UNKNOWN and weight != "light":
+            return (f"RAM desconhecida (sonda: {view.ram.probe_source}) e sem leitura confiavel nos ultimos {ttl} s; "
+                    f"atividade '{weight}' aguarda nova medicao")
+        return (f"Reserva de RAM de {reserved_ram_mib} MiB exige RAM medida nesta admissao "
+                f"(sonda: {view.ram.probe_source}); leitura lembrada ou ausente nao concede reserva")
     return (f"CPU apenas estimada ({view.cpu.probe_source}: {_pct_text(view.cpu.used_pct)}), "
             f"insuficiente para atividade '{weight}'; aguarda medicao nativa")
 
@@ -1408,7 +1413,7 @@ class ResourceGovernor:
             "WHERE l.status='active'"
         ).fetchall()
         reserved = sum(row["reserved_ram_mib"] for row in active)
-        headroom = self._ram_headroom(decision, cfg, reserved)
+        headroom = self._admission_ram_headroom(decision, view, cfg, reserved)
         weights = [
             weight for weight in ("light", "medium", "heavy")
             if band != SaturationBand.EMERGENCY
@@ -1418,9 +1423,9 @@ class ResourceGovernor:
         return {
             "band": band,
             "previous_band": prev_band,
-            # Unknown RAM (headroom None) does not block a lease without reservation, as in admission.
+            # As in admission: reservations held need RAM read now (headroom None blocks them).
             "admitting": bool(weights) and len(active) < effective_concurrency_cap(band, cfg)
-            and (not reserved or headroom is None or headroom > 0),
+            and (not reserved or (headroom is not None and headroom > 0)),
             "effective_concurrency_cap": effective_concurrency_cap(band, cfg),
             "effective_worker_cpu_cap_pct": effective_worker_cpu_cap(band, cfg),
             "active_leases_count": len(active),
@@ -1451,6 +1456,15 @@ class ResourceGovernor:
         # Conservative advance reservations stay charged until exit, even after allocation.
         floor = math.ceil(total_mb * cfg.min_free_ram_pct / 100)
         return max(0, avail_mb - floor - reserved)
+
+    @classmethod
+    def _admission_ram_headroom(
+        cls, decision: SystemSnapshot, view: TelemetryView, cfg: GovernorConfig, reserved: int,
+    ) -> Optional[int]:
+        """Headroom for reservation accounting: only RAM this probe read counts (never a remembered reading)."""
+        if view.ram.basis != TelemetryBasis.CURRENT_PROBE:
+            return None
+        return cls._ram_headroom(decision, cfg, reserved)
 
     def acquire_lease(
         self,
@@ -1668,10 +1682,16 @@ class ResourceGovernor:
             "SELECT COALESCE(SUM(reserved_mib), 0) FROM resource_governor_ram_reservations "
             "JOIN resource_governor_leases USING (lease_id) WHERE status='active'"
         ).fetchone()[0]
-        headroom = self._ram_headroom(decision, cfg, reserved)
-        # headroom None (RAM unknown) only reaches here for light work without a
-        # reservation (telemetry_refusal refused the rest): it is admitted at the
-        # restricted floor even while other leases hold reservations.
+        headroom = self._admission_ram_headroom(decision, view, cfg, reserved)
+        # headroom None: RAM was not read by this admission (unknown, or only a
+        # remembered reading). A new reservation was refused by telemetry_refusal;
+        # the reservations other leases hold cannot be checked either, so the
+        # request waits as it did when unknown RAM read as 0 (unknown RAM with no
+        # remembered reading never gets here with reservations held: the floor's
+        # concurrency cap of 1 refuses first).
+        if headroom is None and reserved:
+            _deny(RAM_UNKNOWN, f"Reservas de RAM ativas ({reserved} MiB) exigem RAM medida nesta admissao "
+                               f"(sonda: {view.ram.probe_source}); leitura lembrada nao basta")
         if headroom is not None and (reserved_ram_mib > headroom or (reserved and not headroom)):
             _deny("ram_reservation_limit", f"RAM solicitada: {reserved_ram_mib} MiB, disponivel: {headroom} MiB")
         lease_id = uuid.uuid4().hex[:16]

@@ -276,16 +276,38 @@ def test_unknown_ram_refuses_reservations_and_medium_and_flags_light(gov):
         gov.release_lease(lease["lease_id"])
 
 
-def test_a_reservation_can_rest_on_a_recent_native_ram_reading(gov):
+def test_a_remembered_ram_reading_never_backs_a_reservation(gov):
     gov.probe.snap = _snap(30.0, 40.0)
-    gov.release_lease(gov.acquire_lease(task_id="measured", project="lab")["lease_id"])
+    holder = gov.acquire_lease(task_id="holder", project="lab", reserved_ram_mib=1024)  # remembered at t=1000
     gov.clock["now"] += 2.0
     gov.probe.snap = _ram_unknown()
-    lease = gov.acquire_lease(task_id="t", project="lab", activity_weight="medium", reserved_ram_mib=512)
+
+    with pytest.raises(ResourceGovernorError) as denied:  # a new reservation needs RAM read now
+        gov.acquire_lease(task_id="t", project="lab", activity_weight="medium", reserved_ram_mib=512)
+    assert denied.value.reason == "ram_unknown"
+    assert str(denied.value).startswith(
+        f"Reserva de RAM de 512 MiB exige RAM medida nesta admissao (sonda: {RAM_FAILED}); "
+        "leitura lembrada ou ausente nao concede reserva [motivo=ram_unknown")
+    assert denied.value.snapshot["telemetry"]["ram"]["basis"] == "last_reliable_reading"
+
+    with pytest.raises(ResourceGovernorError) as denied:  # nor can the reservation held be checked
+        gov.acquire_lease(task_id="t", project="lab", activity_weight="medium")
+    assert denied.value.reason == "ram_unknown"
+    assert str(denied.value).startswith(
+        f"Reservas de RAM ativas (1024 MiB) exigem RAM medida nesta admissao (sonda: {RAM_FAILED}); "
+        "leitura lembrada nao basta")
+    status = gov.status()
+    assert status["reserves"]["uncommitted_ram_mib"] is None and status["admitting"] is False
+
+    gov.release_lease(holder["lease_id"])
+    lease = gov.acquire_lease(task_id="t", project="lab", activity_weight="medium")  # no reservation anywhere
     try:
         ram = lease["telemetry"]["ram"]
         assert (ram["basis"], ram["total_mb"], ram["avail_mb"], ram["age_ms"]) == (
-            "last_reliable_reading", 16384, 9830, 2150)
+            "last_reliable_reading", 16384, 9830, 2450)  # 2 s plus three 0.15 s re-probes
+        assert lease["band"] == "normal"
+        assert gov.db.execute("SELECT COUNT(*) FROM resource_governor_ram_reservations r JOIN "
+                              "resource_governor_leases USING (lease_id) WHERE status='active'").fetchone()[0] == 0
     finally:
         gov.release_lease(lease["lease_id"])
 
