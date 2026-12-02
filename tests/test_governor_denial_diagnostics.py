@@ -3,19 +3,19 @@ import sqlite3
 
 import pytest
 
-from ai_coordinator.governor import ResourceGovernor, ResourceGovernorError, SystemSnapshot
+from ai_coordinator.governor import UNKNOWN_SAMPLE_PCT, ResourceGovernor, ResourceGovernorError, SystemSnapshot
 
 ESTIMATE = "loadavg_estimate;host_statistics_error=NameError: name 'ctypes' is not defined"
 
 
-def _snap(cpu_used: float, cpu_source: str) -> SystemSnapshot:
+def _snap(cpu_used: float, cpu_source: str, ram_used: float = 40.0, ram_total_mb: int = 16384) -> SystemSnapshot:
     return SystemSnapshot(
         cpu_used_pct=cpu_used,
         cpu_free_pct=round(100.0 - cpu_used, 2),
-        ram_used_pct=40.0,
-        ram_free_pct=60.0,
-        ram_total_mb=16384,
-        ram_avail_mb=9830,
+        ram_used_pct=ram_used,
+        ram_free_pct=round(100.0 - ram_used, 2),
+        ram_total_mb=ram_total_mb,
+        ram_avail_mb=int(ram_total_mb * (100.0 - ram_used) / 100.0),
         disk_free_gb=100.0,
         disk_used_pct=50.0,
         observed_at="2026-12-01T21:00:00.000000Z",
@@ -87,7 +87,7 @@ def test_the_source_label_never_changes_the_decision(gov, source, measured):
     with pytest.raises(ResourceGovernorError) as denied:
         gov.acquire_lease(task_id="t", project="lab")
     assert denied.value.reason == "saturation_emergency"
-    assert f"| cpu_source={source} | cpu_medida={measured}]" in str(denied.value)
+    assert f"| cpu_source={source} | cpu_medida={measured} | ram_medida=sim]" in str(denied.value)
     gov.current["snap"] = _snap(20.0, source)
     lease = gov.acquire_lease(task_id="t", project="lab")
     gov.release_lease(lease["lease_id"])
@@ -99,9 +99,11 @@ def test_concurrency_refusal_with_a_native_measurement(gov):
     with pytest.raises(ResourceGovernorError) as denied:
         gov.acquire_lease(task_id="second", project="lab")
     assert denied.value.reason == "concurrency_limit"
-    assert str(denied.value).endswith("[motivo=concurrency_limit | cpu_source=GetSystemTimes | cpu_medida=sim]")
+    assert str(denied.value).endswith(
+        "[motivo=concurrency_limit | cpu_source=GetSystemTimes | cpu_medida=sim | ram_medida=sim]")
+    assert (denied.value.snapshot["cpu_medida"], denied.value.snapshot["ram_medida"]) == ("sim", "sim")
     [(_, _, detail)] = _denied(gov)
-    assert detail.startswith("concurrency_limit: ") and detail.endswith("cpu_medida=sim]")
+    assert detail.startswith("concurrency_limit: ") and detail.endswith("cpu_medida=sim | ram_medida=sim]")
     assert gov.db.execute("SELECT COUNT(*) FROM resource_governor_leases WHERE status='active'").fetchone()[0] == 1
     gov.release_lease(lease["lease_id"])
 
@@ -116,3 +118,41 @@ def test_refusal_inside_a_caller_transaction_stays_in_that_transaction(gov):
     assert f"cpu_source={ESTIMATE}" in detail
     gov.db.rollback()
     assert _denied(gov) == []
+
+
+def _rows(gov, event_type):
+    return [tuple(row) for row in gov.db.execute(
+        "SELECT cpu_used_pct, ram_used_pct FROM resource_governor_events WHERE event_type=? ORDER BY id", (event_type,)
+    ).fetchall()]
+
+
+def test_failed_ram_probe_is_labelled_in_the_refusal_and_stored_as_unknown(gov):
+    # sysctl/vm_stat timeout or GlobalMemoryStatusEx failure: the probe returns (0, 0, 0.0).
+    gov.current["snap"] = _snap(20.0, "GetSystemTimes", ram_used=0.0, ram_total_mb=0)
+    with pytest.raises(ResourceGovernorError) as denied:
+        gov.acquire_lease(task_id="t", project="lab", reserved_ram_mib=512)
+    assert denied.value.reason == "ram_reservation_limit"
+    assert str(denied.value) == ("RAM solicitada: 512 MiB, disponivel: 0 MiB "
+                                 "[motivo=ram_reservation_limit | cpu_source=GetSystemTimes | cpu_medida=sim"
+                                 " | ram_medida=nao]")
+    assert denied.value.snapshot["ram_medida"] == "nao"
+    assert _rows(gov, "denied") == [(20.0, UNKNOWN_SAMPLE_PCT)]
+
+
+def test_unknown_cpu_is_stored_as_unknown_in_denied_and_acquired_rows(gov):
+    unavailable = "unavailable;GetSystemTimes_failed"
+    gov.current["snap"] = _snap(0.0, unavailable, ram_used=96.0)
+    with pytest.raises(ResourceGovernorError) as denied:
+        gov.acquire_lease(task_id="t", project="lab")
+    assert denied.value.reason == "saturation_emergency"  # decided by RAM, exactly as before
+    assert "cpu_medida=nao | ram_medida=sim]" in str(denied.value)
+    assert _rows(gov, "denied") == [(UNKNOWN_SAMPLE_PCT, 96.0)]
+
+    gov.current["snap"] = _snap(0.0, unavailable)
+    first = gov.acquire_lease(task_id="unknown-cpu", project="lab")  # same admission decision as before
+    gov.current["snap"] = _snap(0.0, "GetSystemTimes")
+    second = gov.acquire_lease(task_id="idle-cpu", project="lab")
+    # A measured 0% CPU is a valid reading, distinct from the sentinel.
+    assert _rows(gov, "acquired") == [(UNKNOWN_SAMPLE_PCT, 40.0), (0.0, 40.0)]
+    for lease in (first, second):
+        gov.release_lease(lease["lease_id"])

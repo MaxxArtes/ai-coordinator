@@ -137,14 +137,42 @@ DIAGNOSTIC_EVENT_TYPES = frozenset({"job_process_limit", "job_process_limit_degr
 # resource_governor_events.cpu_used_pct/ram_used_pct are REAL NOT NULL and older
 # runtimes read them, so the schema stays as is: a reading that is unknown (probe
 # failed, CPU source "unavailable;...", RAM total 0) is stored as this sentinel,
-# never a valid percentage, and the JSON detail carries "cpu_used_pct": null /
-# "ram_used_pct": null plus "probe_error". Unknown is never written as 0.
+# never a valid percentage. Every row this runtime writes follows the rule
+# ('acquired', 'denied', 'os_pressure_advisory' and the diagnostic rows, whose
+# JSON detail also carries "cpu_used_pct": null / "ram_used_pct": null plus
+# "probe_error"). Admission never reads these columns, so no decision changes.
+# Older runtimes sharing the DB may still write an unknown reading as 0.
 UNKNOWN_SAMPLE_PCT = -1.0
 _UNKNOWN_SAMPLE_KEYS = ("cpu_used_pct", "ram_used_pct", "probe_error")
 
 # SystemSnapshot.cpu_source values that are instantaneous native measurements;
 # anything else (loadavg_estimate;..., unavailable;..., unknown) is not.
 NATIVE_CPU_SOURCES = frozenset({"GetSystemTimes", "proc_stat", "host_processor_info"})
+
+
+def _known_sample(snap: Any) -> Tuple[Optional[float], Optional[float], list]:
+    """(cpu_used_pct or None, ram_used_pct or None, problems) of one probe result.
+
+    The probe does not raise on failure: it returns labelled zeros (CPU 0.0 with
+    "unavailable;...", RAM 0.0 with ram_total_mb=0). Those are unknown, not 0.
+    """
+    problems = []
+    cpu_used: Optional[float] = None
+    ram_used: Optional[float] = None
+    cpu_source = str(getattr(snap, "cpu_source", "") or "")
+    if cpu_source.startswith("unavailable"):
+        problems.append(f"cpu_source={cpu_source}")
+    else:
+        cpu_used = snap.cpu_used_pct
+    if (getattr(snap, "ram_total_mb", 0) or 0) <= 0:
+        problems.append("ram_total_mb=0")
+    else:
+        ram_used = snap.ram_used_pct
+    return cpu_used, ram_used, problems
+
+
+def _stored_pct(value: Optional[float]) -> float:
+    return UNKNOWN_SAMPLE_PCT if value is None else value
 
 
 def _now_iso() -> str:
@@ -908,13 +936,19 @@ class ResourceGovernor:
         )
         eff_cap = effective_concurrency_cap(band, cfg)
         cpu_source = str(getattr(snap, "cpu_source", "") or "unknown")
+        # Event columns only: an unknown reading is stored as UNKNOWN_SAMPLE_PCT, never 0.
+        known_cpu, known_ram, _ = _known_sample(snap)
+        event_cpu, event_ram = _stored_pct(known_cpu), _stored_pct(known_ram)
 
         def _deny(reason: str, msg: str) -> None:
-            # Name the reason and where the CPU figure came from, so an estimate
-            # (loadavg_estimate;...) is never presented as a measurement here.
+            # Name the reason and where the CPU and RAM figures came from, so an
+            # estimate (loadavg_estimate;...) or a failed RAM probe (ram_total_mb=0)
+            # is never presented as a measurement here.
             measured = "sim" if cpu_source in NATIVE_CPU_SOURCES else "nao"
-            message = f"{msg} [motivo={reason} | cpu_source={cpu_source} | cpu_medida={measured}]"
-            event = (band, snap.cpu_used_pct, snap.ram_used_pct, active_count, f"{reason}: {message}", now_ts)
+            ram_measured = "sim" if known_ram is not None else "nao"
+            message = (f"{msg} [motivo={reason} | cpu_source={cpu_source} | cpu_medida={measured}"
+                       f" | ram_medida={ram_measured}]")
+            event = (band, event_cpu, event_ram, active_count, f"{reason}: {message}", now_ts)
             if not defer_denied_event:
                 self.db.execute(
                     "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
@@ -925,7 +959,7 @@ class ResourceGovernor:
                 reason,
                 message,
                 {"band": band, "active_leases": active_count, "system": snap.to_dict(), "os_pressure": os_pressure,
-                 "cpu_source": cpu_source},
+                 "cpu_source": cpu_source, "cpu_medida": measured, "ram_medida": ram_measured},
             )
             if defer_denied_event:
                 error.denied_event = event
@@ -1007,14 +1041,14 @@ class ResourceGovernor:
         self.db.execute(
             "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
             "VALUES ('acquired', ?, ?, ?, ?, ?, ?)",
-            (band, snap.cpu_used_pct, snap.ram_used_pct, active_count + 1, f"lease={lease_id}", now_ts),
+            (band, event_cpu, event_ram, active_count + 1, f"lease={lease_id}", now_ts),
         )
         if os_pressure and os_pressure.get("level") not in (None, "normal"):
             dims = ",".join(sorted(sig["dimension"] for sig in os_pressure.get("signals", []))) or "probe"
             self.db.execute(
                 "INSERT INTO resource_governor_events(event_type, band, cpu_used_pct, ram_used_pct, active_leases, detail, created_at) "
                 "VALUES ('os_pressure_advisory', ?, ?, ?, ?, ?, ?)",
-                (band, snap.cpu_used_pct, snap.ram_used_pct, active_count + 1,
+                (band, event_cpu, event_ram, active_count + 1,
                  f"lease={lease_id} level={os_pressure['level']} dims={dims}", now_ts),
             )
         return {
@@ -1052,21 +1086,12 @@ class ResourceGovernor:
         _, band = self.get_config()
         cpu_used: Optional[float] = None
         ram_used: Optional[float] = None
-        problems = []
         try:
             snap = self._probe_fn()
         except Exception as exc:
-            problems.append(type(exc).__name__)
+            problems = [type(exc).__name__]
         else:
-            cpu_source = str(getattr(snap, "cpu_source", "") or "")
-            if cpu_source.startswith("unavailable"):
-                problems.append(f"cpu_source={cpu_source}")
-            else:
-                cpu_used = snap.cpu_used_pct
-            if (getattr(snap, "ram_total_mb", 0) or 0) <= 0:
-                problems.append("ram_total_mb=0")
-            else:
-                ram_used = snap.ram_used_pct
+            cpu_used, ram_used, problems = _known_sample(snap)
         payload = dict(detail)
         if cpu_used is None:
             payload["cpu_used_pct"] = None
@@ -1084,8 +1109,8 @@ class ResourceGovernor:
             (
                 event_type,
                 band,
-                UNKNOWN_SAMPLE_PCT if cpu_used is None else cpu_used,
-                UNKNOWN_SAMPLE_PCT if ram_used is None else ram_used,
+                _stored_pct(cpu_used),
+                _stored_pct(ram_used),
                 active,
                 json.dumps(payload, sort_keys=True),
                 time.time(),

@@ -1023,8 +1023,12 @@ def governed_exec(store, project, argv, *, weight="heavy", task_id=None, reserve
             remaining = deadline - clock()
             if exc.reason not in _RETRYABLE_DENIALS or remaining <= 0:
                 raise
+            # Same provenance as the refusal bracket, so an estimate-driven wait is labelled throughout.
+            snapshot = exc.snapshot or {}
             print(json.dumps({"governed_exec": "waiting", "reason": exc.reason,
-                              "retry_in_s": round(min(delay, remaining), 1)}), file=sys.stderr, flush=True)
+                              "retry_in_s": round(min(delay, remaining), 1),
+                              "cpu_source": snapshot.get("cpu_source"), "cpu_medida": snapshot.get("cpu_medida"),
+                              "ram_medida": snapshot.get("ram_medida")}), file=sys.stderr, flush=True)
             sleep(min(delay, remaining))
             delay = min(delay * 1.5, 15.0)
     pressure = lease.get("os_pressure") or {}
