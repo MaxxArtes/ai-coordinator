@@ -16,9 +16,13 @@ The ``handles`` dimension is a different quantity per platform, named by
   windows_handles  Windows: open handles to kernel objects of every type
                    (files, events, keys, sections, threads, ...), system-wide,
                    from GetPerformanceInfo.HandleCount.
-  posix_open_fds   Linux: open file descriptions in use, system-wide, from
-                   /proc/sys/fs/file-nr (allocated - unused). File descriptors
-                   sharing one description (dup, fork) count once.
+  linux_open_file_descriptions
+                   Linux: open file descriptions (kernel struct file objects)
+                   in use, system-wide, from /proc/sys/fs/file-nr (allocated -
+                   unused). Not file descriptors: descriptors sharing one
+                   description (dup, fork) count once, and a description can
+                   outlive every descriptor (mmap, SCM_RIGHTS in flight). Do not
+                   compare it with per-process fd counts or RLIMIT_NOFILE.
 The two are not comparable, so a handles_warn threshold is platform-specific.
 """
 from __future__ import annotations
@@ -34,8 +38,8 @@ COUNT_FIELDS = ("handles", "threads", "processes", "console_hosts")
 _CONSOLE_HOST_IMAGES = frozenset({"conhost.exe", "openconsole.exe"})
 # OsPressureSnapshot.handles_kind values (see the module docstring).
 HANDLES_KIND_WINDOWS = "windows_handles"
-HANDLES_KIND_POSIX_FDS = "posix_open_fds"
-HANDLES_SOURCE_LINUX = "proc_sys_fs_file_nr(open_fds)"
+HANDLES_KIND_LINUX_FILE_DESCRIPTIONS = "linux_open_file_descriptions"
+HANDLES_SOURCE_LINUX = "proc_sys_fs_file_nr(open_file_descriptions)"
 
 
 @dataclass(frozen=True)
@@ -52,7 +56,7 @@ class OsPressureSnapshot:
     console_hosts: Optional[int] = None
     sources: Dict[str, str] = field(default_factory=dict)
     # Which quantity "handles" counts: HANDLES_KIND_WINDOWS or
-    # HANDLES_KIND_POSIX_FDS; None when handles is unknown.
+    # HANDLES_KIND_LINUX_FILE_DESCRIPTIONS; None when handles is unknown.
     handles_kind: Optional[str] = None
 
     @property
@@ -202,7 +206,7 @@ def _probe_linux(values: dict, sources: dict) -> None:
         # Open file descriptions system-wide, not Windows handles (see the module docstring).
         allocated, unused, _maximum = (int(x) for x in Path("/proc/sys/fs/file-nr").read_text().split()[:3])
         values["handles"] = allocated - unused
-        values["handles_kind"] = HANDLES_KIND_POSIX_FDS
+        values["handles_kind"] = HANDLES_KIND_LINUX_FILE_DESCRIPTIONS
         sources["handles"] = HANDLES_SOURCE_LINUX
     except (OSError, ValueError) as exc:
         sources["handles_error"] = f"{HANDLES_SOURCE_LINUX} {type(exc).__name__}"
@@ -260,7 +264,7 @@ def assess_os_pressure(snapshot: OsPressureSnapshot, thresholds: PressureThresho
         elif value >= limit:
             signal = {"dimension": name, "level": "warn", "value": value, "threshold": limit}
             if name == "handles":
-                signal["kind"] = snapshot.handles_kind  # Windows handles and POSIX fds differ
+                signal["kind"] = snapshot.handles_kind  # Windows handles and Linux file descriptions differ
             signals.append(signal)
             if level == "normal":
                 level = "warn"

@@ -76,7 +76,7 @@ def test_invalid_thresholds_are_rejected(kwargs):
         PressureThresholds(**kwargs)
 
 
-# --- "handles" is a different quantity per platform: Windows handles vs POSIX open fds ---------------
+# --- "handles" is a different quantity per platform: Windows handles vs Linux file descriptions ------
 
 def test_real_probe_names_which_handles_quantity_it_counts():
     from ai_coordinator import os_pressure
@@ -86,8 +86,8 @@ def test_real_probe_names_which_handles_quantity_it_counts():
         assert first.handles_kind == os_pressure.HANDLES_KIND_WINDOWS == "windows_handles"
         assert first.sources["handles"] == "GetPerformanceInfo"
     elif first.handles is not None:
-        assert first.handles_kind == os_pressure.HANDLES_KIND_POSIX_FDS == "posix_open_fds"
-        assert first.sources["handles"] == "proc_sys_fs_file_nr(open_fds)"
+        assert first.handles_kind == os_pressure.HANDLES_KIND_LINUX_FILE_DESCRIPTIONS == "linux_open_file_descriptions"
+        assert first.sources["handles"] == "proc_sys_fs_file_nr(open_file_descriptions)"
     else:
         assert first.handles_kind is None
     assert first.to_dict()["handles_kind"] == first.handles_kind
@@ -104,14 +104,15 @@ def _fake_proc(monkeypatch, tmp_path, file_nr_text=None):
                         lambda p: file_nr if p == "/proc/sys/fs/file-nr" else missing)
 
 
-def test_linux_handles_are_labelled_as_open_file_descriptors(monkeypatch, tmp_path):
+def test_linux_handles_are_labelled_as_open_file_descriptions(monkeypatch, tmp_path):
     from ai_coordinator import os_pressure
 
     _fake_proc(monkeypatch, tmp_path, "5120\t0\t9223372036854775807\n")
     values, sources = {}, {}
     os_pressure._probe_linux(values, sources)
-    assert values["handles"] == 5120 and values["handles_kind"] == "posix_open_fds"
-    assert sources["handles"] == "proc_sys_fs_file_nr(open_fds)"
+    # file-nr counts kernel struct file objects (open file descriptions), not descriptors.
+    assert values["handles"] == 5120 and values["handles_kind"] == "linux_open_file_descriptions"
+    assert sources["handles"] == "proc_sys_fs_file_nr(open_file_descriptions)"
     assert "commit_error" in sources and "commit_used_bytes" not in values  # other dimensions stay unknown
 
 
@@ -122,10 +123,11 @@ def test_unreadable_file_nr_leaves_handles_and_its_kind_unknown(monkeypatch, tmp
     values, sources = {}, {}
     os_pressure._probe_linux(values, sources)
     assert "handles" not in values and "handles_kind" not in values
-    assert sources["handles_error"] == "proc_sys_fs_file_nr(open_fds) FileNotFoundError"
+    assert sources["handles_error"] == "proc_sys_fs_file_nr(open_file_descriptions) FileNotFoundError"
 
 
-@pytest.mark.parametrize("platform,kind", [("windows", "windows_handles"), ("linux", "posix_open_fds")])
+@pytest.mark.parametrize("platform,kind", [("windows", "windows_handles"),
+                                           ("linux", "linux_open_file_descriptions")])
 def test_handles_signal_and_assessment_carry_the_quantity(platform, kind):
     snapshot = OsPressureSnapshot(platform=platform, observed_at_ms=1, probe_duration_ms=1.0,
                                   handles=200_000, handles_kind=kind)
