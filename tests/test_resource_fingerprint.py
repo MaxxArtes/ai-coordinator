@@ -270,3 +270,170 @@ def test_no_admission_module_imports_the_fingerprint():
 
     for module in (governor, governor_guard, os_pressure, process):
         assert "resource_fingerprint" not in Path(module.__file__).read_text(encoding="utf-8"), module.__name__
+
+
+# --- observe_process releases its sampling state and never breaks the observed work ------------------
+
+def test_body_exception_propagates_unchanged_and_sampling_is_released(monkeypatch):
+    from ai_coordinator import resource_fingerprint as rf
+
+    calls = []
+
+    class Clock:  # counts the sampler's clock reads: start, then the closing read in finally
+        @staticmethod
+        def monotonic():
+            calls.append("monotonic")
+            return float(len(calls))
+
+        @staticmethod
+        def process_time():
+            return 0.0
+
+    monkeypatch.setattr(rf, "time", Clock)
+    events = []
+    with pytest.raises(KeyError, match="from the body"):
+        with observe_process(events, run="r", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
+            assert calls == ["monotonic"]
+            raise KeyError("from the body")
+    assert calls == ["monotonic", "monotonic"]  # the closing readings ran although the body raised
+    assert events == []  # only a completed body appends an interval
+
+
+def test_a_failing_reading_is_unknown_and_never_escapes(monkeypatch):
+    from ai_coordinator import resource_fingerprint as rf
+
+    def broken():
+        raise OSError("GetProcessMemoryInfo winerror=5")
+
+    monkeypatch.setattr(rf, "_working_set_bytes", broken)
+    monkeypatch.setattr(rf, "_disk_bytes", broken)
+    events = []
+    with observe_process(events, run="r", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
+        sum(range(10000))
+    sample, = events
+    assert sample.usage.ram_bytes is None and sample.usage.disk_read_bytes_s is None
+    assert sample.usage.cpu_host_pct is not None
+
+
+def test_a_broken_sample_never_replaces_the_body_outcome(monkeypatch):
+    from ai_coordinator import resource_fingerprint as rf
+
+    def explode(*args, **kwargs):
+        raise RuntimeError("sampler bug")
+
+    monkeypatch.setattr(rf, "_process_interval", explode)
+    events = []
+    with observe_process(events, run="r", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
+        pass
+    assert events == []
+    with pytest.raises(ZeroDivisionError):
+        with observe_process(events, run="r", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
+            1 / 0
+
+
+def test_caller_errors_raise_before_the_body_runs():
+    ran = []
+    with pytest.raises(ValueError, match="required"):
+        with observe_process([], run=" ", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
+            ran.append(True)
+    assert ran == []
+
+
+# --- Intervals shorter than the OS timer tick are flagged low confidence, not dropped -----------------
+
+@pytest.mark.parametrize("tick,source,sub_tick,confidence", [
+    (10.0, "test_tick", True, "low"),
+    (1e-9, "test_tick", False, "normal"),
+    (None, "unavailable;test_reason", None, "normal"),
+])
+def test_sub_tick_intervals_are_kept_and_marked(monkeypatch, tick, source, sub_tick, confidence):
+    from ai_coordinator import resource_fingerprint as rf
+
+    monkeypatch.setattr(rf, "_TIMER_TICK", (tick, source))
+    events = []
+    with observe_process(events, run="r", activity="a", stage="s", state=ActivityState.PRODUCTIVE):
+        sum(range(1000))
+    sample, = events
+    assert (sample.sub_tick, sample.confidence) == (sub_tick, confidence)
+    assert (sample.timer_tick_s, sample.timer_tick_source) == (tick, source)
+    assert sample.usage.cpu_host_pct is not None  # the value is kept either way
+    profile, = fingerprints(events)
+    assert profile["sub_tick_intervals"] == (1 if sub_tick else 0)
+    assert profile["low_confidence_s"] == (sample.end_s - sample.start_s if sub_tick else 0)
+    assert profile["metrics"]["cpu_host_pct"]["coverage"] == 1
+
+
+def test_real_os_timer_tick_is_labelled():
+    from ai_coordinator import resource_fingerprint as rf
+
+    tick, source = rf._read_os_timer_tick()
+    if sys.platform == "win32":
+        assert source == "GetSystemTimeAdjustment.lpTimeIncrement"
+    else:
+        assert source == "sysconf(SC_CLK_TCK)"
+    assert tick is not None and 0 < tick <= 0.1
+
+
+def test_sub_tick_requires_low_confidence_and_valid_labels():
+    with pytest.raises(ValueError, match="sub-tick"):
+        interval(sub_tick=True)
+    with pytest.raises(ValueError):
+        interval(confidence="high")
+    with pytest.raises(ValueError):
+        interval(sub_tick=1, confidence="low")
+    with pytest.raises(ValueError):
+        interval(timer_tick_s=0)
+    flagged = interval(sub_tick=True, confidence="low", timer_tick_s=0.015625, timer_tick_source="test")
+    assert Interval.from_dict(json.loads(json.dumps(asdict(flagged)))) == flagged
+
+
+# --- Job accounting (process.query_job_accounting) as a fingerprint interval -------------------------
+
+def _job_reading(cpu_user_s, cpu_kernel_s, observed_at_ms=1_000, **extra):
+    from ai_coordinator.process import JOB_ACCOUNTING_FIELDS
+
+    reading = dict.fromkeys(JOB_ACCOUNTING_FIELDS)
+    reading.update(cpu_user_s=cpu_user_s, cpu_kernel_s=cpu_kernel_s, read_bytes=10**9, peak_job_memory_bytes=2**30,
+                   active_processes=3, total_processes=5, scope="job_lifetime_totals",
+                   source="QueryInformationJobObject", observed_at_ms=observed_at_ms, **extra)
+    return reading
+
+
+def test_job_accounting_maps_cpu_only_and_names_what_does_not_fit(monkeypatch):
+    from ai_coordinator import resource_fingerprint as rf
+    from ai_coordinator.process import JOB_ACCOUNTING_FIELDS
+
+    monkeypatch.setattr(rf, "_TIMER_TICK", (0.015625, "test_tick"))
+    before, after = _job_reading(1.0, 0.5), _job_reading(3.0, 1.5, observed_at_ms=3_000)
+    sample = rf.interval_from_job_accounting(before, after, run="r", activity="exec", stage="tests",
+                                             state=ActivityState.PRODUCTIVE, start_s=10.0, end_s=12.0, cores=4)
+    assert sample.scope == "tree" and sample.usage == Usage(cpu_host_pct=37.5)  # 3 CPU s / (2 s x 4 cores)
+    assert (sample.sub_tick, sample.confidence) == (False, "normal")
+    assert set(rf.JOB_ACCOUNTING_UNMAPPED) == set(JOB_ACCOUNTING_FIELDS) - {"cpu_user_s", "cpu_kernel_s"}
+    fresh = rf.interval_from_job_accounting(None, after, run="r", activity="exec", stage="tests",
+                                            state=ActivityState.PRODUCTIVE, start_s=10.0, end_s=12.0, cores=4)
+    assert fresh.usage.cpu_host_pct == 56.25  # lifetime totals of a Job created at start_s: 4.5 CPU s
+    short = rf.interval_from_job_accounting(before, after, run="r", activity="exec", stage="tests",
+                                            state=ActivityState.PRODUCTIVE, start_s=10.0, end_s=10.01, cores=4)
+    assert (short.sub_tick, short.confidence, short.usage.cpu_host_pct) == (True, "low", 100.0)
+
+
+@pytest.mark.parametrize("before,after,kwargs", [
+    (None, None, {}),
+    (None, {"cpu_user_s": 1.0, "cpu_kernel_s": 1.0}, {}),                                   # not a Job reading
+    (None, "job", {}),
+    ("BEFORE", "AFTER_UNKNOWN_CPU", {}),
+    ("AFTER", "BEFORE", {}),                                                             # totals went backwards
+    ("BEFORE", "AFTER", {"end_s": 10.0}),                                                # no duration
+    ("BEFORE", "AFTER", {"cores": 0}),
+    ("BEFORE", "AFTER_EARLIER_CLOCK", {}),
+])
+def test_job_accounting_that_does_not_fit_returns_none(before, after, kwargs):
+    from ai_coordinator import resource_fingerprint as rf
+
+    named = {"BEFORE": _job_reading(1.0, 0.5), "AFTER": _job_reading(3.0, 1.5, observed_at_ms=3_000),
+             "AFTER_UNKNOWN_CPU": _job_reading(None, 1.5), "AFTER_EARLIER_CLOCK": _job_reading(3.0, 1.5, observed_at_ms=1)}
+    before, after = (named.get(v, v) if isinstance(v, str) else v for v in (before, after))
+    args = {"run": "r", "activity": "exec", "stage": "tests", "state": ActivityState.PRODUCTIVE,
+            "start_s": 10.0, "end_s": 12.0, "cores": 4, **kwargs}
+    assert rf.interval_from_job_accounting(before, after, **args) is None

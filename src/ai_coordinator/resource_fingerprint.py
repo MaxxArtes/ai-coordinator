@@ -99,6 +99,9 @@ class Usage:
                 raise ValueError(f"integer required: {field.name}")
 
 
+CONFIDENCE_LEVELS = ("normal", "low")
+
+
 @dataclass(frozen=True)
 class Interval:
     run: str
@@ -110,6 +113,15 @@ class Interval:
     scope: str
     usage: Usage
     quality: float | None = None
+    # Timer-tick labels (see os_timer_tick). CPU time is accounted per OS clock
+    # tick, so an interval shorter than one tick has a coarse CPU share: it is
+    # kept, flagged sub_tick=True with confidence "low", never dropped.
+    # sub_tick None = not checked (tick unknown, or a file written before these
+    # fields existed); timer_tick_s is in seconds, timer_tick_source names it.
+    sub_tick: bool | None = None
+    confidence: str = "normal"
+    timer_tick_s: float | None = None
+    timer_tick_source: str | None = None
 
     def __post_init__(self):
         if any(not isinstance(key, str) or not key.strip() for key in (self.run, self.activity, self.stage)):
@@ -122,10 +134,98 @@ class Interval:
         if self.quality is not None and (isinstance(self.quality, bool) or
                 not isinstance(self.quality, (int, float)) or not 0 <= self.quality <= 1):
             raise ValueError("quality requires a validated score between 0 and 1")
+        if self.sub_tick is not None and not isinstance(self.sub_tick, bool):
+            raise ValueError("sub_tick deve ser booleano ou None")
+        if self.confidence not in CONFIDENCE_LEVELS:
+            raise ValueError(f"confidence invalida: {self.confidence!r}; permitidos {CONFIDENCE_LEVELS}")
+        if self.sub_tick is True and self.confidence != "low":
+            raise ValueError("intervalo sub-tick deve ter confidence 'low'")
+        if self.timer_tick_s is not None and (not _is_number(self.timer_tick_s) or self.timer_tick_s <= 0):
+            raise ValueError("timer_tick_s deve ser positivo ou None")
 
     @classmethod
     def from_dict(cls, data):
         return cls(**{**data, "state": ActivityState(data["state"]), "usage": Usage(**data["usage"])})
+
+
+_TIMER_TICK: tuple[float | None, str] | None = None
+
+
+def os_timer_tick() -> tuple[float | None, str]:
+    """(seconds, source) of the OS clock tick that quantizes process CPU accounting. Cached.
+
+    Windows: GetSystemTimeAdjustment lpTimeIncrement, the clock interrupt period
+    (100 ns units, usually 15.625 ms); GetProcessTimes/process_time advance in
+    these steps even though Python reports a 100 ns resolution. POSIX: 1 /
+    sysconf(SC_CLK_TCK), the tick of times() and /proc CPU counters (often
+    10 ms); conservative where the kernel accounts CPU more finely. Unknown is
+    (None, "unavailable;<reason>"), never a guessed tick.
+    """
+    global _TIMER_TICK
+    if _TIMER_TICK is None:
+        _TIMER_TICK = _read_os_timer_tick()
+    return _TIMER_TICK
+
+
+def _read_os_timer_tick() -> tuple[float | None, str]:
+    if os.name == "nt":
+        try:
+            import ctypes
+            from ctypes import wintypes
+
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            query = kernel32.GetSystemTimeAdjustment
+            query.argtypes = (ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD),
+                              ctypes.POINTER(wintypes.BOOL))
+            query.restype = wintypes.BOOL
+            adjustment, increment, disabled = wintypes.DWORD(0), wintypes.DWORD(0), wintypes.BOOL(0)
+            if not query(ctypes.byref(adjustment), ctypes.byref(increment), ctypes.byref(disabled)):
+                return None, f"unavailable;GetSystemTimeAdjustment_failed;winerror={ctypes.get_last_error()}"
+            if increment.value <= 0:
+                return None, "unavailable;GetSystemTimeAdjustment_zero_increment"
+            return increment.value / 1e7, "GetSystemTimeAdjustment.lpTimeIncrement"
+        except (AttributeError, OSError) as exc:
+            return None, f"unavailable;GetSystemTimeAdjustment_error={type(exc).__name__}"
+    try:
+        hz = os.sysconf("SC_CLK_TCK")
+    except (AttributeError, OSError, ValueError) as exc:
+        return None, f"unavailable;sysconf_SC_CLK_TCK_error={type(exc).__name__}"
+    if hz <= 0:
+        return None, "unavailable;sysconf_SC_CLK_TCK_nonpositive"
+    return 1.0 / hz, "sysconf(SC_CLK_TCK)"
+
+
+def _tick_labels(duration_s: float) -> dict:
+    """Interval timer-tick fields for one measured duration: flagged, never dropped."""
+    tick, source = os_timer_tick()
+    sub_tick = None if tick is None else duration_s < tick
+    return {"sub_tick": sub_tick, "confidence": "low" if sub_tick else "normal",
+            "timer_tick_s": tick, "timer_tick_source": source}
+
+
+_PSAPI_QUERY = None
+
+
+def _psapi_memory_query():
+    """GetProcessMemoryInfo with a declared prototype, loaded once (not per sample)."""
+    global _PSAPI_QUERY
+    if _PSAPI_QUERY is None:
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + [
+                (name, ctypes.c_size_t) for name in (
+                    "peak_working_set", "working_set", "peak_paged_pool", "paged_pool",
+                    "peak_nonpaged_pool", "nonpaged_pool", "pagefile", "peak_pagefile",
+                )
+            ]
+
+        query = ctypes.WinDLL("psapi.dll", winmode=0x800).GetProcessMemoryInfo  # LOAD_LIBRARY_SEARCH_SYSTEM32
+        query.argtypes = (wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD)
+        query.restype = wintypes.BOOL
+        _PSAPI_QUERY = (query, Counters)
+    return _PSAPI_QUERY
 
 
 def _working_set_bytes():
@@ -139,21 +239,12 @@ def _working_set_bytes():
         import ctypes
         from ctypes import wintypes
 
-        class Counters(ctypes.Structure):
-            _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + [
-                (name, ctypes.c_size_t) for name in (
-                    "peak_working_set", "working_set", "peak_paged_pool", "paged_pool",
-                    "peak_nonpaged_pool", "nonpaged_pool", "pagefile", "peak_pagefile",
-                )
-            ]
-
+        query, Counters = _psapi_memory_query()
         counters = Counters()
         size = ctypes.sizeof(counters)
         counters.cb = size
-        query = ctypes.WinDLL("psapi.dll", winmode=0x800).GetProcessMemoryInfo
-        query.argtypes = (wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD)
-        if query(wintypes.HANDLE(-1), ctypes.byref(counters), size):
-            return counters.working_set
+        if query(wintypes.HANDLE(-1), ctypes.byref(counters), size):  # -1: current-process pseudo handle
+            return int(counters.working_set)
     return None
 
 
@@ -166,24 +257,124 @@ def _disk_bytes():
         return None
 
 
+def _reading(fn):
+    """One advisory reading: a failure is None (unknown), never 0 and never raised."""
+    try:
+        return fn()
+    except Exception:
+        return None
+
+
+def _process_interval(sampling: dict, end_cpu: float, end: float, *, run, activity, stage, state):
+    start, start_cpu, before = sampling["start"], sampling["start_cpu"], sampling["disk_before"]
+    cores = os.cpu_count()
+    cpu = None if not cores else min(100.0, 100 * (end_cpu - start_cpu) / ((end - start) * cores))
+    after = _reading(_disk_bytes) if before else None
+    rates = [(b - a) / (end - start) if b >= a else None for a, b in zip(before, after)] if after else [None, None]
+    return Interval(run, activity, stage, start, end, state, "process",
+                    Usage(cpu_host_pct=cpu, ram_bytes=_reading(_working_set_bytes),
+                          disk_read_bytes_s=rates[0], disk_write_bytes_s=rates[1]),
+                    **_tick_labels(end - start))
+
+
 @contextmanager
 def observe_process(intervals: list[Interval], *, run: str, activity: str, stage: str, state: ActivityState):
-    """Instrument a completed boundary without a polling thread or host-wide metrics."""
-    before = _disk_bytes() if sys.platform.startswith("linux") else None
-    start_cpu = time.process_time()
-    start = time.monotonic()
-    yield
-    end_cpu = time.process_time()
-    end = time.monotonic()
-    cores = os.cpu_count()
-    if end <= start:
-        return
-    cpu = None if not cores else min(100.0, 100 * (end_cpu - start_cpu) / ((end - start) * cores))
-    after = _disk_bytes() if before else None
-    rates = [(b - a) / (end - start) if b >= a else None for a, b in zip(before, after)] if after else [None, None]
-    intervals.append(Interval(run, activity, stage, start, end, state, "process",
-                              Usage(cpu_host_pct=cpu, ram_bytes=_working_set_bytes(),
-                                    disk_read_bytes_s=rates[0], disk_write_bytes_s=rates[1])))
+    """Instrument a completed boundary without a polling thread or host-wide metrics.
+
+    The closing readings and the release of the sampling state run in finally,
+    so they happen even when the body raises; only a body that completed
+    appends an interval. Instrumentation is advisory: a reading that fails is
+    None, and nothing here raises over, replaces or hides the body's outcome.
+    An interval shorter than the OS timer tick is kept, flagged sub_tick with
+    confidence "low" (see Interval).
+    """
+    # Caller errors surface here, before the body runs, not as a silently missing interval.
+    if any(not isinstance(key, str) or not key.strip() for key in (run, activity, stage)) \
+            or not isinstance(state, ActivityState):
+        raise ValueError("run, activity, stage and state are required")
+    sampling = {
+        "disk_before": _reading(_disk_bytes) if sys.platform.startswith("linux") else None,
+        "start_cpu": time.process_time(),
+        "start": time.monotonic(),
+    }
+    completed = False
+    try:
+        yield
+        completed = True
+    finally:
+        end_cpu = time.process_time()
+        end = time.monotonic()
+        sample = None
+        try:
+            if completed and end > sampling["start"]:
+                sample = _process_interval(sampling, end_cpu, end, run=run, activity=activity,
+                                           stage=stage, state=state)
+        except Exception:  # advisory: a broken sample never breaks the observed work
+            sample = None
+        finally:
+            sampling.clear()
+        if sample is not None:
+            intervals.append(sample)
+
+
+# process.query_job_accounting fields that do not fit a Usage dimension, and why.
+JOB_ACCOUNTING_UNMAPPED = {
+    "peak_process_memory_bytes": "peak committed memory, not the working set ram_bytes measures",
+    "peak_job_memory_bytes": "peak committed memory, not the working set ram_bytes measures",
+    "read_bytes": "all read I/O of the Job (files, devices, pipes, network), not storage-layer bytes",
+    "write_bytes": "all write I/O of the Job (files, devices, pipes, network), not storage-layer bytes",
+    "read_ops": "an operation count; no Usage dimension",
+    "write_ops": "an operation count; no Usage dimension",
+    "total_processes": "processes ever in the Job, not descendants of one identified root",
+    "active_processes": "Job membership at one instant, not descendants of one identified root",
+    "terminated_processes": "processes killed for a limit violation; no Usage dimension",
+}
+_JOB_ACCOUNTING_SCOPE = "job_lifetime_totals"
+_JOB_ACCOUNTING_SOURCE = "QueryInformationJobObject"
+
+
+def _job_cpu_s(reading: dict) -> float | None:
+    user, kernel = reading.get("cpu_user_s"), reading.get("cpu_kernel_s")
+    return float(user) + float(kernel) if _is_number(user) and _is_number(kernel) else None
+
+
+def interval_from_job_accounting(before: dict | None, after: dict | None, *, run: str, activity: str,
+                                 stage: str, state: ActivityState, start_s: float, end_s: float,
+                                 cores: int | None = None) -> Interval | None:
+    """Two process.query_job_accounting readings as one "tree" Interval, when they fit.
+
+    Only CPU fits a Usage dimension: the Job's user + kernel CPU seconds spent
+    between the readings over (wall seconds x cores), as a share of the whole
+    host, clamped to 100 like observe_process. Every other Usage field stays
+    None; JOB_ACCOUNTING_UNMAPPED says why. before=None means the Job was created
+    empty at start_s, so its lifetime totals are the interval's. start_s/end_s
+    are the caller's time.monotonic() seconds, the clock of the run's other
+    intervals. Job CPU time is tick-accounted too, so the timer-tick labels apply.
+
+    Returns None rather than a guessed interval when it does not fit: a missing
+    or non-Job reading, unknown CPU fields, totals that went backwards (another
+    Job), a non-positive duration or an unknown core count.
+    """
+    readings = [after] if before is None else [before, after]
+    if any(not isinstance(r, dict) or r.get("scope") != _JOB_ACCOUNTING_SCOPE
+           or r.get("source") != _JOB_ACCOUNTING_SOURCE for r in readings):
+        return None
+    end_cpu = _job_cpu_s(after)
+    start_cpu = 0.0 if before is None else _job_cpu_s(before)
+    cores = os.cpu_count() if cores is None else cores
+    if end_cpu is None or start_cpu is None or end_cpu < start_cpu:
+        return None
+    if not (_is_number(start_s) and _is_number(end_s)) or start_s < 0 or end_s <= start_s:
+        return None
+    if isinstance(cores, bool) or not isinstance(cores, int) or cores <= 0:
+        return None
+    if before is not None:
+        t0, t1 = before.get("observed_at_ms"), after.get("observed_at_ms")
+        if _is_number(t0) and _is_number(t1) and t1 < t0:
+            return None
+    cpu = min(100.0, 100 * (end_cpu - start_cpu) / ((end_s - start_s) * cores))
+    return Interval(run, activity, stage, float(start_s), float(end_s), state, "tree", Usage(cpu_host_pct=cpu),
+                    **_tick_labels(end_s - start_s))
 
 
 def _summary(group):
@@ -209,6 +400,9 @@ def _summary(group):
         "runs": len({row.run for row in group}), "intervals": len(group), "observed_s": elapsed,
         "state_seconds": dict(states), "metrics": metrics, "quality_samples": len(scores),
         "mean_quality": sum(scores) / len(scores) if scores else None,
+        # Sub-tick intervals stay in every metric above; these say how much of it is coarse.
+        "sub_tick_intervals": sum(1 for row in group if row.sub_tick),
+        "low_confidence_s": sum(row.end_s - row.start_s for row in group if row.confidence == "low"),
     }
 
 
