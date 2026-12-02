@@ -1,0 +1,253 @@
+"""Verified parent-process ancestry, safe against PID reuse.
+
+A parent PID recorded by the OS can outlive its process: once the parent
+exits, the PID may be handed to an unrelated, younger process. Every hop of
+the walk therefore checks creation times; a "parent" created after its child
+is a reused PID and ends the walk instead of being followed.
+
+Used by the governor to decide whether a caller runs inside a governed lease.
+Any failure to read the process table raises ``AncestryUnavailable`` so callers
+can fail closed.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import os
+from pathlib import Path
+import subprocess
+from typing import Callable, Dict, List, Optional, Tuple
+
+from .process import PosixProcessController  # same creation-time unit as lease identities
+
+DEFAULT_MAX_DEPTH = 64
+
+if os.name == "nt":
+    import ctypes
+    import ctypes.wintypes as wintypes
+
+    _TH32CS_SNAPPROCESS = 0x00000002
+    _PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    _ERROR_NO_MORE_FILES = 18
+    _INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
+    _EPOCH_AS_FILETIME = 116444736000000000  # 100ns intervals from 1601-01-01 to 1970-01-01
+
+    class _FILETIME(ctypes.Structure):
+        _fields_ = [
+            ("dwLowDateTime", wintypes.DWORD),
+            ("dwHighDateTime", wintypes.DWORD),
+        ]
+
+    class _PROCESSENTRY32W(ctypes.Structure):
+        _fields_ = [
+            ("dwSize", wintypes.DWORD),
+            ("cntUsage", wintypes.DWORD),
+            ("th32ProcessID", wintypes.DWORD),
+            ("th32DefaultHeapID", ctypes.c_size_t),  # ULONG_PTR
+            ("th32ModuleID", wintypes.DWORD),
+            ("cntThreads", wintypes.DWORD),
+            ("th32ParentProcessID", wintypes.DWORD),
+            ("pcPriClassBase", wintypes.LONG),
+            ("dwFlags", wintypes.DWORD),
+            ("szExeFile", wintypes.WCHAR * 260),
+        ]
+
+    # Private kernel32 instance: these prototypes never collide with the shared
+    # ctypes.windll.kernel32 singleton that other modules (and tests) configure.
+    _k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
+    _k32.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+    _k32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+
+    _k32.Process32FirstW.argtypes = [wintypes.HANDLE, ctypes.POINTER(_PROCESSENTRY32W)]
+    _k32.Process32FirstW.restype = wintypes.BOOL
+
+    _k32.Process32NextW.argtypes = [wintypes.HANDLE, ctypes.POINTER(_PROCESSENTRY32W)]
+    _k32.Process32NextW.restype = wintypes.BOOL
+
+    _k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    _k32.OpenProcess.restype = wintypes.HANDLE
+
+    _k32.GetProcessTimes.argtypes = [
+        wintypes.HANDLE,
+        ctypes.POINTER(_FILETIME),
+        ctypes.POINTER(_FILETIME),
+        ctypes.POINTER(_FILETIME),
+        ctypes.POINTER(_FILETIME),
+    ]
+    _k32.GetProcessTimes.restype = wintypes.BOOL
+
+    _k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    _k32.CloseHandle.restype = wintypes.BOOL
+
+
+class AncestryUnavailable(OSError):
+    """The process ancestry could not be determined; callers must fail closed."""
+
+
+@dataclass(frozen=True)
+class AncestorProcess:
+    pid: int
+    # Same unit as ProcessSupervisor.capture_identity; None when the OS refused
+    # to report it (e.g. access denied to a process of another user).
+    create_time_ns: Optional[int]
+
+
+@dataclass(frozen=True)
+class ProcessAncestry:
+    """chain[0] is the inspected process itself, then its parent, and so on.
+
+    dangling_parent_pid is the parent PID recorded by the OS for the last chain
+    member when that parent has exited (Windows keeps the stale PID; POSIX
+    reparents instead) or its PID now names a younger process.
+    dangling_child_create_time_ns is the newest known creation time at or below
+    that point: the dead parent was created no later than it.
+    """
+
+    chain: Tuple[AncestorProcess, ...]
+    dangling_parent_pid: Optional[int] = None
+    dangling_child_create_time_ns: Optional[int] = None
+
+
+def _walk_chain(
+    start_pid: int,
+    *,
+    parent_of: Callable[[int], Optional[int]],
+    exists: Callable[[int], bool],
+    creation_time: Callable[[int], Optional[int]],
+    max_depth: int = DEFAULT_MAX_DEPTH,
+) -> ProcessAncestry:
+    """OS-independent walk; the three readers raise AncestryUnavailable on failure.
+
+    parent_of returns None when the process is not in the table any more.
+    """
+    own_ct = creation_time(start_pid)
+    if not own_ct or own_ct <= 0:
+        raise AncestryUnavailable(f"horario de criacao do processo {start_pid} indisponivel")
+    chain: List[AncestorProcess] = [AncestorProcess(start_pid, own_ct)]
+    visited = {start_pid}
+    # Newest creation time known at or below the current hop: every ancestor
+    # must be at least as old, even across hops whose own time is unreadable.
+    bound = own_ct
+    pid = start_pid
+    for _ in range(max_depth):
+        ppid = parent_of(pid)
+        if ppid is None:
+            raise AncestryUnavailable(f"processo {pid} saiu da tabela durante a verificacao")
+        if ppid <= 0 or ppid == pid or ppid in visited:
+            # Root of the tree, or a cycle that only a stale parent link can form.
+            return ProcessAncestry(tuple(chain))
+        if not exists(ppid):
+            return ProcessAncestry(tuple(chain), ppid, bound)
+        pct = creation_time(ppid)
+        if pct is not None and pct > 0 and pct > bound:
+            # A parent younger than its child: the real parent exited and the PID was reused.
+            return ProcessAncestry(tuple(chain), ppid, bound)
+        known = pct if pct is not None and pct > 0 else None
+        chain.append(AncestorProcess(ppid, known))
+        visited.add(ppid)
+        if known is not None:
+            bound = known
+        pid = ppid
+    raise AncestryUnavailable(f"cadeia de processos excede {max_depth} niveis")
+
+
+def _windows_parent_table() -> Dict[int, int]:
+    handle = _k32.CreateToolhelp32Snapshot(_TH32CS_SNAPPROCESS, 0)
+    if not handle or handle == _INVALID_HANDLE_VALUE:
+        raise AncestryUnavailable(f"CreateToolhelp32Snapshot falhou (winerror={ctypes.get_last_error()})")
+    table: Dict[int, int] = {}
+    try:
+        entry = _PROCESSENTRY32W()
+        entry.dwSize = ctypes.sizeof(_PROCESSENTRY32W)
+        ok = _k32.Process32FirstW(handle, ctypes.byref(entry))
+        while ok:
+            table[int(entry.th32ProcessID)] = int(entry.th32ParentProcessID)
+            ok = _k32.Process32NextW(handle, ctypes.byref(entry))
+        error = ctypes.get_last_error()
+        if error != _ERROR_NO_MORE_FILES:
+            raise AncestryUnavailable(f"Process32NextW falhou (winerror={error})")
+    finally:
+        _k32.CloseHandle(handle)
+    if not table:
+        raise AncestryUnavailable("Toolhelp32 devolveu uma tabela de processos vazia")
+    return table
+
+
+def _windows_creation_time(pid: int) -> Optional[int]:
+    """Unix ns, computed exactly like WindowsProcessController.get_creation_time."""
+    handle = _k32.OpenProcess(_PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not handle:
+        return None
+    try:
+        created, exited, kernel, user = _FILETIME(), _FILETIME(), _FILETIME(), _FILETIME()
+        if not _k32.GetProcessTimes(
+            handle, ctypes.byref(created), ctypes.byref(exited), ctypes.byref(kernel), ctypes.byref(user)
+        ):
+            return None
+        filetime_100ns = (int(created.dwHighDateTime) << 32) + int(created.dwLowDateTime)
+        return (filetime_100ns - _EPOCH_AS_FILETIME) * 100
+    finally:
+        _k32.CloseHandle(handle)
+
+
+def _posix_parent_of(pid: int) -> Optional[int]:
+    if pid == os.getpid():
+        return os.getppid()
+    if Path("/proc/self/stat").is_file():
+        try:
+            content = Path(f"/proc/{pid}/stat").read_text(encoding="ascii", errors="replace")
+        except FileNotFoundError:
+            return None
+        except OSError as exc:
+            raise AncestryUnavailable(f"/proc/{pid}/stat ilegivel: {exc}") from exc
+        fields = content[content.rfind(")") + 1:].split()
+        try:
+            return int(fields[1])
+        except (IndexError, ValueError) as exc:
+            raise AncestryUnavailable(f"/proc/{pid}/stat sem ppid") from exc
+    try:
+        out = subprocess.run(["ps", "-o", "ppid=", "-p", str(pid)], capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise AncestryUnavailable(f"ps indisponivel: {exc}") from exc
+    text = out.stdout.strip()
+    if not text:
+        return None  # ps exits 1 with no output when the PID does not exist
+    try:
+        return int(text.split()[0])
+    except ValueError as exc:
+        raise AncestryUnavailable(f"ps devolveu ppid invalido: {text[:40]!r}") from exc
+
+
+def _posix_exists(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True  # exists, owned by another user
+    except OSError as exc:
+        raise AncestryUnavailable(f"kill(0) falhou para {pid}: {exc}") from exc
+    return True
+
+
+def walk_process_ancestry(pid: Optional[int] = None, *, max_depth: int = DEFAULT_MAX_DEPTH) -> ProcessAncestry:
+    """Walk the verified ancestry of ``pid`` (default: the calling process)."""
+    start = os.getpid() if pid is None else int(pid)
+    if os.name == "nt":
+        table = _windows_parent_table()
+        if start not in table:
+            raise AncestryUnavailable(f"processo {start} ausente da tabela Toolhelp32")
+        return _walk_chain(
+            start,
+            parent_of=table.get,
+            exists=table.__contains__,
+            creation_time=_windows_creation_time,
+            max_depth=max_depth,
+        )
+    return _walk_chain(
+        start,
+        parent_of=_posix_parent_of,
+        exists=_posix_exists,
+        creation_time=PosixProcessController.get_creation_time,
+        max_depth=max_depth,
+    )

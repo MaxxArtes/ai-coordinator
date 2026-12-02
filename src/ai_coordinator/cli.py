@@ -1622,7 +1622,14 @@ def main():
                     updates["worker_max_subprocesses"] = args.worker_max_subprocesses
                 if args.coordinator_max_subprocesses is not None:
                     updates["coordinator_max_subprocesses"] = args.coordinator_max_subprocesses
-                emit(store.governor.update_config(**updates).to_dict())
+                from .governor import GovernorWideningRefused
+                try:
+                    applied = store.governor.update_config(**updates)
+                except GovernorWideningRefused as exc:
+                    print(json.dumps({"error": str(exc), "refused_keys": list(exc.keys)}, ensure_ascii=False),
+                          file=sys.stderr, flush=True)
+                    return 2
+                emit(applied.to_dict())
         return 0
     finally:
         if hasattr(store, "governor") and store.governor:

@@ -25,6 +25,7 @@ import time
 from typing import Any, Callable, Dict, Optional, Tuple
 import uuid
 
+from .governor_guard import GovernorWideningRefused, enforce_widening_authority, widening_keys  # noqa: F401
 from .os_pressure import OsPressureSnapshot, PressureThresholds, assess_os_pressure, probe_os_pressure
 from .process import ProcessSupervisor, WindowsProcessController, safe_process_alive
 
@@ -524,6 +525,17 @@ class ResourceGovernor:
         return cfg, str(row["last_band"])
 
     def update_config(self, **updates: Any) -> GovernorConfig:
+        """Apply a validated configuration update atomically.
+
+        Widening (see governor_guard) is refused for workers and for any caller
+        descending from a process of an active lease in this DB, and when that
+        cannot be determined; tightening is always allowed. A mixed update with
+        any widening key raises GovernorWideningRefused and applies nothing.
+
+        Outside this guard by design: _init_schema inserting the default row
+        and the additive column migration, which only write documented defaults
+        for rows/columns that did not exist yet and never change a stored value.
+        """
         allowed = {
             "min_free_cpu_pct",
             "min_free_ram_pct",
@@ -559,13 +571,24 @@ class ResourceGovernor:
             raise ValueError("max_delegation_depth deve ser >= 0")
 
         keys = list(updates)
-        self.db.execute(
-            "UPDATE resource_governor_config SET "
-            + ", ".join(f"{k}=?" for k in keys)
-            + ", updated_at=? WHERE id=1",
-            [updates[k] for k in keys] + [_now_iso()],
-        )
-        self.db.commit()
+        # Classify against the row being replaced, under the write lock, so a
+        # concurrent change cannot turn an "unchanged" value into a widening.
+        manages_transaction = not self.db.in_transaction
+        if manages_transaction:
+            self.db.execute("BEGIN IMMEDIATE")
+        try:
+            enforce_widening_authority(self.db, widening_keys(self.get_config()[0], updates))
+            self.db.execute(
+                "UPDATE resource_governor_config SET "
+                + ", ".join(f"{k}=?" for k in keys)
+                + ", updated_at=? WHERE id=1",
+                [updates[k] for k in keys] + [_now_iso()],
+            )
+            self.db.commit()
+        except Exception:
+            if manages_transaction:
+                self.db.rollback()
+            raise
         return self.get_config()[0]
 
     def reclaim_abandoned_leases(self, now_ts: Optional[float] = None) -> int:
