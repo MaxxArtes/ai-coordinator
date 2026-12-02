@@ -897,3 +897,49 @@ def test_integers_too_large_for_a_float_are_unknown_not_a_crash(tmp_path, field)
         assert w300["exhausted_basis"] == "malformed_marker" and not w300["capacity_confirmed"]
     else:
         assert w300["projection"]["basis"] == "no_history" and w300["capacity_confirmed"]
+
+
+# ------------------------------------------------------------------ test gaps: per-window advice, costly unknowns
+
+def test_interleaved_two_window_history_keeps_each_projection_on_its_own_window(tmp_path):
+    d = tmp_path / "cota"
+    hist = []
+    for i in range(10):  # anexar_historico writes every window of a tick at the same time, five_hour first
+        when = NOW - 30 - 60 * (9 - i)
+        hist.append([when, "five_hour", 75.0 + i, NOW + 5400])
+        hist.append([when, "seven_day", 21.0, NOW + 500000])
+    write(d, "leitura-claude-carvalima.json", claude(observed=NOW - 30, five=84.0, week=21.0, historico=hist))
+    rows = {r["quota_group"]: r for r in qn.status_report(d, NOW)["records"]}
+    five, week = rows["five_hour"], rows["seven_day"]
+    assert five["projection"]["window_id"] == "five_hour" and five["projection"]["basis"] == "projected"
+    assert five["prepare"]["rule"] == "eta_within_lead" and five["prepare"]["prepare"] is True
+    assert week["projection"]["window_id"] == "seven_day" and week["projection"]["basis"] == "flat_or_decreasing"
+    assert week["prepare"]["rule"] == "below_target" and week["prepare"]["prepare"] is False
+
+
+def test_renewed_window_prepares_for_costly_work_and_says_unknown():
+    renewed = qn.normalize(claude(five=97.0, five_reset=NOW - 1), NOW)[0]
+    advice = qn.should_prepare_pause(renewed, [], NOW, costly_work=True)
+    assert advice["prepare"] is True and advice["rule"] == "unknown_renewed"
+    assert advice["reason"].startswith("unknown")
+
+
+def test_unknown_rows_prepare_by_default_in_the_report_and_the_cli(tmp_path, monkeypatch, capsys):
+    d = tmp_path / "cota"
+    live_fixtures(d)
+    default = {(r["harness"], r["quota_group"]): r for r in qn.status_report(d)["records"]}
+    assert default[("codex", None)]["prepare"]["rule"] == "unknown_costly"
+    monkeypatch.setattr(sys, "argv", ["ai-coordinator", "--root", str(tmp_path / "root"), "quota", "status",
+                                      "--dir", str(d), "--json"])
+    assert cli.main() == 0
+    rows = {(r["harness"], r["quota_group"]): r for r in json.loads(capsys.readouterr().out)["records"]}
+    bad = rows[("codex", None)]
+    assert bad["prepare"]["prepare"] is True and bad["prepare"]["rule"] == "unknown_costly"
+
+
+def test_renewed_window_at_100_is_not_exhausted():
+    five, week = qn.normalize(claude(five=100.0, five_reset=NOW - 1), NOW)
+    assert five["freshness"] == "renewed" and five["exhausted"] is False and five["exhausted_until"] is None
+    assert week["exhausted"] is False
+    advice = qn.should_prepare_pause(five, [], NOW, costly_work=False)
+    assert advice["prepare"] is False and advice["rule"] == "unknown_renewed"
