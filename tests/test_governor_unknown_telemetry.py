@@ -332,6 +332,40 @@ def test_classify_never_reads_an_unknown_metric_as_headroom():
     assert classify_saturation_band(_snap(20.0, 30.0), cfg) == SaturationBand.NORMAL
 
 
+def test_the_unknown_metric_floor_follows_the_stored_band_up_to_critical():
+    cfg = GovernorConfig()
+    for stored, band in (("normal", "restricted"), ("elevated", "restricted"), ("restricted", "restricted"),
+                         ("critical", "critical"), ("emergency", "critical"), ("label-from-elsewhere", "critical")):
+        # RAM alone (40%) would recover to normal through hysteresis; the unknown CPU says nothing.
+        assert classify_saturation_band(_cpu_unknown(40.0), cfg, stored) == band, stored
+        assert classify_saturation_band(_ram_unknown(40.0), cfg, stored) == band, stored
+    # A known metric still decides anything stricter, and both read recover as before.
+    assert classify_saturation_band(_cpu_unknown(91.0), cfg, "emergency") == SaturationBand.EMERGENCY
+    assert classify_saturation_band(_snap(30.0, 40.0), cfg, "emergency") == SaturationBand.NORMAL
+
+
+@pytest.mark.parametrize("stored,band,cpu_cap", [
+    ("emergency", "critical", 25.0),  # never lower than the stored band, but light still runs
+    ("critical", "critical", 25.0),
+    ("elevated", "restricted", 50.0),
+])
+def test_an_unknown_reading_never_lowers_the_band_below_the_stored_one(gov, stored, band, cpu_cap):
+    gov.db.execute("UPDATE resource_governor_config SET last_band=? WHERE id=1", (stored,))
+    gov.db.commit()
+    gov.probe.snap = _cpu_unknown(40.0)
+    with pytest.raises(ResourceGovernorError) as denied:
+        gov.acquire_lease(task_id="t", project="lab", activity_weight="medium")
+    assert (denied.value.reason, denied.value.snapshot["band"]) == ("cpu_unknown", band)
+    lease = gov.acquire_lease(task_id="diag", project="lab", activity_weight="light")
+    try:
+        assert (lease["band"], lease["effective_concurrency_cap"], lease["effective_worker_cpu_cap_pct"]) == (
+            band, 1, cpu_cap)
+        assert lease["admitted_under_unknown_telemetry"] is True
+        assert gov.get_config()[1] == band
+    finally:
+        gov.release_lease(lease["lease_id"])
+
+
 def test_a_probe_that_raises_never_escapes_admission(gov):
     gov.probe.snap = OSError("GetSystemTimes winerror=5")
     with pytest.raises(ResourceGovernorError) as denied:

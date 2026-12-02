@@ -643,8 +643,25 @@ def classify_saturation_band(
 
     Reads the numbers only. A metric that is None (unknown) is no evidence of
     headroom: it is left out of the thresholds and the band is then at least
-    RESTRICTED (operator decision 02/12, rev 41). A known metric at the
-    emergency line or below its reserve still gives EMERGENCY.
+    unknown_metric_floor(previous_band) (operator decision 02/12, rev 41). A
+    known metric at the emergency line or below its reserve still gives
+    EMERGENCY.
+    """
+    band, known = band_shown_by_readings(snapshot, config, previous_band)
+    if known == 2 or band == SaturationBand.EMERGENCY:
+        return band
+    floor = unknown_metric_floor(previous_band)
+    return floor if band is None else _at_least(band, floor)
+
+
+def band_shown_by_readings(
+    snapshot: SystemSnapshot, config: GovernorConfig, previous_band: str = SaturationBand.NORMAL,
+) -> Tuple[Optional[str], int]:
+    """(band the known metrics show, number of known metrics). Pure.
+
+    An unknown (None) metric is left out and adds nothing; the band is None
+    when no metric is known. This is evidence only: classify_saturation_band
+    adds the unknown-metric floor on top of it.
     """
     known = []
     for used, free, reserve in (
@@ -656,12 +673,27 @@ def classify_saturation_band(
         if free is None:
             free = 100.0 - used
         if free < reserve or used >= EMERGENCY_USED_PCT:
-            return SaturationBand.EMERGENCY
+            return SaturationBand.EMERGENCY, len(known) + 1
         known.append(used)
     if not known:
-        return SaturationBand.RESTRICTED
-    band = _band_from_peak(max(known), config, previous_band)
-    return band if len(known) == 2 else _at_least(band, SaturationBand.RESTRICTED)
+        return None, 0
+    return _band_from_peak(max(known), config, previous_band), len(known)
+
+
+def unknown_metric_floor(previous_band: str) -> str:
+    """The band an unknown metric stands for. Pure.
+
+    At least RESTRICTED, and never below the stored band up to CRITICAL: a
+    failed reading is no evidence that the load dropped, so it does not take
+    the band below the last observation (hysteresis recovers only through
+    metrics actually read). It stops at CRITICAL, the most conservative band
+    that still admits light work, so a probe that keeps failing cannot hold
+    the machine in EMERGENCY and block diagnosis, checkpoint and recovery. A
+    stored label this table does not know counts as CRITICAL.
+    """
+    if previous_band in (SaturationBand.CRITICAL, SaturationBand.EMERGENCY) or previous_band not in _BAND_SEVERITY:
+        return SaturationBand.CRITICAL
+    return SaturationBand.RESTRICTED
 
 
 def _band_from_peak(peak: float, config: GovernorConfig, previous_band: str) -> str:
@@ -731,9 +763,10 @@ def effective_worker_cpu_cap(band: str, config: GovernorConfig) -> Optional[floa
 #      governor instance, only while it is younger than LAST_RELIABLE_READING_TTL_S
 #      (monotonic clock), labelled basis "last_reliable_reading" with its age_ms;
 #   3. otherwise refuses medium and heavy with a retryable reason (cpu_unknown,
-#      ram_unknown) and admits light only as if the band were at least RESTRICTED
-#      (its concurrency and CPU caps), flagging the lease; a RAM reservation
-#      always needs known RAM;
+#      ram_unknown) and admits light only as if the band were at least RESTRICTED,
+#      or CRITICAL when the stored band was CRITICAL or EMERGENCY (its concurrency
+#      and CPU caps; see unknown_metric_floor), flagging the lease; a RAM
+#      reservation always needs known RAM;
 #   4. puts the reason, sources, basis and age in the result, the refusal and
 #      the event detail.
 # A loadavg CPU estimate is never a precise percentage: it may only tighten. The
@@ -872,8 +905,9 @@ def telemetry_decision_bands(
     """(evidence_band, band) of one decision. Pure.
 
     evidence_band classifies the decision numbers (an unknown metric already
-    puts it at RESTRICTED or above); band also lifts a loadavg estimate to at
-    least RESTRICTED, so an estimate can tighten but never loosen.
+    puts it at unknown_metric_floor(previous_band) or above); band also lifts
+    a loadavg estimate to at least RESTRICTED, so an estimate can tighten but
+    never loosen.
     """
     evidence = classify_saturation_band(_decision_snapshot(snap, view), config, previous_band)
     if view.cpu.basis == TelemetryBasis.LOADAVG_ESTIMATE:
