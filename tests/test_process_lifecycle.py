@@ -70,15 +70,21 @@ class ProcessLifecycleTests(unittest.TestCase):
             self.skipTest("Job Objects are specific to Windows NT")
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            pid_file = Path(temp_dir) / "worker.pid"
+            pid_file = Path(temp_dir) / "worker.json"
             sup_script = Path(temp_dir) / "supervisor_runner.py"
 
-            sup_code = f"""import sys, time, pathlib
+            # The supervisor publishes the worker identity (pid + kernel creation
+            # time) atomically, so the test never reads a half-written file and a
+            # reused pid can never stand in for the worker it started.
+            sup_code = f"""import json, os, sys, time, pathlib
 sys.path.insert(0, {json.dumps(str(Path(__file__).resolve().parents[1] / "src"))})
 from ai_coordinator.process import ProcessSupervisor
 
 proc = ProcessSupervisor.spawn([sys.executable, "-c", "import time; time.sleep(30)"], role="worker")
-pathlib.Path({json.dumps(str(pid_file))}).write_text(str(proc.pid), encoding="ascii")
+target = pathlib.Path({json.dumps(str(pid_file))})
+staging = target.with_name(target.name + ".tmp")
+staging.write_text(json.dumps({{"pid": proc.pid, "create_time_ns": proc.identity.create_time_ns}}), encoding="ascii")
+os.replace(staging, target)
 # Keep running for 1 second then exit abruptly without calling proc.terminate
 time.sleep(1)
 sys.exit(0)
@@ -87,34 +93,58 @@ sys.exit(0)
 
             # Run supervisor as separate process
             sup_proc = subprocess.Popen([sys.executable, str(sup_script)])
-            # Wait for supervisor to write worker pid
-            worker_pid = None
+            # Wait for supervisor to write the worker identity
+            worker = None
             for _ in range(50):
                 if pid_file.exists():
                     try:
-                        content = pid_file.read_text(encoding="ascii").strip()
-                        if content and content.isdigit():
-                            worker_pid = int(content)
-                            break
+                        worker = json.loads(pid_file.read_text(encoding="ascii"))
+                        break
                     except Exception:
                         pass
                 time.sleep(0.1)
 
-            self.assertIsNotNone(worker_pid, "Supervisor did not write worker PID")
+            self.assertIsNotNone(worker, "Supervisor did not write the worker identity")
+            worker_pid = int(worker["pid"])
+            worker_create_time_ns = worker["create_time_ns"]
+            # capture_identity records 0 when the creation time could not be read.
+            self.assertIsInstance(worker_create_time_ns, int)
+            self.assertGreater(worker_create_time_ns, 0, "Worker creation time must be known")
 
-            # Worker should be alive while supervisor is running
-            self.assertTrue(safe_process_alive(worker_pid))
+            def worker_alive() -> bool:
+                return safe_process_alive(worker_pid, expected_create_time_ns=worker_create_time_ns)
+
+            # A failing run must not leave the worker behind for its 30 s sleep.
+            self.addCleanup(
+                lambda: worker_alive()
+                and safe_terminate_tree(worker_pid, expected_create_time_ns=worker_create_time_ns)
+            )
+
+            # The worker the supervisor started (same pid AND creation time) is
+            # alive while the supervisor is running
+            self.assertTrue(worker_alive())
 
             # Wait for supervisor to exit
             sup_proc.wait(timeout=5)
             self.assertEqual(sup_proc.returncode, 0)
 
             # Once supervisor dies and its job handle is closed by the OS kernel,
-            # Windows KILL_ON_JOB_CLOSE must terminate the worker process automatically!
-            time.sleep(0.5)
+            # Windows KILL_ON_JOB_CLOSE must terminate the worker process automatically.
+            # The kernel tears the Job down asynchronously after the last handle
+            # closes, so poll up to a hard bound instead of checking once; a
+            # worker still alive at the bound fails the test.
+            bound_s = 10.0
+            step_s = 0.05
+            started = time.monotonic()
+            alive = worker_alive()
+            while alive and time.monotonic() - started < bound_s:
+                time.sleep(step_s)
+                alive = worker_alive()
+            waited_s = time.monotonic() - started
             self.assertFalse(
-                safe_process_alive(worker_pid),
-                f"Worker {worker_pid} survived supervisor death; fail-closed guarantee failed!",
+                alive,
+                f"Worker {worker_pid} survived supervisor death for {waited_s:.2f}s "
+                f"(bound {bound_s:.0f}s); fail-closed guarantee failed!",
             )
 
     def test_supervised_process_normal_lifecycle(self):
