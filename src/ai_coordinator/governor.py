@@ -82,10 +82,12 @@ class ResourceGovernorError(ValueError):
 #   admission_ms          whole acquire_lease call, refusal path included
 #   lock_wait_ms          time BEGIN IMMEDIATE blocked before the write lock was granted
 #   lock_hold_ms          time inside BEGIN IMMEDIATE, until COMMIT (or the denial commit)
-#   system_probe_ms       the CPU/RAM/disk probe call (probe_fn)
+#                         (both summed over the two passes of a re-probed admission)
+#   system_probe_ms       the CPU/RAM/disk probe call (probe_fn) under the lock
 #   os_pressure_probe_ms  the consultative OS pressure probe call
 #   telemetry_reprobe_ms  the bounded re-probe after an unknown CPU/RAM reading,
-#                         pauses included (None when no re-probe ran)
+#                         pauses included, run outside the write lock when the
+#                         admission owns it (None when no re-probe ran)
 ADMISSION_TIMING_KEYS: Tuple[str, ...] = (
     "admission_ms", "lock_wait_ms", "lock_hold_ms", "system_probe_ms", "os_pressure_probe_ms",
     "telemetry_reprobe_ms",
@@ -95,6 +97,12 @@ ADMISSION_TIMING_SOURCE = "time.perf_counter"
 
 def _elapsed_ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000.0, 3)
+
+
+def _add_ms(total: Optional[float], t0: float, t1: Optional[float] = None) -> float:
+    """total (None counts as 0) plus the ms from t0 to t1 (default now), for phases run more than once."""
+    end = time.perf_counter() if t1 is None else t1
+    return round((total or 0.0) + (end - t0) * 1000.0, 3)
 
 
 class SaturationBand:
@@ -758,7 +766,10 @@ def effective_worker_cpu_cap(band: str, config: GovernorConfig) -> Optional[floa
 #   1. re-probes, bounded by TELEMETRY_REPROBE_MAX_EXTRA extra probes and the
 #      TELEMETRY_REPROBE_PAUSES_S pauses before them, never starting a pause that
 #      would take the re-probe past TELEMETRY_REPROBE_BUDGET_S (one probe already
-#      started may still end past it; defaults: 0.15 s of pauses plus two probes);
+#      started may still end past it; defaults: 0.15 s of pauses plus two probes),
+#      with the admission write lock released (acquire_lease decides in a second
+#      pass under the lock, without probing again unless the wait for the lock
+#      outlived LAST_RELIABLE_READING_TTL_S);
 #   2. falls back to the last NATIVE reading of that metric taken by this
 #      governor instance, only while it is younger than LAST_RELIABLE_READING_TTL_S
 #      (monotonic clock), labelled basis "last_reliable_reading" with its age_ms;
@@ -966,6 +977,18 @@ def _needs_reprobe(snap: SystemSnapshot) -> bool:
     return cpu_reading(snap)[1] == READING_UNKNOWN or ram_reading(snap)[3] == READING_UNKNOWN
 
 
+class _ReprobeOutsideLock(Exception):
+    """Internal to acquire_lease: the probe under its own write lock found CPU or RAM unknown.
+
+    Raised before any write but the reclaim, so acquire_lease rolls back,
+    re-probes without the lock and decides in a second pass. Never escapes.
+    """
+
+    def __init__(self, snapshot: SystemSnapshot):
+        super().__init__("telemetry re-probe outside the admission lock")
+        self.snapshot = snapshot
+
+
 def _merge_readings(previous: SystemSnapshot, latest: SystemSnapshot) -> SystemSnapshot:
     """Per metric, the latest reading that is not unknown (else the latest failure label)."""
     cpu_from = latest if cpu_reading(latest)[1] != READING_UNKNOWN or cpu_reading(previous)[1] == READING_UNKNOWN \
@@ -1104,37 +1127,47 @@ class ResourceGovernor:
             return last, age_ms
         return None, age_ms
 
-    def _read_telemetry(
-        self, *, reprobe: bool, timing: Optional[Dict[str, Any]] = None,
-    ) -> Tuple[SystemSnapshot, TelemetryView]:
-        """Probe once (plus the bounded re-probe when asked and a metric is unknown) and build the view.
-
-        The re-probe runs where the caller runs the probe: inside BEGIN IMMEDIATE
-        for admission, as the single probe always has (band, active count and
-        decision come from one serialized view). It runs only when a metric came
-        back unknown, so a healthy probe holds the write lock exactly as long as
-        before; a failing one adds at most the TELEMETRY_REPROBE_* budget, and
-        other writers wait under busy_timeout (20 s).
-        """
+    def _probe_once(self, timing: Optional[Dict[str, Any]] = None) -> SystemSnapshot:
         t0 = time.perf_counter()
         snap = self._safe_probe()
         if timing is not None:
             timing["system_probe_ms"] = _elapsed_ms(t0)
+        return snap
+
+    def _reprobe(
+        self, snap: SystemSnapshot, timing: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[SystemSnapshot, int, float, float]:
+        """The bounded re-probe after an unknown CPU/RAM reading (TELEMETRY_REPROBE_*).
+
+        Returns (merged snapshot, re-probes taken, wall ms, self._clock() when
+        the last probe returned). Admission that owns its transaction runs it
+        after releasing the write lock (see acquire_lease): the pauses and the
+        extra probes do no DB work and must not hold up every other writer.
+        """
+        t1 = time.perf_counter()
+        started = self._clock()
+        reprobes = 0
+        for pause in TELEMETRY_REPROBE_PAUSES_S[:TELEMETRY_REPROBE_MAX_EXTRA]:
+            if self._clock() - started + pause > TELEMETRY_REPROBE_BUDGET_S:
+                break
+            self._sleep(pause)
+            snap = _merge_readings(snap, self._safe_probe())
+            reprobes += 1
+            if not _needs_reprobe(snap):
+                break
+        reprobe_ms = _elapsed_ms(t1)
+        if timing is not None:
+            timing["telemetry_reprobe_ms"] = reprobe_ms
+        return snap, reprobes, reprobe_ms, self._clock()
+
+    def _read_telemetry(
+        self, *, reprobe: bool, timing: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[SystemSnapshot, TelemetryView]:
+        """Probe once (plus the bounded re-probe in place when asked and a metric is unknown) and build the view."""
+        snap = self._probe_once(timing)
         reprobes, reprobe_ms = 0, None
         if reprobe and _needs_reprobe(snap):
-            t1 = time.perf_counter()
-            started = self._clock()
-            for pause in TELEMETRY_REPROBE_PAUSES_S[:TELEMETRY_REPROBE_MAX_EXTRA]:
-                if self._clock() - started + pause > TELEMETRY_REPROBE_BUDGET_S:
-                    break
-                self._sleep(pause)
-                snap = _merge_readings(snap, self._safe_probe())
-                reprobes += 1
-                if not _needs_reprobe(snap):
-                    break
-            reprobe_ms = _elapsed_ms(t1)
-            if timing is not None:
-                timing["telemetry_reprobe_ms"] = reprobe_ms
+            snap, reprobes, reprobe_ms, _ = self._reprobe(snap, timing)
         return snap, self._telemetry_view(snap, reprobes, reprobe_ms)
 
     def _telemetry_view(self, snap: SystemSnapshot, reprobes: int, reprobe_ms: Optional[float]) -> TelemetryView:
@@ -1493,45 +1526,59 @@ class ResourceGovernor:
         os_pressure = self._os_pressure_advisory()
         timing["os_pressure_probe_ms"] = _elapsed_ms(t0)
         manages_transaction = not self.db.in_transaction
-        locked_at = 0.0
-        if manages_transaction:
-            t0 = time.perf_counter()
-            self.db.execute("BEGIN IMMEDIATE")
-            locked_at = time.perf_counter()
-            timing["lock_wait_ms"] = round((locked_at - t0) * 1000.0, 3)
-            # A refusal discards everything after this point (band, reclaim) as
-            # before, but keeps its 'denied' row; see _record_denial.
-            self.db.execute("SAVEPOINT admission_attempt")
-        try:
-            res = self._acquire_lease_locked(
-                task_id=task_id,
-                project=project,
-                run_id=run_id,
-                profile=profile,
-                activity_weight=activity_weight,
-                delegation_depth=delegation_depth,
-                parent_lease_id=parent_lease_id,
-                reserved_ram_mib=reserved_ram_mib,
-                os_pressure=os_pressure,
-                defer_denied_event=manages_transaction,
-                timing=timing,
-            )
+        # Set when the probe under the lock came back with CPU or RAM unknown: the
+        # lock is released, the bounded re-probe runs without it, and a second
+        # pass decides on its result (see _ReprobeOutsideLock). A caller's own
+        # transaction cannot be released, so there the re-probe runs in place.
+        reprobed: Optional[Tuple[SystemSnapshot, int, float, float]] = None
+        while True:
+            locked_at = 0.0
             if manages_transaction:
-                self.db.commit()
-                timing["lock_hold_ms"] = _elapsed_ms(locked_at)
-            res.update(self._finish_admission_timing(timing, started, manages_transaction))
-            return res
-        except ResourceGovernorError as exc:
-            if manages_transaction:
-                self._record_denial(exc)
-                timing["lock_hold_ms"] = _elapsed_ms(locked_at)
-            exc.timing = self._finish_admission_timing(timing, started, manages_transaction)
-            exc.snapshot.update(exc.timing)
-            raise
-        except Exception:
-            if manages_transaction:
+                t0 = time.perf_counter()
+                self.db.execute("BEGIN IMMEDIATE")
+                locked_at = time.perf_counter()
+                timing["lock_wait_ms"] = _add_ms(timing["lock_wait_ms"], t0, locked_at)
+                # A refusal discards everything after this point (band, reclaim) as
+                # before, but keeps its 'denied' row; see _record_denial.
+                self.db.execute("SAVEPOINT admission_attempt")
+            try:
+                res = self._acquire_lease_locked(
+                    task_id=task_id,
+                    project=project,
+                    run_id=run_id,
+                    profile=profile,
+                    activity_weight=activity_weight,
+                    delegation_depth=delegation_depth,
+                    parent_lease_id=parent_lease_id,
+                    reserved_ram_mib=reserved_ram_mib,
+                    os_pressure=os_pressure,
+                    defer_denied_event=manages_transaction,
+                    timing=timing,
+                    reprobed=reprobed,
+                    reprobe_outside_lock=manages_transaction and reprobed is None,
+                )
+                if manages_transaction:
+                    self.db.commit()
+                    timing["lock_hold_ms"] = _add_ms(timing["lock_hold_ms"], locked_at)
+                res.update(self._finish_admission_timing(timing, started, manages_transaction))
+                return res
+            except _ReprobeOutsideLock as pending:
+                # Raised before anything but the reclaim was written; that is undone
+                # here with the lock released, and redone by the next pass.
                 self.db.rollback()
-            raise
+                timing["lock_hold_ms"] = _add_ms(timing["lock_hold_ms"], locked_at)
+                reprobed = self._reprobe(pending.snapshot, timing)
+            except ResourceGovernorError as exc:
+                if manages_transaction:
+                    self._record_denial(exc)
+                    timing["lock_hold_ms"] = _add_ms(timing["lock_hold_ms"], locked_at)
+                exc.timing = self._finish_admission_timing(timing, started, manages_transaction)
+                exc.snapshot.update(exc.timing)
+                raise
+            except Exception:
+                if manages_transaction:
+                    self.db.rollback()
+                raise
 
     @staticmethod
     def _finish_admission_timing(timing: Dict[str, Any], started: float, manages_transaction: bool) -> Dict[str, Any]:
@@ -1584,12 +1631,30 @@ class ResourceGovernor:
         os_pressure: Optional[Dict[str, Any]] = None,
         defer_denied_event: bool = False,
         timing: Optional[Dict[str, Any]] = None,
+        reprobed: Optional[Tuple[SystemSnapshot, int, float, float]] = None,
+        reprobe_outside_lock: bool = False,
     ) -> Dict[str, Any]:
         now_ts = time.time()
         cfg, prev_band = self.get_config()
         self.reclaim_abandoned_leases(now_ts)
-        # Probe plus the bounded re-probe when CPU or RAM came back unknown; see TELEMETRY_REPROBE_*.
-        snap, view = self._read_telemetry(reprobe=True, timing=timing)
+        if reprobed is None:
+            # Probe under the lock, as always; when CPU or RAM came back unknown,
+            # the bounded re-probe (TELEMETRY_REPROBE_*) runs outside it if the
+            # lock is ours, else here.
+            snap = self._probe_once(timing)
+            reprobes, reprobe_ms = 0, None
+            if _needs_reprobe(snap):
+                if reprobe_outside_lock:
+                    raise _ReprobeOutsideLock(snap)
+                snap, reprobes, reprobe_ms, _ = self._reprobe(snap, timing)
+        else:
+            snap, reprobes, reprobe_ms, read_at = reprobed
+            if self._clock() - read_at > LAST_RELIABLE_READING_TTL_S:
+                # The wait for the lock outlived the TTL, so the re-probe is no
+                # longer this admission's reading: probe once more under the lock
+                # (its native readings were remembered and age like any other).
+                snap = self._safe_probe()
+        view = self._telemetry_view(snap, reprobes, reprobe_ms)
         evidence_band, band = telemetry_decision_bands(snap, view, cfg, prev_band)
         decision = _decision_snapshot(snap, view)
         self.db.execute(

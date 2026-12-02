@@ -223,6 +223,65 @@ def test_the_reprobe_stops_at_its_time_budget(gov):
     assert denied.value.snapshot["telemetry"]["reprobes"] == 1
 
 
+def test_the_reprobe_runs_with_the_admission_write_lock_released(gov, tmp_path):
+    other = sqlite3.connect(tmp_path / "gov" / "governor.sqlite", timeout=0)
+    pauses = []
+
+    def sleep(seconds):
+        # Fails with "database is locked" if admission still held its BEGIN IMMEDIATE.
+        other.execute("BEGIN IMMEDIATE")
+        other.rollback()
+        pauses.append(seconds)
+        gov.clock["now"] += seconds
+
+    gov._sleep = sleep
+    gov.probe.snap = _cpu_unknown()
+    try:
+        with pytest.raises(ResourceGovernorError) as denied:
+            gov.acquire_lease(task_id="t", project="lab", activity_weight="medium")
+    finally:
+        other.close()
+    assert denied.value.reason == "cpu_unknown" and pauses == list(TELEMETRY_REPROBE_PAUSES_S)
+    assert gov.probe.calls == 1 + TELEMETRY_REPROBE_MAX_EXTRA  # the second pass decides without probing again
+    timing = denied.value.timing
+    assert timing["telemetry_reprobe_ms"] is not None and timing["lock_hold_ms"] is not None
+    assert len(_events(gov, "denied")) == 1 and not gov.db.in_transaction
+
+
+def test_inside_a_caller_transaction_the_reprobe_runs_in_place(gov):
+    gov.probe.snap = _cpu_unknown()
+    gov.db.execute("BEGIN IMMEDIATE")
+    try:
+        with pytest.raises(ResourceGovernorError) as denied:
+            gov.acquire_lease(task_id="t", project="lab", activity_weight="medium")
+    finally:
+        gov.db.rollback()
+    assert denied.value.reason == "cpu_unknown"
+    assert gov.probe.calls == 1 + TELEMETRY_REPROBE_MAX_EXTRA
+    assert denied.value.timing["lock_scope"] == "caller_transaction"
+    assert denied.value.snapshot["telemetry"]["reprobes"] == TELEMETRY_REPROBE_MAX_EXTRA
+
+
+def test_a_reprobe_older_than_the_ttl_when_the_lock_comes_back_is_probed_again(gov):
+    readings = iter([_cpu_unknown(), _snap(30.0), _snap(60.0)])
+    gov.probe.snap = lambda: next(readings)
+    real_reprobe = gov._reprobe
+
+    def reprobe_then_long_lock_wait(snap, timing=None):
+        result = real_reprobe(snap, timing)
+        gov.clock["now"] += LAST_RELIABLE_READING_TTL_S + 1.0
+        return result
+
+    gov._reprobe = reprobe_then_long_lock_wait
+    lease = gov.acquire_lease(task_id="t", project="lab", activity_weight="heavy")
+    try:
+        assert gov.probe.calls == 3  # under the lock, one re-probe that recovered, under the lock again
+        assert (lease["telemetry_policy"], lease["telemetry"]["reprobes"]) == ("measured", 1)
+        assert _events(gov, "acquired")[0][0] == 60.0  # decided on the fresh reading, not the 30% one
+    finally:
+        gov.release_lease(lease["lease_id"])
+
+
 def test_a_last_reliable_reading_within_its_ttl_is_used_and_labelled(gov):
     gov.probe.snap = _snap(30.0)
     gov.release_lease(gov.acquire_lease(task_id="measured", project="lab")["lease_id"])  # remembered at t=1000
