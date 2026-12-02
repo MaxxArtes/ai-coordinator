@@ -30,9 +30,13 @@ the working directory path. Nothing about the environment is printed.
 
 Exit status: the command's exit code (a Windows code above 2**31-1 is passed
 on as its signed 32-bit value); 124 when --timeout-s expired and the Job was
-terminated; 2 for a usage error; 69 on a non-Windows OS; 70 when the private
-Job could not be set up or the command could not start (nothing is recorded);
-74 when the record could not be written.
+terminated (when the root's exit is still not seen 30 s after that, the record
+keeps exit_code and duration_s as None, provenance "unknown"); 2 for a usage
+error (including a --timeout-s that is not a finite number in
+(0, 4294967] seconds, the range of a Windows wait); 69 on a non-Windows OS; 70
+when process.py could not be loaded, the private Job could not be set up or
+the command could not start (nothing is recorded); 74 when the record could
+not be written. No error path prints the command's arguments.
 """
 from __future__ import annotations
 
@@ -41,6 +45,7 @@ import ctypes
 import datetime as dt
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -60,6 +65,10 @@ EXIT_USAGE = 2
 EXIT_UNSUPPORTED_OS = 69
 EXIT_SETUP_FAILED = 70
 EXIT_WRITE_FAILED = 74
+# Windows waits take a 32-bit millisecond count and 0xFFFFFFFF means INFINITE;
+# subprocess passes int(timeout * 1000) through, so a larger value would wrap.
+MAX_TIMEOUT_S = 4_294_967.0
+FALLBACK_WAIT_S = 30.0  # wait for the root after TerminateJobObject / TerminateProcess
 
 JOB_SOURCE = "QueryInformationJobObject"
 UNITS = {
@@ -127,25 +136,35 @@ def _now_iso() -> str:
 # ---------------------------------------------------------------------------
 
 def load_process_module(path: Path = PROCESS_SOURCE) -> Any:
-    """Load src/ai_coordinator/process.py by path, without ai_coordinator/__init__.py."""
+    """Load src/ai_coordinator/process.py by path, without ai_coordinator/__init__.py.
+
+    Any failure (missing file, syntax error, a package import that cannot
+    resolve here) becomes RecorderError, so the CLI exits with the setup code
+    70 instead of a traceback that looks like a measured exit 1.
+    """
     loaded = sys.modules.get(PRIVATE_PROCESS_MODULE)
     if loaded is not None:
         return loaded
-    spec = importlib.util.spec_from_file_location(PRIVATE_PROCESS_MODULE, path)
-    if spec is None or spec.loader is None:
-        raise RecorderError(f"cannot load {path.name}")
-    module = importlib.util.module_from_spec(spec)
-    # dataclasses resolves a class's module through sys.modules while executing it.
-    sys.modules[PRIVATE_PROCESS_MODULE] = module
-    previous = sys.dont_write_bytecode
-    sys.dont_write_bytecode = True  # leave no __pycache__ in the source tree
     try:
-        spec.loader.exec_module(module)
-    except BaseException:
-        sys.modules.pop(PRIVATE_PROCESS_MODULE, None)
+        spec = importlib.util.spec_from_file_location(PRIVATE_PROCESS_MODULE, path)
+        if spec is None or spec.loader is None:
+            raise RecorderError(f"cannot load {path.name}")
+        module = importlib.util.module_from_spec(spec)
+        # dataclasses resolves a class's module through sys.modules while executing it.
+        sys.modules[PRIVATE_PROCESS_MODULE] = module
+        previous = sys.dont_write_bytecode
+        sys.dont_write_bytecode = True  # leave no __pycache__ in the source tree
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(PRIVATE_PROCESS_MODULE, None)
+            raise
+        finally:
+            sys.dont_write_bytecode = previous
+    except RecorderError:
         raise
-    finally:
-        sys.dont_write_bytecode = previous
+    except Exception as exc:
+        raise RecorderError(f"cannot load {path.name} ({type(exc).__name__})") from None
     return module
 
 
@@ -239,6 +258,19 @@ def git_head_sha(cwd: str) -> Optional[str]:
 # Measured run in a private Job
 # ---------------------------------------------------------------------------
 
+def _wait_quietly(popen: subprocess.Popen, timeout_s: float) -> Optional[int]:
+    """popen.wait(timeout_s), or None when the process has not exited by then.
+
+    TimeoutExpired is swallowed here because its text is
+    "Command '<the full argv>' timed out ...": letting it escape would print
+    the command's arguments in a traceback.
+    """
+    try:
+        return popen.wait(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        return None
+
+
 def run_in_private_job(
     proc_mod: Any,
     command: Sequence[str],
@@ -270,20 +302,28 @@ def run_in_private_job(
         if not controller.assign_to_job(job, popen.pid, proc_handle=handle):
             # Not in the Job, so closing the Job would not reach it: kill the suspended root.
             proc_mod.kernel32.TerminateProcess(handle, 1)
-            popen.wait(timeout=30)
+            if _wait_quietly(popen, FALLBACK_WAIT_S) is None:
+                raise RecorderError(
+                    "could not assign the command to the private Job Object, and the suspended "
+                    f"command had not exited {FALLBACK_WAIT_S:g} s after TerminateProcess"
+                )
             raise RecorderError("could not assign the command to the private Job Object")
         resumed_at = time.perf_counter()
         if not controller.resume_process(handle):
             controller.terminate_job(job, 1)
-            popen.wait(timeout=30)
+            if _wait_quietly(popen, FALLBACK_WAIT_S) is None:
+                raise RecorderError(
+                    "could not resume the command after assigning it to the Job, and it had not "
+                    f"exited {FALLBACK_WAIT_S:g} s after TerminateJobObject (closing the Job kills it)"
+                )
             raise RecorderError("could not resume the command after assigning it to the Job")
         timed_out = False
-        try:
-            exit_code = popen.wait(timeout=timeout_s)
-        except subprocess.TimeoutExpired:
+        exit_code = _wait_quietly(popen, timeout_s)
+        if exit_code is None:
             timed_out = True
             controller.terminate_job(job, 1)
-            exit_code = popen.wait(timeout=30)
+            # None again = the root's exit was not seen: exit code and duration stay unknown.
+            exit_code = _wait_quietly(popen, FALLBACK_WAIT_S)
         exited_at = time.perf_counter()
         accounting = proc_mod.query_job_accounting(job)
         lifetime = proc_mod.query_process_lifetime(handle)
@@ -293,7 +333,7 @@ def run_in_private_job(
     if accounting:
         for name, source_name in JOB_FIELDS:
             measured[name] = accounting.get(source_name)
-    measured["duration_s"] = round(exited_at - resumed_at, 6)
+    measured["duration_s"] = round(exited_at - resumed_at, 6) if exit_code is not None else None
     measured["child_lifetime_s"] = lifetime.get("lifetime_s") if lifetime else None
     return {"exit_code": exit_code, "timed_out": timed_out, "measured": measured}
 
@@ -335,6 +375,7 @@ def build_record(
     }
     record.update(measured)
     record["provenance"] = {name: ("measured" if value is not None else "unknown") for name, value in measured.items()}
+    record["provenance"]["exit_code"] = "measured" if run["exit_code"] is not None else "unknown"
     record["units"] = dict(UNITS)
     record["sources"] = dict(SOURCES)
     record["started_at"] = started_at
@@ -401,8 +442,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not command:
         print("fingerprint_sample: no command after --", file=sys.stderr)
         return EXIT_USAGE
-    if args.timeout_s is not None and args.timeout_s <= 0:
-        print("fingerprint_sample: --timeout-s must be positive", file=sys.stderr)
+    # argparse's float() accepts "inf", "nan" and "1e400"; check before anything starts.
+    if args.timeout_s is not None and not (math.isfinite(args.timeout_s) and 0 < args.timeout_s <= MAX_TIMEOUT_S):
+        print(
+            f"fingerprint_sample: --timeout-s must be a finite number of seconds in (0, {MAX_TIMEOUT_S:.0f}]",
+            file=sys.stderr,
+        )
         return EXIT_USAGE
     if not _is_windows():
         print(

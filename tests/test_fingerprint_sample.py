@@ -84,6 +84,54 @@ class RecorderCliTests(unittest.TestCase):
         self.assertEqual(module._exit_status(7), 7)
         self.assertEqual(module._exit_status(0xC000013A), 0xC000013A - 2**32)
 
+    def test_non_finite_or_out_of_range_timeout_is_a_usage_error_before_anything_starts(self):
+        module = load_script_module()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "samples.jsonl"
+            base = ["--out", str(out), "--activity-class", "a", "--tool", "t"]
+            for value in ("inf", "-inf", "nan", "1e400", "0", "-1", "4294967.5", "5000000"):
+                with self.subTest(value=value):
+                    stderr = io.StringIO()
+                    with mock.patch.object(module, "load_process_module") as loader, contextlib.redirect_stderr(stderr):
+                        code = module.main([*base, "--timeout-s", value, "--", "x"])
+                    self.assertEqual(code, module.EXIT_USAGE)
+                    self.assertIn("--timeout-s", stderr.getvalue())
+                    loader.assert_not_called()
+            self.assertFalse(out.exists())
+            # The largest accepted value passes validation (the non-Windows exit comes next).
+            with mock.patch.object(module, "_is_windows", return_value=False), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(module.main([*base, "--timeout-s", "4294967", "--", "x"]), module.EXIT_UNSUPPORTED_OS)
+
+    def test_process_py_load_failure_is_a_setup_failure_not_a_traceback(self):
+        module = load_script_module()
+        original_loader = module.load_process_module
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(sys.modules):
+            sys.modules.pop(PRIVATE_MODULE, None)
+            root = Path(tmp)
+            sources = {
+                "missing": root / "missing.py",
+                "syntax": root / "syntax.py",
+                "package_import": root / "package_import.py",
+            }
+            sources["syntax"].write_text("def broken(:\n", encoding="utf-8")
+            sources["package_import"].write_text("from . import storage\n", encoding="utf-8")
+            for name, path in sources.items():
+                with self.subTest(source=name):
+                    with self.assertRaises(module.RecorderError) as caught:
+                        original_loader(path)
+                    self.assertIn(path.name, str(caught.exception))
+                    self.assertIsNone(caught.exception.__cause__)
+                    self.assertNotIn(PRIVATE_MODULE, sys.modules)
+            out = root / "samples.jsonl"
+            stderr = io.StringIO()
+            with mock.patch.object(module, "load_process_module", lambda: original_loader(sources["package_import"])), \
+                    mock.patch.object(module, "_is_windows", return_value=True), contextlib.redirect_stderr(stderr):
+                code = module.main(["--out", str(out), "--activity-class", "a", "--tool", "t", "--", "x", "arg-marker-3e1f"])
+            self.assertEqual(code, module.EXIT_SETUP_FAILED)
+            self.assertIn("cannot load package_import.py (ImportError)", stderr.getvalue())
+            self.assertNotIn("arg-marker-3e1f", stderr.getvalue())
+            self.assertFalse(out.exists())
+
 
 @unittest.skipUnless(os.name == "nt", "the recorder measures through Windows Job Objects")
 class RecorderRunTests(unittest.TestCase):
@@ -264,6 +312,87 @@ class RecorderRunTests(unittest.TestCase):
             (record,) = read_records(out)
         self.assertGreaterEqual(record["total_processes"], 2)
         self.assertGreaterEqual(record["active_processes_at_read"], 1)
+
+
+@unittest.skipUnless(os.name == "nt", "the recorder measures through Windows Job Objects")
+class RecorderFallbackWaitTests(unittest.TestCase):
+    """A root that does not exit after termination never leaks the command into a traceback.
+
+    The termination calls are patched to no-ops and the fallback wait is
+    shortened; the child is always inside the private Job, so closing the Job
+    (KILL_ON_JOB_CLOSE) still kills it when main() returns.
+    """
+
+    MARKER = "arg-marker-7c41"
+
+    def setUp(self):
+        self.module = load_script_module()
+        patcher = mock.patch.dict(sys.modules)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        sys.modules.pop(PRIVATE_MODULE, None)
+        self.proc_mod = self.module.load_process_module()
+        self.controller = self.proc_mod.WindowsProcessController
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.out = Path(tmp.name) / "samples.jsonl"
+
+    def _main(self, *options: str, command: list[str]) -> tuple[int, str]:
+        stderr = io.StringIO()
+        argv = ["--out", str(self.out), "--activity-class", "a", "--tool", "t", "--child-output", "devnull", *options]
+        with mock.patch.object(self.module, "FALLBACK_WAIT_S", 0.3), contextlib.redirect_stderr(stderr):
+            code = self.module.main([*argv, "--", *command])
+        return code, stderr.getvalue()
+
+    def sleeper(self) -> list[str]:
+        return [sys.executable, "-I", "-c", "import time; time.sleep(30)", "--token", self.MARKER]
+
+    def test_timeout_with_unseen_exit_records_unknowns_and_returns_124(self):
+        started = time.monotonic()
+        with mock.patch.object(self.controller, "terminate_job", return_value=True) as terminate:
+            code, stderr = self._main("--timeout-s", "0.5", command=self.sleeper())
+        self.assertLess(time.monotonic() - started, 20)
+        self.assertEqual(code, self.module.EXIT_TIMEOUT, stderr)
+        terminate.assert_called_once()
+        raw = self.out.read_text(encoding="utf-8")
+        (record,) = [json.loads(line) for line in raw.splitlines()]
+        self.assertIs(record["timed_out"], True)
+        self.assertIsNone(record["exit_code"])
+        self.assertEqual(record["provenance"]["exit_code"], "unknown")
+        self.assertIsNone(record["duration_s"])
+        self.assertEqual(record["provenance"]["duration_s"], "unknown")
+        self.assertIsNone(record["child_lifetime_s"])  # the root was still running when read
+        self.assertGreaterEqual(record["active_processes_at_read"], 1)
+        self.assertNotIn(self.MARKER, raw)
+        self.assertNotIn(self.MARKER, stderr)
+        self.assertNotIn("Traceback", stderr)
+
+    def test_resume_failure_with_unseen_exit_is_a_setup_failure(self):
+        with mock.patch.object(self.controller, "resume_process", return_value=False), \
+                mock.patch.object(self.controller, "terminate_job", return_value=True):
+            code, stderr = self._main(command=self.sleeper())
+        self.assertEqual(code, self.module.EXIT_SETUP_FAILED, stderr)
+        self.assertIn("could not resume", stderr)
+        self.assertIn("had not exited", stderr)
+        self.assertNotIn(self.MARKER, stderr)
+        self.assertFalse(self.out.exists())
+
+    def test_assign_failure_with_unseen_exit_is_a_setup_failure(self):
+        real_assign = self.controller.assign_to_job
+
+        def assign_but_report_failure(job, pid, proc_handle=None):
+            real_assign(job, pid, proc_handle=proc_handle)  # in the Job, so closing it still kills the child
+            return False
+
+        with mock.patch.object(self.controller, "assign_to_job", side_effect=assign_but_report_failure), \
+                mock.patch.object(self.proc_mod.kernel32, "TerminateProcess", return_value=1) as terminate:
+            code, stderr = self._main(command=self.sleeper())
+        self.assertEqual(code, self.module.EXIT_SETUP_FAILED, stderr)
+        terminate.assert_called_once()
+        self.assertIn("could not assign", stderr)
+        self.assertIn("had not exited", stderr)
+        self.assertNotIn(self.MARKER, stderr)
+        self.assertFalse(self.out.exists())
 
 
 @unittest.skipUnless(os.name == "nt", "the recorder measures through Windows Job Objects")
