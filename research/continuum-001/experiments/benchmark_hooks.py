@@ -1,6 +1,5 @@
 """Seeded parity and latency for short, synthetic local notification requests."""
 import argparse
-from importlib.util import find_spec
 import json
 from math import ceil
 from pathlib import Path
@@ -45,8 +44,8 @@ def status_rss(pid):
         return None
 
 
-def run(exe,mode,items):
-    argv=[str(exe)] if mode.startswith("c_") else [sys.executable,"-I",str(ROOT/"experiments/hook.py")]
+def run(exe,mode,items, native=False):
+    argv=[str(exe)] if mode.startswith("c_") or native else [sys.executable,"-I",str(ROOT/"experiments/hook.py")]
     if mode.endswith("_pure"):
         argv.append("--pure")
     cpu0=usage()

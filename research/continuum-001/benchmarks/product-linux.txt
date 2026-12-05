@@ -1,0 +1,4 @@
+......s......................................                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_resource_governor.py:238: Win32 Job Object CPU rate control test is Windows-only
+44 passed, 1 skipped in 3.16s

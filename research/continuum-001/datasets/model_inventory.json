@@ -1,0 +1,18 @@
+{
+  "origin": "Reported inventory as of 2026-12-03; unverified catalog",
+  "account_calls": 0,
+  "names": ["Claude Fable 5.2", "Gemini 4 Neon", "Gemini 4 Carbon", "Astra",
+    "Gemini 3 Flash Preview", "Gemini 3.1 Flash Lite Preview", "DeepSeek V4.1 Flash Free",
+    "Big Pickle", "Hy4 Flash Free", "Nemotron 3.5 Super VL Free", "Nemotron 3.5 Lightning Free",
+    "Iceman Free", "Flint 40B Free", "Tidepool Alpha Free", "MiMo-V2.6-Flash Free",
+    "Seaglass Alpha Free", "Toolcall Free", "LFM3-1.7B Free", "Free Models Router",
+    "Gemma 4 31B Free", "Gemma 4 26B A4B Free", "Nemotron 3 Ultra Free",
+    "Nemotron 3 Nano Omni Free", "ERNIE-5.5-Flash-Preview Free"],
+  "handle_rules": {
+    "Free Models Router": "reported_router; resolved target required on each observation",
+    "other": "unresolved label; model identity or alias relationship requires authorized source"
+  },
+  "availability": null,
+  "price": null,
+  "provider_counters": null
+}
