@@ -1,0 +1,14 @@
+{
+  "AI_COORDINATOR_CLOUD_RESEARCH_003_SPECTRUM.zip": {
+    "sha256": "25e2684c1b60dcf682769c33703481537532d56895dc6a94f9ed1a5c6e2013e1",
+    "manifest_paths": 68
+  },
+  "AI_COORDINATOR_CLOUD_RESEARCH_002.zip": {
+    "sha256": "f207327ebf8bb7feba211fcb5be95c2c82202540bc65cbcfa18c5a75ea39be42",
+    "manifest_paths": 72
+  },
+  "AI_COORDINATOR_CLOUD_LAB_001.zip": {
+    "sha256": "818086a424412582c413f30f5f3f76ccc6c89aa428252d23ccd3952fdc40fc6e",
+    "manifest_paths": 29
+  }
+}
