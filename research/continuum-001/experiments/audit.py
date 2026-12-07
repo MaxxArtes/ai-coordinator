@@ -31,6 +31,13 @@ def audit():
             assert abs(published["p95_ms"]-exact95)<1e-12
             assert abs(published["mean_ms"]-mean(samples))<1e-12
         checks[file]={"trials":expected,"replies":sum(len(v) for v in found.values())}
+    contention=read("hook_contention.json")
+    assert len(contention["raw"])==72
+    for key, summary in contention["summary"].items():
+        group=[r for r in contention["raw"] if f"{r['language']}/{r['workers']}/{r['interval_us']}"==key]
+        assert len(group)==6
+        assert all(len(r["samples"])==256 and sorted(r["samples"])[243]==r["p95_queue_to_reply_ms"] for r in group)
+    checks["hook_contention.json"]={"trials":72,"replies":18432}
     faults=read("receipt_crashes.json")
     assert len(faults)==21 and all(x["after"]=={"outbox":"acknowledged","effects":1} for x in faults)
     before={r["point"]:r["before"] for r in faults}
