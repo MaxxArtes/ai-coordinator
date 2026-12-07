@@ -14,3 +14,5 @@ O bundle local não foi utilizado. Testes próprios do produto usam o commit pú
 ## Frente permanente de compatibilidade
 
 Ler [CP-005](checkpoints/CP-005.md) e o [relatório Windows](reports/WINDOWS_SANDBOX_RESEARCH.md). WPS‑01: `python3 experiments/approval_storm.py` e `python3 -m unittest discover -s tests -v`. Prioridades: reentrada com justiça, confirmação de releases upstream e homologação em Windows autorizado com sandbox ativo. Esta frente pertence ao Work Cloud. REMOTE LAB 001 conserva o escopo da bancada.
+
+CP‑006 concluiu o [WPS‑02](reports/APPROVAL_FAIRNESS.md) com dados reproduzíveis em `benchmarks/approval-fairness-WPS-02.zip`. Próximos ensaios: falsos diagnósticos de incompatibilidade, limites emprestáveis e prazos em missões concorrentes, timeout/reinício de hooks. Preflight MSIX, B3‑09 e homologação de descendentes seguem no eixo nativo.

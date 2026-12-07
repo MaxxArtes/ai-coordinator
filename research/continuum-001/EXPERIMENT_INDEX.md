@@ -14,3 +14,4 @@
 | C09-DRIFT-01 | Abstenção e janela de aprendizado, com gate fixo | 512 trajetórias sintéticas, `experiments/drift.py` |
 
 | WPS‑01 | `experiments/approval_storm.py` | 32 sementes × 4 cenários × 5 políticas sintéticas | [protocolo e resultado](reports/PROCESS_STORM_ANALYSIS.md) |
+| WPS‑02 | `experiments/approval_fairness.py` | 48 sementes × 4 cargas × 6 políticas sintéticas | [protocolo e resultado](reports/APPROVAL_FAIRNESS.md) |

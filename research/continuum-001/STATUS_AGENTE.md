@@ -1,7 +1,7 @@
-# CONTINUUM 001 · CP-005
+# CONTINUUM 001 · CP-006
 
-07/12/2026, 11h08 Cuiabá / 15h08 UTC. Branch `research/cloud/continuum-001`. Base do produto `66b11903ca2539c347def5171945bf74276f0bdb`. Aproximadamente sete minutos de pesquisa efetiva nesta retomada, mais cerca de 14 minutos observáveis na sessão anterior.
+07/12/2026, 12h47 Cuiabá / 16h47 UTC. Branch research/cloud/continuum-001. Base do produto 66b11903ca2539c347def5171945bf74276f0bdb. Aproximadamente dois minutos nesta retomada, além dos cerca de 21 registrados até CP-005.
 
-Compatibilidade e confiabilidade passaram a integrar o backlog permanente. A triagem verificou 13 relatos upstream e o experimento WPS‑01 comparou cinco políticas em 128 cargas sintéticas. Suíte local com 18 testes aprovados. O controle de duplicatas reduziu o pico preservando revisões legítimas; o teto sozinho prejudicou pedidos distintos sem reentrada. Homologação nativa Windows e identificação da versão exata de correções upstream seguem pendentes.
+WPS‑02 concluído com 1.152 simulações e 21 testes aprovados. A política por missão protegeu as missões de baixo volume com perda de conclusão geral durante rajadas. Pulso do Windows: 13 relatos triados, sem homologação nativa de PowerShell MSIX, órfãos ou acúmulo de ACEs.
 
-Próximo ciclo: justiça e reentrada, teste de classificação incorreta e recuperação do hook residente. [Checkpoint](checkpoints/CP-005.md) · [Backlog](RESEARCH_BACKLOG.md) · [Resultados](reports/PROCESS_STORM_ANALYSIS.md)
+Próximo: teto emprestável, prazos e classificação incorreta, em paralelo com a trilha de evidência Windows. [Checkpoint](checkpoints/CP-006.md) · [Resultados](reports/APPROVAL_FAIRNESS.md)

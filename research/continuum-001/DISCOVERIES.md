@@ -7,3 +7,4 @@
 - **C06-GATE-01.** O fim do lançador não prova o fim do descendente. Doze cenários Linux de transferência e encerramento identificaram os dois eventos separadamente.
 
 - WPS‑01: deduplicação simultânea dominou a ablação sob repetição. Teto sozinho perdeu revisões legítimas em rajada heterogênea; reentrada e justiça são a hipótese seguinte.
+- WPS‑02: a disciplina round-robin isolada teve efeito pequeno; a proteção das missões menores veio principalmente do teto por missão. Reentrada recuperou parte da vazão ao custo de novas tentativas e maior P95 em sobrecarga.

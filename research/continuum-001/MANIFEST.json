@@ -1,17 +1,18 @@
 {
-  "checkpoint": "CP-005",
+  "checkpoint": "CP-006",
   "base": "66b11903ca2539c347def5171945bf74276f0bdb",
   "source_sha256": {
     "AI_COORDINATOR_CURRENT_STATE.md": "149f5eeae5fe616376d91fe8a4defb8631c1fb910b5f969cf31d12150b0a644c",
-    "CONTINUUM_RESUME.md": "828f84d943d796a256b47633fb3071841e2326ca7cdd1bb874a233296d744b68",
-    "DECISION_MATRIX.md": "2cc05ce326bb2182bd8a3ec896e5321ab6676e27a16bb048689189761972f5aa",
-    "DISCOVERIES.md": "075a4ca06ab639fbe95df3d6d2abc3abab060d959f28b2112493bea4dadc6850",
-    "EXPERIMENT_INDEX.md": "a933f5495b4b0f8eb033d6dfbd5f8bb3f691b355b5634c6e0cd595648e8c77cb",
+    "CONTINUUM_RESUME.md": "a23405f5bab2a35d242f8c5aeb51bb9aac2850f4816014413b77d334cd77f6ad",
+    "DECISION_MATRIX.md": "600cd7a2a1296c6abe67a5fb76ead7467fa894ea5484d4275c276ede38527b4d",
+    "DISCOVERIES.md": "ed17fa9afbb14cb0b7dbfd29d4c3832b7c943a8c6ad4abe458b530241f053c37",
+    "EXPERIMENT_INDEX.md": "876451d6bd35b22d482b3705ca8fc5db11823a65cd355d269d277159baba1dd4",
     "OPERACAO_CONTINUA.md": "6a4cec5caba4699f125751d5181c895eae802df757121ce918735425a8441132",
-    "RESEARCH_BACKLOG.md": "4df186a6f742c28156badc9ab5272e2a108e0f94daaef6abce20924e43f504c2",
-    "STATUS_AGENTE.md": "56f24dea1fc5a28054ad029a40450366a7a31b10a4d18adda60f43912587acec",
+    "RESEARCH_BACKLOG.md": "8df6157a5175cc39fe031ab5bed528d278f033ca64c39fde8edf7280994e920b",
+    "STATUS_AGENTE.md": "94ed40210b42a72e90b34bb9758f2f08fcd38587a9d8eea7304a6e6aa3d43146",
     "architecture/continuous_policy.md": "0cd0bfa63cf4aa9c45b6710232d546d8381a19eb76318e4ad3310737f97e0c87",
     "architecture/model_fingerprint.md": "f04d4995ef828d7fcfeff8d9df507361916abc9cb902241222a8007c6503ef1f",
+    "benchmarks/approval-fairness-WPS-02.zip": "47f6825f807cdb038b1dc66799cfbf646fa8d78cf04f7a1b84676098ee64df1a",
     "benchmarks/approval-storm-WPS-01.zip": "ac5808c11b38bcd37a5a56c5bc8f620236f94facbf5c971c582519c633635e3c",
     "benchmarks/evidence-CP-004.zip": "bf8595fc00c5c6fa0482f33b28affd529428c8106a1abd828dc747e0f0eef676",
     "checkpoints/CP-001.md": "646b2d0117608c4c4d1463752dc3d674da65145fe1809cb2b2dd5e291f59b8d1",
@@ -19,7 +20,9 @@
     "checkpoints/CP-003.md": "2c001383e5394312e25b3fcd065cb60a823043eddb5c4861f31af4c6bb45ab3a",
     "checkpoints/CP-004.md": "e00f49a82e6ddfcb6f9996d2429fa070b2c3a7be73bf34604715ea0e1d0cbc4a",
     "checkpoints/CP-005.md": "86dd8999d895e5ac4578acf95aa752b8962e84d4b4641e61abc0b3ab2bfb6b3a",
+    "checkpoints/CP-006.md": "345bd9c6eab65772eb76af6dafdbfaa5f057b7cea5662dca60adb9aed61a0cec",
     "datasets/model_inventory.json": "9f2dd4026d1fba037b9d12668e0b422a522f20f3d26da1ff66f48c98e67232ad",
+    "experiments/approval_fairness.py": "f61bbf95b771ce51a82be3ace550ece3a40bc7497c83f7b0d7c4c37e06510ff3",
     "experiments/approval_storm.py": "0b7b84af809c4680c531d51c93761e8e2982f1a05b080dcd7ef4132dabc01bf0",
     "experiments/audit.py": "64c5db25cad14b397a8af890c5fb525d918903c986e1e15160d76b51e20655b0",
     "experiments/benchmark_compiled.py": "670d5cfe2033186c44b963f574492c3a8b64327e886713b4c28491c0ce0c4a54",
@@ -39,6 +42,7 @@
     "experiments/resident_sched.py": "2e4ddd3fd4e57613e5fbb6b0efd011b00e1a0822aee7db55820c099934436802",
     "experiments/scheduling_followup.py": "2ff08b047772204efd88652e335bce9fc7b7cb08b62d0e6569afd364b883502e",
     "experiments/telemetry_transport.py": "1259ab528aea4013835008ff6c28466936a9cbc5c4e4579097d9d64612fc11db",
+    "reports/APPROVAL_FAIRNESS.md": "65e5a62747eeaee4bdd59552c3aac55cc492879df1c4df2e72f5db2dfea1995c",
     "reports/APPROVAL_STORM_SPEC.md": "77e2b5488af7dede4dfc87358ce1ed3cf2b184a4fe722f73fd47c03796b41daf",
     "reports/ORPHAN_PROCESS_RECOVERY.md": "e90feb5cf07ad011b6bb3124e64968560cdcf94c05e74f640ee8a4fe801cf2f1",
     "reports/PROCESS_STORM_ANALYSIS.md": "ff469f0ea3fa66cefc6bed363d9b17ee877ed41ce79e9b81b3bf0e0cfdca48e5",
@@ -48,6 +52,7 @@
     "sources/labs.json": "866741b09f10ec0b888ab9e4b00690821766f3d406ec90603fedc96289fbd030",
     "sources/start.txt": "d6eb244d2863df23d0d134d12e3f46791d5ec80fced4f2439ff5db4ab8ba62c0",
     "sources/toolchains.sha256": "fcd3e705cf7ea9b5c67015ee39263a12af4f3cbbe83891d563a743d7a4ae1625",
+    "tests/test_approval_fairness.py": "9fb7d8bbf1d061cfcd3defdbeeb114b0f43a3715194a3bc55ddec58f7cc24a51",
     "tests/test_approval_storm.py": "671b542f6beee85ea4468680f76b55f5c25922f90998d756a5caa27275c5e616",
     "tests/test_context_and_models.py": "4213262afbf868421d493dfee914f8e31c22a500e4a69bf468686590764d8796",
     "tests/test_hooks.py": "47f232acc25092c8bee3ecaef05110f98efb4e104f742d54b6d271f68e27e7fc",
@@ -80,5 +85,14 @@
       42031
     ],
     "runs": 640
+  },
+  "wps02": {
+    "archive": "benchmarks/approval-fairness-WPS-02.zip",
+    "approval-fairness.json": "95ac507efdae806f4866f2dab31f7f559b88994228f5a331f4abdbe68f493de6",
+    "seeds": [
+      42100,
+      42147
+    ],
+    "runs": 1152
   }
 }

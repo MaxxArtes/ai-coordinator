@@ -2,7 +2,8 @@
 
 | Prioridade | Frente | Evidência e próxima experiência |
 |---|---|---|
-| P0 | 06 · Compatibilidade e resiliência permanente | WPS‑01 mostra perdas de pedidos distintos sob teto sozinho. Testar backpressure justo com reentrada limitada; reservar capacidade de recuperação. Homologação Windows separada. |
+| P0 | 06 · Compatibilidade e resiliência permanente | WPS‑01 e WPS‑02 concluídos na fila de autorizações. Investigar classificação incorreta, teto emprestável e prazos sob múltiplas missões pesadas. |
+| P0 | 06 · Sandbox Windows e B3‑09 | Triagem upstream concluída para 13 relatos. Correlacionar PR, commit e release. Ensaios nativos de PowerShell MSI × MSIX × 5.1, processos órfãos, ACEs e SIDs estão pendentes. |
 | Agora | 01 Arquitetura híbrida | Quente tem p95 semelhante entre linguagens. Medir restart/timeout, fila limitada e custo de vida útil em hooks equivalentes. |
 | Alta | 05 Governança | 21 perdas de ACK reconciliadas. Leitura de recibo sem efeito validada. Conectar a revisão, Ledger e destinos do Core só após mapear contratos. |
 | Alta | 02 Telemetria | Cache batch reduz tráfego e durabilidade por transação, com vista rica mais velha. Isolar semântica de guardas frescos da UI. |
