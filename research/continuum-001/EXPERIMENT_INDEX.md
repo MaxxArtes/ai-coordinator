@@ -12,3 +12,5 @@
 | C05-REC-02 | Reconciliação em modo somente leitura | 4 testes novos, CP-004 |
 | C06-GATE-01 | Encerramento separado do lançador e descendente | 12 fixtures Linux, CP-004 |
 | C09-DRIFT-01 | Abstenção e janela de aprendizado, com gate fixo | 512 trajetórias sintéticas, `experiments/drift.py` |
+
+| WPS‑01 | `experiments/approval_storm.py` | 32 sementes × 4 cenários × 5 políticas sintéticas | [protocolo e resultado](reports/PROCESS_STORM_ANALYSIS.md) |

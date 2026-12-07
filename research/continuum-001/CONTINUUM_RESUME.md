@@ -10,3 +10,7 @@ A unidade de persistência é `research/cloud/continuum-001` sob `research/conti
 6. Próxima hipótese: o hook persistente permanece vantajoso sob timeout/restart se a fila for limitada e a fase de readiness for explícita. Manter toda autoridade de efeito no Core e medir recuperação separadamente.
 
 O bundle local não foi utilizado. Testes próprios do produto usam o commit público `1d170c5b675548469e311525bf7f1d18f2123870` e foram executados em Linux. As medições sintéticas não homologam GPU nem Windows.
+
+## Frente permanente de compatibilidade
+
+Ler [CP-005](checkpoints/CP-005.md) e o [relatório Windows](reports/WINDOWS_SANDBOX_RESEARCH.md). WPS‑01: `python3 experiments/approval_storm.py` e `python3 -m unittest discover -s tests -v`. Prioridades: reentrada com justiça, confirmação de releases upstream e homologação em Windows autorizado com sandbox ativo. Esta frente pertence ao Work Cloud. REMOTE LAB 001 conserva o escopo da bancada.

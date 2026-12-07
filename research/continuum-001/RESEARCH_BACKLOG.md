@@ -2,6 +2,7 @@
 
 | Prioridade | Frente | Evidência e próxima experiência |
 |---|---|---|
+| P0 | 06 · Compatibilidade e resiliência permanente | WPS‑01 mostra perdas de pedidos distintos sob teto sozinho. Testar backpressure justo com reentrada limitada; reservar capacidade de recuperação. Homologação Windows separada. |
 | Agora | 01 Arquitetura híbrida | Quente tem p95 semelhante entre linguagens. Medir restart/timeout, fila limitada e custo de vida útil em hooks equivalentes. |
 | Alta | 05 Governança | 21 perdas de ACK reconciliadas. Leitura de recibo sem efeito validada. Conectar a revisão, Ledger e destinos do Core só após mapear contratos. |
 | Alta | 02 Telemetria | Cache batch reduz tráfego e durabilidade por transação, com vista rica mais velha. Isolar semântica de guardas frescos da UI. |

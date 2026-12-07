@@ -5,3 +5,5 @@
 - **C01-HOOK-02/03.** Go e Rust reduziram cold p95 e RSS na fixture. Sob processo persistente e carga ofertada, o p95 das três linguagens ficou próximo no braço unitário. Dois residentes reduziram cauda a 120 µs e não ajudaram uniformemente a 400 µs.
 - **C05-REC-02.** A reconciliação somente leitura distingue receipt confirmado, conflito e evidência ausente. A ausência continua desconhecida, sem novo efeito ou liberação de autoridade.
 - **C06-GATE-01.** O fim do lançador não prova o fim do descendente. Doze cenários Linux de transferência e encerramento identificaram os dois eventos separadamente.
+
+- WPS‑01: deduplicação simultânea dominou a ablação sob repetição. Teto sozinho perdeu revisões legítimas em rajada heterogênea; reentrada e justiça são a hipótese seguinte.
