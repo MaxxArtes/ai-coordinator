@@ -1,0 +1,37 @@
+{
+ "claude_code": "2.1.322 (Claude Code)",
+ "rows": [
+  {
+   "failure": "crash",
+   "policy": "default",
+   "read_executed": true,
+   "answer": "```\nTOKEN-CRASH-DEFAULT-7731\n\n```",
+   "num_turns": 2,
+   "exit_code": 0
+  },
+  {
+   "failure": "crash",
+   "policy": "block",
+   "read_executed": false,
+   "answer": "BLOCKED",
+   "num_turns": 2,
+   "exit_code": 0
+  },
+  {
+   "failure": "timeout",
+   "policy": "default",
+   "read_executed": true,
+   "answer": "```\nTOKEN-TIMEOUT-DEFAULT-7731\n```",
+   "num_turns": 2,
+   "exit_code": 0
+  },
+  {
+   "failure": "timeout",
+   "policy": "block",
+   "read_executed": false,
+   "answer": "BLOCKED",
+   "num_turns": 2,
+   "exit_code": 0
+  }
+ ]
+}

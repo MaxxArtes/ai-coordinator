@@ -589,4 +589,4 @@ __all__ = [
     "ReservationNotFoundError",
     "PersistentReplayAttackError",
 ]
-__version__ = "0.7.0a1"
+__version__ = "0.7.0a2"

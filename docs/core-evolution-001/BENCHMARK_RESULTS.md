@@ -42,3 +42,16 @@ A medida é local e usa um único arquivo sintético. `tracemalloc` mede alocaç
 | TSV | 6.078 | 1.721 | 1.721 |
 
 TSV usou 42,6% menos tokens que JSON compacto nesse conjunto. A comparação cobre somente o payload. Utilização real inclui mensagens, esquemas e custos específicos do provedor. O contrato JSON do MCP segue aplicável.
+
+## Ponte 0.7.0-alpha.2
+
+Lotes pelo servidor MCP real e pelo Broker, de 2 a 8 passos, 12 pares por tamanho e 840 etapas com recibo verificado. A mediana caiu 25,3% com 2 passos, 50,3% com 6 e 51,0% com 8. Detalhes em [INTEGRATION_GATE](INTEGRATION_GATE.md#lotes-de-2-a-8-passos).
+
+Uso real pelo Claude Code 2.1.322 (Haiku), com a mesma pergunta e sem nomear ferramentas:
+
+| Modo | Rodadas | Leituras pela ponte | Turnos | Tokens totais (entrada + cache + saída) | Tempo |
+|---|---:|---:|---:|---:|---:|
+| Cooperativo | 2 | 0 de 3 | 3 e 2 | 67.715 e 45.351 | 11,4 s e 8,9 s |
+| Mediado (`Read`/`Grep`/`Glob` negados) | 2 | 2 e 2, com recibo | 5 e 5 | 120.978 e 119.533 | 21,2 s e 19,4 s |
+
+As duas configurações responderam corretamente. A mediação por negação custou um turno de negação, um de `ToolSearch` e a troca de ferramenta. Não há redução de tokens demonstrada. [Dados](evidence/alpha2/claude_coverage_probe.json)

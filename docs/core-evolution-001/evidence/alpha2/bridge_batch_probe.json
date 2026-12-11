@@ -1,0 +1,1420 @@
+{
+ "rounds": 12,
+ "verified_steps": 840,
+ "summary": {
+  "2": {
+   "individual_median_ms": 12.948,
+   "batch_median_ms": 9.668,
+   "ratio_reduction_pct": 25.3,
+   "paired_delta_median_ms": -3.329,
+   "batch_faster_pairs": 12,
+   "payload_individual_median": 2722.0,
+   "payload_batch_median": 2061.0
+  },
+  "3": {
+   "individual_median_ms": 20.456,
+   "batch_median_ms": 13.165,
+   "ratio_reduction_pct": 35.6,
+   "paired_delta_median_ms": -7.501,
+   "batch_faster_pairs": 11,
+   "payload_individual_median": 4092.0,
+   "payload_batch_median": 2654.0
+  },
+  "4": {
+   "individual_median_ms": 26.374,
+   "batch_median_ms": 15.936,
+   "ratio_reduction_pct": 39.6,
+   "paired_delta_median_ms": -10.193,
+   "batch_faster_pairs": 11,
+   "payload_individual_median": 5458.0,
+   "payload_batch_median": 3245.0
+  },
+  "5": {
+   "individual_median_ms": 33.13,
+   "batch_median_ms": 18.187,
+   "ratio_reduction_pct": 45.1,
+   "paired_delta_median_ms": -14.73,
+   "batch_faster_pairs": 12,
+   "payload_individual_median": 6823.5,
+   "payload_batch_median": 3834.0
+  },
+  "6": {
+   "individual_median_ms": 41.592,
+   "batch_median_ms": 20.662,
+   "ratio_reduction_pct": 50.3,
+   "paired_delta_median_ms": -19.902,
+   "batch_faster_pairs": 12,
+   "payload_individual_median": 8189.5,
+   "payload_batch_median": 4423.0
+  },
+  "7": {
+   "individual_median_ms": 49.361,
+   "batch_median_ms": 25.942,
+   "ratio_reduction_pct": 47.4,
+   "paired_delta_median_ms": -24.194,
+   "batch_faster_pairs": 12,
+   "payload_individual_median": 9569.0,
+   "payload_batch_median": 5026.0
+  },
+  "8": {
+   "individual_median_ms": 54.048,
+   "batch_median_ms": 26.488,
+   "ratio_reduction_pct": 51.0,
+   "paired_delta_median_ms": -27.751,
+   "batch_faster_pairs": 12,
+   "payload_individual_median": 10937.5,
+   "payload_batch_median": 5617.0
+  }
+ },
+ "rows": [
+  {
+   "size": 2,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 59265500,
+   "calls": 2,
+   "payload_json_bytes": 2716
+  },
+  {
+   "size": 2,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 10891100,
+   "calls": 1,
+   "payload_json_bytes": 2057
+  },
+  {
+   "size": 2,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 9788500,
+   "calls": 1,
+   "payload_json_bytes": 2060
+  },
+  {
+   "size": 2,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 12913300,
+   "calls": 2,
+   "payload_json_bytes": 2720
+  },
+  {
+   "size": 2,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 13114100,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 8915400,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 9369200,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 12668900,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 12371600,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 9694200,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 9351500,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 12961400,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 12632400,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 9640800,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 9616500,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 13051800,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 13290400,
+   "calls": 2,
+   "payload_json_bytes": 2721
+  },
+  {
+   "size": 2,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 9888500,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 10267900,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 12593100,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 12935200,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 2,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 9628300,
+   "calls": 1,
+   "payload_json_bytes": 2061
+  },
+  {
+   "size": 2,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 10051000,
+   "calls": 1,
+   "payload_json_bytes": 2060
+  },
+  {
+   "size": 2,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 13401700,
+   "calls": 2,
+   "payload_json_bytes": 2722
+  },
+  {
+   "size": 3,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 20448500,
+   "calls": 3,
+   "payload_json_bytes": 4088
+  },
+  {
+   "size": 3,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 13944300,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 12922200,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 20389300,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 3,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 21522000,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 3,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 12378500,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 14392800,
+   "calls": 1,
+   "payload_json_bytes": 2655
+  },
+  {
+   "size": 3,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 19531100,
+   "calls": 3,
+   "payload_json_bytes": 4091
+  },
+  {
+   "size": 3,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 20464200,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 3,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 13446100,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 13408800,
+   "calls": 1,
+   "payload_json_bytes": 2653
+  },
+  {
+   "size": 3,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 20943100,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 3,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 19556600,
+   "calls": 3,
+   "payload_json_bytes": 4091
+  },
+  {
+   "size": 3,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 12457700,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 12449200,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 20416500,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 3,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 21298100,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 3,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 13500600,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 438598100,
+   "calls": 1,
+   "payload_json_bytes": 2655
+  },
+  {
+   "size": 3,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 21350800,
+   "calls": 3,
+   "payload_json_bytes": 4091
+  },
+  {
+   "size": 3,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 21407200,
+   "calls": 3,
+   "payload_json_bytes": 4090
+  },
+  {
+   "size": 3,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 12910200,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 12411800,
+   "calls": 1,
+   "payload_json_bytes": 2654
+  },
+  {
+   "size": 3,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 20445400,
+   "calls": 3,
+   "payload_json_bytes": 4092
+  },
+  {
+   "size": 4,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 26233200,
+   "calls": 4,
+   "payload_json_bytes": 5457
+  },
+  {
+   "size": 4,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 16607400,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 16713300,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 26813500,
+   "calls": 4,
+   "payload_json_bytes": 5457
+  },
+  {
+   "size": 4,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 26316800,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 15389700,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 15857800,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 26501700,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 26540300,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 16014100,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 16146000,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 26431200,
+   "calls": 4,
+   "payload_json_bytes": 5457
+  },
+  {
+   "size": 4,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 23995000,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 14423900,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 16116700,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 24995600,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 29015900,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 15078800,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 14270400,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 24332000,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 4,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 26154900,
+   "calls": 4,
+   "payload_json_bytes": 5457
+  },
+  {
+   "size": 4,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 15094600,
+   "calls": 1,
+   "payload_json_bytes": 3245
+  },
+  {
+   "size": 4,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 372450700,
+   "calls": 1,
+   "payload_json_bytes": 3246
+  },
+  {
+   "size": 4,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 32072600,
+   "calls": 4,
+   "payload_json_bytes": 5458
+  },
+  {
+   "size": 5,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 38593300,
+   "calls": 5,
+   "payload_json_bytes": 6822
+  },
+  {
+   "size": 5,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 19646500,
+   "calls": 1,
+   "payload_json_bytes": 3833
+  },
+  {
+   "size": 5,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 17759000,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 32493400,
+   "calls": 5,
+   "payload_json_bytes": 6824
+  },
+  {
+   "size": 5,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 30764300,
+   "calls": 5,
+   "payload_json_bytes": 6823
+  },
+  {
+   "size": 5,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 18072100,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 21429800,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 31551100,
+   "calls": 5,
+   "payload_json_bytes": 6823
+  },
+  {
+   "size": 5,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 32105300,
+   "calls": 5,
+   "payload_json_bytes": 6824
+  },
+  {
+   "size": 5,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 18589700,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 16203200,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 33413300,
+   "calls": 5,
+   "payload_json_bytes": 6823
+  },
+  {
+   "size": 5,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 30911300,
+   "calls": 5,
+   "payload_json_bytes": 6823
+  },
+  {
+   "size": 5,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 18640800,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 18302200,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 33027000,
+   "calls": 5,
+   "payload_json_bytes": 6824
+  },
+  {
+   "size": 5,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 33232700,
+   "calls": 5,
+   "payload_json_bytes": 6824
+  },
+  {
+   "size": 5,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 17503900,
+   "calls": 1,
+   "payload_json_bytes": 3833
+  },
+  {
+   "size": 5,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 20909300,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 34955300,
+   "calls": 5,
+   "payload_json_bytes": 6824
+  },
+  {
+   "size": 5,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 444903100,
+   "calls": 5,
+   "payload_json_bytes": 6826
+  },
+  {
+   "size": 5,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 16650500,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 17087800,
+   "calls": 1,
+   "payload_json_bytes": 3834
+  },
+  {
+   "size": 5,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 36676100,
+   "calls": 5,
+   "payload_json_bytes": 6823
+  },
+  {
+   "size": 6,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 40072100,
+   "calls": 6,
+   "payload_json_bytes": 8190
+  },
+  {
+   "size": 6,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 21074400,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 19910900,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 40510100,
+   "calls": 6,
+   "payload_json_bytes": 8189
+  },
+  {
+   "size": 6,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 39098200,
+   "calls": 6,
+   "payload_json_bytes": 8188
+  },
+  {
+   "size": 6,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 19433400,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 20249000,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 39426200,
+   "calls": 6,
+   "payload_json_bytes": 8190
+  },
+  {
+   "size": 6,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 38132000,
+   "calls": 6,
+   "payload_json_bytes": 8190
+  },
+  {
+   "size": 6,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 19422700,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 19582500,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 43314900,
+   "calls": 6,
+   "payload_json_bytes": 8189
+  },
+  {
+   "size": 6,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 38977100,
+   "calls": 6,
+   "payload_json_bytes": 8189
+  },
+  {
+   "size": 6,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 20003100,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 21399100,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 412338500,
+   "calls": 6,
+   "payload_json_bytes": 8190
+  },
+  {
+   "size": 6,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 43717000,
+   "calls": 6,
+   "payload_json_bytes": 8190
+  },
+  {
+   "size": 6,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 23839000,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 24410500,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 47628400,
+   "calls": 6,
+   "payload_json_bytes": 8189
+  },
+  {
+   "size": 6,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 42674500,
+   "calls": 6,
+   "payload_json_bytes": 8189
+  },
+  {
+   "size": 6,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 22748300,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 22895300,
+   "calls": 1,
+   "payload_json_bytes": 4423
+  },
+  {
+   "size": 6,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 45014900,
+   "calls": 6,
+   "payload_json_bytes": 8190
+  },
+  {
+   "size": 7,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 53294700,
+   "calls": 7,
+   "payload_json_bytes": 9554
+  },
+  {
+   "size": 7,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 26830000,
+   "calls": 1,
+   "payload_json_bytes": 5012
+  },
+  {
+   "size": 7,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 26963200,
+   "calls": 1,
+   "payload_json_bytes": 5015
+  },
+  {
+   "size": 7,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 50391300,
+   "calls": 7,
+   "payload_json_bytes": 9570
+  },
+  {
+   "size": 7,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 51252000,
+   "calls": 7,
+   "payload_json_bytes": 9570
+  },
+  {
+   "size": 7,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 25712300,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 26172600,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 436127400,
+   "calls": 7,
+   "payload_json_bytes": 9569
+  },
+  {
+   "size": 7,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 49270900,
+   "calls": 7,
+   "payload_json_bytes": 9569
+  },
+  {
+   "size": 7,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 26919300,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 30968300,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 44902900,
+   "calls": 7,
+   "payload_json_bytes": 9570
+  },
+  {
+   "size": 7,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 46904100,
+   "calls": 7,
+   "payload_json_bytes": 9569
+  },
+  {
+   "size": 7,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 28554200,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 23298200,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 46937000,
+   "calls": 7,
+   "payload_json_bytes": 9569
+  },
+  {
+   "size": 7,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 49451800,
+   "calls": 7,
+   "payload_json_bytes": 9570
+  },
+  {
+   "size": 7,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 23823100,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 22374500,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 47123100,
+   "calls": 7,
+   "payload_json_bytes": 9569
+  },
+  {
+   "size": 7,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 44289700,
+   "calls": 7,
+   "payload_json_bytes": 9569
+  },
+  {
+   "size": 7,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 24401700,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 24209400,
+   "calls": 1,
+   "payload_json_bytes": 5026
+  },
+  {
+   "size": 7,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 437941900,
+   "calls": 7,
+   "payload_json_bytes": 9570
+  },
+  {
+   "size": 8,
+   "round": 0,
+   "arm": "individual",
+   "elapsed_ns": 56086800,
+   "calls": 8,
+   "payload_json_bytes": 10938
+  },
+  {
+   "size": 8,
+   "round": 0,
+   "arm": "batch",
+   "elapsed_ns": 26772700,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 1,
+   "arm": "batch",
+   "elapsed_ns": 29523500,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 1,
+   "arm": "individual",
+   "elapsed_ns": 56744000,
+   "calls": 8,
+   "payload_json_bytes": 10937
+  },
+  {
+   "size": 8,
+   "round": 2,
+   "arm": "individual",
+   "elapsed_ns": 52380400,
+   "calls": 8,
+   "payload_json_bytes": 10938
+  },
+  {
+   "size": 8,
+   "round": 2,
+   "arm": "batch",
+   "elapsed_ns": 27681900,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 3,
+   "arm": "batch",
+   "elapsed_ns": 28051900,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 3,
+   "arm": "individual",
+   "elapsed_ns": 52316600,
+   "calls": 8,
+   "payload_json_bytes": 10935
+  },
+  {
+   "size": 8,
+   "round": 4,
+   "arm": "individual",
+   "elapsed_ns": 53639300,
+   "calls": 8,
+   "payload_json_bytes": 10936
+  },
+  {
+   "size": 8,
+   "round": 4,
+   "arm": "batch",
+   "elapsed_ns": 25027100,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 5,
+   "arm": "batch",
+   "elapsed_ns": 24762000,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 5,
+   "arm": "individual",
+   "elapsed_ns": 52386500,
+   "calls": 8,
+   "payload_json_bytes": 10937
+  },
+  {
+   "size": 8,
+   "round": 6,
+   "arm": "individual",
+   "elapsed_ns": 524125800,
+   "calls": 8,
+   "payload_json_bytes": 10939
+  },
+  {
+   "size": 8,
+   "round": 6,
+   "arm": "batch",
+   "elapsed_ns": 26636000,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 7,
+   "arm": "batch",
+   "elapsed_ns": 24815200,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 7,
+   "arm": "individual",
+   "elapsed_ns": 52453200,
+   "calls": 8,
+   "payload_json_bytes": 10938
+  },
+  {
+   "size": 8,
+   "round": 8,
+   "arm": "individual",
+   "elapsed_ns": 61970100,
+   "calls": 8,
+   "payload_json_bytes": 10938
+  },
+  {
+   "size": 8,
+   "round": 8,
+   "arm": "batch",
+   "elapsed_ns": 26382700,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 9,
+   "arm": "batch",
+   "elapsed_ns": 26040600,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 9,
+   "arm": "individual",
+   "elapsed_ns": 57608000,
+   "calls": 8,
+   "payload_json_bytes": 10938
+  },
+  {
+   "size": 8,
+   "round": 10,
+   "arm": "individual",
+   "elapsed_ns": 54457000,
+   "calls": 8,
+   "payload_json_bytes": 10937
+  },
+  {
+   "size": 8,
+   "round": 10,
+   "arm": "batch",
+   "elapsed_ns": 26592400,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 11,
+   "arm": "batch",
+   "elapsed_ns": 24621300,
+   "calls": 1,
+   "payload_json_bytes": 5617
+  },
+  {
+   "size": 8,
+   "round": 11,
+   "arm": "individual",
+   "elapsed_ns": 52166800,
+   "calls": 8,
+   "payload_json_bytes": 10936
+  }
+ ],
+ "environment": {
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.22000-SP0",
+  "mcp": "2.3.0"
+ }
+}

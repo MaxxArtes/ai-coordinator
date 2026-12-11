@@ -1,0 +1,194 @@
+{
+ "question": "In sample.py, what does the function `reconcile_session` return, and which state does it assign when every planned step completed? Quote the line of its signature. Be brief.",
+ "claude_code": "2.1.322 (Claude Code)",
+ "python": "3.14.5",
+ "platform": "win32",
+ "rows": [
+  {
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 11.39,
+   "num_turns": 3,
+   "cost_usd": 0.0026583200000000005,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 562,
+    "cache_read_input_tokens": 58172,
+    "cache_creation_input_tokens": 8975
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_mentions_signature": true,
+   "answer_mentions_state": true,
+   "permission_denials": 0
+  },
+  {
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 21.22,
+   "num_turns": 5,
+   "cost_usd": 0.004079500000000001,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 862,
+    "cache_read_input_tokens": 107230,
+    "cache_creation_input_tokens": 12876
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "ToolSearch",
+     "category": "other",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "other": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_mentions_signature": true,
+   "answer_mentions_state": true,
+   "permission_denials": 1
+  },
+  {
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 8.9,
+   "num_turns": 2,
+   "cost_usd": 0.0023508,
+   "tokens": {
+    "input_tokens": 4,
+    "output_tokens": 454,
+    "cache_read_input_tokens": 36080,
+    "cache_creation_input_tokens": 8813
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_mentions_signature": true,
+   "answer_mentions_state": true,
+   "permission_denials": 0
+  },
+  {
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 19.37,
+   "num_turns": 5,
+   "cost_usd": 0.00394988,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 803,
+    "cache_read_input_tokens": 106298,
+    "cache_creation_input_tokens": 12422
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "ToolSearch",
+     "category": "other",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "other": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_mentions_signature": true,
+   "answer_mentions_state": true,
+   "permission_denials": 1
+  }
+ ],
+ "mcp_sdk": "2.3.0"
+}
