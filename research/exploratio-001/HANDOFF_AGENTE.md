@@ -44,3 +44,9 @@ Linux físico para runners com getrusage/processos. Resultados: stage2/AUTONOMY_
     python3 -m experiments.verify_stage2
 
 Mover a prova de digest completo para uma fronteira transacional versionada do Core. Validar outbox se a persistência do Ledger e do grafo for separada, e testar recuperação de publicação entre processos antes de qualquer piloto.
+
+## CP-006 · Revalidação na alpha.2
+
+    PYTHONPATH="$PWD:/checkout/alpha2/src" python3 -m experiments.alpha2_bridge_probe
+
+Checkout destacado de 8161b5b3. Reusar reconciliação por operation_key da alpha.2; acrescentar publicação garantida do resultado completo e autorização do destinatário. [Compatibilidade](stage2/ALPHA2_COMPATIBILITY.md)

@@ -26,3 +26,5 @@ Segunda etapa: [recuperação, reuso e verificação adaptativa](stage2/RECOVERY
 [Controle físico de consumidores concorrentes](stage2/CONCURRENT_CONSUMERS.md): 48 grupos, seis consumidores por grupo, com cenários de cancelamento, revogação, troca de versão, escopo e falha. Dados individuais no JSON adjacente.
 
 [Publicação atômica](stage2/ATOMIC_PUBLICATION.md): 96 ensaios de saída abrupta de subprocesso com SQLite local. A inspeção independente validou estado e números preservados.
+
+[Reteste alpha.2](stage2/ALPHA2_COMPATIBILITY.md): 80 decisões repetidas, duas leituras pela ponte, nenhum novo despacho quando a mesma chave de operação foi reapresentada.

@@ -23,3 +23,5 @@ Resultados negativos e medidas no [benchmark](BENCHMARK_RESULTS.md). Os invarian
 [CP-004](checkpoints/CP-004.md) valida a separação entre cancelar uma inscrição e cancelar o trabalho compartilhado em threads de fixture. Sob perda do executor, o protótipo prefere informar falha aos consumidores em vez de reexecutar autonomamente.
 
 [CP-005](checkpoints/CP-005.md) exercita publicação de evidência e conhecimento sob saída abrupta. Uma transação observável evitou publicações parciais, e o histórico da prova evitou reenvio após commit sem ACK.
+
+[CP-006](checkpoints/CP-006.md) retesta em checkout separado da alpha.2. Reconciliação do BridgeRuntime real já evita reexecução, porém o recibo atual comprova a conclusão, não a recuperação do conteúdo para outro consumidor.

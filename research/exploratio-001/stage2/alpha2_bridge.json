@@ -1,0 +1,14 @@
+{
+  "alpha2_bridge": true,
+  "executor_identity": "local_python_fixture",
+  "exact_real_reads": 2,
+  "broker_events": 4,
+  "normal_replay_returns_payload": false,
+  "lost_ack_reconciled_as": "completed_unacknowledged",
+  "lost_ack_replay_returns_payload": false,
+  "checked_top_level_full_digest": false,
+  "completed_audit_summary_lengths": [
+    500,
+    500
+  ]
+}

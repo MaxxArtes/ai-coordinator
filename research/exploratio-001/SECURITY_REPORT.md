@@ -17,3 +17,5 @@ CP-003: comandos de teste deram início somente a subprocessos próprios, encerr
 CP-004: 8 rodadas por condição com seis consumidores concorrentes. Revogação e troca de snapshot impediram entrega após adesão inicial. O teste representa autorização no mesmo processo sob lock; não comprova revogação redistribuída em vários processos ou máquinas.
 
 CP-005: saída abrupta de filhos da fixture testou atomicidade do SQLite local e recuperação sem duplicação. A hipótese de durabilidade após queda de energia, replicação e fencing distribuído permanece aberta.
+
+CP-006 preservou a distinção entre uma operação já registrada e acesso ao seu resultado. Na alpha.2, a consulta por operation_key retornou metadados, sem disponibilizar o conteúdo após ACK perdido. A futura entrega deve permanecer restrita ao consumidor que possua sua própria autorização.

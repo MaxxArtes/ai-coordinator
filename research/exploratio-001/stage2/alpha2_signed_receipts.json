@@ -1,0 +1,170 @@
+[
+  {
+    "size": 16,
+    "case": "legacy",
+    "accepted": true,
+    "reason": "accepted",
+    "elapsed_ns": 994126
+  },
+  {
+    "size": 16,
+    "case": "signed",
+    "accepted": true,
+    "reason": "accepted",
+    "elapsed_ns": 1007696
+  },
+  {
+    "size": 16,
+    "case": "modified_result",
+    "accepted": false,
+    "reason": "stored_result_changed",
+    "elapsed_ns": 29504
+  },
+  {
+    "size": 16,
+    "case": "modified_digest",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 15954
+  },
+  {
+    "size": 16,
+    "case": "revoked",
+    "accepted": false,
+    "reason": "current_reader_unauthorized",
+    "elapsed_ns": 9765
+  },
+  {
+    "size": 16,
+    "case": "wrong_issuer",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 28453
+  },
+  {
+    "size": 256,
+    "case": "legacy",
+    "accepted": true,
+    "reason": "accepted",
+    "elapsed_ns": 1132804
+  },
+  {
+    "size": 256,
+    "case": "signed",
+    "accepted": true,
+    "reason": "accepted",
+    "elapsed_ns": 998943
+  },
+  {
+    "size": 256,
+    "case": "modified_result",
+    "accepted": false,
+    "reason": "stored_result_changed",
+    "elapsed_ns": 27512
+  },
+  {
+    "size": 256,
+    "case": "modified_digest",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 16805
+  },
+  {
+    "size": 256,
+    "case": "revoked",
+    "accepted": false,
+    "reason": "current_reader_unauthorized",
+    "elapsed_ns": 6579
+  },
+  {
+    "size": 256,
+    "case": "wrong_issuer",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 9885
+  },
+  {
+    "size": 2048,
+    "case": "legacy",
+    "accepted": false,
+    "reason": "insufficient_result_evidence",
+    "elapsed_ns": 962669
+  },
+  {
+    "size": 2048,
+    "case": "signed",
+    "accepted": true,
+    "reason": "accepted",
+    "elapsed_ns": 1113696
+  },
+  {
+    "size": 2048,
+    "case": "modified_result",
+    "accepted": false,
+    "reason": "stored_result_changed",
+    "elapsed_ns": 43976
+  },
+  {
+    "size": 2048,
+    "case": "modified_digest",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 48062
+  },
+  {
+    "size": 2048,
+    "case": "revoked",
+    "accepted": false,
+    "reason": "current_reader_unauthorized",
+    "elapsed_ns": 6549
+  },
+  {
+    "size": 2048,
+    "case": "wrong_issuer",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 13040
+  },
+  {
+    "size": 16384,
+    "case": "legacy",
+    "accepted": false,
+    "reason": "insufficient_result_evidence",
+    "elapsed_ns": 979334
+  },
+  {
+    "size": 16384,
+    "case": "signed",
+    "accepted": true,
+    "reason": "accepted",
+    "elapsed_ns": 1477754
+  },
+  {
+    "size": 16384,
+    "case": "modified_result",
+    "accepted": false,
+    "reason": "stored_result_changed",
+    "elapsed_ns": 92549
+  },
+  {
+    "size": 16384,
+    "case": "modified_digest",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 53150
+  },
+  {
+    "size": 16384,
+    "case": "revoked",
+    "accepted": false,
+    "reason": "current_reader_unauthorized",
+    "elapsed_ns": 5839
+  },
+  {
+    "size": 16384,
+    "case": "wrong_issuer",
+    "accepted": false,
+    "reason": "signature_invalid",
+    "elapsed_ns": 9755
+  }
+]

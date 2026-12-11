@@ -1,0 +1,5 @@
+.......................ss                                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_core_evolution_bridge.py:334: dependencia MCP opcional ausente
+SKIPPED [1] tests/test_core_evolution_bridge.py:339: dependencia MCP opcional ausente
+23 passed, 2 skipped in 1.76s

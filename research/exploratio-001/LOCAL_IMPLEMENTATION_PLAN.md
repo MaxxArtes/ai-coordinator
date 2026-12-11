@@ -15,3 +15,5 @@ CP-003: para cálculo local barato, medir deduplicação e índice único antes 
 CP-004: manter inscrição individual separada da operação coalescida. Entrega deve rever principal, escopo e versão sob a autoridade de autorização vigente. Último cancelamento só libera slot após atestar término. Integrar primeiro em leituras idempotentes, sem retransmissão implícita quando o dono falha.
 
 CP-005: persistir prova, associação ao resultado e conclusão em uma transação; quando existirem bancos distintos, explicitar estados intermediários e reconciliar por ID estável. A publicação só pode ser reutilizada após checar prova completa, identidade, versão e autorização atual. Não reexecutar após ACK perdido quando o estado de conclusão foi confirmado.
+
+CP-006 confirma que a alpha.2 já oferece idempotência por chave e reconciliação sem novo despacho. Não duplicar esse mecanismo. Acoplar a extensão de memória ao registro de conclusão existente e testar recuperação de payload de maneira autorizada. Na operação concluída sem payload preservado, manter desconhecido o conteúdo; política pode pedir uma nova leitura independente somente sob autorização explícita.
