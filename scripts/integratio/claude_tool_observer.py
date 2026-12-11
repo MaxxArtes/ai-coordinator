@@ -11,6 +11,10 @@ Modes:
   mediated     deny native Read/Grep/Glob and point the agent to the Coordinator
                bridge tools. Bash/PowerShell remain an uncovered bypass and are
                only logged.
+  mediated_search
+               deny only Grep/Glob (navigation), observe Read. For editing tasks:
+               Claude Code reaches for Read before Edit, so denying Read costs a
+               turn; Read stays observed and uncovered.
 
 Any internal error exits with code 2 so a mandatory policy fails closed.
 """
@@ -22,6 +26,7 @@ import sys
 import time
 
 NATIVE_READS = {"Read", "Grep", "Glob"}
+NAVIGATION = {"Grep", "Glob"}
 SHELLS = {"Bash", "PowerShell"}
 BRIDGE_PREFIX = "mcp__"
 BRIDGE_TOOLS = {"workspace_read_lines", "workspace_python_symbols", "workspace_search", "read_batch",
@@ -41,12 +46,13 @@ def classify(tool_name: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", required=True)
-    parser.add_argument("--mode", choices=["cooperative", "mediated"], default="cooperative")
+    parser.add_argument("--mode", choices=["cooperative", "mediated", "mediated_search"], default="cooperative")
     args = parser.parse_args()
     payload = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     tool = str(payload.get("tool_name", ""))
     category = classify(tool)
-    decision = "deny" if args.mode == "mediated" and category == "native_read" else "observe"
+    denied = {"mediated": NATIVE_READS, "mediated_search": NAVIGATION}.get(args.mode, set())
+    decision = "deny" if tool in denied else "observe"
     record = {
         "ts": time.time(), "mode": args.mode, "session_id": payload.get("session_id"),
         "tool_use_id": payload.get("tool_use_id"), "tool": tool, "category": category,

@@ -1,0 +1,57 @@
+{
+ "local": {
+  "per_operation_ms": {
+   "native_python_read": 0.508,
+   "broker_execute": 2.53,
+   "bridge_call_full_receipt": 3.708,
+   "bridge_call_compact_receipt": 3.338
+  },
+  "per_session_ms": {
+   "attach_in_process": 1.393
+  },
+  "payload_bytes": {
+   "data_only": 325,
+   "response_full_receipt": 1316,
+   "response_compact_receipt": 443,
+   "receipt_full": 950,
+   "receipt_compact": 77
+  },
+  "expected_lines": true
+ },
+ "mcp": {
+  "per_session_ms": {
+   "spawn_initialize": 1982.016,
+   "list_tools": 3.921,
+   "first_call": 94.665
+  },
+  "per_operation_ms": {
+   "mcp_bridge_call": 6.466
+  },
+  "rounds": 8,
+  "context_bytes": {
+   "instructions": 213,
+   "bridge_tools": 2774,
+   "task_tools": 3777,
+   "per_tool": {
+    "bootstrap_project": 385,
+    "list_active_tasks": 468,
+    "create_task": 526,
+    "resume_task": 331,
+    "save_checkpoint": 579,
+    "list_routes": 273,
+    "plan_worker": 413,
+    "bridge_status": 308,
+    "workspace_read_lines": 695,
+    "workspace_python_symbols": 654,
+    "read_batch": 1117,
+    "delegate_to_worker": 802
+   }
+  }
+ },
+ "samples_per_operation": 40,
+ "environment": {
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.22000-SP0",
+  "mcp": "2.3.0"
+ }
+}

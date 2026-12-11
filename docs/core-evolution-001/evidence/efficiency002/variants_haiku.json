@@ -1,0 +1,1557 @@
+{
+ "questions": {
+  "single": "In sample.py, what does the function `reconcile_session` return, and which state does it assign when every planned step completed? Quote the line of its signature. Be brief.",
+  "multi": "In sample.py, quote the signature lines of `open_session`, `revoke_session` and `reconcile_session`, and give the value of `BRIDGE_CONTRACT`. Be brief."
+ },
+ "variants": {
+  "native": [
+   false,
+   "cooperative",
+   {}
+  ],
+  "coop": [
+   true,
+   "cooperative",
+   {}
+  ],
+  "med": [
+   true,
+   "mediated",
+   {}
+  ],
+  "med_eager": [
+   true,
+   "mediated",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1"
+   }
+  ],
+  "med_eager_hint": [
+   true,
+   "mediated",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+    "AI_COORDINATOR_BRIDGE_HINT": "1"
+   }
+  ],
+  "med_eager_hint_compact": [
+   true,
+   "mediated",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+    "AI_COORDINATOR_BRIDGE_HINT": "1",
+    "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+   }
+  ],
+  "coop_eager_hint_compact": [
+   true,
+   "cooperative",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+    "AI_COORDINATOR_BRIDGE_HINT": "1",
+    "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+   }
+  ]
+ },
+ "claude_code": "2.1.322 (Claude Code)",
+ "python": "3.14.5",
+ "platform": "win32",
+ "rows": [
+  {
+   "variant": "native",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 8.65,
+   "num_turns": 2,
+   "cost_usd": 0.00230618,
+   "tokens": {
+    "input_tokens": 4,
+    "output_tokens": 505,
+    "cache_read_input_tokens": 35748,
+    "cache_creation_input_tokens": 8479
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 1,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.1,
+   "num_turns": 3,
+   "cost_usd": 0.00264837,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 547,
+    "cache_read_input_tokens": 58167,
+    "cache_creation_input_tokens": 8963
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med",
+   "question": "single",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 13.3,
+   "num_turns": 5,
+   "cost_usd": 0.00406431,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 782,
+    "cache_read_input_tokens": 107391,
+    "cache_creation_input_tokens": 12992
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "ToolSearch",
+     "category": "other",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "other": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager",
+   "question": "single",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.34,
+   "num_turns": 4,
+   "cost_usd": 0.006453419999999999,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 660,
+    "cache_read_input_tokens": 71642,
+    "cache_creation_input_tokens": 27031
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint",
+   "question": "single",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.92,
+   "num_turns": 4,
+   "cost_usd": 0.0035911700000000003,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 725,
+    "cache_read_input_tokens": 87247,
+    "cache_creation_input_tokens": 11777
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "single",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 13.43,
+   "num_turns": 4,
+   "cost_usd": 0.00335333,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 634,
+    "cache_read_input_tokens": 86773,
+    "cache_creation_input_tokens": 10839
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 1
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.51,
+   "num_turns": 3,
+   "cost_usd": 0.00295982,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 439,
+    "cache_read_input_tokens": 63232,
+    "cache_creation_input_tokens": 10537
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "native",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.02,
+   "num_turns": 4,
+   "cost_usd": 0.0028246400000000007,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 756,
+    "cache_read_input_tokens": 80004,
+    "cache_creation_input_tokens": 8229
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 3
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.23,
+   "num_turns": 4,
+   "cost_usd": 0.00269776,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 798,
+    "cache_read_input_tokens": 58336,
+    "cache_creation_input_tokens": 8574
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 3
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 17.43,
+   "num_turns": 6,
+   "cost_usd": 0.00520713,
+   "tokens": {
+    "input_tokens": 12,
+    "output_tokens": 1415,
+    "cache_read_input_tokens": 136563,
+    "cache_creation_input_tokens": 15664
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "ToolSearch",
+     "category": "other",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "other": 1,
+    "bridge": 3
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 0.75,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 5,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 16.07,
+   "num_turns": 5,
+   "cost_usd": 0.00469502,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 1307,
+    "cache_read_input_tokens": 116032,
+    "cache_creation_input_tokens": 14401
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 3
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 0.75,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 17.85,
+   "num_turns": 6,
+   "cost_usd": 0.00521515,
+   "tokens": {
+    "input_tokens": 12,
+    "output_tokens": 1412,
+    "cache_read_input_tokens": 146235,
+    "cache_creation_input_tokens": 15228
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 4
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 7,
+   "observed_bridge_share": 0.8,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 5,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 14.47,
+   "num_turns": 5,
+   "cost_usd": 0.00400294,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 1083,
+    "cache_read_input_tokens": 91284,
+    "cache_creation_input_tokens": 12739
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 3,
+    "native_read": 1
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 0.75,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 1
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.73,
+   "num_turns": 3,
+   "cost_usd": 0.00272383,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 696,
+    "cache_read_input_tokens": 61783,
+    "cache_creation_input_tokens": 8787
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 1
+   },
+   "bridge_receipts": [
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 3,
+   "observed_bridge_share": 0.5,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "native",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 8.77,
+   "num_turns": 3,
+   "cost_usd": 0.0026038600000000004,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 604,
+    "cache_read_input_tokens": 57506,
+    "cache_creation_input_tokens": 8631
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.3,
+   "num_turns": 3,
+   "cost_usd": 0.00264087,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 532,
+    "cache_read_input_tokens": 58167,
+    "cache_creation_input_tokens": 8963
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med",
+   "question": "single",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 14.17,
+   "num_turns": 5,
+   "cost_usd": 0.003988350000000001,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 927,
+    "cache_read_input_tokens": 106405,
+    "cache_creation_input_tokens": 12299
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "ToolSearch",
+     "category": "other",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "other": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager",
+   "question": "single",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 11.81,
+   "num_turns": 4,
+   "cost_usd": 0.0035633500000000007,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 770,
+    "cache_read_input_tokens": 87015,
+    "cache_creation_input_tokens": 11537
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint",
+   "question": "single",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.7,
+   "num_turns": 4,
+   "cost_usd": 0.0036799500000000004,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 958,
+    "cache_read_input_tokens": 87275,
+    "cache_creation_input_tokens": 11637
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "single",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 13.01,
+   "num_turns": 4,
+   "cost_usd": 0.0033787300000000004,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 660,
+    "cache_read_input_tokens": 86893,
+    "cache_creation_input_tokens": 10895
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 0.667,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 1
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.06,
+   "num_turns": 3,
+   "cost_usd": 0.00294823,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 423,
+    "cache_read_input_tokens": 63233,
+    "cache_creation_input_tokens": 10519
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "native",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.17,
+   "num_turns": 5,
+   "cost_usd": 0.0030082499999999996,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 969,
+    "cache_read_input_tokens": 80455,
+    "cache_creation_input_tokens": 8592
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 4
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.25,
+   "num_turns": 3,
+   "cost_usd": 0.0026383,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 687,
+    "cache_read_input_tokens": 58520,
+    "cache_creation_input_tokens": 8545
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 16.45,
+   "num_turns": 7,
+   "cost_usd": 0.00525287,
+   "tokens": {
+    "input_tokens": 12,
+    "output_tokens": 1420,
+    "cache_read_input_tokens": 137427,
+    "cache_creation_input_tokens": 15837
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "Glob",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "ToolSearch",
+     "category": "other",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2,
+    "other": 1,
+    "bridge": 3
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 0.6,
+   "denied_native": 2,
+   "answer_correct": true,
+   "turn_tools": 6,
+   "permission_denials": 2
+  },
+  {
+   "variant": "med_eager",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 15.51,
+   "num_turns": 5,
+   "cost_usd": 0.0046434,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 1219,
+    "cache_read_input_tokens": 116030,
+    "cache_creation_input_tokens": 14363
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 3
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 0.75,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 18.78,
+   "num_turns": 5,
+   "cost_usd": 0.00469988,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 1301,
+    "cache_read_input_tokens": 116218,
+    "cache_creation_input_tokens": 14431
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "deny"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 1,
+    "bridge": 3
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 0.75,
+   "denied_native": 1,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 1
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 15.71,
+   "num_turns": 5,
+   "cost_usd": 0.0038751000000000007,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 917,
+    "cache_read_input_tokens": 90740,
+    "cache_creation_input_tokens": 12542
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 4
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.68,
+   "num_turns": 4,
+   "cost_usd": 0.00306879,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 898,
+    "cache_read_input_tokens": 85719,
+    "cache_creation_input_tokens": 8809
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2,
+    "bridge": 1
+   },
+   "bridge_receipts": [
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 1,
+   "observed_bridge_share": 0.333,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 0
+  }
+ ],
+ "mcp_sdk": "2.3.0"
+}

@@ -1,0 +1,679 @@
+{
+ "questions": {
+  "single": "In sample.py, what does the function `reconcile_session` return, and which state does it assign when every planned step completed? Quote the line of its signature. Be brief.",
+  "multi": "In sample.py, quote the signature lines of `open_session`, `revoke_session` and `reconcile_session`, and give the value of `BRIDGE_CONTRACT`. Be brief."
+ },
+ "variants": {
+  "native": [
+   false,
+   "cooperative",
+   {}
+  ],
+  "coop": [
+   true,
+   "cooperative",
+   {}
+  ],
+  "med": [
+   true,
+   "mediated",
+   {}
+  ],
+  "med_eager": [
+   true,
+   "mediated",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1"
+   }
+  ],
+  "med_eager_hint": [
+   true,
+   "mediated",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+    "AI_COORDINATOR_BRIDGE_HINT": "1"
+   }
+  ],
+  "med_eager_hint_compact": [
+   true,
+   "mediated",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+    "AI_COORDINATOR_BRIDGE_HINT": "1",
+    "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+   }
+  ],
+  "coop_eager_hint_compact": [
+   true,
+   "cooperative",
+   {
+    "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+    "AI_COORDINATOR_BRIDGE_HINT": "1",
+    "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+   }
+  ]
+ },
+ "claude_code": "2.1.322 (Claude Code)",
+ "python": "3.14.5",
+ "platform": "win32",
+ "rows": [
+  {
+   "variant": "native",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.79,
+   "num_turns": 3,
+   "cost_usd": 0.0026053400000000003,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 604,
+    "cache_read_input_tokens": 57514,
+    "cache_creation_input_tokens": 8638
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "single",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.46,
+   "num_turns": 3,
+   "cost_usd": 0.005702810000000001,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 491,
+    "cache_read_input_tokens": 47111,
+    "cache_creation_input_tokens": 24928
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 11.59,
+   "num_turns": 3,
+   "cost_usd": 0.0026393300000000005,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 348,
+    "cache_read_input_tokens": 62853,
+    "cache_creation_input_tokens": 9181
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "native",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 11.92,
+   "num_turns": 4,
+   "cost_usd": 0.00283327,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 763,
+    "cache_read_input_tokens": 80057,
+    "cache_creation_input_tokens": 8252
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 3
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.93,
+   "num_turns": 3,
+   "cost_usd": 0.0031843100000000005,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 720,
+    "cache_read_input_tokens": 65351,
+    "cache_creation_input_tokens": 10851
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 4,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 0,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 16.75,
+   "num_turns": 6,
+   "cost_usd": 0.00404951,
+   "tokens": {
+    "input_tokens": 10,
+    "output_tokens": 1068,
+    "cache_read_input_tokens": 118831,
+    "cache_creation_input_tokens": 11631
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 5
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 8,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 5,
+   "permission_denials": 0
+  },
+  {
+   "variant": "native",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 10.41,
+   "num_turns": 3,
+   "cost_usd": 0.00259034,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 574,
+    "cache_read_input_tokens": 57514,
+    "cache_creation_input_tokens": 8638
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "single",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 13.25,
+   "num_turns": 4,
+   "cost_usd": 0.0031458700000000003,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 571,
+    "cache_read_input_tokens": 64957,
+    "cache_creation_input_tokens": 11051
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 3
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 3,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 3,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "single",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 12.12,
+   "num_turns": 3,
+   "cost_usd": 0.00267197,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 410,
+    "cache_read_input_tokens": 62857,
+    "cache_creation_input_tokens": 9189
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 2
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 2,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "native",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 11.11,
+   "num_turns": 3,
+   "cost_usd": 0.0024861700000000002,
+   "tokens": {
+    "input_tokens": 6,
+    "output_tokens": 642,
+    "cache_read_input_tokens": 57617,
+    "cache_creation_input_tokens": 7942
+   },
+   "tool_calls": [
+    {
+     "tool": "Grep",
+     "category": "native_read",
+     "decision": "observe"
+    },
+    {
+     "tool": "Read",
+     "category": "native_read",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "native_read": 2
+   },
+   "bridge_receipts": [],
+   "broker_completed_steps": 0,
+   "observed_bridge_share": 0.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 2,
+   "permission_denials": 0
+  },
+  {
+   "variant": "med_eager_hint_compact",
+   "question": "multi",
+   "mode": "mediated",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 15.39,
+   "num_turns": 5,
+   "cost_usd": 0.00369214,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 972,
+    "cache_read_input_tokens": 91814,
+    "cache_creation_input_tokens": 11436
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 4
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 7,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 0
+  },
+  {
+   "variant": "coop_eager_hint_compact",
+   "question": "multi",
+   "mode": "cooperative",
+   "run": 1,
+   "model": "haiku",
+   "exit_code": 0,
+   "elapsed_s": 15.07,
+   "num_turns": 5,
+   "cost_usd": 0.00366984,
+   "tokens": {
+    "input_tokens": 8,
+    "output_tokens": 979,
+    "cache_read_input_tokens": 91634,
+    "cache_creation_input_tokens": 11316
+   },
+   "tool_calls": [
+    {
+     "tool": "mcp__coord__workspace_python_symbols",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_search",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__read_batch",
+     "category": "bridge",
+     "decision": "observe"
+    },
+    {
+     "tool": "mcp__coord__workspace_read_lines",
+     "category": "bridge",
+     "decision": "observe"
+    }
+   ],
+   "counts": {
+    "bridge": 4
+   },
+   "bridge_receipts": [
+    {
+     "tool": "workspace_python_symbols",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_search",
+     "state": "completed"
+    },
+    {
+     "tool": "read_batch",
+     "state": "completed"
+    },
+    {
+     "tool": "workspace_read_lines",
+     "state": "completed"
+    }
+   ],
+   "broker_completed_steps": 6,
+   "observed_bridge_share": 1.0,
+   "denied_native": 0,
+   "answer_correct": true,
+   "turn_tools": 4,
+   "permission_denials": 0
+  }
+ ],
+ "mcp_sdk": "2.3.0"
+}
