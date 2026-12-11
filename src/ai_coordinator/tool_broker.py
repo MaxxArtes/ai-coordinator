@@ -1150,6 +1150,43 @@ class ToolBroker:
             )
             raise
 
+    def execute_read_batch(
+        self,
+        token_str: str,
+        steps: list[dict[str, Any]],
+        *,
+        caller_pid: Optional[int] = None,
+        sandbox_root: Optional[Union[str, Path]] = None,
+    ) -> dict[str, Any]:
+        """Execute a small, explicit read-only plan using ordinary authorization per step."""
+        if not isinstance(steps, list) or not 1 <= len(steps) <= 8:
+            raise ValueError("O lote deve conter de 1 a 8 operacoes de leitura")
+        for step in steps:
+            if not isinstance(step, dict) or set(step) != {"tool", "parameters"}:
+                raise ValueError("Cada operacao deve conter apenas 'tool' e 'parameters'")
+            if step["tool"] not in ("workspace_read_lines", "workspace_list_dir"):
+                raise ValueError("Ferramenta indisponivel em lotes de leitura")
+            if not isinstance(step["parameters"], dict):
+                raise ValueError("Os parametros de cada operacao devem ser um objeto")
+            if step["tool"] == "workspace_list_dir" and _bounded_size(
+                step["parameters"], "max_entries", 512, 2_048,
+            ) > 512:
+                raise ValueError("Listagem em lote deve ter no maximo 512 entradas por operacao")
+        if len(json.dumps(steps, separators=(",", ":"))) > 65_536:
+            raise ValueError("O lote excede 64 KiB de parametros")
+
+        results = []
+        for index, step in enumerate(steps):
+            try:
+                result = self.execute(
+                    token_str, step["tool"], step["parameters"],
+                    caller_pid=caller_pid, sandbox_root=sandbox_root,
+                )
+            except (ToolBrokerError, OSError, ValueError) as error:
+                return {"status": "failed", "completed": results, "failed_index": index, "error": type(error).__name__}
+            results.append(result)
+        return {"status": "success", "completed": results}
+
     def approve_request(self, approval_id: str, supervisor_key: str) -> bool:
         """Approve a pending human-in-the-loop tool operation."""
         if not supervisor_key or not hmac.compare_digest(str(supervisor_key).strip(), str(self.supervisor_key).strip()):

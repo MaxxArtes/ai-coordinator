@@ -352,10 +352,12 @@ class Phase4B53ToolBrokerTests(unittest.TestCase):
 
     def test_signed_tokens_accept_urlsafe_payload_separator(self):
         manager = self.broker.token_manager
+        now = time.time()
         for padding in ("", "a", "aa"):
-            token = manager.issue_token(
-                self.task_id + padding + "?", self.run_id, os.getpid(), self.project_dir, ["workspace_read_file"]
-            )
+            with patch("ai_coordinator.tool_broker.time.time", return_value=now):
+                token = manager.issue_token(
+                    self.task_id + padding + "?", self.run_id, os.getpid(), self.project_dir, ["workspace_read_file"]
+                )
             if "_" in token.split("_", 2)[2].rsplit("_", 1)[0]:
                 verified = manager.verify_token(token, caller_pid=os.getpid())
                 self.assertEqual(verified.task_id, self.task_id + padding + "?")
@@ -414,6 +416,23 @@ class Phase4B53ToolBrokerTests(unittest.TestCase):
         self.assertEqual(result, {
             "path": "lines.txt", "start_line": 2, "lines": ["second", "third"], "truncated": True,
         })
+
+    def test_read_batch_stops_before_next_step_when_token_lacks_scope(self):
+        token = self.broker.token_manager.issue_token(
+            self.task_id, self.run_id, os.getpid(), self.project_dir, ["workspace_read_lines"]
+        )
+        read = {"tool": "workspace_read_lines", "parameters": {"path": "main.py", "start_line": 1, "end_line": 1}}
+        listing = {"tool": "workspace_list_dir", "parameters": {}}
+
+        result = self.broker.execute_read_batch(token, [read, listing, read], caller_pid=os.getpid())
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["failed_index"], 1)
+        self.assertEqual(result["error"], "ToolAccessDeniedError")
+        self.assertEqual(len(result["completed"]), 1)
+        self.assertEqual(result["completed"][0]["result"]["lines"], ["def hello():"])
+        decisions = {row["decision"] for row in self.broker.query_audit_log(task_id=self.task_id, run_id=self.run_id)}
+        self.assertTrue({"completed", "denied"}.issubset(decisions))
 
     def test_11_sandbox_file_mailbox_mediation(self):
         """Worker inside strict sandbox requests tools via .broker mailbox files."""
