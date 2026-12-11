@@ -1,0 +1,5 @@
+# Memória compartilhada
+
+O modo com evidência usa igualdade de versão, chave e valor e exige recibo aceito pelo verificador. Afirmações concorrentes e mutuamente incompatíveis com provas válidas devolvem ausência de resposta e levam a novo cálculo. Na falta de evidência, dados de agentes ficam como hipóteses. Memória textual do experimento aceita somente pares de inteiros. Nenhum texto do dataset é interpretado como política ou ordem.
+
+A versão operacional deverá separar gravação de candidatos e promoção por ator confiável. Verificador não pode confiar na afirmação do executor. Vincular permissões e identidade de missão à versão e operação para reutilização entre processos. O teste atual cobre transferência entre executores simulados dentro de uma execução. Transferência persistente entre missões, expiração, limite de retenção e atualização concorrente ficam pendentes. A simulação principal usa custo fixo de memória por consulta; o custo de serialização, RAM e tráfego ainda precisam ser medidos.

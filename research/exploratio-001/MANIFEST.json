@@ -1,0 +1,33 @@
+{
+  "checkpoint": "CP-001",
+  "python": "3.12.16",
+  "base": "794f319257360030e0d77985a9a764c85b2cbacb",
+  "files": {
+    "AUTONOMY_ARCHITECTURE.md": "897ae4ed49cc8af1f861b8c913d8cc7e1bd06104820da6848e755f96ee259463",
+    "BENCHMARK_RESULTS.md": "1dd97e12e971433f797179520c33484c55c9d118a1183555ae7add7d072b8d92",
+    "DUAL_GRAPH_SPEC.md": "fb027ab1081c6ab92b45d5f4bffd9ceea0b1d1458c6ac37826718dd1c46ce5c8",
+    "EXPERIMENTAL_RESULTS.md": "02e43e926fdbdc22fdc49b45c5edc41c7724223f0864804ec0553c7804a43305",
+    "EXPLORATION_ENGINE_SPEC.md": "72a231735707e022c9cb9e12878879887b5034ec53429d8bf6f790bef809e66b",
+    "HANDOFF_AGENTE.md": "322bae293301e055b918726b25d5b381d734cdc902bec884f87774494edf8d33",
+    "LOCAL_IMPLEMENTATION_PLAN.md": "3f6cc4c2d3af106b4cd8f846a071b0f7fd8636c61c5d7f225d51fee76981dec8",
+    "SECURITY_REPORT.md": "9d51345ff2fc5933cf4404a6d2b20b7eeca6540e7cfbc8709e3da2ae7dd14bd7",
+    "SELF_IMPROVEMENT_CONTRACT.md": "ed12d8cf8dd232702c6da4657af5531d03def5837d53c3cb199a0dbd9d5738d4",
+    "SHARED_MEMORY_SPEC.md": "daae81e8ca45d8f5ce6e5c71ce35c07e82fc6a88dc16090596bd53cdb8836f07",
+    "STATUS_AGENTE.md": "c6336e2ea4cece9eb7e4a749035b394f5a003e850cfb7f1e6fc0943ceb2b75e4",
+    "adaptive_raw.json.gz": "ffaf439a3e9c591d0bc8cbd84a7a52d0f9a36c653a33fb95f4abab27c8afaa57",
+    "benchmark_raw.json.gz": "76dbe0d498e772e62cde797fcfae3bd940b7c04f4f13c9b0f23288321aa4630b",
+    "benchmark_report.html": "ef0aab98cf8437dbe011ab663c62b325ca3ceda4a5b65e1a3420b544bc230608",
+    "benchmark_summary.json": "6a66e8437c2e82466fe122dcb85c5b0e78146bb28036bf4569a81b15c6530bc3",
+    "checkpoints/CP-001.md": "632fc4f52444c7e573f156674503a7f9237b02d63a4decb9f88574286f35db80",
+    "checkpoints/PROTOCOL.md": "26f393369494e4db73c794530a54f261cab162215167c22273fec6e2837e4b5c",
+    "checkpoints/PROTOCOL_ADAPT.md": "1091d4afc1a28c1b79a8afeff61e3e83c147bfc14576f3e6b9d533ed3306bf0a",
+    "checkpoints/PROTOCOL_INFLIGHT.md": "652404d9fcff810c7ed4722a832672bd6703250e5f8d27824ab0ce6dc3f34258",
+    "experiments/adapt.py": "5bd1cbf4a157267ee6c35852e98a1c7704285b5803b410ffcfa08b520b5f35e9",
+    "experiments/inflight.py": "c802745c0792718784bef6b3c02bc6151fd66f4fafde277549d9b4233819ce36",
+    "experiments/report.py": "16f22ab1487ab6420751598cbef8589b293e4ad604040ce52365a673e9e90302",
+    "experiments/run.py": "515e4500037dc8b68b9cde896e4ecec044e5cf11092ff7f862901e2ac84ef1f2",
+    "inflight_raw.json.gz": "44b3631d9bedb7433cee77f81f975b23f96cb295859db6468884e2b6689cacef",
+    "prototypes/graphs.py": "adbca31c1647fde85451119a1c02428fc49ffd7dfa617576cd93292432e63a52",
+    "tests/test_lab.py": "264c6c70c03be8200996162de8bf8d622c67a730ae050b3ea59fa286fd85f343"
+  }
+}

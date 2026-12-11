@@ -1,0 +1,3 @@
+# Protocolo prévio · custo de construir ferramenta
+
+Usar sementes inéditas 44200–44231 e a mesma matriz com 48 e 120 consultas. Comparar E (índice seletivo) com H, variante que só constrói após 12 consultas com pelo menos nove chaves distintas e saldo de no mínimo 12 consultas. A hipótese é que H economize pelo menos 5% do trabalho mediano na repetição sem diminuir conclusão, e continue concluindo toda carga inédita. Previsão é baseada somente no histórico disponível até a operação. Comparar latência virtual e efeitos em churn e falhas. A variante continua experimental mesmo que a hipótese seja atingida.

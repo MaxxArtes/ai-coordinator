@@ -1,0 +1,3 @@
+# Protocolo prévio · descobertas em voo
+
+A primeira matriz converge no relógio do planejador mas publica a memória imediatamente. Este controle usa fila de quatro executores e publicação somente após conclusão. Comparar memoização simples e coalescência exata (versão e chave iguais) em 32 novas sementes, cargas repetitiva e inédita e chegada em rajadas ou esparsa. Em rajadas repetitivas, hipótese de redução mediana de 10% nos cálculos com zero perda de conclusão. Medir espera virtual mediana, P95, cálculos e joins. Custo de união é assumido nulo neste recorte. Estudo exploratório, sem falhas do executor nem cancelamento em voo.

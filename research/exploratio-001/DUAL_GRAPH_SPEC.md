@@ -1,0 +1,5 @@
+# Dois grafos interligados
+
+No protótipo, a projeção de conhecimento contém chave, digest da versão, valor candidato e ID de recibo. A projeção de execução contém operação, digest, chave, valor verificado e decisão do verificador. A aresta liga uma afirmação ao recibo de mesmo valor, escopo e versão. O nó de execução nunca é reescrito na memória da execução corrente. O protótipo guarda os grafos em RAM e usa um conjunto de valores para reconhecer ambiguidade.
+
+Modelo de produto a desenvolver: arquivos, módulos, símbolos, contratos, dependências e conteúdo versionado no grafo de conhecimento; objetivos, hipóteses, tentativas, falhas, decisões e IDs de Resource Ledger no grafo de execução. A renovação do grafo requer invalidar dependentes pelo digest transitivo, publicar atomicamente e preservar históricos auditáveis. PROV-O orienta a distinção entre entidade, atividade e agente. A documentação do ARTEX motivou somente verificar o desenho de dois grafos. [W3C PROV-O](https://www.w3.org/TR/prov-o/) · [Referência arquitetural](https://github.com/BaaRai/ARTEX)

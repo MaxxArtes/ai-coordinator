@@ -1,0 +1,13 @@
+# Retomada do laboratório
+
+Base experimental de leitura 794f319257360030e0d77985a9a764c85b2cbacb (INTEGRATIO CP-002). CORE EVOLUTION em 7e21606601d5558ee1e8a298ad1fa03090a07475. CONTINUUM CP-006 em ed73a51921c055991f2c477faf58fa0f83fcdf88. Todos conferidos no GitHub. A branch de pesquisa nova deriva da base do INTEGRATIO e só acrescenta esta pasta.
+
+    python3 -m unittest discover -s tests -v
+    python3 -m experiments.run --output benchmark_results.json
+    python3 -m experiments.report benchmark_results.json
+    python3 -m experiments.inflight
+    python3 -m experiments.adapt
+
+Dependências: Python 3.11+ e biblioteca padrão. Rodadas e sementes são fixadas pelos scripts e protocolos. Usar arquivos gzip do pacote como evidência e MANIFEST para integridade. Continuar com join em voo sob falha e cancelamento, depois reteste de memória entre missões por recibos reais do ToolBroker já publicado no INTEGRATIO.
+
+[Resultados](EXPERIMENTAL_RESULTS.md) · [Plano local](LOCAL_IMPLEMENTATION_PLAN.md) · [Benchmark](BENCHMARK_RESULTS.md)

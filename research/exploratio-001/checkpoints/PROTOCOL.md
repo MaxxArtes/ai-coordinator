@@ -1,0 +1,7 @@
+# Protocolo prévio · EXPLORATIO 001 e COGNITIO 001
+
+Usar 32 sementes (44000–44031), mesmos dados e tarefas em cinco cenários: repetição, consulta inédita, mudança de versão, alegações conflitantes e falhas de ferramentas. A tarefa soma inteiros por chave em uma tabela sintética. Um verificador local calcula os totais separadamente. Estudar escalas de 48 e 120 tarefas, com dois orçamentos de trabalho iguais entre braços da mesma escala.
+
+COG-001 compara sem memória, nota textual, grafo simples e grafo com provas, mantendo estratégia e quatro executores. Hipótese: grafo com prova reduz pelo menos 15% das chamadas de cálculo verificadas na carga repetitiva frente a grafo simples sem piorar a qualidade mais de um ponto percentual; na leitura, registrar também trabalho total. A economia pode ser nula frente ao grafo simples e deve ser reportada como refutação do limiar. Exigir zero reutilização errada no grafo com prova em todos os cenários. Comparar custos e perdas separadamente.
+
+EXP compara A individual, B múltiplos sem memória, C múltiplos com grafo autenticado, D adiciona estratégia adaptativa e E acrescenta restrição de construção de índice por retorno estimado e fallback. Hipótese: E reduz pelo menos 15% do trabalho mediano em repetição em relação a B, sem aumentar taxa de erro. Carga inédita e falhas exercitam condições de refutação. As etapas usam relógio virtual e executores determinísticos. Conclusão significa resultado correto dentro do orçamento.
