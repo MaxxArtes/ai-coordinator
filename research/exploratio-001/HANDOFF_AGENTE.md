@@ -30,3 +30,10 @@ O checkout para a última instrução usa INTEGRATIO 794f3192 e o Core original 
     PYTHONPATH="$PWD:/checkout/integratio/research/integratio-001:/checkout/integratio/src" python3 -m experiments.signed_receipts
 
 Linux físico para runners com getrusage/processos. Resultados: stage2/AUTONOMY_AND_FORECAST.md. Prioridade seguinte: avaliar recuperação com múltiplos consumidores cancelando independentemente, e mover a prova do digest para a fronteira transacional do Core em um piloto separado.
+
+## Reproduzir CP-004
+
+    python3 -m experiments.concurrent_consumers
+    python3 -m unittest discover -s tests -v
+
+[Controle com threads reais](stage2/CONCURRENT_CONSUMERS.md). A persistência e a revalidação pelo autorizador do Core ainda são condições de integração.

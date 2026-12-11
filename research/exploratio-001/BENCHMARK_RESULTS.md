@@ -22,3 +22,5 @@ O simulador principal publica resultados imediatamente na ordem do planejador e 
 Segunda etapa: [recuperação, reuso e verificação adaptativa](stage2/RECOVERY_AND_RECEIPTS.md). Métricas em unidades virtuais salvo tempos físicos instrumentados no consumidor dos recibos.
 
 [Autonomia, antecipação e controles físicos da segunda etapa](stage2/AUTONOMY_AND_FORECAST.md). Medidas físicas e virtuais estão separadas, com protocolos emitidos antes da execução.
+
+[Controle físico de consumidores concorrentes](stage2/CONCURRENT_CONSUMERS.md): 48 grupos, seis consumidores por grupo, com cenários de cancelamento, revogação, troca de versão, escopo e falha. Dados individuais no JSON adjacente.
