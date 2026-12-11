@@ -32,3 +32,18 @@ EFFICIENCY 002 LOCAL. Separe os custos fixos e por operação da integração co
 - CI `48808536120`: o macOS 3.11 falhou no limite de overhead do coletor do Desktop e o macOS 3.14 foi cancelado. A repetição depende de acesso autenticado ao GitHub.
 - Auditoria do mediador privilegiado, descendentes por backend, Codex e OpenCode com a ponte, Linux e macOS.
 - A política de empréstimo de vagas segue no laboratório.
+
+## Estado após EFFICIENCY 002 (CP-005, `EFFICIENCY_002.md`)
+
+- Flags experimentais em `ea04148`/`39b158f`: `AI_COORDINATOR_BRIDGE_ALWAYS_LOAD`, `AI_COORDINATOR_BRIDGE_HINT`, `AI_COORDINATOR_BRIDGE_RECEIPT=compact`, mais `workspace_search`. A correção do CI Windows/Python 3.11 está em `ea04148`; confira o Verify do último push.
+- QB002: 18/18 aprovadas. Mediação sem ganho nas tarefas reais; ponte usada só em `quick01`.
+- Harness do QB002 adaptado no worktree `D:i-coordinator-quick-benchmark-001` (não versionado; cópia em `evidence/efficiency002/qb002`). O runner original do QB001 está em `benchmark_runner.qb001.py`.
+
+## Próximos passos
+
+1. Encerrar o servidor MCP junto com o agente (processo restante em `quick01`).
+2. Resumo de saída de testes com log recuperável pela ponte. É o maior volume de contexto em tarefas de código.
+3. Corrigir `reporting.public_run`, que descarta o campo `bridge` no resumo.
+4. QB002 com 3 repetições antes de qualquer conclusão.
+5. Codex 0.175.0 e OpenCode 2.5.1: sondas reais com a ponte (não executadas).
+6. Experimento de autonomia (seção 9 da missão): não iniciado.

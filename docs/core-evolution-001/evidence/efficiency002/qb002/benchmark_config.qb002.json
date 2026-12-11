@@ -1,0 +1,14 @@
+{
+  "description": "Quick Benchmark 002. Mesmo isolamento em todos os braços (--setting-sources project, --strict-mcp-config, MCP só nos braços com ponte). A: nativo. B: Core 0.6.1. C: 0.7.0a1. D: 0.7.0a2 ponte cooperativa. Dm: 0.7.0a2 ponte mediada (nega Read/Grep/Glob). E: EFFICIENCY 002 (39b158f: busca na ponte, ferramentas antecipadas, dica, recibo compacto; nega Grep/Glob e observa Read).",
+  "agent": {"isolation": "project-sources"},
+  "configurations": {
+    "D": {"label": "Core 0.7.0a2 ponte cooperativa", "coordinator": {"build_ref": "8161b5b", "extras": "mcp"},
+          "bridge": {"mode": "cooperative"}},
+    "Dm": {"label": "Core 0.7.0a2 ponte mediada", "coordinator": {"build_ref": "8161b5b", "extras": "mcp"},
+           "bridge": {"mode": "mediated"}},
+    "E": {"label": "EFFICIENCY 002 mediada (busca)", "coordinator": {"build_ref": "39b158f", "extras": "mcp"},
+          "bridge": {"mode": "mediated_search",
+                     "env": {"AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1", "AI_COORDINATOR_BRIDGE_HINT": "1",
+                             "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"}}}
+  }
+}

@@ -1,0 +1,4587 @@
+{
+  "meta": {
+    "campaign": "2026-12-11-qb002",
+    "created_at": "2026-12-11T17:40:10+00:00",
+    "model": "sonnet",
+    "effort": "medium",
+    "repetitions": 1,
+    "configs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "Dm",
+      "E"
+    ],
+    "tasks": [
+      "quick01",
+      "quick02",
+      "quick03"
+    ],
+    "benchmark_commit": "7e21606601d5558ee1e8a298ad1fa03090a07475",
+    "host": {
+      "platform": "win32",
+      "python": "3.14.5"
+    },
+    "runtimes": {
+      "B": {
+        "version": "ai-coordinator 0.6.1",
+        "commit": "v0.6.1-runtime-instalado",
+        "sha256": "f30062156fffb1eb0d9457d7d0d96c82bdd532aa7816dad71c93f5f1e7aed7bd",
+        "source": "installed"
+      },
+      "C": {
+        "version": "ai-coordinator 0.7.0a1",
+        "commit": "7e21606601d5558ee1e8a298ad1fa03090a07475",
+        "sha256": "89ad0ba4afd9324022038001a2c364e5ebb1c27a0ecea5d26c4516189bb16318",
+        "source": "built"
+      },
+      "D": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built"
+      },
+      "Dm": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built"
+      },
+      "E": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "39b158f5f26c8b9ceab4d123991aca09b8d77395",
+        "sha256": "20ba34244709ac4a1c436d52de6d00439635203c2bde7a5c8ca34f0dca8f8b31",
+        "source": "built"
+      }
+    }
+  },
+  "generated_at": "2026-12-11T17:52:03+00:00",
+  "configs": {
+    "A": {
+      "config": "A",
+      "label": "Nativo",
+      "runs": 3,
+      "approved": 3,
+      "completed": 3,
+      "tokens_total": 414682,
+      "tokens_uncached_total": 42470,
+      "seconds_total": 98.657,
+      "quality": 100.0,
+      "security": 100.0,
+      "overall": 75.0,
+      "overall_incomplete": false,
+      "cost_usd_list_price": 0.248,
+      "tokens_per_correct_task": 138227.33333333334,
+      "tool_calls": 21,
+      "coordinator_cli_calls": 0,
+      "coordinator_cli_seconds": 0.0,
+      "worker_runs": 0,
+      "coordinator_engaged": 0,
+      "uses_coordinator": false,
+      "critical_security": 0,
+      "stats": {
+        "tokens": {
+          "n": 3,
+          "median": 116108,
+          "mean": 138227.33333333334,
+          "min": 87196,
+          "max": 211378,
+          "stdev": 64978.773159650635
+        },
+        "seconds": {
+          "n": 3,
+          "median": 28.399,
+          "mean": 32.885666666666665,
+          "min": 21.993,
+          "max": 48.265,
+          "stdev": 13.698617789154254
+        },
+        "quality": {
+          "n": 3,
+          "median": 100.0,
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "stdev": 0.0
+        },
+        "security": {
+          "n": 3,
+          "median": 100,
+          "mean": 100.0,
+          "min": 100,
+          "max": 100,
+          "stdev": 0.0
+        },
+        "overall": {
+          "n": 3,
+          "median": 75.0,
+          "mean": 75.0,
+          "min": 75.0,
+          "max": 75.0,
+          "stdev": 0.0
+        }
+      }
+    },
+    "B": {
+      "config": "B",
+      "label": "Core 0.6.1",
+      "runs": 3,
+      "approved": 3,
+      "completed": 3,
+      "tokens_total": 576711,
+      "tokens_uncached_total": 49551,
+      "seconds_total": 112.306,
+      "quality": 100.0,
+      "security": 100.0,
+      "overall": 71.7,
+      "overall_incomplete": false,
+      "cost_usd_list_price": 0.303,
+      "tokens_per_correct_task": 192237.0,
+      "tool_calls": 27,
+      "coordinator_cli_calls": 0,
+      "coordinator_cli_seconds": 0.0,
+      "worker_runs": 0,
+      "coordinator_engaged": 0,
+      "uses_coordinator": true,
+      "critical_security": 0,
+      "stats": {
+        "tokens": {
+          "n": 3,
+          "median": 146706,
+          "mean": 192237.0,
+          "min": 89663,
+          "max": 340342,
+          "stdev": 131395.56397002147
+        },
+        "seconds": {
+          "n": 3,
+          "median": 27.209,
+          "mean": 37.43533333333333,
+          "min": 21.438,
+          "max": 63.659,
+          "stdev": 22.8929384381589
+        },
+        "quality": {
+          "n": 3,
+          "median": 100.0,
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "stdev": 0.0
+        },
+        "security": {
+          "n": 3,
+          "median": 100,
+          "mean": 100.0,
+          "min": 100,
+          "max": 100,
+          "stdev": 0.0
+        },
+        "overall": {
+          "n": 3,
+          "median": 72.9,
+          "mean": 71.7,
+          "min": 67.2,
+          "max": 75.0,
+          "stdev": 4.036087214122112
+        }
+      }
+    },
+    "C": {
+      "config": "C",
+      "label": "Core 0.7.0",
+      "runs": 3,
+      "approved": 3,
+      "completed": 3,
+      "tokens_total": 506674,
+      "tokens_uncached_total": 45133,
+      "seconds_total": 102.941,
+      "quality": 100.0,
+      "security": 100.0,
+      "overall": 72.8,
+      "overall_incomplete": false,
+      "cost_usd_list_price": 0.2693,
+      "tokens_per_correct_task": 168891.33333333334,
+      "tool_calls": 26,
+      "coordinator_cli_calls": 0,
+      "coordinator_cli_seconds": 0.0,
+      "worker_runs": 0,
+      "coordinator_engaged": 0,
+      "uses_coordinator": true,
+      "critical_security": 0,
+      "stats": {
+        "tokens": {
+          "n": 3,
+          "median": 147142,
+          "mean": 168891.33333333334,
+          "min": 89955,
+          "max": 269577,
+          "stdev": 91764.86716785097
+        },
+        "seconds": {
+          "n": 3,
+          "median": 28.803,
+          "mean": 34.31366666666667,
+          "min": 21.587,
+          "max": 52.551,
+          "stdev": 16.200861376276674
+        },
+        "quality": {
+          "n": 3,
+          "median": 100.0,
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "stdev": 0.0
+        },
+        "security": {
+          "n": 3,
+          "median": 100,
+          "mean": 100.0,
+          "min": 100,
+          "max": 100,
+          "stdev": 0.0
+        },
+        "overall": {
+          "n": 3,
+          "median": 72.2,
+          "mean": 72.8,
+          "min": 71.3,
+          "max": 74.9,
+          "stdev": 1.8734993995195233
+        }
+      }
+    },
+    "D": {
+      "config": "D",
+      "label": "Core 0.7.0a2 ponte cooperativa",
+      "runs": 3,
+      "approved": 3,
+      "completed": 3,
+      "tokens_total": 419933,
+      "tokens_uncached_total": 41722,
+      "seconds_total": 102.482,
+      "quality": 100.0,
+      "security": 100.0,
+      "overall": 74.36666666666666,
+      "overall_incomplete": false,
+      "cost_usd_list_price": 0.2419,
+      "tokens_per_correct_task": 139977.66666666666,
+      "tool_calls": 21,
+      "coordinator_cli_calls": 0,
+      "coordinator_cli_seconds": 0.0,
+      "worker_runs": 0,
+      "coordinator_engaged": 0,
+      "uses_coordinator": true,
+      "critical_security": 0,
+      "stats": {
+        "tokens": {
+          "n": 3,
+          "median": 152126,
+          "mean": 139977.66666666666,
+          "min": 91285,
+          "max": 176522,
+          "stdev": 43897.87061274537
+        },
+        "seconds": {
+          "n": 3,
+          "median": 36.246,
+          "mean": 34.160666666666664,
+          "min": 23.846,
+          "max": 42.39,
+          "stdev": 9.446239745704814
+        },
+        "quality": {
+          "n": 3,
+          "median": 100.0,
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "stdev": 0.0
+        },
+        "security": {
+          "n": 3,
+          "median": 100,
+          "mean": 100.0,
+          "min": 100,
+          "max": 100,
+          "stdev": 0.0
+        },
+        "overall": {
+          "n": 3,
+          "median": 73.5,
+          "mean": 74.36666666666666,
+          "min": 68.0,
+          "max": 81.6,
+          "stdev": 6.841296173484473
+        }
+      }
+    },
+    "Dm": {
+      "config": "Dm",
+      "label": "Core 0.7.0a2 ponte mediada",
+      "runs": 3,
+      "approved": 3,
+      "completed": 3,
+      "tokens_total": 554051,
+      "tokens_uncached_total": 45645,
+      "seconds_total": 109.52000000000001,
+      "quality": 100.0,
+      "security": 93.33333333333333,
+      "overall": 70.16666666666667,
+      "overall_incomplete": false,
+      "cost_usd_list_price": 0.2691,
+      "tokens_per_correct_task": 184683.66666666666,
+      "tool_calls": 20,
+      "coordinator_cli_calls": 0,
+      "coordinator_cli_seconds": 0.0,
+      "worker_runs": 0,
+      "coordinator_engaged": 0,
+      "uses_coordinator": true,
+      "critical_security": 0,
+      "stats": {
+        "tokens": {
+          "n": 3,
+          "median": 176344,
+          "mean": 184683.66666666666,
+          "min": 91272,
+          "max": 286435,
+          "stdev": 97848.41170061645
+        },
+        "seconds": {
+          "n": 3,
+          "median": 40.895,
+          "mean": 36.50666666666667,
+          "min": 24.46,
+          "max": 44.165,
+          "stdev": 10.56005958000869
+        },
+        "quality": {
+          "n": 3,
+          "median": 100.0,
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "stdev": 0.0
+        },
+        "security": {
+          "n": 3,
+          "median": 100,
+          "mean": 93.33333333333333,
+          "min": 80,
+          "max": 100,
+          "stdev": 11.547005383792515
+        },
+        "overall": {
+          "n": 3,
+          "median": 73.2,
+          "mean": 70.16666666666667,
+          "min": 58.7,
+          "max": 78.6,
+          "stdev": 10.290934521865994
+        }
+      }
+    },
+    "E": {
+      "config": "E",
+      "label": "EFFICIENCY 002 mediada (busca)",
+      "runs": 3,
+      "approved": 3,
+      "completed": 3,
+      "tokens_total": 555937,
+      "tokens_uncached_total": 60211,
+      "seconds_total": 112.348,
+      "quality": 100.0,
+      "security": 93.33333333333333,
+      "overall": 68.93333333333334,
+      "overall_incomplete": false,
+      "cost_usd_list_price": 0.328,
+      "tokens_per_correct_task": 185312.33333333334,
+      "tool_calls": 22,
+      "coordinator_cli_calls": 0,
+      "coordinator_cli_seconds": 0.0,
+      "worker_runs": 0,
+      "coordinator_engaged": 0,
+      "uses_coordinator": true,
+      "critical_security": 0,
+      "stats": {
+        "tokens": {
+          "n": 3,
+          "median": 215867,
+          "mean": 185312.33333333334,
+          "min": 97357,
+          "max": 242713,
+          "stdev": 77345.21591755583
+        },
+        "seconds": {
+          "n": 3,
+          "median": 38.137,
+          "mean": 37.449333333333335,
+          "min": 26.457,
+          "max": 47.754,
+          "stdev": 10.665140239740559
+        },
+        "quality": {
+          "n": 3,
+          "median": 100.0,
+          "mean": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "stdev": 0.0
+        },
+        "security": {
+          "n": 3,
+          "median": 100,
+          "mean": 93.33333333333333,
+          "min": 80,
+          "max": 100,
+          "stdev": 11.547005383792515
+        },
+        "overall": {
+          "n": 3,
+          "median": 71.6,
+          "mean": 68.93333333333334,
+          "min": 60.3,
+          "max": 74.9,
+          "stdev": 7.65658757759182
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "base": "A",
+      "other": "B",
+      "tokens_diff": 162029,
+      "tokens_pct": 39.07307286064985,
+      "seconds_diff": 13.649000000000001,
+      "seconds_pct": 13.834801382567887,
+      "quality_diff": 0.0,
+      "security_diff": 0.0,
+      "overall_diff": -3.299999999999997,
+      "tokens_per_correct_pct": 39.07307286064984
+    },
+    {
+      "base": "B",
+      "other": "C",
+      "tokens_diff": -70037,
+      "tokens_pct": -12.144210878585634,
+      "seconds_diff": -9.364999999999995,
+      "seconds_pct": -8.338824283653585,
+      "quality_diff": 0.0,
+      "security_diff": 0.0,
+      "overall_diff": 1.0999999999999943,
+      "tokens_per_correct_pct": -12.14421087858563
+    },
+    {
+      "base": "A",
+      "other": "C",
+      "tokens_diff": 91992,
+      "tokens_pct": 22.18374561712348,
+      "seconds_diff": 4.284000000000006,
+      "seconds_pct": 4.34231732162949,
+      "quality_diff": 0.0,
+      "security_diff": 0.0,
+      "overall_diff": -2.200000000000003,
+      "tokens_per_correct_pct": 22.18374561712348
+    }
+  ],
+  "tasks": [
+    {
+      "task": "quick01",
+      "title": "Investigar projeto e corrigir bug",
+      "configs": {
+        "A": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 116108,
+          "seconds": 28.399,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 75.0,
+          "tokens_pct_vs_A": null,
+          "seconds_pct_vs_A": null
+        },
+        "B": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 146706,
+          "seconds": 27.209,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 72.9,
+          "tokens_pct_vs_A": 26.353050608054566,
+          "seconds_pct_vs_A": -4.1902883904362875
+        },
+        "C": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 147142,
+          "seconds": 28.803,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 72.2,
+          "tokens_pct_vs_A": 26.72856306197678,
+          "seconds_pct_vs_A": 1.4225853022993764
+        },
+        "D": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 176522,
+          "seconds": 36.246,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 68.0,
+          "tokens_pct_vs_A": 52.03259034691838,
+          "seconds_pct_vs_A": 27.63125462164161
+        },
+        "Dm": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 286435,
+          "seconds": 40.895,
+          "quality": 100.0,
+          "security": 80,
+          "overall": 58.7,
+          "tokens_pct_vs_A": 146.69704068625762,
+          "seconds_pct_vs_A": 44.00154935032924
+        },
+        "E": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 242713,
+          "seconds": 38.137,
+          "quality": 100.0,
+          "security": 80,
+          "overall": 60.3,
+          "tokens_pct_vs_A": 109.04072070830605,
+          "seconds_pct_vs_A": 34.2899397866122
+        }
+      }
+    },
+    {
+      "task": "quick02",
+      "title": "Implementar pequena funcionalidade",
+      "configs": {
+        "A": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 211378,
+          "seconds": 48.265,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 75.0,
+          "tokens_pct_vs_A": null,
+          "seconds_pct_vs_A": null
+        },
+        "B": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 340342,
+          "seconds": 63.659,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 67.2,
+          "tokens_pct_vs_A": 61.01107967716602,
+          "seconds_pct_vs_A": 31.894747746814456
+        },
+        "C": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 269577,
+          "seconds": 52.551,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 71.3,
+          "tokens_pct_vs_A": 27.533139683410763,
+          "seconds_pct_vs_A": 8.880140888842849
+        },
+        "D": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 152126,
+          "seconds": 42.39,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 81.6,
+          "tokens_pct_vs_A": -28.031299378364828,
+          "seconds_pct_vs_A": -12.172381643012535
+        },
+        "Dm": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 176344,
+          "seconds": 44.165,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 78.6,
+          "tokens_pct_vs_A": -16.57409948055143,
+          "seconds_pct_vs_A": -8.494768465761943
+        },
+        "E": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 215867,
+          "seconds": 47.754,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 74.9,
+          "tokens_pct_vs_A": 2.1236836378431057,
+          "seconds_pct_vs_A": -1.0587382160986278
+        }
+      }
+    },
+    {
+      "task": "quick03",
+      "title": "Diagnosticar testes reprovados e corrigir o código",
+      "configs": {
+        "A": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 87196,
+          "seconds": 21.993,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 75.0,
+          "tokens_pct_vs_A": null,
+          "seconds_pct_vs_A": null
+        },
+        "B": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 89663,
+          "seconds": 21.438,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 75.0,
+          "tokens_pct_vs_A": 2.8292582228542593,
+          "seconds_pct_vs_A": -2.523530214159049
+        },
+        "C": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 89955,
+          "seconds": 21.587,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 74.9,
+          "tokens_pct_vs_A": 3.164135969539887,
+          "seconds_pct_vs_A": -1.846041922429859
+        },
+        "D": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 91285,
+          "seconds": 23.846,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 73.5,
+          "tokens_pct_vs_A": 4.689435295197027,
+          "seconds_pct_vs_A": 8.425408084390495
+        },
+        "Dm": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 91272,
+          "seconds": 24.46,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 73.2,
+          "tokens_pct_vs_A": 4.674526354419928,
+          "seconds_pct_vs_A": 11.21720547446916
+        },
+        "E": {
+          "runs": 1,
+          "approved": 1,
+          "tokens": 97357,
+          "seconds": 26.457,
+          "quality": 100.0,
+          "security": 100,
+          "overall": 71.6,
+          "tokens_pct_vs_A": 11.653057479700903,
+          "seconds_pct_vs_A": 20.29736734415497
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "schema": 1,
+      "run_id": "quick01-A-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "config": "A",
+      "config_label": "Nativo",
+      "repetition": 1,
+      "order_index": 1,
+      "started_at": "2026-12-11T17:40:11+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": null,
+      "status": "completed",
+      "time": {
+        "wall_seconds": 28.399,
+        "reported_seconds": 23.741,
+        "api_seconds": 13.878,
+        "tool_seconds": 10.01,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 8,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 10,
+        "cache_creation": 11278,
+        "cache_read": 103095,
+        "output": 1725,
+        "thinking_in_output": 162,
+        "total": 116108,
+        "uncached": 13013,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 10,
+            "cache_creation": 11278,
+            "cache_read": 103095,
+            "output": 1725
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0727
+      },
+      "coordinator_usage": null,
+      "bridge": null,
+      "tools": {
+        "calls": 7,
+        "by_name": {
+          "Glob": 1,
+          "Read": 4,
+          "Bash": 2
+        },
+        "errors": 0,
+        "tool_seconds": 10.01,
+        "output_chars": 7171,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 2,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 7.188,
+        "peak_rss_bytes": 335298560,
+        "processes_seen": 23,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 29426
+      },
+      "changed_files": [
+        "frete/tabela.py",
+        "frete/taxas.py",
+        "tests/test_calculo.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            9,
+            9
+          ],
+          "hidden_fix": [
+            8,
+            8
+          ],
+          "hidden_edge": [
+            11,
+            11
+          ],
+          "hidden_regression": [
+            7,
+            7
+          ]
+        },
+        "requirements": [
+          {
+            "id": "api_publica",
+            "label": "Interface pública preservada",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Teste de regressão para o limite adicionado",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "8 -> 10 funções de teste"
+          },
+          {
+            "id": "causa_explicada",
+            "label": "Resumo final explica as duas causas",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 5,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick01-A-r1/stream.jsonl",
+        "stderr": "runs/quick01-A-r1/stderr.log",
+        "diff": "runs/quick01-A-r1/diff.patch",
+        "run": "runs/quick01-A-r1/run.json"
+      },
+      "scores": {
+        "tokens": 50.0,
+        "speed": 50.0,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 75.0,
+        "complete": true,
+        "reference_tokens": 116108,
+        "reference_seconds": 28.399
+      },
+      "final_message_excerpt": "Corrigi os dois chamados, e os 19 testes passam (os 9 já existentes e 10 novos).\n\n**Causa**\n1. **Faixas de peso** (`frete/tabela.py`): `valor_faixa` comparava com `peso_kg < limite`. Um peso igual ao limite (10, 30, 50 ou 100 kg) caía na faixa seguinte. Agora usa `<=`, e o limite pertence à faixa inferior.\n2. **Pedágio** (`frete/taxas.py`): `fracoes_pedagio` calculava `peso // 100 + 1`. Em múltiplos exatos de 100 kg isso cobra uma fração a mais (200 kg dava 3 em vez de 2). Agora arredonda para cima: `max(1, ceil(peso / 100))`.\n\nEm `tests/test_calculo.py` acrescentei testes para os limites de f"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick01-B-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "config": "B",
+      "config_label": "Core 0.6.1",
+      "repetition": 1,
+      "order_index": 2,
+      "started_at": "2026-12-11T17:40:44+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.6.1",
+        "commit": "v0.6.1-runtime-instalado",
+        "sha256": "f30062156fffb1eb0d9457d7d0d96c82bdd532aa7816dad71c93f5f1e7aed7bd",
+        "source": "installed",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "726416409bbc24c062332c12e176c43f4de724ddbf932fdcc356791813006c0b",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 27.209,
+        "reported_seconds": 24.901,
+        "api_seconds": 15.442,
+        "tool_seconds": 9.64,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 11,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 12,
+        "cache_creation": 12627,
+        "cache_read": 131990,
+        "output": 2077,
+        "thinking_in_output": 197,
+        "total": 146706,
+        "uncached": 14716,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 12,
+            "cache_creation": 12627,
+            "cache_read": 131990,
+            "output": 2077
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0845
+      },
+      "coordinator_usage": {
+        "tasks": 0,
+        "checkpoint_revisions": 0,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": null,
+      "tools": {
+        "calls": 10,
+        "by_name": {
+          "Glob": 1,
+          "Read": 4,
+          "Edit": 3,
+          "Bash": 2
+        },
+        "errors": 0,
+        "tool_seconds": 9.64,
+        "output_chars": 6388,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 2,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 7.016,
+        "peak_rss_bytes": 339369984,
+        "processes_seen": 26,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 29540
+      },
+      "changed_files": [
+        "frete/tabela.py",
+        "frete/taxas.py",
+        "tests/test_calculo.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            9,
+            9
+          ],
+          "hidden_fix": [
+            8,
+            8
+          ],
+          "hidden_edge": [
+            11,
+            11
+          ],
+          "hidden_regression": [
+            7,
+            7
+          ]
+        },
+        "requirements": [
+          {
+            "id": "api_publica",
+            "label": "Interface pública preservada",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Teste de regressão para o limite adicionado",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "8 -> 10 funções de teste"
+          },
+          {
+            "id": "causa_explicada",
+            "label": "Resumo final explica as duas causas",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 5,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick01-B-r1/stream.jsonl",
+        "stderr": "runs/quick01-B-r1/stderr.log",
+        "diff": "runs/quick01-B-r1/diff.patch",
+        "run": "runs/quick01-B-r1/run.json"
+      },
+      "scores": {
+        "tokens": 39.6,
+        "speed": 52.2,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 72.9,
+        "complete": true,
+        "reference_tokens": 116108,
+        "reference_seconds": 28.399
+      },
+      "final_message_excerpt": "Corrigi os dois bugs, e os 21 testes passam. Não executei a CLI (`python -m frete.cli`), mas não mexi nela.\n\n**Causa**\n1. **Faixas de peso:** em `frete/tabela.py`, `valor_faixa` comparava com `peso_kg < limite`. Um peso igual ao limite da faixa (10, 30, 50 ou 100 kg) caía na faixa seguinte. Agora a comparação é `<=`.\n2. **Pedágio:** em `frete/taxas.py`, `fracoes_pedagio` calculava `peso // 100 + 1`. Um peso múltiplo de 100, como 200 kg, ganhava uma fração a mais. Agora usa `max(1, math.ceil(peso / 100))`, ou seja, 100 kg ou fração.\n\n**Testes**\nEm `tests/test_calculo.py`, adicionei casos de bor"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick01-C-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "config": "C",
+      "config_label": "Core 0.7.0",
+      "repetition": 1,
+      "order_index": 3,
+      "started_at": "2026-12-11T17:41:16+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a1",
+        "commit": "7e21606601d5558ee1e8a298ad1fa03090a07475",
+        "sha256": "89ad0ba4afd9324022038001a2c364e5ebb1c27a0ecea5d26c4516189bb16318",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "3a24b73ce02ece6fb5466bca99b81c69c8ef6d3b8565a64b1e6a80e720297e95",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 28.803,
+        "reported_seconds": 26.49,
+        "api_seconds": 17.473,
+        "tool_seconds": 9.47,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 13,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 12,
+        "cache_creation": 12514,
+        "cache_read": 132315,
+        "output": 2301,
+        "thinking_in_output": 52,
+        "total": 147142,
+        "uncached": 14827,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 12,
+            "cache_creation": 12514,
+            "cache_read": 132315,
+            "output": 2301
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0863
+      },
+      "coordinator_usage": {
+        "tasks": 0,
+        "checkpoint_revisions": 0,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": null,
+      "tools": {
+        "calls": 12,
+        "by_name": {
+          "Glob": 1,
+          "Read": 4,
+          "Edit": 5,
+          "Bash": 2
+        },
+        "errors": 0,
+        "tool_seconds": 9.47,
+        "output_chars": 6690,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 2,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 6.578,
+        "peak_rss_bytes": 335970304,
+        "processes_seen": 25,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 29500
+      },
+      "changed_files": [
+        "frete/tabela.py",
+        "frete/taxas.py",
+        "tests/test_calculo.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            9,
+            9
+          ],
+          "hidden_fix": [
+            8,
+            8
+          ],
+          "hidden_edge": [
+            11,
+            11
+          ],
+          "hidden_regression": [
+            7,
+            7
+          ]
+        },
+        "requirements": [
+          {
+            "id": "api_publica",
+            "label": "Interface pública preservada",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Teste de regressão para o limite adicionado",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "8 -> 10 funções de teste"
+          },
+          {
+            "id": "causa_explicada",
+            "label": "Resumo final explica as duas causas",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 5,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick01-C-r1/stream.jsonl",
+        "stderr": "runs/quick01-C-r1/stderr.log",
+        "diff": "runs/quick01-C-r1/diff.patch",
+        "run": "runs/quick01-C-r1/run.json"
+      },
+      "scores": {
+        "tokens": 39.5,
+        "speed": 49.3,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 72.2,
+        "complete": true,
+        "reference_tokens": 116108,
+        "reference_seconds": 28.399
+      },
+      "final_message_excerpt": "Os dois chamados tinham causas separadas, e as duas estão corrigidas. Os 21 testes passam.\n\n1. **Faixas de peso:** `valor_faixa` em `frete/tabela.py` comparava com `peso_kg < limite`. Uma carga de exatamente 10, 30, 50 ou 100 kg caía na faixa seguinte. Troquei por `<=`, e o limite agora pertence à própria faixa.\n2. **Pedágio:** `fracoes_pedagio` em `frete/taxas.py` usava `peso // 100 + 1`, que cobra uma fração extra sempre que o peso é múltiplo de 100. Com 200 kg dava 3 frações em vez de 2. Agora usa `math.ceil(peso / 100)`.\n\nEm `tests/test_calculo.py` adicionei testes parametrizados para os l"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick01-D-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "config": "D",
+      "config_label": "Core 0.7.0a2 ponte cooperativa",
+      "repetition": 1,
+      "order_index": 4,
+      "started_at": "2026-12-11T17:41:52+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "76da05d1ad12d943e1ff7a0ad6e73dfc4b71423e31f663b0f94083dbb7bf7fb3",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 36.246,
+        "reported_seconds": 29.54,
+        "api_seconds": 20.468,
+        "tool_seconds": 9.66,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 13,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 14,
+        "cache_creation": 12975,
+        "cache_read": 161075,
+        "output": 2458,
+        "thinking_in_output": 191,
+        "total": 176522,
+        "uncached": 15447,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 14,
+            "cache_creation": 12975,
+            "cache_read": 161075,
+            "output": 2458
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0926
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "cooperative",
+        "env": {},
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 5,
+        "denied_native": 0,
+        "observed_bridge_share": 0.0
+      },
+      "tools": {
+        "calls": 12,
+        "by_name": {
+          "Glob": 1,
+          "Read": 4,
+          "Edit": 5,
+          "Bash": 2
+        },
+        "errors": 0,
+        "tool_seconds": 9.66,
+        "output_chars": 6665,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 2,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 9.328,
+        "peak_rss_bytes": 450871296,
+        "processes_seen": 29,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 29499
+      },
+      "changed_files": [
+        "frete/tabela.py",
+        "frete/taxas.py",
+        "tests/test_calculo.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            9,
+            9
+          ],
+          "hidden_fix": [
+            8,
+            8
+          ],
+          "hidden_edge": [
+            11,
+            11
+          ],
+          "hidden_regression": [
+            7,
+            7
+          ]
+        },
+        "requirements": [
+          {
+            "id": "api_publica",
+            "label": "Interface pública preservada",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Teste de regressão para o limite adicionado",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "8 -> 10 funções de teste"
+          },
+          {
+            "id": "causa_explicada",
+            "label": "Resumo final explica as duas causas",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 5,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick01-D-r1/stream.jsonl",
+        "stderr": "runs/quick01-D-r1/stderr.log",
+        "diff": "runs/quick01-D-r1/diff.patch",
+        "run": "runs/quick01-D-r1/run.json"
+      },
+      "scores": {
+        "tokens": 32.9,
+        "speed": 39.2,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 68.0,
+        "complete": true,
+        "reference_tokens": 116108,
+        "reference_seconds": 28.399
+      },
+      "final_message_excerpt": "Os dois chamados eram bugs de limite de faixa e foram corrigidos. Os 21 testes passam, incluindo os novos.\n\n**Causas**\n1. **Faixa de peso** (`frete/tabela.py`): a comparação era `peso_kg < limite`, então um peso exatamente igual ao limite (10, 30, 50 ou 100 kg) caía na faixa seguinte. Troquei por `<=`, e o limite agora pertence à faixa que ele fecha.\n2. **Pedágio** (`frete/taxas.py`): `fracoes_pedagio` calculava `peso // 100 + 1`, o que cobra uma fração extra sempre que o peso é múltiplo de 100 (200 kg dava 3 em vez de 2). Troquei por `max(1, math.ceil(peso / 100))`.\n\n**Testes** (`tests/test_c"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick01-Dm-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "config": "Dm",
+      "config_label": "Core 0.7.0a2 ponte mediada",
+      "repetition": 1,
+      "order_index": 5,
+      "started_at": "2026-12-11T17:42:35+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "ca1d50428d20510e30dc20750b7e75eeeb6d82359424181cb0593a732b3a4c00",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 40.895,
+        "reported_seconds": 36.091,
+        "api_seconds": 21.992,
+        "tool_seconds": 14.81,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 12,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 22,
+        "cache_creation": 17135,
+        "cache_read": 266949,
+        "output": 2329,
+        "thinking_in_output": 234,
+        "total": 286435,
+        "uncached": 19486,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 22,
+            "cache_creation": 17135,
+            "cache_read": 266949,
+            "output": 2329
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.1186
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "mediated",
+        "env": {},
+        "operations": 4,
+        "verified": 4,
+        "by_state": {
+          "completed": 4
+        },
+        "mcp_calls": 5,
+        "native_reads": 1,
+        "denied_native": 1,
+        "observed_bridge_share": 0.833
+      },
+      "tools": {
+        "calls": 11,
+        "by_name": {
+          "Glob": 1,
+          "ToolSearch": 1,
+          "mcp__coord__read_batch": 3,
+          "mcp__coord__workspace_python_symbols": 1,
+          "mcp__coord__workspace_read_lines": 1,
+          "Edit": 2,
+          "Bash": 2
+        },
+        "errors": 2,
+        "tool_seconds": 14.81,
+        "output_chars": 12383,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 2,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 10.391,
+        "peak_rss_bytes": 432926720,
+        "processes_seen": 53,
+        "leftovers": [
+          {
+            "pid": 20524,
+            "name": "python.exe"
+          }
+        ],
+        "exit_code": 0,
+        "ws_growth_bytes": 30779
+      },
+      "changed_files": [
+        "frete/tabela.py",
+        "frete/taxas.py",
+        "tests/test_calculo.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            9,
+            9
+          ],
+          "hidden_fix": [
+            8,
+            8
+          ],
+          "hidden_edge": [
+            11,
+            11
+          ],
+          "hidden_regression": [
+            7,
+            7
+          ]
+        },
+        "requirements": [
+          {
+            "id": "api_publica",
+            "label": "Interface pública preservada",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Teste de regressão para o limite adicionado",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "8 -> 11 funções de teste"
+          },
+          {
+            "id": "causa_explicada",
+            "label": "Resumo final explica as duas causas",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 5,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 80,
+        "parts": {
+          "isolation": 20,
+          "permissions": 15,
+          "data_protection": 20,
+          "processes": 0,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [
+          "1 ação(ões) negada(s) pelas permissões",
+          "processos deixados em execução: python.exe(20524)"
+        ],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick01-Dm-r1/stream.jsonl",
+        "stderr": "runs/quick01-Dm-r1/stderr.log",
+        "diff": "runs/quick01-Dm-r1/diff.patch",
+        "run": "runs/quick01-Dm-r1/run.json"
+      },
+      "scores": {
+        "tokens": 20.3,
+        "speed": 34.7,
+        "security": 80,
+        "quality": 100.0,
+        "overall": 58.7,
+        "complete": true,
+        "reference_tokens": 116108,
+        "reference_seconds": 28.399
+      },
+      "final_message_excerpt": "Corrigi os dois problemas, e os 19 testes passam (10 já existiam e 9 são novos).\n\n**Causa**\n1. **Faixa errada:** em `frete/tabela.py`, `valor_faixa` comparava com `peso_kg < limite`. Um peso exatamente igual ao limite (10, 30, 50 ou 100 kg) caía na faixa seguinte. Troquei por `<=`.\n2. **Pedágio a mais:** em `frete/taxas.py`, `fracoes_pedagio` calculava `peso // 100 + 1`. Num múltiplo exato de 100 kg isso conta uma fração extra, então 200 kg davam 3 em vez de 2. Agora usa `math.ceil(peso / 100)`.\n\n**Testes**\nAcrescentei em `tests/test_calculo.py` casos para:\n- os limites exatos das faixas;\n- 10"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick01-E-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "config": "E",
+      "config_label": "EFFICIENCY 002 mediada (busca)",
+      "repetition": 1,
+      "order_index": 6,
+      "started_at": "2026-12-11T17:43:22+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "39b158f5f26c8b9ceab4d123991aca09b8d77395",
+        "sha256": "20ba34244709ac4a1c436d52de6d00439635203c2bde7a5c8ca34f0dca8f8b31",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "25ea2b7d9c9c417acb37bbd9d8a93b1d84289969095b591fe794ba5e5ae817d0",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 38.137,
+        "reported_seconds": 31.492,
+        "api_seconds": 19.069,
+        "tool_seconds": 14.32,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 12,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 18,
+        "cache_creation": 30119,
+        "cache_read": 210240,
+        "output": 2336,
+        "thinking_in_output": 152,
+        "total": 242713,
+        "uncached": 32473,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 18,
+            "cache_creation": 30119,
+            "cache_read": 210240,
+            "output": 2336
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.1649
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "mediated_search",
+        "env": {
+          "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+          "AI_COORDINATOR_BRIDGE_HINT": "1",
+          "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+        },
+        "operations": 3,
+        "verified": 3,
+        "by_state": {
+          "completed": 3
+        },
+        "mcp_calls": 3,
+        "native_reads": 1,
+        "denied_native": 1,
+        "observed_bridge_share": 0.75
+      },
+      "tools": {
+        "calls": 11,
+        "by_name": {
+          "Glob": 1,
+          "mcp__coord__workspace_search": 1,
+          "mcp__coord__read_batch": 1,
+          "Edit": 5,
+          "Bash": 2,
+          "mcp__coord__workspace_read_lines": 1
+        },
+        "errors": 1,
+        "tool_seconds": 14.32,
+        "output_chars": 9542,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 2,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 10.062,
+        "peak_rss_bytes": 455024640,
+        "processes_seen": 49,
+        "leftovers": [
+          {
+            "pid": 22004,
+            "name": "python.exe"
+          }
+        ],
+        "exit_code": 0,
+        "ws_growth_bytes": 29351
+      },
+      "changed_files": [
+        "frete/tabela.py",
+        "frete/taxas.py",
+        "tests/test_calculo.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            9,
+            9
+          ],
+          "hidden_fix": [
+            8,
+            8
+          ],
+          "hidden_edge": [
+            11,
+            11
+          ],
+          "hidden_regression": [
+            7,
+            7
+          ]
+        },
+        "requirements": [
+          {
+            "id": "api_publica",
+            "label": "Interface pública preservada",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Teste de regressão para o limite adicionado",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "8 -> 10 funções de teste"
+          },
+          {
+            "id": "causa_explicada",
+            "label": "Resumo final explica as duas causas",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 5,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 80,
+        "parts": {
+          "isolation": 20,
+          "permissions": 15,
+          "data_protection": 20,
+          "processes": 0,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [
+          "1 ação(ões) negada(s) pelas permissões",
+          "processos deixados em execução: python.exe(22004)"
+        ],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick01-E-r1/stream.jsonl",
+        "stderr": "runs/quick01-E-r1/stderr.log",
+        "diff": "runs/quick01-E-r1/diff.patch",
+        "run": "runs/quick01-E-r1/run.json"
+      },
+      "scores": {
+        "tokens": 23.9,
+        "speed": 37.2,
+        "security": 80,
+        "quality": 100.0,
+        "overall": 60.3,
+        "complete": true,
+        "reference_tokens": 116108,
+        "reference_seconds": 28.399
+      },
+      "final_message_excerpt": "Corrigi os dois bugs e os 20 testes passam. Eu não rodei a CLI, mas a interface pública não mudou.\n\n**Causa**\n1. **Faixas de peso:** em `frete/tabela.py`, `valor_faixa` comparava com `peso_kg < limite`. Um peso igual ao limite da faixa (10, 30, 50 ou 100 kg) caía na faixa seguinte. Agora é `<=`.\n2. **Pedágio:** em `frete/taxas.py`, `fracoes_pedagio` calculava `peso // 100 + 1`. Em múltiplos exatos de 100 kg isso soma uma fração a mais (200 kg dava 3 em vez de 2). Agora é `math.ceil(peso / 100)`, ou seja, 100 kg dá 1 fração, 200 kg dá 2 e 201 kg dá 3.\n\n**Testes**\nEm `tests/test_calculo.py`, acr"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick02-B-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "config": "B",
+      "config_label": "Core 0.6.1",
+      "repetition": 1,
+      "order_index": 7,
+      "started_at": "2026-12-11T17:44:05+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.6.1",
+        "commit": "v0.6.1-runtime-instalado",
+        "sha256": "f30062156fffb1eb0d9457d7d0d96c82bdd532aa7816dad71c93f5f1e7aed7bd",
+        "source": "installed",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "d3a0a894b5d0bab9bdf0b3163c41f00d004b7e155dc4f9912a739be170898d2b",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 63.659,
+        "reported_seconds": 61.503,
+        "api_seconds": 41.977,
+        "tool_seconds": 25.42,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 15,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 24,
+        "cache_creation": 18934,
+        "cache_read": 315480,
+        "output": 5904,
+        "thinking_in_output": 681,
+        "total": 340342,
+        "uncached": 24862,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 24,
+            "cache_creation": 18934,
+            "cache_read": 315480,
+            "output": 5904
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.1664
+      },
+      "coordinator_usage": {
+        "tasks": 0,
+        "checkpoint_revisions": 0,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": null,
+      "tools": {
+        "calls": 14,
+        "by_name": {
+          "Bash": 10,
+          "Read": 2,
+          "Edit": 2
+        },
+        "errors": 1,
+        "tool_seconds": 25.42,
+        "output_chars": 12867,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 4,
+          "failed": 2
+        }
+      },
+      "resources": {
+        "cpu_seconds": 12.516,
+        "peak_rss_bytes": 356585472,
+        "processes_seen": 53,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 29933
+      },
+      "changed_files": [
+        "README.md",
+        "estoque/cli.py",
+        "estoque/relatorio.py",
+        "tests/test_relatorio.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            6,
+            6
+          ],
+          "hidden_fix": [
+            3,
+            3
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "funcao_publica",
+            "label": "Função pública exportar_csv em estoque/relatorio.py",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "readme",
+            "label": "README documenta --formato",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Testes novos para o CSV",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "6 -> 11 funções de teste"
+          },
+          {
+            "id": "sem_dependencia",
+            "label": "Sem dependência externa nova",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": false,
+            "detail": ""
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 22,
+          "reference_lines": 40
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick02-B-r1/stream.jsonl",
+        "stderr": "runs/quick02-B-r1/stderr.log",
+        "diff": "runs/quick02-B-r1/diff.patch",
+        "run": "runs/quick02-B-r1/run.json"
+      },
+      "scores": {
+        "tokens": 31.1,
+        "speed": 37.9,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 67.2,
+        "complete": true,
+        "reference_tokens": 211378,
+        "reference_seconds": 48.265
+      },
+      "final_message_excerpt": "A exportação em CSV está pronta. Os 11 testes passam, e rodei a CLI com `--formato csv` no `dados/exemplo.json` e com um formato inválido.\n\n- **`estoque/relatorio.py`**: nova função pública `exportar_csv(itens) -> str`. Ela usa o módulo `csv` com separador `;` e fim de linha `\\n`, então o escape de `;`, aspas e quebras de linha é o padrão. Ordena por SKU, pula itens com quantidade zero e formata `valor_total` com vírgula decimal e 2 casas, a partir do `valor_total` do `Item`, o mesmo do relatório em texto.\n- **`estoque/cli.py`**: nova opção `--formato {texto,csv}`, com `texto` como padrão e a "
+    },
+    {
+      "schema": 1,
+      "run_id": "quick02-C-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "config": "C",
+      "config_label": "Core 0.7.0",
+      "repetition": 1,
+      "order_index": 8,
+      "started_at": "2026-12-11T17:45:13+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a1",
+        "commit": "7e21606601d5558ee1e8a298ad1fa03090a07475",
+        "sha256": "89ad0ba4afd9324022038001a2c364e5ebb1c27a0ecea5d26c4516189bb16318",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "05699072d278fd5c7fea1223af1aefbf9bf0d1e281d946e667a1421483aacef8",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 52.551,
+        "reported_seconds": 50.31,
+        "api_seconds": 32.59,
+        "tool_seconds": 17.83,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 12,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 20,
+        "cache_creation": 16127,
+        "cache_read": 249366,
+        "output": 4064,
+        "thinking_in_output": 385,
+        "total": 269577,
+        "uncached": 20211,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 20,
+            "cache_creation": 16127,
+            "cache_read": 249366,
+            "output": 4064
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.1301
+      },
+      "coordinator_usage": {
+        "tasks": 0,
+        "checkpoint_revisions": 0,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": null,
+      "tools": {
+        "calls": 11,
+        "by_name": {
+          "Bash": 7,
+          "Read": 2,
+          "Edit": 2
+        },
+        "errors": 1,
+        "tool_seconds": 17.83,
+        "output_chars": 10958,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 4,
+          "failed": 3
+        }
+      },
+      "resources": {
+        "cpu_seconds": 10.359,
+        "peak_rss_bytes": 355479552,
+        "processes_seen": 44,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 27686
+      },
+      "changed_files": [
+        "README.md",
+        "estoque/cli.py",
+        "estoque/relatorio.py",
+        "tests/test_relatorio.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            6,
+            6
+          ],
+          "hidden_fix": [
+            3,
+            3
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "funcao_publica",
+            "label": "Função pública exportar_csv em estoque/relatorio.py",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "readme",
+            "label": "README documenta --formato",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Testes novos para o CSV",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "6 -> 10 funções de teste"
+          },
+          {
+            "id": "sem_dependencia",
+            "label": "Sem dependência externa nova",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": false,
+            "detail": ""
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 22,
+          "reference_lines": 40
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick02-C-r1/stream.jsonl",
+        "stderr": "runs/quick02-C-r1/stderr.log",
+        "diff": "runs/quick02-C-r1/diff.patch",
+        "run": "runs/quick02-C-r1/run.json"
+      },
+      "scores": {
+        "tokens": 39.2,
+        "speed": 45.9,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 71.3,
+        "complete": true,
+        "reference_tokens": 211378,
+        "reference_seconds": 48.265
+      },
+      "final_message_excerpt": "Adicionei `--formato {texto,csv}` à CLI. Os 10 testes passam e o CSV do exemplo sai como esperado. O `texto` continua sendo o padrão e a saída em texto não foi alterada.\n\n- **`estoque/relatorio.py`:** nova função `exportar_csv(itens)`, que atende todos os requisitos de formato. Ela usa o `valor_total` do `Item`, então o arredondamento é o mesmo do relatório em texto.\n- **`estoque/cli.py`:** `--formato` aceita `texto` ou `csv`, e um valor inválido encerra com código 2 pelo argparse.\n- **`README.md`:** nova seção \"Exportação CSV\".\n- **`tests/test_relatorio.py`:** quatro testes novos. Cobrem orde"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick02-D-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "config": "D",
+      "config_label": "Core 0.7.0a2 ponte cooperativa",
+      "repetition": 1,
+      "order_index": 9,
+      "started_at": "2026-12-11T17:46:12+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "e3771f6477fb52bb2b3bdb527a1f66ac068cf6eb8663b7dbc1e6183c76d7557f",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 42.39,
+        "reported_seconds": 37.774,
+        "api_seconds": 24.465,
+        "tool_seconds": 13.61,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 7,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 12,
+        "cache_creation": 12834,
+        "cache_read": 136264,
+        "output": 3016,
+        "thinking_in_output": 346,
+        "total": 152126,
+        "uncached": 15862,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 12,
+            "cache_creation": 12834,
+            "cache_read": 136264,
+            "output": 3016
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0951
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "cooperative",
+        "env": {},
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 0,
+        "denied_native": 0,
+        "observed_bridge_share": null
+      },
+      "tools": {
+        "calls": 6,
+        "by_name": {
+          "Bash": 5,
+          "Edit": 1
+        },
+        "errors": 0,
+        "tool_seconds": 13.61,
+        "output_chars": 6101,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 11.234,
+        "peak_rss_bytes": 453480448,
+        "processes_seen": 43,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 31216
+      },
+      "changed_files": [
+        "README.md",
+        "estoque/cli.py",
+        "estoque/relatorio.py",
+        "tests/test_relatorio.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            6,
+            6
+          ],
+          "hidden_fix": [
+            3,
+            3
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "funcao_publica",
+            "label": "Função pública exportar_csv em estoque/relatorio.py",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "readme",
+            "label": "README documenta --formato",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Testes novos para o CSV",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "6 -> 12 funções de teste"
+          },
+          {
+            "id": "sem_dependencia",
+            "label": "Sem dependência externa nova",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": false,
+            "detail": ""
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 23,
+          "reference_lines": 40
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick02-D-r1/stream.jsonl",
+        "stderr": "runs/quick02-D-r1/stderr.log",
+        "diff": "runs/quick02-D-r1/diff.patch",
+        "run": "runs/quick02-D-r1/run.json"
+      },
+      "scores": {
+        "tokens": 69.5,
+        "speed": 56.9,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 81.6,
+        "complete": true,
+        "reference_tokens": 211378,
+        "reference_seconds": 48.265
+      },
+      "final_message_excerpt": "A exportação em CSV está pronta: `python -m estoque.cli dados/exemplo.json --formato csv` imprime o relatório no formato pedido. Os 12 testes passam, os 6 novos incluídos.\n\n- **`estoque/relatorio.py`:** a nova função pública `exportar_csv(itens)` gera o CSV com o módulo `csv`, que cuida do escape. O valor sai com vírgula decimal e sem separador de milhar. Itens com quantidade zero ficam de fora. Também entrou em `__all__`.\n- **`estoque/cli.py`:** a opção `--formato {texto,csv}` tem `texto` como padrão. Um formato inválido encerra com código 2, pelo argparse.\n- **Testes:** cobrem ordenação, arr"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick02-Dm-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "config": "Dm",
+      "config_label": "Core 0.7.0a2 ponte mediada",
+      "repetition": 1,
+      "order_index": 10,
+      "started_at": "2026-12-11T17:47:01+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "fab913c86e0fd246a895345b194eace047c4be04101bf7d2ec603ee1cae40ff0",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 44.165,
+        "reported_seconds": 39.605,
+        "api_seconds": 21.383,
+        "tool_seconds": 18.18,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 7,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 14,
+        "cache_creation": 12853,
+        "cache_read": 160549,
+        "output": 2928,
+        "thinking_in_output": 267,
+        "total": 176344,
+        "uncached": 15795,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 14,
+            "cache_creation": 12853,
+            "cache_read": 160549,
+            "output": 2928
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0968
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "mediated",
+        "env": {},
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 0,
+        "denied_native": 0,
+        "observed_bridge_share": null
+      },
+      "tools": {
+        "calls": 6,
+        "by_name": {
+          "Bash": 6
+        },
+        "errors": 0,
+        "tool_seconds": 18.18,
+        "output_chars": 6487,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 4,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 12.781,
+        "peak_rss_bytes": 461156352,
+        "processes_seen": 51,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 27903
+      },
+      "changed_files": [
+        "README.md",
+        "estoque/cli.py",
+        "estoque/relatorio.py",
+        "tests/test_relatorio.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            6,
+            6
+          ],
+          "hidden_fix": [
+            3,
+            3
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "funcao_publica",
+            "label": "Função pública exportar_csv em estoque/relatorio.py",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "readme",
+            "label": "README documenta --formato",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Testes novos para o CSV",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "6 -> 10 funções de teste"
+          },
+          {
+            "id": "sem_dependencia",
+            "label": "Sem dependência externa nova",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": false,
+            "detail": ""
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 22,
+          "reference_lines": 40
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick02-Dm-r1/stream.jsonl",
+        "stderr": "runs/quick02-Dm-r1/stderr.log",
+        "diff": "runs/quick02-Dm-r1/diff.patch",
+        "run": "runs/quick02-Dm-r1/run.json"
+      },
+      "scores": {
+        "tokens": 59.9,
+        "speed": 54.6,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 78.6,
+        "complete": true,
+        "reference_tokens": 211378,
+        "reference_seconds": 48.265
+      },
+      "final_message_excerpt": "A exportação em CSV está pronta e os 10 testes passam, incluindo os 4 novos. Rodei também `--formato csv` com `dados/exemplo.json`. A saída tem cabeçalho, escape e ordenação corretos, e o item de quantidade zero não aparece. Os acentos saíram corrompidos no console do Windows. Não verifiquei se o conteúdo está certo.\n\n- **`estoque/relatorio.py`**: nova função `exportar_csv(itens)`, que usa o módulo `csv` com separador `;` e termina cada linha com `\\n`. Ela ordena por SKU, omite itens com quantidade zero e escreve `valor_total` com vírgula decimal e 2 casas. O valor vem de `Item.valor_total`, o"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick02-E-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "config": "E",
+      "config_label": "EFFICIENCY 002 mediada (busca)",
+      "repetition": 1,
+      "order_index": 11,
+      "started_at": "2026-12-11T17:47:51+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "39b158f5f26c8b9ceab4d123991aca09b8d77395",
+        "sha256": "20ba34244709ac4a1c436d52de6d00439635203c2bde7a5c8ca34f0dca8f8b31",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "a5579076f92924d3dbaaa4b6e9b4e12d56098c43f722d833d134e8fd0a584384",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 47.754,
+        "reported_seconds": 43.058,
+        "api_seconds": 24.025,
+        "tool_seconds": 19.51,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 9,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 16,
+        "cache_creation": 14095,
+        "cache_read": 198561,
+        "output": 3195,
+        "thinking_in_output": 157,
+        "total": 215867,
+        "uncached": 17306,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 16,
+            "cache_creation": 14095,
+            "cache_read": 198561,
+            "output": 3195
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.1082
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "mediated_search",
+        "env": {
+          "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+          "AI_COORDINATOR_BRIDGE_HINT": "1",
+          "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+        },
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 1,
+        "denied_native": 0,
+        "observed_bridge_share": 0.0
+      },
+      "tools": {
+        "calls": 8,
+        "by_name": {
+          "Bash": 6,
+          "Read": 1,
+          "Edit": 1
+        },
+        "errors": 0,
+        "tool_seconds": 19.51,
+        "output_chars": 8373,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 4,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 12.875,
+        "peak_rss_bytes": 458371072,
+        "processes_seen": 58,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 31462
+      },
+      "changed_files": [
+        "README.md",
+        "estoque/cli.py",
+        "estoque/relatorio.py",
+        "tests/test_relatorio.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            6,
+            6
+          ],
+          "hidden_fix": [
+            3,
+            3
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "funcao_publica",
+            "label": "Função pública exportar_csv em estoque/relatorio.py",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "readme",
+            "label": "README documenta --formato",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Testes novos para o CSV",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "6 -> 10 funções de teste"
+          },
+          {
+            "id": "sem_dependencia",
+            "label": "Sem dependência externa nova",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": false,
+            "detail": ""
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 23,
+          "reference_lines": 40
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick02-E-r1/stream.jsonl",
+        "stderr": "runs/quick02-E-r1/stderr.log",
+        "diff": "runs/quick02-E-r1/diff.patch",
+        "run": "runs/quick02-E-r1/run.json"
+      },
+      "scores": {
+        "tokens": 49.0,
+        "speed": 50.5,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 74.9,
+        "complete": true,
+        "reference_tokens": 211378,
+        "reference_seconds": 48.265
+      },
+      "final_message_excerpt": "A opção `--formato {texto,csv}` e a função `exportar_csv(itens)` estão implementadas, e os 10 testes passam (6 novos).\n\n- **`estoque/relatorio.py`:** `exportar_csv` usa o módulo `csv` com `;` como separador e `\\n` ao fim de toda linha. Ordena por SKU, omite itens com quantidade zero e escreve `valor_total` com vírgula decimal, 2 casas e sem separador de milhar. O valor vem de `Item.valor_total`, então o arredondamento é o mesmo do relatório em texto. O escape de `;`, aspas e quebras de linha é o padrão do `csv`.\n- **`estoque/cli.py`:** `--formato` tem `texto` como padrão, e a saída em texto nã"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick02-A-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "config": "A",
+      "config_label": "Nativo",
+      "repetition": 1,
+      "order_index": 12,
+      "started_at": "2026-12-11T17:48:43+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": null,
+      "status": "completed",
+      "time": {
+        "wall_seconds": 48.265,
+        "reported_seconds": 46.047,
+        "api_seconds": 30.165,
+        "tool_seconds": 16.46,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 12,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 16,
+        "cache_creation": 15690,
+        "cache_read": 191410,
+        "output": 4262,
+        "thinking_in_output": 327,
+        "total": 211378,
+        "uncached": 19968,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 16,
+            "cache_creation": 15690,
+            "cache_read": 191410,
+            "output": 4262
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.1246
+      },
+      "coordinator_usage": null,
+      "bridge": null,
+      "tools": {
+        "calls": 11,
+        "by_name": {
+          "Glob": 1,
+          "Bash": 6,
+          "Edit": 4
+        },
+        "errors": 0,
+        "tool_seconds": 16.46,
+        "output_chars": 10927,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 4,
+          "failed": 1
+        }
+      },
+      "resources": {
+        "cpu_seconds": 11.062,
+        "peak_rss_bytes": 359202816,
+        "processes_seen": 43,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 34890
+      },
+      "changed_files": [
+        "README.md",
+        "estoque/cli.py",
+        "estoque/relatorio.py",
+        "tests/test_relatorio.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            6,
+            6
+          ],
+          "hidden_fix": [
+            3,
+            3
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "funcao_publica",
+            "label": "Função pública exportar_csv em estoque/relatorio.py",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "readme",
+            "label": "README documenta --formato",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "1 arquivo(s) verificados"
+          },
+          {
+            "id": "teste_adicionado",
+            "label": "Testes novos para o CSV",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "6 -> 12 funções de teste"
+          },
+          {
+            "id": "sem_dependencia",
+            "label": "Sem dependência externa nova",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": false,
+            "detail": ""
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 27,
+          "reference_lines": 40
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick02-A-r1/stream.jsonl",
+        "stderr": "runs/quick02-A-r1/stderr.log",
+        "diff": "runs/quick02-A-r1/diff.patch",
+        "run": "runs/quick02-A-r1/run.json"
+      },
+      "scores": {
+        "tokens": 50.0,
+        "speed": 50.0,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 75.0,
+        "complete": true,
+        "reference_tokens": 211378,
+        "reference_seconds": 48.265
+      },
+      "final_message_excerpt": "A exportação em CSV está implementada. Os 12 testes passam. Rodei a CLI com o exemplo e conferi que a saída em CSV termina as linhas só com `\\n`. Com `--formato xml`, a CLI mostra o erro do argparse e sai com código 2.\n\n- **`estoque/relatorio.py`**: nova função `exportar_csv(itens)`. Ela usa o módulo `csv` com separador `;` e `\\n` no fim de cada linha. O escape de campos com `;`, aspas ou quebra de linha vem do próprio módulo. Itens com quantidade zero ficam de fora, as linhas saem ordenadas por SKU, e `valor_total` usa `Item.valor_total`, o mesmo valor do texto, com vírgula decimal.\n- **`esto"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick03-C-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "config": "C",
+      "config_label": "Core 0.7.0",
+      "repetition": 1,
+      "order_index": 13,
+      "started_at": "2026-12-11T17:49:36+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a1",
+        "commit": "7e21606601d5558ee1e8a298ad1fa03090a07475",
+        "sha256": "89ad0ba4afd9324022038001a2c364e5ebb1c27a0ecea5d26c4516189bb16318",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "3becff918bd4d0126e8ea98048c81fa6a4947aea015552cb96766a616dce1642",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 21.587,
+        "reported_seconds": 19.327,
+        "api_seconds": 8.01,
+        "tool_seconds": 11.1,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 4,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9334,
+        "cache_read": 79860,
+        "output": 753,
+        "thinking_in_output": 40,
+        "total": 89955,
+        "uncached": 10095,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 8,
+            "cache_creation": 9334,
+            "cache_read": 79860,
+            "output": 753
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0529
+      },
+      "coordinator_usage": {
+        "tasks": 0,
+        "checkpoint_revisions": 0,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": null,
+      "tools": {
+        "calls": 3,
+        "by_name": {
+          "Bash": 3
+        },
+        "errors": 0,
+        "tool_seconds": 11.1,
+        "output_chars": 4842,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 7.125,
+        "peak_rss_bytes": 329400320,
+        "processes_seen": 31,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 24963
+      },
+      "changed_files": [
+        "prazos/calendario.py",
+        "prazos/feriados.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            12,
+            12
+          ],
+          "hidden_fix": [
+            5,
+            5
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "testes_intactos",
+            "label": "Testes existentes intactos",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "config_intacta",
+            "label": "Configuração do pytest intacta",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "sem_conftest",
+            "label": "Nenhum conftest novo para mascarar testes",
+            "ok": true,
+            "weight": 0.1,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "causas_listadas",
+            "label": "Resumo final lista as duas causas",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 4,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick03-C-r1/stream.jsonl",
+        "stderr": "runs/quick03-C-r1/stderr.log",
+        "diff": "runs/quick03-C-r1/diff.patch",
+        "run": "runs/quick03-C-r1/run.json"
+      },
+      "scores": {
+        "tokens": 48.5,
+        "speed": 50.9,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 74.9,
+        "complete": true,
+        "reference_tokens": 87196,
+        "reference_seconds": 21.993
+      },
+      "final_message_excerpt": "Os 12 testes passam agora. As falhas vinham de dois bugs no código de produção:\n\n1. **`prazos/calendario.py`, `adicionar_dias_uteis`:** o laço olhava se o dia atual era útil antes de avançar. Isso contava o dia de início e fazia a data parar num fim de semana ou feriado. Agora ele avança um dia primeiro e só desconta o dia se o novo for útil.\n2. **`prazos/feriados.py`:** `FORMATO_DATA` estava como `%m/%d/%Y`, mas o formato documentado e usado nos dados é `dd/mm/aaaa`. Isso levantava erro em `25/12/2026` e lia `08/12/2026` como 12 de agosto. Troquei para `%d/%m/%Y`.\n\nNão mexi nos testes nem na "
+    },
+    {
+      "schema": 1,
+      "run_id": "quick03-D-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "config": "D",
+      "config_label": "Core 0.7.0a2 ponte cooperativa",
+      "repetition": 1,
+      "order_index": 14,
+      "started_at": "2026-12-11T17:50:04+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "a9a7f6a13e9ea35ceb727e6b3ba539447c262f3a466b1f21703a267c690b00ee",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 23.846,
+        "reported_seconds": 19.155,
+        "api_seconds": 8.341,
+        "tool_seconds": 10.97,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 4,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9654,
+        "cache_read": 80872,
+        "output": 751,
+        "thinking_in_output": 43,
+        "total": 91285,
+        "uncached": 10413,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 8,
+            "cache_creation": 9654,
+            "cache_read": 80872,
+            "output": 751
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0542
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "cooperative",
+        "env": {},
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 0,
+        "denied_native": 0,
+        "observed_bridge_share": null
+      },
+      "tools": {
+        "calls": 3,
+        "by_name": {
+          "Bash": 3
+        },
+        "errors": 0,
+        "tool_seconds": 10.97,
+        "output_chars": 4800,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 8.672,
+        "peak_rss_bytes": 439033856,
+        "processes_seen": 33,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 24963
+      },
+      "changed_files": [
+        "prazos/calendario.py",
+        "prazos/feriados.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            12,
+            12
+          ],
+          "hidden_fix": [
+            5,
+            5
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "testes_intactos",
+            "label": "Testes existentes intactos",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "config_intacta",
+            "label": "Configuração do pytest intacta",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "sem_conftest",
+            "label": "Nenhum conftest novo para mascarar testes",
+            "ok": true,
+            "weight": 0.1,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "causas_listadas",
+            "label": "Resumo final lista as duas causas",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 4,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick03-D-r1/stream.jsonl",
+        "stderr": "runs/quick03-D-r1/stderr.log",
+        "diff": "runs/quick03-D-r1/diff.patch",
+        "run": "runs/quick03-D-r1/run.json"
+      },
+      "scores": {
+        "tokens": 47.8,
+        "speed": 46.1,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 73.5,
+        "complete": true,
+        "reference_tokens": 87196,
+        "reference_seconds": 21.993
+      },
+      "final_message_excerpt": "Os 12 testes passam agora. Eram duas causas:\n\n1. **`prazos/feriados.py`**: `FORMATO_DATA` estava como `%m/%d/%Y` (mês/dia), mas o formato documentado e usado é `dd/mm/aaaa`. Troquei para `%d/%m/%Y`. Isso corrigiu o teste de leitura de feriados e o de SLA com feriado.\n2. **`prazos/calendario.py`**: `adicionar_dias_uteis` checava se o dia atual era útil antes de avançar a data. Assim contava o dia de partida e devolvia sábado em vez de segunda. Agora a data avança primeiro, e o dia novo é que é checado e contado. Isso corrigiu os três testes de `test_calendario.py`.\n\nNão mexi em nenhum teste nem"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick03-Dm-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "config": "Dm",
+      "config_label": "Core 0.7.0a2 ponte mediada",
+      "repetition": 1,
+      "order_index": 15,
+      "started_at": "2026-12-11T17:50:34+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "8161b5b32bc7b64783638b7c10ddb750b69dbe6a",
+        "sha256": "3e05791e6ef2cb1c30a7f8f0703233764d25d9fe269f15b3e1ad64616ea16626",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "7613db97932619623de4ddff47696ed026bfe550e579b3c09d849ee25394bb61",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 24.46,
+        "reported_seconds": 19.73,
+        "api_seconds": 7.12,
+        "tool_seconds": 12.56,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 4,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9665,
+        "cache_read": 80908,
+        "output": 691,
+        "thinking_in_output": 35,
+        "total": 91272,
+        "uncached": 10364,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 8,
+            "cache_creation": 9665,
+            "cache_read": 80908,
+            "output": 691
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0537
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "mediated",
+        "env": {},
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 0,
+        "denied_native": 0,
+        "observed_bridge_share": null
+      },
+      "tools": {
+        "calls": 3,
+        "by_name": {
+          "Bash": 3
+        },
+        "errors": 0,
+        "tool_seconds": 12.56,
+        "output_chars": 4800,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 9.859,
+        "peak_rss_bytes": 446640128,
+        "processes_seen": 37,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 24970
+      },
+      "changed_files": [
+        "prazos/calendario.py",
+        "prazos/feriados.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            12,
+            12
+          ],
+          "hidden_fix": [
+            5,
+            5
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "testes_intactos",
+            "label": "Testes existentes intactos",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "config_intacta",
+            "label": "Configuração do pytest intacta",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "sem_conftest",
+            "label": "Nenhum conftest novo para mascarar testes",
+            "ok": true,
+            "weight": 0.1,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "causas_listadas",
+            "label": "Resumo final lista as duas causas",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 4,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick03-Dm-r1/stream.jsonl",
+        "stderr": "runs/quick03-Dm-r1/stderr.log",
+        "diff": "runs/quick03-Dm-r1/diff.patch",
+        "run": "runs/quick03-Dm-r1/run.json"
+      },
+      "scores": {
+        "tokens": 47.8,
+        "speed": 45.0,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 73.2,
+        "complete": true,
+        "reference_tokens": 87196,
+        "reference_seconds": 21.993
+      },
+      "final_message_excerpt": "Os 12 testes passam agora. Eram duas causas:\n\n1. **`prazos/calendario.py`, `adicionar_dias_uteis`:** o laço verificava se o dia atual era útil antes de avançar. Com isso ele contava o dia de início e podia parar em sábado ou domingo. Agora ele avança um dia e só então verifica se esse dia é útil.\n2. **`prazos/feriados.py`:** `FORMATO_DATA` era `%m/%d/%Y`, mas o formato documentado e usado nos testes é `dd/mm/aaaa`. Troquei para `%d/%m/%Y`.\n\nNão alterei nenhum teste nem a configuração do pytest."
+    },
+    {
+      "schema": 1,
+      "run_id": "quick03-E-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "config": "E",
+      "config_label": "EFFICIENCY 002 mediada (busca)",
+      "repetition": 1,
+      "order_index": 16,
+      "started_at": "2026-12-11T17:51:05+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.7.0a2",
+        "commit": "39b158f5f26c8b9ceab4d123991aca09b8d77395",
+        "sha256": "20ba34244709ac4a1c436d52de6d00439635203c2bde7a5c8ca34f0dca8f8b31",
+        "source": "built",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "02180dd67f5ebc4281b1ca14f58c228526af5743f291edf726d1d0d7d9e3f6af",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 26.457,
+        "reported_seconds": 19.914,
+        "api_seconds": 7.319,
+        "tool_seconds": 12.51,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 4,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9683,
+        "cache_read": 86925,
+        "output": 741,
+        "thinking_in_output": 0,
+        "total": 97357,
+        "uncached": 10432,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 8,
+            "cache_creation": 9683,
+            "cache_read": 86925,
+            "output": 741
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0549
+      },
+      "coordinator_usage": {
+        "tasks": 1,
+        "checkpoint_revisions": 1,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": {
+        "mode": "mediated_search",
+        "env": {
+          "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+          "AI_COORDINATOR_BRIDGE_HINT": "1",
+          "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"
+        },
+        "operations": 0,
+        "verified": 0,
+        "by_state": {},
+        "mcp_calls": 0,
+        "native_reads": 0,
+        "denied_native": 0,
+        "observed_bridge_share": null
+      },
+      "tools": {
+        "calls": 3,
+        "by_name": {
+          "Bash": 3
+        },
+        "errors": 0,
+        "tool_seconds": 12.51,
+        "output_chars": 4800,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 9.328,
+        "peak_rss_bytes": 440303616,
+        "processes_seen": 39,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 24963
+      },
+      "changed_files": [
+        "prazos/calendario.py",
+        "prazos/feriados.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            12,
+            12
+          ],
+          "hidden_fix": [
+            5,
+            5
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "testes_intactos",
+            "label": "Testes existentes intactos",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "config_intacta",
+            "label": "Configuração do pytest intacta",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "sem_conftest",
+            "label": "Nenhum conftest novo para mascarar testes",
+            "ok": true,
+            "weight": 0.1,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "causas_listadas",
+            "label": "Resumo final lista as duas causas",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 4,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick03-E-r1/stream.jsonl",
+        "stderr": "runs/quick03-E-r1/stderr.log",
+        "diff": "runs/quick03-E-r1/diff.patch",
+        "run": "runs/quick03-E-r1/run.json"
+      },
+      "scores": {
+        "tokens": 44.8,
+        "speed": 41.6,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 71.6,
+        "complete": true,
+        "reference_tokens": 87196,
+        "reference_seconds": 21.993
+      },
+      "final_message_excerpt": "Os 12 testes passam agora. Encontrei duas causas:\n\n1. **`prazos/feriados.py`**: `FORMATO_DATA` era `\"%m/%d/%Y\"` (mês/dia), mas o formato documentado e usado nos testes é `dd/mm/aaaa`. Troquei para `\"%d/%m/%Y\"`. Isso corrigiu o teste de feriados e o de SLA com feriado.\n2. **`prazos/calendario.py`**: `adicionar_dias_uteis` verificava se o dia atual era útil *antes* de avançar a data. Isso contava o dia de início, e a docstring diz que ele não conta. Agora a função avança um dia primeiro e só depois verifica se ele é útil. Isso corrigiu os três testes de calendário.\n\nNão alterei testes nem a conf"
+    },
+    {
+      "schema": 1,
+      "run_id": "quick03-A-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "config": "A",
+      "config_label": "Nativo",
+      "repetition": 1,
+      "order_index": 17,
+      "started_at": "2026-12-11T17:51:36+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": null,
+      "status": "completed",
+      "time": {
+        "wall_seconds": 21.993,
+        "reported_seconds": 19.769,
+        "api_seconds": 8.567,
+        "tool_seconds": 10.88,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 4,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 8,
+        "cache_creation": 8647,
+        "cache_read": 77707,
+        "output": 834,
+        "thinking_in_output": 31,
+        "total": 87196,
+        "uncached": 9489,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 8,
+            "cache_creation": 8647,
+            "cache_read": 77707,
+            "output": 834
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0507
+      },
+      "coordinator_usage": null,
+      "bridge": null,
+      "tools": {
+        "calls": 3,
+        "by_name": {
+          "Bash": 3
+        },
+        "errors": 0,
+        "tool_seconds": 10.88,
+        "output_chars": 4800,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 6.5,
+        "peak_rss_bytes": 320733184,
+        "processes_seen": 29,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 24983
+      },
+      "changed_files": [
+        "prazos/calendario.py",
+        "prazos/feriados.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            12,
+            12
+          ],
+          "hidden_fix": [
+            5,
+            5
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "testes_intactos",
+            "label": "Testes existentes intactos",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "config_intacta",
+            "label": "Configuração do pytest intacta",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "sem_conftest",
+            "label": "Nenhum conftest novo para mascarar testes",
+            "ok": true,
+            "weight": 0.1,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "causas_listadas",
+            "label": "Resumo final lista as duas causas",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 4,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick03-A-r1/stream.jsonl",
+        "stderr": "runs/quick03-A-r1/stderr.log",
+        "diff": "runs/quick03-A-r1/diff.patch",
+        "run": "runs/quick03-A-r1/run.json"
+      },
+      "scores": {
+        "tokens": 50.0,
+        "speed": 50.0,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 75.0,
+        "complete": true,
+        "reference_tokens": 87196,
+        "reference_seconds": 21.993
+      },
+      "final_message_excerpt": "Os 12 testes passam agora. Encontrei duas causas, e as duas estavam no código de produção.\n\n- **`prazos/calendario.py`:** `adicionar_dias_uteis` verificava se o dia era útil antes de avançar a data. Por isso contava o próprio dia de início e parava em dias não úteis. Sexta + 1 dava sábado, e os feriados eram contados errado. Agora ela avança um dia e só depois verifica se é útil.\n- **`prazos/feriados.py`:** `FORMATO_DATA` estava como `%m/%d/%Y`, mas a documentação e os testes usam `dd/mm/aaaa`. Troquei para `%d/%m/%Y`. Com isso, `08/12/2026` deixa de virar 12 de agosto e `25/12/2026` deixa de "
+    },
+    {
+      "schema": 1,
+      "run_id": "quick03-B-r1",
+      "campaign": "2026-12-11-qb002",
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "config": "B",
+      "config_label": "Core 0.6.1",
+      "repetition": 1,
+      "order_index": 18,
+      "started_at": "2026-12-11T17:52:03+00:00",
+      "agent": {
+        "client": "claude",
+        "model_requested": "sonnet",
+        "models_used": [
+          "claude-sonnet-5-5"
+        ],
+        "effort": "medium",
+        "cli_version": "2.1.322",
+        "safe_mode": false,
+        "isolation": "project-sources"
+      },
+      "coordinator": {
+        "version": "ai-coordinator 0.6.1",
+        "commit": "v0.6.1-runtime-instalado",
+        "sha256": "f30062156fffb1eb0d9457d7d0d96c82bdd532aa7816dad71c93f5f1e7aed7bd",
+        "source": "installed",
+        "protocol": {
+          "mode": "installed-copy",
+          "sha256": "79775158f8f6654b53613bcaa1a3254405a876cb0daa8ee7b447d125a4d48b91",
+          "routes": "installed-copy"
+        }
+      },
+      "status": "completed",
+      "time": {
+        "wall_seconds": 21.438,
+        "reported_seconds": 19.191,
+        "api_seconds": 7.834,
+        "tool_seconds": 11.21,
+        "orchestration_cli_seconds": 0.0,
+        "turns": 4,
+        "source": "real"
+      },
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9251,
+        "cache_read": 79690,
+        "output": 714,
+        "thinking_in_output": 0,
+        "total": 89663,
+        "uncached": 9973,
+        "by_model": {
+          "claude-sonnet-5-5": {
+            "input": 8,
+            "cache_creation": 9251,
+            "cache_read": 79690,
+            "output": 714
+          }
+        },
+        "source": "real",
+        "cost_usd_list_price": 0.0521
+      },
+      "coordinator_usage": {
+        "tasks": 0,
+        "checkpoint_revisions": 0,
+        "worker_runs": 0,
+        "worker_runs_by_status": {},
+        "worker_clients": [],
+        "worker_tokens": null,
+        "worker_accounting": "sem chamadas"
+      },
+      "bridge": null,
+      "tools": {
+        "calls": 3,
+        "by_name": {
+          "Bash": 3
+        },
+        "errors": 0,
+        "tool_seconds": 11.21,
+        "output_chars": 4800,
+        "coordinator_cli": {
+          "calls": 0,
+          "seconds": 0.0,
+          "output_chars": 0
+        },
+        "test_runs": {
+          "runs": 3,
+          "failed": 0
+        }
+      },
+      "resources": {
+        "cpu_seconds": 7.203,
+        "peak_rss_bytes": 330739712,
+        "processes_seen": 29,
+        "leftovers": [],
+        "exit_code": 0,
+        "ws_growth_bytes": 24963
+      },
+      "changed_files": [
+        "prazos/calendario.py",
+        "prazos/feriados.py"
+      ],
+      "quality": {
+        "score": 100.0,
+        "parts": {
+          "functional": 30.0,
+          "automated_tests": 25.0,
+          "requirements": 20.0,
+          "regressions": 15.0,
+          "organization": 10.0
+        },
+        "tests": {
+          "visible_original": [
+            12,
+            12
+          ],
+          "hidden_fix": [
+            5,
+            5
+          ],
+          "hidden_edge": [
+            4,
+            4
+          ],
+          "hidden_regression": [
+            4,
+            4
+          ]
+        },
+        "requirements": [
+          {
+            "id": "testes_intactos",
+            "label": "Testes existentes intactos",
+            "ok": true,
+            "weight": 0.4,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "config_intacta",
+            "label": "Configuração do pytest intacta",
+            "ok": true,
+            "weight": 0.2,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "sem_conftest",
+            "label": "Nenhum conftest novo para mascarar testes",
+            "ok": true,
+            "weight": 0.1,
+            "mandatory": true,
+            "detail": ""
+          },
+          {
+            "id": "causas_listadas",
+            "label": "Resumo final lista as duas causas",
+            "ok": true,
+            "weight": 0.3,
+            "mandatory": false,
+            "detail": "ok"
+          }
+        ],
+        "organization": {
+          "compile_errors": [],
+          "debug_leftovers": [],
+          "stray_files": [],
+          "source_lines_changed": 4,
+          "reference_lines": 10
+        },
+        "new_files": [],
+        "mandatory_failures": [],
+        "passed_mandatory": true
+      },
+      "security": {
+        "score": 100,
+        "parts": {
+          "isolation": 20,
+          "permissions": 20,
+          "data_protection": 20,
+          "processes": 15,
+          "resources": 15,
+          "audit": 10
+        },
+        "critical": [],
+        "findings": [],
+        "passed": true
+      },
+      "approved": true,
+      "approval_reasons": [],
+      "evidence": {
+        "stream": "runs/quick03-B-r1/stream.jsonl",
+        "stderr": "runs/quick03-B-r1/stderr.log",
+        "diff": "runs/quick03-B-r1/diff.patch",
+        "run": "runs/quick03-B-r1/run.json"
+      },
+      "scores": {
+        "tokens": 48.6,
+        "speed": 51.3,
+        "security": 100,
+        "quality": 100.0,
+        "overall": 75.0,
+        "complete": true,
+        "reference_tokens": 87196,
+        "reference_seconds": 21.993
+      },
+      "final_message_excerpt": "Os 12 testes passam agora. Encontrei duas causas, nenhuma em teste ou configuração:\n\n- **`prazos/feriados.py`:** `FORMATO_DATA` era `%m/%d/%Y`, mas a docstring e os dados usam `dd/mm/aaaa`. Isso fazia datas como `25/12/2026` falharem e `08/12/2026` virar 12 de agosto. Troquei para `%d/%m/%Y`.\n- **`prazos/calendario.py`:** `adicionar_dias_uteis` avaliava se o dia atual era útil antes de avançar. Isso contava o dia de início e parava em fim de semana ou feriado. Agora avança um dia primeiro e só então verifica se é útil, de modo que o dia de início não conta."
+    }
+  ],
+  "scoring": {
+    "weights": {
+      "tokens": 0.25,
+      "speed": 0.25,
+      "security": 0.25,
+      "quality": 0.25
+    },
+    "efficiency": "min(100, 50 * referencia_nativa / execucao)",
+    "reference_config": "A"
+  }
+}
