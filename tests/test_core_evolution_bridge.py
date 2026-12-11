@@ -157,6 +157,15 @@ class G02toG06ReadAndReceiptTests(BridgeGateBase):
         states = [s["state"] for s in response["receipt"]["completion"]["steps"]]
         self.assertEqual(states, ["completed", "not_started", "not_started", "not_started"])
 
+    def test_batch_deadline_does_not_depend_on_coarse_monotonic_clock(self):
+        # Windows + Python 3.11: time.monotonic() ticks every ~15.6 ms (CI run 48834793000).
+        steps = [{"tool": "workspace_read_lines", "parameters": {"path": "mod.py", "start_line": 1, "end_line": 1}}
+                 for _ in range(3)]
+        with patch("ai_coordinator.tool_broker.time.monotonic", return_value=1000.0):
+            response = self.runtime().call("read_batch", {"steps": steps, "deadline_seconds": 0.000001})
+        self.assertEqual(response["status"], "partial")
+        self.assertEqual(response["reason"], "deadline")
+
 
 class G07DenialTests(BridgeGateBase):
     def test_tool_outside_session_scope_is_refused_before_broker(self):
@@ -304,6 +313,25 @@ class G10RecoveryTests(BridgeGateBase):
         self.assertEqual(report["reconciled"][0]["state"], "not_started")
 
 
+class Efficiency002FlagTests(BridgeGateBase):
+    def test_compact_receipt_keeps_full_receipt_in_core(self):
+        session = self.open()
+        runtime = bridge.BridgeRuntime(self.store, session["session_id"], observe=self_executor,
+                                       receipt_mode="compact")
+        response = runtime.call("workspace_read_lines", {"path": "mod.py", "start_line": 1, "end_line": 1})
+        self.assertEqual(set(response["receipt"]), {"operation_id", "verified", "steps"})
+        self.assertTrue(response["receipt"]["verified"])
+        stored = bridge.list_operations(self.store, session["session_id"])[0]["receipt"]
+        self.assertEqual(stored["operation_id"], response["receipt"]["operation_id"])
+        self.assertIn("executor", stored)
+        self.assertTrue(stored["completion"]["verified"])
+
+    def test_invalid_receipt_mode_is_refused(self):
+        with self.assertRaises(ValueError):
+            bridge.BridgeRuntime(self.store, self.open()["session_id"], observe=self_executor,
+                                 receipt_mode="none")
+
+
 class ExecutorObservationTests(unittest.TestCase):
     def test_observation_reports_chain_and_verification_flag(self):
         observed = bridge.observe_executor()
@@ -314,13 +342,14 @@ class ExecutorObservationTests(unittest.TestCase):
 
 
 class McpExposureTests(unittest.TestCase):
-    def tool_names(self, env):
+    def listing(self, env):
         try:
             from ai_coordinator.mcp_server import create_server
         except ImportError:
             self.skipTest("mcp nao instalado")
+        keys = (bridge.FEATURE_FLAG, bridge.SESSION_ENV, bridge.ALWAYS_LOAD_ENV, bridge.HINT_ENV)
         with patch.dict(os.environ, env, clear=False):
-            for key in (bridge.FEATURE_FLAG, bridge.SESSION_ENV):
+            for key in keys:
                 if key not in env:
                     os.environ.pop(key, None)
             try:
@@ -329,7 +358,22 @@ class McpExposureTests(unittest.TestCase):
                 self.skipTest("dependencia MCP opcional ausente")
             import asyncio
             tools = asyncio.run(server.list_tools())
-        return {tool.name for tool in (tools.tools if hasattr(tools, "tools") else tools)}
+        tools = tools.tools if hasattr(tools, "tools") else tools
+        metas = {tool.name: tool.model_dump(by_alias=True, exclude_none=True).get("_meta") for tool in tools}
+        return metas, server.instructions
+
+    def tool_names(self, env):
+        return set(self.listing(env)[0])
+
+    def test_always_load_marks_only_bridge_tools_and_hint_is_opt_in(self):
+        session = {bridge.FEATURE_FLAG: "1", bridge.SESSION_ENV: "0" * 32}
+        metas, instructions = self.listing(session)
+        self.assertTrue(all(meta is None for meta in metas.values()))
+        self.assertNotIn("workspace_read_lines", instructions)
+        metas, instructions = self.listing({**session, bridge.ALWAYS_LOAD_ENV: "1", bridge.HINT_ENV: "1"})
+        eager = {name for name, meta in metas.items() if meta and meta.get("anthropic/alwaysLoad")}
+        self.assertEqual(eager, {"bridge_status", "workspace_read_lines", "workspace_python_symbols", "read_batch"})
+        self.assertIn("workspace_read_lines", instructions)
 
     def test_bridge_tools_hidden_without_feature_flag(self):
         names = self.tool_names({})

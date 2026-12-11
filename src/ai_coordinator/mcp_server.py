@@ -18,15 +18,18 @@ def create_server():
             "O servidor MCP requer a dependencia opcional; instale ai-coordinator[mcp]"
         ) from exc
 
-    server = MCPServer(
-        "ai-coordinator",
-        version=__version__,
-        instructions=(
-            "Estado de tarefas local e compartilhado entre agentes. Leia o projeto e a "
-            "tarefa pertinente antes de retomar. Delegar chama um modelo externo e pode "
-            "consumir quota; respostas de workers sao propostas para revisao."
-        ),
+    instructions = (
+        "Estado de tarefas local e compartilhado entre agentes. Leia o projeto e a "
+        "tarefa pertinente antes de retomar. Delegar chama um modelo externo e pode "
+        "consumir quota; respostas de workers sao propostas para revisao."
     )
+    if _bridge_active() and os.environ.get("AI_COORDINATOR_BRIDGE_HINT") == "1":
+        instructions += (
+            " Read project files with workspace_read_lines (line ranges), workspace_python_symbols "
+            "(Python outline) or read_batch (up to 8 reads in one call) instead of native file tools; "
+            "each call is authorized and receipted by the Coordinator."
+        )
+    server = MCPServer("ai-coordinator", version=__version__, instructions=instructions)
 
     @server.tool()
     def bootstrap_project(project_path: str) -> dict[str, Any]:
@@ -111,12 +114,20 @@ class ReadStep(TypedDict):
     parameters: dict[str, Any]
 
 
+def _bridge_active() -> bool:
+    from . import bridge
+
+    return bridge.enabled() and bool(os.environ.get(bridge.SESSION_ENV))
+
+
 def _register_bridge_tools(server: Any) -> None:
     """Expose the experimental bridge only when its feature flag and session are set."""
     from . import bridge
 
-    if not bridge.enabled() or not os.environ.get(bridge.SESSION_ENV):
+    if not _bridge_active():
         return
+    # Selective eager loading: only bridge tools skip Claude Code tool search.
+    meta = {"anthropic/alwaysLoad": True} if os.environ.get(bridge.ALWAYS_LOAD_ENV) == "1" else None
     state: dict[str, Any] = {}
 
     def runtime() -> Any:
@@ -132,7 +143,7 @@ def _register_bridge_tools(server: Any) -> None:
         except bridge.BridgeError as error:
             raise RuntimeError(json.dumps(error.to_dict(), ensure_ascii=False)) from None
 
-    @server.tool()
+    @server.tool(meta=meta)
     def bridge_status() -> dict[str, Any]:
         """Describe the Coordinator bridge session: task, revision, tools, budget, executor and epoch."""
         try:
@@ -143,7 +154,7 @@ def _register_bridge_tools(server: Any) -> None:
         except bridge.BridgeError as error:
             raise RuntimeError(json.dumps(error.to_dict(), ensure_ascii=False)) from None
 
-    @server.tool()
+    @server.tool(meta=meta)
     def workspace_read_lines(
         path: str, start_line: int, end_line: int, operation_key: str | None = None,
     ) -> dict[str, Any]:
@@ -152,7 +163,7 @@ def _register_bridge_tools(server: Any) -> None:
         return invoke("workspace_read_lines",
                       {"path": path, "start_line": start_line, "end_line": end_line}, operation_key)
 
-    @server.tool()
+    @server.tool(meta=meta)
     def workspace_python_symbols(
         path: str, max_symbols: int | None = None, operation_key: str | None = None,
     ) -> dict[str, Any]:
@@ -163,7 +174,7 @@ def _register_bridge_tools(server: Any) -> None:
             params["max_symbols"] = max_symbols
         return invoke("workspace_python_symbols", params, operation_key)
 
-    @server.tool()
+    @server.tool(meta=meta)
     def read_batch(
         steps: list[ReadStep],
         max_total_bytes: int | None = None,

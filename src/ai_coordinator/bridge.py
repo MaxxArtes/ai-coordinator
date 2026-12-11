@@ -44,6 +44,11 @@ from .tool_broker import (
 
 FEATURE_FLAG = "AI_COORDINATOR_EXPERIMENTAL_BRIDGE"
 SESSION_ENV = "AI_COORDINATOR_BRIDGE_SESSION"
+# EFFICIENCY 002 experimental switches (all default off).
+RECEIPT_ENV = "AI_COORDINATOR_BRIDGE_RECEIPT"        # full | compact
+ALWAYS_LOAD_ENV = "AI_COORDINATOR_BRIDGE_ALWAYS_LOAD"  # 1 = mark bridge tools anthropic/alwaysLoad
+HINT_ENV = "AI_COORDINATOR_BRIDGE_HINT"              # 1 = one-line routing hint in server instructions
+RECEIPT_MODES = ("full", "compact")
 BRIDGE_CONTRACT = "ai-coordinator-bridge/1"
 BATCH_TOOL = "read_batch"
 DEFAULT_TOOLS = ("workspace_read_lines", "workspace_python_symbols", BATCH_TOOL)
@@ -468,10 +473,14 @@ class BridgeRuntime:
         *,
         role: str = "mcp",
         observe: Callable[[], dict[str, Any]] = observe_executor,
+        receipt_mode: str = "full",
     ):
         require_enabled()
         if role not in ("mcp", "cli"):
             raise ValueError("role deve ser mcp ou cli")
+        if receipt_mode not in RECEIPT_MODES:
+            raise ValueError(f"receipt_mode deve ser um de {RECEIPT_MODES}")
+        self.receipt_mode = receipt_mode
         self.store = store
         self.session_id = session_id
         self.role = role
@@ -639,7 +648,7 @@ class BridgeRuntime:
         planned = [f"{operation_id[:16]}-{index:02d}" for index in range(len(steps))]
         self._record(operation_id, operation_key, tool, digest, planned, "requested", None)
         broker = self.store.tool_broker
-        started = time.monotonic()
+        started = time.perf_counter()
         try:
             if tool == BATCH_TOOL:
                 outcome = broker.execute_read_batch(
@@ -667,7 +676,7 @@ class BridgeRuntime:
         if status == "success" and not receipt["completion"]["verified"]:
             final_state = "indeterminate"
         self._finish(operation_id, final_state, receipt)
-        response: dict[str, Any] = {"status": status, "receipt": receipt}
+        response: dict[str, Any] = {"status": status, "receipt": self._visible_receipt(receipt)}
         if tool == BATCH_TOOL:
             response["steps"] = [
                 {"correlation_id": item["correlation_id"],
@@ -681,6 +690,13 @@ class BridgeRuntime:
         else:
             response["result"] = outcome["result"]
         return response
+
+    def _visible_receipt(self, receipt: dict[str, Any]) -> dict[str, Any]:
+        """Receipt returned to the agent. The full receipt is always stored in the Core."""
+        if self.receipt_mode == "full":
+            return receipt
+        return {"operation_id": receipt["operation_id"], "verified": receipt["completion"]["verified"],
+                "steps": len(receipt["completion"]["steps"])}
 
     def _plan(self, tool: str, params: dict[str, Any], session_tools: list[str]) -> tuple[list[dict], dict]:
         if tool != BATCH_TOOL:
@@ -777,7 +793,7 @@ class BridgeRuntime:
             "status": status,
             "error": error,
             "completion": {"verified": verified, "steps": steps},
-            "duration_ms": round((time.monotonic() - started) * 1000.0, 3),
+            "duration_ms": round((time.perf_counter() - started) * 1000.0, 3),
         }
 
 
@@ -785,7 +801,10 @@ def runtime_from_env(store: Any) -> BridgeRuntime:
     session_id = os.environ.get(SESSION_ENV, "").strip()
     if not session_id:
         raise BridgeError("no_session", f"Defina {SESSION_ENV} com o identificador da sessao da ponte")
-    return BridgeRuntime(store, session_id, role="mcp")
+    mode = os.environ.get(RECEIPT_ENV, "full").strip() or "full"
+    if mode not in RECEIPT_MODES:
+        raise BridgeError("invalid_receipt_mode", f"{RECEIPT_ENV} deve ser um de {RECEIPT_MODES}")
+    return BridgeRuntime(store, session_id, role="mcp", receipt_mode=mode)
 
 
 def safe_error(error: BaseException) -> dict[str, Any]:

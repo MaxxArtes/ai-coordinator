@@ -24,9 +24,32 @@ import time
 
 REPO = Path(__file__).resolve().parents[2]
 HOOK = REPO / "scripts" / "integratio" / "claude_tool_observer.py"
-QUESTION = ("In sample.py, what does the function `reconcile_session` return, and which "
-            "state does it assign when every planned step completed? Quote the line of its "
-            "signature. Be brief.")
+QUESTIONS = {
+    "single": ("In sample.py, what does the function `reconcile_session` return, and which "
+               "state does it assign when every planned step completed? Quote the line of its "
+               "signature. Be brief."),
+    "multi": ("In sample.py, quote the signature lines of `open_session`, `revoke_session` and "
+              "`reconcile_session`, and give the value of `BRIDGE_CONTRACT`. Be brief."),
+}
+CHECKS = {
+    "single": ("def reconcile_session", "completed_unacknowledged"),
+    "multi": ("def open_session", "def revoke_session", "def reconcile_session", "ai-coordinator-bridge/1"),
+}
+# EFFICIENCY 002 variants: (bridge MCP present, hook mode, extra server env)
+VARIANTS = {
+    "native": (False, "cooperative", {}),
+    "coop": (True, "cooperative", {}),
+    "med": (True, "mediated", {}),
+    "med_eager": (True, "mediated", {"AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1"}),
+    "med_eager_hint": (True, "mediated", {"AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+                                          "AI_COORDINATOR_BRIDGE_HINT": "1"}),
+    "med_eager_hint_compact": (True, "mediated", {"AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+                                                  "AI_COORDINATOR_BRIDGE_HINT": "1",
+                                                  "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"}),
+    "coop_eager_hint_compact": (True, "cooperative", {"AI_COORDINATOR_BRIDGE_ALWAYS_LOAD": "1",
+                                                      "AI_COORDINATOR_BRIDGE_HINT": "1",
+                                                      "AI_COORDINATOR_BRIDGE_RECEIPT": "compact"}),
+}
 
 
 def coordinator(home: Path, *args: str) -> dict:
@@ -36,8 +59,9 @@ def coordinator(home: Path, *args: str) -> dict:
     return json.loads(out.stdout)
 
 
-def run_once(mode: str, model: str, base: Path, index: int) -> dict:
-    work = base / f"{mode}-{index}"
+def run_once(variant: str, question: str, model: str, base: Path, index: int) -> dict:
+    with_bridge, mode, extra_env = VARIANTS[variant]
+    work = base / f"{variant}-{question}-{index}"
     project, home = work / "project", work / "home"
     project.mkdir(parents=True)
     shutil.copyfile(REPO / "src" / "ai_coordinator" / "bridge.py", project / "sample.py")
@@ -52,18 +76,19 @@ def run_once(mode: str, model: str, base: Path, index: int) -> dict:
         {"matcher": "*", "hooks": [{"type": "command", "command": hook_cmd, "timeout": 10,
                                      "onFailure": "block"}]}]}}, indent=1), encoding="utf-8")
     mcp = work / "mcp.json"
-    mcp.write_text(json.dumps({"mcpServers": {"coord": {
+    servers = {} if not with_bridge else {"coord": {
         "type": "stdio", "command": sys.executable, "args": ["-m", "ai_coordinator.mcp_server"],
         "env": {"PYTHONPATH": str(REPO / "src"), "AI_COORDINATOR_EXPERIMENTAL_BRIDGE": "1",
                 "AI_COORDINATOR_BRIDGE_SESSION": session["session_id"],
-                "AI_COORDINATOR_HOME": str(home)}}}}), encoding="utf-8")
+                "AI_COORDINATOR_HOME": str(home), **extra_env}}}
+    mcp.write_text(json.dumps({"mcpServers": servers}), encoding="utf-8")
     allowed = ",".join(["Read", "Grep", "Glob", "Bash", "mcp__coord__workspace_read_lines",
                         "mcp__coord__workspace_python_symbols", "mcp__coord__read_batch",
                         "mcp__coord__bridge_status"])
     env = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "AI_COORDINATOR_BRIDGE_SESSION")}
     started = time.monotonic()
     proc = subprocess.run(
-        ["claude", "-p", QUESTION, "--model", model, "--output-format", "json", "--strict-mcp-config",
+        ["claude", "-p", QUESTIONS[question], "--model", model, "--output-format", "json", "--strict-mcp-config",
          "--mcp-config", str(mcp), "--setting-sources", "project", "--allowedTools", allowed,
          "--max-turns", "12", "--no-session-persistence"],
         cwd=project, capture_output=True, text=True, encoding="utf-8", env=env, timeout=600,
@@ -86,7 +111,7 @@ def run_once(mode: str, model: str, base: Path, index: int) -> dict:
     usage = result.get("usage", {}) if isinstance(result, dict) else {}
     answer = str(result.get("result", "")) if isinstance(result, dict) else ""
     return {
-        "mode": mode, "run": index, "model": model, "exit_code": proc.returncode,
+        "variant": variant, "question": question, "mode": mode, "run": index, "model": model, "exit_code": proc.returncode,
         "elapsed_s": round(elapsed, 2), "num_turns": result.get("num_turns"),
         "cost_usd": result.get("total_cost_usd"),
         "tokens": {k: usage.get(k) for k in ("input_tokens", "output_tokens",
@@ -97,15 +122,16 @@ def run_once(mode: str, model: str, base: Path, index: int) -> dict:
         "broker_completed_steps": audit_pairs,
         "observed_bridge_share": round(counts.get("bridge", 0) / read_like, 3) if read_like else None,
         "denied_native": sum(1 for c in calls if c["decision"] == "deny"),
-        "answer_mentions_signature": "def reconcile_session" in answer,
-        "answer_mentions_state": "completed_unacknowledged" in answer,
+        "answer_correct": all(token in answer for token in CHECKS[question]),
+        "turn_tools": len(calls),
         "permission_denials": len(result.get("permission_denials") or []) if isinstance(result, dict) else None,
     }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--modes", nargs="+", default=["cooperative", "mediated"])
+    parser.add_argument("--variants", nargs="+", default=list(VARIANTS))
+    parser.add_argument("--questions", nargs="+", default=["single"])
     parser.add_argument("--runs", type=int, default=2)
     parser.add_argument("--model", default="haiku")
     parser.add_argument("--output", type=Path, required=True)
@@ -113,15 +139,17 @@ def main() -> int:
     base = Path(tempfile.mkdtemp(prefix="coverage-probe-"))
     rows = []
     for index in range(args.runs):
-        for mode in args.modes:
-            row = run_once(mode, args.model, base, index)
-            rows.append(row)
-            print(json.dumps({k: row[k] for k in ("mode", "run", "counts", "observed_bridge_share",
-                                                   "denied_native", "answer_mentions_signature",
-                                                   "answer_mentions_state", "elapsed_s")}), flush=True)
+        for question in args.questions:
+            for variant in args.variants:
+                row = run_once(variant, question, args.model, base, index)
+                rows.append(row)
+                total = sum(v or 0 for v in row["tokens"].values())
+                print(json.dumps({"variant": variant, "q": question, "run": index, "turns": row["num_turns"],
+                                  "tokens": total, "s": row["elapsed_s"], "counts": row["counts"],
+                                  "denied": row["denied_native"], "ok": row["answer_correct"]}), flush=True)
     import importlib.metadata as md
     claude_version = subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip()
-    payload = {"question": QUESTION, "claude_code": claude_version, "python": sys.version.split()[0],
+    payload = {"questions": QUESTIONS, "variants": {k: [v[0], v[1], v[2]] for k, v in VARIANTS.items()}, "claude_code": claude_version, "python": sys.version.split()[0],
                "platform": sys.platform, "rows": rows,
                "mcp_sdk": md.version("mcp") if md.packages_distributions().get("mcp") else None}
     args.output.parent.mkdir(parents=True, exist_ok=True)

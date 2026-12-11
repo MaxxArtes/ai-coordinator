@@ -1261,11 +1261,13 @@ class ToolBroker:
         if len(json.dumps(steps, separators=(",", ":"))) > 65_536:
             raise ValueError("O lote excede 64 KiB de parametros")
 
-        started = time.monotonic()
+        # perf_counter: time.monotonic() ticks every ~15.6 ms on Windows with Python 3.11,
+        # which silently ignored short batch deadlines there.
+        started = time.perf_counter()
         total_bytes = 0
         results = []
         for index, step in enumerate(steps):
-            if deadline_seconds is not None and index > 0 and time.monotonic() - started >= float(deadline_seconds):
+            if deadline_seconds is not None and index > 0 and time.perf_counter() - started >= float(deadline_seconds):
                 return {"status": "partial", "completed": results, "stopped_index": index,
                         "reason": "deadline", "total_bytes": total_bytes}
             try:
