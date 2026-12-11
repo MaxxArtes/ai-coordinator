@@ -434,6 +434,30 @@ class Phase4B53ToolBrokerTests(unittest.TestCase):
         decisions = {row["decision"] for row in self.broker.query_audit_log(task_id=self.task_id, run_id=self.run_id)}
         self.assertTrue({"completed", "denied"}.issubset(decisions))
 
+    def test_python_symbols_returns_declarations_without_execution_or_bodies(self):
+        token = self.broker.token_manager.issue_token(
+            self.task_id, self.run_id, os.getpid(), self.project_dir, ["workspace_python_symbols"]
+        )
+        (self.project_dir / "sample.pyi").write_text(
+            "raise AssertionError('module body')\n"
+            "class Example:\n"
+            "    async def method(self, path, *args, enabled=True, **kwargs):\n"
+            "        return 'method body'\n"
+            "def helper(value): ...\n",
+            encoding="utf-8",
+        )
+        response = self.broker.execute(
+            token, "workspace_python_symbols", {"path": "sample.pyi", "max_symbols": 2},
+            caller_pid=os.getpid(),
+        )["result"]
+
+        self.assertEqual(response["symbols"], [
+            {"name": "Example", "kind": "class", "start_line": 2, "end_line": 4},
+            {"name": "Example.method", "kind": "async_function", "start_line": 3, "end_line": 4,
+             "parameters": ["self", "path", "*args", "enabled", "**kwargs"]},
+        ])
+        self.assertTrue(response["truncated"])
+
     def test_11_sandbox_file_mailbox_mediation(self):
         """Worker inside strict sandbox requests tools via .broker mailbox files."""
         token_str = self.broker.token_manager.issue_token(

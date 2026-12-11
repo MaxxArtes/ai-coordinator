@@ -13,6 +13,7 @@ Provides centralized, mediated tool execution for worker processes:
 
 from __future__ import annotations
 
+import ast
 import base64
 from dataclasses import asdict, dataclass, field
 from enum import Enum
@@ -717,6 +718,48 @@ def _builtin_workspace_read_lines(ctx: ToolBrokerContext, params: dict) -> dict:
     return {"path": raw_path, "start_line": start, "lines": lines, "truncated": truncated}
 
 
+def _builtin_workspace_python_symbols(ctx: ToolBrokerContext, params: dict) -> dict:
+    """Return declarations from a bounded Python source file without evaluating it."""
+    raw_path = params.get("path")
+    maximum = _bounded_size(params, "max_symbols", 100, 200)
+    safe_target = _resolve_workspace_file(ctx, raw_path)
+    if safe_target.suffix.lower() not in {".py", ".pyi"}:
+        raise ValueError("A navegacao por simbolos Python aceita arquivos .py ou .pyi")
+    source_limit = 262_144
+    with safe_target.open("rb") as stream:
+        source = stream.read(source_limit + 1)
+    if len(source) > source_limit:
+        raise ValueError("Arquivo excede o limite de 256 KiB para analise de simbolos")
+
+    tree = ast.parse(source, filename=safe_target.name)
+    stack = [(node, "") for node in reversed(tree.body)]
+    symbols = []
+    while stack:
+        node, prefix = stack.pop()
+        if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        if len(symbols) >= maximum:
+            return {"path": raw_path, "symbols": symbols, "truncated": True}
+        name = prefix + node.name
+        symbol = {"name": name, "start_line": node.lineno, "end_line": node.end_lineno}
+        if isinstance(node, ast.ClassDef):
+            symbol["kind"] = "class"
+            stack.extend((child, name + ".") for child in reversed(node.body))
+        else:
+            symbol["kind"] = "async_function" if isinstance(node, ast.AsyncFunctionDef) else "function"
+            args = node.args
+            parameters = [arg.arg for arg in (*args.posonlyargs, *args.args)]
+            if args.vararg:
+                parameters.append("*" + args.vararg.arg)
+            parameters.extend(arg.arg for arg in args.kwonlyargs)
+            if args.kwarg:
+                parameters.append("**" + args.kwarg.arg)
+            symbol["parameters"] = parameters
+        symbols.append(symbol)
+
+    return {"path": raw_path, "symbols": symbols, "truncated": False}
+
+
 def _builtin_workspace_list_dir(ctx: ToolBrokerContext, params: dict) -> dict:
     """List directory contents safely within project or sandbox root."""
     subpath = params.get("subpath", ".")
@@ -857,6 +900,14 @@ class ToolBroker:
             policy_mode=ToolPolicyMode.ALLOW,
             is_mutation=False,
             allowed_parameters={"path", "start_line", "end_line"},
+        ))
+        self.registry.register(ToolDefinition(
+            name="workspace_python_symbols",
+            description="Mapa de declaracoes de um arquivo Python autorizado",
+            handler=_builtin_workspace_python_symbols,
+            policy_mode=ToolPolicyMode.ALLOW,
+            is_mutation=False,
+            allowed_parameters={"path", "max_symbols"},
         ))
         self.registry.register(ToolDefinition(
             name="workspace_list_dir",
