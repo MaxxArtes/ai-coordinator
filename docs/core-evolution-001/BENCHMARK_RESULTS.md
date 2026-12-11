@@ -27,3 +27,18 @@ Em um arquivo local de 32 MiB, ambas as rotas retornaram o mesmo trecho de 64 Ki
 | Leitura limitada na origem | 2,101 ms | 200.038 bytes |
 
 A medida é local e usa um único arquivo sintético. `tracemalloc` mede alocações Python, sem estimar RAM total do processo ou tokens.
+
+## Serialização de resultados homogêneos
+
+`python scripts/core_evolution_serialization.py` usa `tiktoken` em um ambiente de benchmark separado. O conjunto contém 128 linhas sintéticas de mapa de símbolos, quatro campos por linha e os mesmos dados em todos os formatos.
+
+| Formato | Bytes UTF-8 | `o200k_base` | `cl100k_base` |
+|---|---:|---:|---:|
+| JSON indentado | 14.508 | 5.045 | 5.045 |
+| JSON compacto | 10.667 | 2.997 | 2.997 |
+| JSON Lines | 10.665 | 3.123 | 3.123 |
+| JSON colunar | 7.132 | 2.114 | 2.113 |
+| CSV | 6.078 | 1.849 | 1.849 |
+| TSV | 6.078 | 1.721 | 1.721 |
+
+TSV usou 42,6% menos tokens que JSON compacto nesse conjunto. A comparação cobre somente o payload. Utilização real inclui mensagens, esquemas e custos específicos do provedor. O contrato JSON do MCP segue aplicável.
