@@ -1,0 +1,142 @@
+[
+  {
+    "family": "pytest",
+    "status": "executed",
+    "exit_code": 0,
+    "elapsed_ns": 415115494,
+    "streams": {
+      "stdout": {
+        "raw_bytes": 98,
+        "raw_lines": 2,
+        "preview_bytes": 97,
+        "preview_lines": 2
+      },
+      "stderr": {
+        "raw_bytes": 0,
+        "raw_lines": 0,
+        "preview_bytes": 0,
+        "preview_lines": 0
+      }
+    },
+    "token_count": null,
+    "lossless_store_check": true
+  },
+  {
+    "family": "pip",
+    "status": "executed",
+    "exit_code": 0,
+    "elapsed_ns": 164302830,
+    "streams": {
+      "stdout": {
+        "raw_bytes": 125,
+        "raw_lines": 1,
+        "preview_bytes": 124,
+        "preview_lines": 1
+      },
+      "stderr": {
+        "raw_bytes": 0,
+        "raw_lines": 0,
+        "preview_bytes": 0,
+        "preview_lines": 0
+      }
+    },
+    "token_count": null,
+    "lossless_store_check": true
+  },
+  {
+    "family": "npm",
+    "status": "executed",
+    "exit_code": 0,
+    "elapsed_ns": 214397124,
+    "streams": {
+      "stdout": {
+        "raw_bytes": 69,
+        "raw_lines": 5,
+        "preview_bytes": 68,
+        "preview_lines": 5
+      },
+      "stderr": {
+        "raw_bytes": 150,
+        "raw_lines": 1,
+        "preview_bytes": 149,
+        "preview_lines": 1
+      }
+    },
+    "token_count": null,
+    "lossless_store_check": true
+  },
+  {
+    "family": "cargo",
+    "status": "unavailable"
+  },
+  {
+    "family": "git",
+    "status": "executed",
+    "exit_code": 0,
+    "elapsed_ns": 3497951,
+    "streams": {
+      "stdout": {
+        "raw_bytes": 19,
+        "raw_lines": 1,
+        "preview_bytes": 18,
+        "preview_lines": 1
+      },
+      "stderr": {
+        "raw_bytes": 0,
+        "raw_lines": 0,
+        "preview_bytes": 0,
+        "preview_lines": 0
+      }
+    },
+    "token_count": null,
+    "lossless_store_check": true
+  },
+  {
+    "family": "bash",
+    "status": "executed",
+    "exit_code": 0,
+    "elapsed_ns": 3430519,
+    "streams": {
+      "stdout": {
+        "raw_bytes": 8,
+        "raw_lines": 1,
+        "preview_bytes": 7,
+        "preview_lines": 1
+      },
+      "stderr": {
+        "raw_bytes": 0,
+        "raw_lines": 0,
+        "preview_bytes": 0,
+        "preview_lines": 0
+      }
+    },
+    "token_count": null,
+    "lossless_store_check": true
+  },
+  {
+    "family": "powershell",
+    "status": "unavailable"
+  },
+  {
+    "family": "fixture_progress",
+    "status": "executed",
+    "exit_code": 0,
+    "elapsed_ns": 15718094,
+    "streams": {
+      "stdout": {
+        "raw_bytes": 911,
+        "raw_lines": 101,
+        "preview_bytes": 47,
+        "preview_lines": 2
+      },
+      "stderr": {
+        "raw_bytes": 0,
+        "raw_lines": 0,
+        "preview_bytes": 0,
+        "preview_lines": 0
+      }
+    },
+    "token_count": null,
+    "lossless_store_check": true
+  }
+]

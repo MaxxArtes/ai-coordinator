@@ -1,0 +1,25 @@
+test_T01_session_initialized (test_gate.IntegrationGate.test_T01_session_initialized) ... ok
+test_T02_read (test_gate.IntegrationGate.test_T02_read) ... ok
+test_T03_lines (test_gate.IntegrationGate.test_T03_lines) ... ok
+test_T04_ast (test_gate.IntegrationGate.test_T04_ast) ... ok
+test_T05_terminal_fixture (test_gate.IntegrationGate.test_T05_terminal_fixture) ... ok
+test_T06_compaction_preserves_verbatim_log_and_error (test_gate.IntegrationGate.test_T06_compaction_preserves_verbatim_log_and_error) ... ok
+test_T07_mcp_stdio_real_client (test_gate.IntegrationGate.test_T07_mcp_stdio_real_client) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_T08_batch_receipts (test_gate.IntegrationGate.test_T08_batch_receipts) ... ok
+test_T09_authorization_scope_and_file_boundary (test_gate.IntegrationGate.test_T09_authorization_scope_and_file_boundary) ... ok
+test_T10_core_failure_blocks_without_native_fallback (test_gate.IntegrationGate.test_T10_core_failure_blocks_without_native_fallback) ... ok
+test_T11_cancel_child_and_renew_session (test_gate.IntegrationGate.test_T11_cancel_child_and_renew_session) ... ok
+test_T12_fixture_control_requires_evidence_and_declines_direct (test_gate.IntegrationGate.test_T12_fixture_control_requires_evidence_and_declines_direct) ... ok
+test_backpressure_keeps_second_operation_out (test_gate.IntegrationGate.test_backpressure_keeps_second_operation_out) ... ok
+test_evidence_checker_excludes_partial_and_cross_session_evidence (test_gate.IntegrationGate.test_evidence_checker_excludes_partial_and_cross_session_evidence) ... ok
+test_revoked_session_capability (test_gate.IntegrationGate.test_revoked_session_capability) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.798s
+
+OK
