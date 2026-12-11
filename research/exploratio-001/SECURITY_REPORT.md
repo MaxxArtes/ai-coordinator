@@ -11,3 +11,5 @@
 Nenhum código do ARTEX foi baixado ou executado. Nenhuma API de modelo, VPS, alvo externo ou dado sensível foi usado. Qualquer execução de produto deverá usar as autoridades e backend do Core já homologados.
 
 CP-002: um consumidor de fixture distinto revalidou escopo, janela e digest contra o SQLite real. O comparador com prova não entregou respostas com escopo divergente ou prova insuficiente. O grant atual e o término do executor no ensaio de recuperação são sintéticos; proteção contra concorrência e validação de autorização em entrega real permanecem condições de homologação.
+
+CP-003: comandos de teste deram início somente a subprocessos próprios, encerrados e coletados no probe; processos descendentes permanecem fora da evidência. A prova de digest completo vincula resultado e emissor confiável da fixture. Rejeitou alteração de resposta, alteração de digest, revogação e assinatura incorreta. No produto a assinatura e seu material de autenticação precisam ficar no domínio do Core, com persistência, rotação, proteção contra replay, versão de schema e autorização independente do destinatário.

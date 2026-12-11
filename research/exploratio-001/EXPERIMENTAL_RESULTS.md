@@ -17,3 +17,5 @@ Resultados negativos e medidas no [benchmark](BENCHMARK_RESULTS.md). Os invarian
 ## Segunda etapa
 
 [CP-002](checkpoints/CP-002.md) mede recuperação, reuso entre processos com recibos reais e verificação adaptativa. O digest completo da resposta precisa ter uma fonte autorizada, pois a auditoria atual limita o resumo do resultado.
+
+[CP-003](checkpoints/CP-003.md) acrescenta autonomia determinística com tempo/CPU/RSS observados, escalabilidade de partição, antecipação em dois conjuntos de sementes, encerramento de subprocessos da fixture e prova experimental de digest completo.

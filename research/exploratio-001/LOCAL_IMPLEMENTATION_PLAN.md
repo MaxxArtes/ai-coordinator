@@ -9,3 +9,5 @@
 Evitar aplicar adaptação de índice por variedade recente até melhorar o resultado no holdout. A pesquisa não altera a entrega local da alpha.2.
 
 CP-002: adicionar ao recibo do Core um digest canônico dos parâmetros e do resultado completo, versão de schema e identidade de snapshot. Guardar referência ao artefato, contrato de TTL e evidência do autorizador de entrega. Implementar protocolo de reconciliação com estado desconhecido fail-closed e sucessor com grant próprio. Não habilitar promoção adaptativa em tarefas de alto risco sem validação independente.
+
+CP-003: para cálculo local barato, medir deduplicação e índice único antes de abrir novos processos. Em prefetch, registrar previsão, resposta, custo e latência em sombra. Exigir ausência de expansão de I/O em ruído antes de ligar o seletor. Integrar digest completo ao ponto de conclusão do Broker e associar identidade do executor e escopo de entrega ao registro persistente.

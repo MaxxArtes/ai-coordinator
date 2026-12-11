@@ -20,3 +20,5 @@ Medianas. Na repetição, o braço E reduziu trabalho em 51,2% na escala 48 e em
 O simulador principal publica resultados imediatamente na ordem do planejador e contém um custo simplificado. O controle em voo trata a visibilidade, mas ainda usa tempos fixos. Scores de 0 a 100, tokens, CPU, RAM, intervenções de pessoas e segurança real de agentes permanecem desconhecidos. Um composto seria inválido com essas lacunas.
 
 Segunda etapa: [recuperação, reuso e verificação adaptativa](stage2/RECOVERY_AND_RECEIPTS.md). Métricas em unidades virtuais salvo tempos físicos instrumentados no consumidor dos recibos.
+
+[Autonomia, antecipação e controles físicos da segunda etapa](stage2/AUTONOMY_AND_FORECAST.md). Medidas físicas e virtuais estão separadas, com protocolos emitidos antes da execução.

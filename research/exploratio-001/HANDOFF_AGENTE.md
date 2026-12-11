@@ -19,3 +19,14 @@ Dependências: Python 3.11+ e biblioteca padrão. Rodadas e sementes são fixada
     PYTHONPATH="$PWD:/checkout/integratio/research/integratio-001:/checkout/integratio/src" python3 -m experiments.real_receipts
 
 O checkout para a última instrução usa INTEGRATIO 794f3192 e o Core original herdado de 7e216066. Executar sem rede e com arquivos de fixture. Em seguida, avançar em autonomia e antecipação. [Detalhes](stage2/RECOVERY_AND_RECEIPTS.md)
+
+## Reproduzir CP-003
+
+    python3 -m experiments.autonomy_runner
+    python3 -m experiments.partition
+    python3 -m experiments.prefetch
+    python3 -m experiments.forecast_holdout
+    python3 -m experiments.local_worker_recovery
+    PYTHONPATH="$PWD:/checkout/integratio/research/integratio-001:/checkout/integratio/src" python3 -m experiments.signed_receipts
+
+Linux físico para runners com getrusage/processos. Resultados: stage2/AUTONOMY_AND_FORECAST.md. Prioridade seguinte: avaliar recuperação com múltiplos consumidores cancelando independentemente, e mover a prova do digest para a fronteira transacional do Core em um piloto separado.

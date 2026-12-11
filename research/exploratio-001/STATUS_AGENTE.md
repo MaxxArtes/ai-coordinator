@@ -1,5 +1,7 @@
-# EXPLORATIO 001 + COGNITIO 001 · CP-002
+# EXPLORATIO 001 + COGNITIO 001 · CP-003
 
-11/12/2026, 13h15 Cuiabá. Recuperação com ACK perdido, 2.624 simulações de recuperação e verificação adaptativa, 56 decisões com recibos reais em processo consumidor separado e 12 testes. A auditoria truncada limita o reuso para resultados maiores. Próximo ciclo: autonomia, inteligência coletiva e custo de antecipação.
+11/12/2026, 13h19 Cuiabá. Pai CP-002 cd1b7990f468ad0b59605c4e2befb2933765b812. Base experimental INTEGRATIO 794f319257360030e0d77985a9a764c85b2cbacb.
 
-[CP-002](checkpoints/CP-002.md) · [Retomada](HANDOFF_AGENTE.md)
+Segunda etapa: 3.648 simulações, 256 execuções físicas de cargas/recuperação e 80 decisões de verificação de recibo, além de 15 testes da suíte. Recibo completo, índice local e reconciliação de ACK têm evidência no recorte. Prefetch por confiança segue candidato em sombra. Cobertura em agentes reais e orçamento de tokens permanecem desconhecidos.
+
+[CP-003](checkpoints/CP-003.md) · [Plano local](LOCAL_IMPLEMENTATION_PLAN.md) · [Retomada](HANDOFF_AGENTE.md)

@@ -1,0 +1,3 @@
+# Holdout de previsão · desafiar a poda por janela
+
+Avaliar em 32 novas sementes a hipótese de que uma regra que escolhe, pela confiabilidade histórica, entre previsão congelada e por janela preserva o desempenho no caso estável e reduz espera no caso de transição. Avaliação de confiança usa somente observações já concluídas; o prefetch só ocorre quando a taxa de acerto recente atende ao limiar. Controles: desligado, congelado e adaptativo da rodada anterior. Critério: não aumentar I/O mediano em relação ao desligado em ruído, e reduzir espera em pelo menos 10% no caso com mudança em relação ao congelado. Valores fixados antes da bateria.
