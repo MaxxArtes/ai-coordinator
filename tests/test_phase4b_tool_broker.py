@@ -25,6 +25,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from ai_coordinator.storage import Store
 from ai_coordinator.tool_broker import (
@@ -348,6 +349,58 @@ class Phase4B53ToolBrokerTests(unittest.TestCase):
         self.assertTrue(len(audit_records) >= 2)
         decisions = [r["decision"] for r in audit_records]
         self.assertIn("allowed", decisions)
+
+    def test_signed_tokens_accept_urlsafe_payload_separator(self):
+        manager = self.broker.token_manager
+        for padding in ("", "a", "aa"):
+            token = manager.issue_token(
+                self.task_id + padding + "?", self.run_id, os.getpid(), self.project_dir, ["workspace_read_file"]
+            )
+            if "_" in token.split("_", 2)[2].rsplit("_", 1)[0]:
+                verified = manager.verify_token(token, caller_pid=os.getpid())
+                self.assertEqual(verified.task_id, self.task_id + padding + "?")
+                break
+        else:
+            self.fail("Fixture did not generate the URL-safe Base64 character")
+
+    def test_persistent_token_without_record_requires_reissuance(self):
+        manager = self.broker.token_manager
+        token = manager.issue_token(
+            self.task_id, self.run_id, os.getpid(), self.project_dir, ["workspace_read_file"]
+        )
+        token_id = token.split("_", 2)[1]
+        self.store.db.execute("DELETE FROM tool_broker_tokens WHERE token_id = ?", (token_id,))
+        self.store.db.commit()
+
+        with self.assertRaises(InvalidCapabilityTokenError):
+            manager.verify_token(token, caller_pid=os.getpid())
+        self.assertIsNone(self.store.db.execute(
+            "SELECT token_id FROM tool_broker_tokens WHERE token_id = ?", (token_id,)
+        ).fetchone())
+
+    def test_workspace_read_limits_bytes_before_decoding(self):
+        token = self.broker.token_manager.issue_token(
+            self.task_id, self.run_id, os.getpid(), self.project_dir, ["workspace_read_file"]
+        )
+        (self.project_dir / "sample.txt").write_bytes(b"hello" + b"!" * 1_048_576)
+        with patch.object(Path, "read_bytes", side_effect=AssertionError("unbounded read")):
+            response = self.broker.execute(
+                token, "workspace_read_file", {"path": "sample.txt", "max_bytes": 5},
+                caller_pid=os.getpid(),
+            )
+        self.assertEqual(response["result"], {
+            "path": "sample.txt", "bytes_read": 5, "content": "hello", "truncated": True,
+        })
+
+    def test_workspace_listing_reports_partial_results(self):
+        token = self.broker.token_manager.issue_token(
+            self.task_id, self.run_id, os.getpid(), self.project_dir, ["workspace_list_dir"]
+        )
+        response = self.broker.execute(
+            token, "workspace_list_dir", {"max_entries": 1}, caller_pid=os.getpid(),
+        )
+        self.assertEqual(len(response["result"]["entries"]), 1)
+        self.assertTrue(response["result"]["truncated"])
 
     def test_11_sandbox_file_mailbox_mediation(self):
         """Worker inside strict sandbox requests tools via .broker mailbox files."""

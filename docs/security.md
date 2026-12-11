@@ -25,6 +25,7 @@ A Fase 4B.5 do AI Coordinator introduz isolamento de processos e governança a n
   - Proteção contra replay com nonces criptográficos e mecanismo de revogação imediata (`revoke_token`).
 - **Políticas por Ferramenta (`ToolPolicyMode`)**:
   - `ALLOW`: ferramentas seguras de leitura restrita ou utilitários puros (`workspace_read_file`, `workspace_list_dir`, `calculate_hash`, `echo_payload`), contidas estritamente à raiz do projeto/sandbox.
+    A leitura aceita `max_bytes` (padrão 65.536, teto 1.048.576). A listagem aceita `max_entries` (padrão 512, teto 2.048) e ordena as entradas coletadas. Uma resposta com `truncated: true` contém apenas parte do resultado.
   - `DENY`: ferramentas estritamente proibidas para workers (`read_supervisor_secret`, `raw_sqlite_query`), com bloqueio incondicional.
   - `REQUIRES_APPROVAL`: operações de alta relevância ou mutações (como modificação de checkpoints cognitivos), gerando um `approval_id` pendente e exigindo aprovação humana explícita para prosseguir.
 - **Proteção Estrita de Mutações**: Os workers têm bloqueio estrito de escrita em diretórios privados do coordenador, no banco SQLite `coordination.sqlite` e em checkpoints persistidos.

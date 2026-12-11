@@ -463,16 +463,23 @@ class CapabilityTokenManager:
         if not isinstance(token_str, str) or not token_str.startswith("cap_"):
             raise InvalidCapabilityTokenError("Formato de token de capacidade invalido")
 
-        parts = token_str.split("_", 3)
-        if len(parts) != 4:
+        token_id, _, payload_and_signature = token_str[4:].partition("_")
+        b64_payload, separator, signature = payload_and_signature.rpartition("_")
+        if not token_id or not b64_payload or not separator or not signature or not token_str.isascii():
             raise InvalidCapabilityTokenError("Estrutura do token de capacidade incorreta")
-
-        _, token_id, b64_payload, signature = parts
 
         # 1. Cryptographic HMAC verification
         expected_sig = hmac.new(self.secret, b64_payload.encode("ascii"), hashlib.sha256).hexdigest()
         if not hmac.compare_digest(signature, expected_sig):
             raise InvalidCapabilityTokenError("Assinatura HMAC do token de capacidade falsificada ou invalida")
+
+        try:
+            payload_bytes = base64.urlsafe_b64decode(b64_payload.encode("ascii"))
+            payload = json.loads(payload_bytes.decode("utf-8"))
+        except (ValueError, UnicodeError) as e:
+            raise InvalidCapabilityTokenError("Falha ao decodificar payload do token") from e
+        if not isinstance(payload, dict) or payload.get("tid") != token_id:
+            raise InvalidCapabilityTokenError("Identificador do token difere do payload assinado")
 
         # 2. Check revocation in memory or database
         if token_id in self._revoked_token_ids:
@@ -485,24 +492,18 @@ class CapabilityTokenManager:
                         "SELECT revoked, calls_made, max_calls, expires_at FROM tool_broker_tokens WHERE token_id = ?",
                         (token_id,)
                     ).fetchone()
-                    if row:
-                        db_revoked, db_calls, db_max, db_exp = row
-                        if db_revoked:
-                            self._revoked_token_ids.add(token_id)
-                            raise CapabilityTokenRevokedError(f"Token de capacidade {token_id} foi revogado")
-                        if db_calls >= db_max:
-                            raise BrokerRateLimitExceededError(
-                                f"Limite de chamadas do token ({db_max}) atingido pelo worker"
-                            )
+                    if row is None:
+                        raise InvalidCapabilityTokenError("Registro persistente de capacidade ausente; solicite novo token")
+                    db_revoked, db_calls, db_max, _ = row
+                    if db_revoked:
+                        self._revoked_token_ids.add(token_id)
+                        raise CapabilityTokenRevokedError(f"Token de capacidade {token_id} foi revogado")
+                    if db_calls >= db_max:
+                        raise BrokerRateLimitExceededError(
+                            f"Limite de chamadas do token ({db_max}) atingido pelo worker"
+                        )
             except sqlite3.Error as e:
                 raise ToolAuditPersistenceError(f"Falha de persistencia na verificacao de tokens: {e}") from e
-
-        # 3. Decode payload
-        try:
-            payload_bytes = base64.urlsafe_b64decode(b64_payload.encode("ascii"))
-            payload = json.loads(payload_bytes.decode("utf-8"))
-        except Exception as e:
-            raise InvalidCapabilityTokenError(f"Falha ao decodificar payload do token: {e}")
 
         # 4. Check expiration
         now = time.time()
@@ -568,6 +569,7 @@ class CapabilityTokenManager:
         if hasattr(self.store, "db") and self.store.db:
             try:
                 with self._lock:
+                    now = time.time()
                     cursor = self.store.db.execute("""
                         UPDATE tool_broker_tokens
                         SET calls_made = calls_made + 1
@@ -588,18 +590,8 @@ class CapabilityTokenManager:
                             if now >= check_row[3]:
                                 raise CapabilityTokenExpiredError("Token de capacidade expirado pelo TTL de seguranca")
                         else:
-                            self.store.db.execute("""
-                                INSERT INTO tool_broker_tokens (
-                                    token_id, task_id, run_id, worker_pid, worker_create_time_ns,
-                                    project_root, allowed_tools_json, created_at, expires_at,
-                                    max_calls, calls_made, nonce, revoked
-                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 0)
-                            """, (
-                                cap.token_id, cap.task_id, cap.run_id, cap.worker_pid, cap.worker_create_time_ns,
-                                cap.project_root, json.dumps(cap.allowed_tools), cap.created_at, cap.expires_at,
-                                cap.max_calls, cap.nonce
-                            ))
-                            self.store.db.commit()
+                            raise InvalidCapabilityTokenError("Registro persistente de capacidade ausente; solicite novo token")
+                        raise ToolAuditPersistenceError("Consumo atomico do token nao foi confirmado")
             except sqlite3.Error as e:
                 raise ToolAuditPersistenceError(f"Falha de persistencia no contador de chamadas do token: {e}") from e
 
@@ -646,13 +638,20 @@ def re_valid_name(name: str) -> bool:
 # Built-in Safe Tool Handlers
 # ---------------------------------------------------------------------------
 
+def _bounded_size(params: dict, name: str, default: int, ceiling: int) -> int:
+    value = params.get(name, default)
+    if type(value) is not int or value < 0:
+        raise ValueError(f"Parametro '{name}' deve ser um inteiro nao negativo")
+    return min(ceiling, value)
+
+
 def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
     """Read file strictly inside authorized project root or worker sandbox."""
     raw_path = params.get("path")
     if not raw_path or not isinstance(raw_path, str):
         raise ValueError("Parametro 'path' obrigatorio")
 
-    max_bytes = min(1_048_576, int(params.get("max_bytes", 65536)))
+    max_bytes = _bounded_size(params, "max_bytes", 65_536, 1_048_576)
 
     # Determine base root: sandbox_root if specified, else project_root
     base_root = ctx.sandbox_root if ctx.sandbox_root else ctx.project_root
@@ -674,12 +673,15 @@ def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
     if not safe_target.is_file():
         raise ValueError(f"O caminho especificado nao e um arquivo regular: {raw_path}")
 
-    content = safe_target.read_bytes()[:max_bytes]
+    with safe_target.open("rb") as stream:
+        received = stream.read(max_bytes + 1)
+    content = received[:max_bytes]
     text = content.decode("utf-8", errors="replace")
     return {
         "path": raw_path,
         "bytes_read": len(content),
         "content": text,
+        "truncated": len(received) > max_bytes,
     }
 
 
@@ -688,6 +690,7 @@ def _builtin_workspace_list_dir(ctx: ToolBrokerContext, params: dict) -> dict:
     subpath = params.get("subpath", ".")
     if not isinstance(subpath, str):
         raise ValueError("Parametro 'subpath' deve ser string")
+    max_entries = _bounded_size(params, "max_entries", 512, 2_048)
 
     base_root = ctx.sandbox_root if ctx.sandbox_root else ctx.project_root
     try:
@@ -695,29 +698,31 @@ def _builtin_workspace_list_dir(ctx: ToolBrokerContext, params: dict) -> dict:
     except (PathTraversalError, ReparseEscapeError, ValueError) as err:
         raise ToolAccessDeniedError(f"Acesso negado: caminho escapa da raiz autorizada: {err}")
 
-    if ctx.coordinator_private_dir:
-        coord_priv = Path(ctx.coordinator_private_dir).resolve()
-        if coord_priv == safe_target or coord_priv in safe_target.parents:
-            raise ToolAccessDeniedError("Acesso negado: listagem de diretorios confidenciais do coordenador e proibida")
+    coord_priv = Path(ctx.coordinator_private_dir).resolve() if ctx.coordinator_private_dir else None
+    if coord_priv is not None and (coord_priv == safe_target or coord_priv in safe_target.parents):
+        raise ToolAccessDeniedError("Acesso negado: listagem de diretorios confidenciais do coordenador e proibida")
 
     if not safe_target.exists() or not safe_target.is_dir():
         raise FileNotFoundError(f"Diretorio nao encontrado: {subpath}")
 
     entries = []
-    for item in safe_target.iterdir():
-        # Hide coordinator private entries
-        if ctx.coordinator_private_dir:
-            item_res = item.resolve()
-            coord_priv = Path(ctx.coordinator_private_dir).resolve()
-            if coord_priv == item_res or coord_priv in item_res.parents:
-                continue
-        entries.append({
-            "name": item.name,
-            "is_dir": item.is_dir(),
-            "size": item.stat().st_size if item.is_file() else 0,
-        })
+    truncated = False
+    with os.scandir(safe_target) as children:
+        for index, item in enumerate(children):
+            if index >= max_entries:
+                truncated = True
+                break
+            if coord_priv is not None:
+                item_path = Path(item.path).resolve()
+                if coord_priv == item_path or coord_priv in item_path.parents:
+                    continue
+            entries.append({
+                "name": item.name,
+                "is_dir": item.is_dir(),
+                "size": item.stat().st_size if item.is_file() else 0,
+            })
 
-    return {"subpath": subpath, "entries": sorted(entries, key=lambda x: x["name"])}
+    return {"subpath": subpath, "entries": sorted(entries, key=lambda x: x["name"]), "truncated": truncated}
 
 
 def _builtin_calculate_hash(ctx: ToolBrokerContext, params: dict) -> dict:
@@ -819,7 +824,7 @@ class ToolBroker:
             handler=_builtin_workspace_list_dir,
             policy_mode=ToolPolicyMode.ALLOW,
             is_mutation=False,
-            allowed_parameters={"subpath"},
+            allowed_parameters={"subpath", "max_entries"},
         ))
         self.registry.register(ToolDefinition(
             name="calculate_hash",
