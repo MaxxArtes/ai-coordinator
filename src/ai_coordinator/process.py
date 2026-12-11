@@ -347,12 +347,14 @@ class WindowsProcessController:
             kernel32.CloseHandle(h)
 
     @classmethod
-    def is_running(cls, pid: int, expected_create_time_ns: Optional[int] = None) -> bool:
+    def is_running(cls, pid: int, expected_create_time_ns: Optional[int] = None, *, strict: bool = False) -> bool:
         """Check if a Windows process is currently running and matches creation time in Unix nanoseconds."""
         if pid <= 0 or os.name != "nt":
             return False
         h = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, False, pid)
         if not h:
+            if strict and (error := ctypes.GetLastError()) != 87:  # ERROR_INVALID_PARAMETER: PID absent
+                raise ctypes.WinError(error)
             return False
         try:
             if expected_create_time_ns is not None:
@@ -366,8 +368,13 @@ class WindowsProcessController:
                     if not match_process_creation_time(actual_ns, expected_create_time_ns, platform="nt", raw_source_val=filetime_100ns):
                         return False
                 else:
+                    if strict:
+                        raise ctypes.WinError()
                     return False
-            return kernel32.WaitForSingleObject(h, 0) != WAIT_OBJECT_0
+            wait_result = kernel32.WaitForSingleObject(h, 0)
+            if strict and wait_result not in (WAIT_OBJECT_0, WAIT_TIMEOUT):
+                raise ctypes.WinError()
+            return wait_result != WAIT_OBJECT_0
         finally:
             kernel32.CloseHandle(h)
 
@@ -597,7 +604,7 @@ class PosixProcessController:
     """Handles Linux/Unix process verification, pidfd, and process groups."""
 
     @classmethod
-    def is_running(cls, pid: int, expected_create_time_ns: Optional[int] = None) -> bool:
+    def is_running(cls, pid: int, expected_create_time_ns: Optional[int] = None, *, strict: bool = False) -> bool:
         """Check if a POSIX process is currently running and matches creation time."""
         if pid <= 0 or os.name == "nt":
             return False
@@ -610,6 +617,8 @@ class PosixProcessController:
             if expected_create_time_ns is not None:
                 cur_time = cls.get_creation_time(pid)
                 if cur_time is None:
+                    if strict:
+                        raise OSError(f"Creation time unavailable for PID {pid}")
                     return False
                 raw_jiffies = None
                 stat_file = Path(f"/proc/{pid}/stat")
@@ -654,6 +663,8 @@ class PosixProcessController:
         if expected_create_time_ns is not None:
             cur_time = cls.get_creation_time(pid)
             if cur_time is None:
+                if strict:
+                    raise OSError(f"Creation time unavailable for PID {pid}")
                 return False
             raw_jiffies = None
             stat_file = Path(f"/proc/{pid}/stat")
@@ -1039,14 +1050,13 @@ class NativeWin32Process:
 # High-Level Safe Utilities
 # ---------------------------------------------------------------------------
 
-def safe_process_alive(pid: int, expected_create_time_ns: Optional[int] = None) -> bool:
+def safe_process_alive(pid: Optional[int], expected_create_time_ns: Optional[int] = None, *, strict: bool = False) -> bool:
     """Verify if a process is alive and matches the expected OS creation time without reaping."""
-    if pid <= 0:
+    if pid is None or pid <= 0:
         return False
     if os.name == "nt":
-        return WindowsProcessController.is_running(pid, expected_create_time_ns=expected_create_time_ns)
-    else:
-        return PosixProcessController.is_running(pid, expected_create_time_ns=expected_create_time_ns)
+        return WindowsProcessController.is_running(pid, expected_create_time_ns=expected_create_time_ns, strict=strict)
+    return PosixProcessController.is_running(pid, expected_create_time_ns=expected_create_time_ns, strict=strict)
 
 
 def safe_terminate_tree(

@@ -216,6 +216,28 @@ class StorageAtomicityAndReconciliationTests(unittest.TestCase):
             self.assertIsNone(rec["ended"])
             self.assertIn("impossivel de consultar", rec["error"])
 
+    def test_cancellation_with_unverified_process_does_not_confirm_exit(self):
+        run_id, _, _ = self.store.reserve(self.task["id"], "code", "prompt", 5)
+        self.store.transition_run(run_id, to_status=RunState.RUNNING, pid=1234, process_create_time=555555)
+        self.store.transition_run(run_id, to_status=RunState.CANCEL_REQUESTED)
+        self.store.transition_run(run_id, to_status=RunState.STOPPING)
+
+        with patch("ai_coordinator.storage.safe_process_alive", side_effect=[False, PermissionError()]):
+            [rec] = self.store.reconcile(self.task["id"])
+
+        self.assertEqual(rec["status"], RunState.IDENTITY_UNKNOWN)
+        self.assertIsNone(rec["ended"])
+
+    def test_live_process_without_creation_time_requires_reconciliation(self):
+        run_id, _, _ = self.store.reserve(self.task["id"], "code", "prompt", 5)
+        self.store.transition_run(run_id, to_status=RunState.RUNNING, pid=1234)
+
+        with patch("ai_coordinator.storage.safe_process_alive", side_effect=[False, True]):
+            [rec] = self.store.reconcile(self.task["id"])
+
+        self.assertEqual(rec["status"], RunState.IDENTITY_UNKNOWN)
+        self.assertIsNone(rec["ended"])
+
     # -------------------------------------------------------------------------
     # 7. Cancelamento simultâneo ao encerramento normal
     # -------------------------------------------------------------------------

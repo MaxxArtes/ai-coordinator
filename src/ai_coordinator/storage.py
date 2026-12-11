@@ -254,6 +254,7 @@ VALID_STATUS_TRANSITIONS: Dict[str, Set[str]] = {
         RunState.INTERRUPTED,
         RunState.CANCEL_REQUESTED,
         RunState.FAILED,
+        RunState.IDENTITY_UNKNOWN,
     },
     RunState.STARTING: {
         RunState.RUNNING,
@@ -279,18 +280,21 @@ VALID_STATUS_TRANSITIONS: Dict[str, Set[str]] = {
         RunState.COMPLETE,  # normal exit observed concurrent to cancel
         RunState.FAILED,
         RunState.INTERRUPTED,
+        RunState.IDENTITY_UNKNOWN,
     },
     RunState.STOPPING: {
         RunState.CANCELLED,
         RunState.COMPLETE,
         RunState.FAILED,
         RunState.INTERRUPTED,
+        RunState.IDENTITY_UNKNOWN,
     },
     RunState.NEEDS_INPUT: {
         RunState.RUNNING,
         RunState.CANCEL_REQUESTED,
         RunState.INTERRUPTED,
         RunState.FAILED,
+        RunState.IDENTITY_UNKNOWN,
     },
     RunState.UNSUPERVISED: {
         RunState.RUNNING,
@@ -299,6 +303,7 @@ VALID_STATUS_TRANSITIONS: Dict[str, Set[str]] = {
         RunState.INTERRUPTED,
         RunState.STOPPING,
         RunState.CANCELLED,
+        RunState.IDENTITY_UNKNOWN,
     },
     RunState.IDENTITY_UNKNOWN: {
         RunState.RUNNING,
@@ -1497,24 +1502,12 @@ class Store:
                 proc_pid = r.get("pid")
                 proc_create_time = r.get("process_create_time")
 
-                # 1. Owner check
-                owner_alive = False
-                if owner_pid and owner_pid > 0:
-                    try:
-                        owner_alive = safe_process_alive(owner_pid, expected_create_time_ns=owner_create_time)
-                    except (PermissionError, OSError):
-                        owner_alive = False
-
-                # 2. Worker process check
-                proc_alive = False
-                identity_known = True
-                if proc_pid and proc_pid > 0:
-                    try:
-                        proc_alive = safe_process_alive(proc_pid, expected_create_time_ns=proc_create_time)
-                    except (PermissionError, OSError):
-                        identity_known = False
-
-                if not identity_known:
+                try:
+                    owner_alive = safe_process_alive(owner_pid, expected_create_time_ns=owner_create_time, strict=True)
+                    proc_alive = safe_process_alive(proc_pid, expected_create_time_ns=proc_create_time, strict=True)
+                    if (owner_alive and owner_create_time is None) or (proc_alive and proc_create_time is None):
+                        raise OSError("Processo ativo com identidade persistida incompleta")
+                except OSError:
                     # Identity cannot be verified by OS queries
                     res = self.transition_run(
                         run_id,
@@ -1603,7 +1596,7 @@ class Store:
             if not row or row["status"] not in ACTIVE_RUN_STATES:
                 raise ValueError("Execucao pendente nao encontrada")
             row_dict = dict(row)
-            if safe_process_alive(row_dict.get("owner_pid"), row_dict.get("owner_create_time")) or safe_process_alive(row_dict.get("pid"), row_dict.get("process_create_time")):
+            if safe_process_alive(row_dict.get("owner_pid"), row_dict.get("owner_create_time"), strict=True) or safe_process_alive(row_dict.get("pid"), row_dict.get("process_create_time"), strict=True):
                 raise ValueError("Processo ainda existe; nao recuperar nem repetir")
             return self.transition_run(
                 run,
