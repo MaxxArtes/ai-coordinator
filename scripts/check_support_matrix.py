@@ -104,7 +104,8 @@ def check() -> list[str]:
                 errors.append(f"OpenCode {field} aponta para arquivo ausente: {target}")
         marketplace = load_json(".claude-plugin/marketplace.json")
         marketplace_plugin = (marketplace.get("plugins") or [{}])[0]
-        if any(item.get("version") != version for item in (claude, opencode, marketplace_plugin)):
+        from packaging.version import Version
+        if any(Version(item.get("version", "0")) != Version(version) for item in (claude, opencode, marketplace_plugin)):
             errors.append("Versoes Python, Claude plugin, OpenCode plugin e marketplace divergem")
         init_text = (ROOT / "src/ai_coordinator/__init__.py").read_text(encoding="utf-8")
         if f'__version__ = "{version}"' not in init_text:

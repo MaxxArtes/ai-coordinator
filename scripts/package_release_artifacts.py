@@ -19,6 +19,8 @@ import tarfile
 import tempfile
 import zipfile
 
+from packaging.version import Version
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 VERSION = os.environ.get("RELEASE_VERSION")
@@ -26,6 +28,8 @@ if not VERSION:
     import tomllib
     pyproj = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     VERSION = pyproj["project"]["version"]
+PYTHON_VERSION = str(Version(VERSION))
+PLUGIN_VERSION = json.loads((ROOT / "plugins/opencode/package.json").read_text(encoding="utf-8"))["version"]
 
 
 
@@ -84,7 +88,7 @@ def main():
     if res.returncode != 0:
         print(f"[FAIL] npm pack failed: {res.stderr}", file=sys.stderr)
         sys.exit(1)
-    tgz_name = f"maxxartes-ai-coordinator-opencode-{VERSION}.tgz"
+    tgz_name = f"maxxartes-ai-coordinator-opencode-{PLUGIN_VERSION}.tgz"
     opencode_tgz = DIST / tgz_name
     if not opencode_tgz.exists():
         print(f"[FAIL] {opencode_tgz} not found after npm pack", file=sys.stderr)
@@ -95,7 +99,7 @@ def main():
     print("\n--- Verifying All Artifact Contents ---")
 
     # 4.1 Wheel
-    whl = DIST / f"ai_coordinator-{VERSION}-py3-none-any.whl"
+    whl = DIST / f"ai_coordinator-{PYTHON_VERSION}-py3-none-any.whl"
     assert whl.exists(), f"Missing {whl}"
     with zipfile.ZipFile(whl, "r") as zf:
         namelist = zf.namelist()
@@ -105,12 +109,12 @@ def main():
         assert any("ai_coordinator/worker_audit.py" in n for n in namelist)
         metadata = [n for n in namelist if n.endswith("METADATA")][0]
         meta_txt = zf.read(metadata).decode("utf-8")
-        assert f"Version: {VERSION}" in meta_txt
+        assert f"Version: {PYTHON_VERSION}" in meta_txt
         assert "PolyForm-Noncommercial-1.0.0" in meta_txt
     print(f"[OK] Wheel verified: {whl.name} ({len(namelist)} files)")
 
     # 4.2 Sdist
-    sdist = DIST / f"ai_coordinator-{VERSION}.tar.gz"
+    sdist = DIST / f"ai_coordinator-{PYTHON_VERSION}.tar.gz"
     assert sdist.exists(), f"Missing {sdist}"
     with tarfile.open(sdist, "r:gz") as tf:
         names = tf.getnames()
@@ -136,7 +140,7 @@ def main():
         assert "LICENSE" in namelist
         assert "NOTICE" in namelist
         plug_json = json.loads(zf.read(".claude-plugin/plugin.json").decode("utf-8"))
-        assert plug_json["version"] == VERSION
+        assert Version(plug_json["version"]) == Version(VERSION)
     print(f"[OK] Claude Code Plugin ZIP verified: {claude_zip.name} ({len(namelist)} files)")
 
     # 4.5 OpenCode Tarball
@@ -148,7 +152,7 @@ def main():
         assert "package/NOTICE" in names
         f = tf.extractfile("package/package.json")
         pkg_json = json.loads(f.read().decode("utf-8"))
-        assert pkg_json["version"] == VERSION
+        assert Version(pkg_json["version"]) == Version(VERSION)
     print(f"[OK] OpenCode npm tarball verified: {opencode_tgz.name} ({len(names)} files)")
 
     print("\n[SUCCESS] All 5 release candidate artifacts packaged and verified successfully!")
