@@ -1,7 +1,5 @@
-# EXPLORATIO 001 + COGNITIO 001 · CP-001
+# EXPLORATIO 001 + COGNITIO 001 · CP-002
 
-11/12/2026, 12h57 Cuiabá / 16h57 UTC. Branch research/cloud/exploratio-001. Base 794f319257360030e0d77985a9a764c85b2cbacb.
+11/12/2026, 13h15 Cuiabá. Recuperação com ACK perdido, 2.624 simulações de recuperação e verificação adaptativa, 56 decisões com recibos reais em processo consumidor separado e 12 testes. A auditoria truncada limita o reuso para resultados maiores. Próximo ciclo: autonomia, inteligência coletiva e custo de antecipação.
 
-3.776 rodadas sintéticas, seis testes e grafo duplo de fixture. Resultados: qualidade no caso de contradição, economia em repetição, custo de verificação quando a carga tem chaves inéditas e regra conservadora refutada. Seguem pendentes avaliação em agentes reais, persistência entre missões e cancelamento do dono.
-
-[CP-001](checkpoints/CP-001.md) · [Relatório](BENCHMARK_RESULTS.md) · [Handoff](HANDOFF_AGENTE.md)
+[CP-002](checkpoints/CP-002.md) · [Retomada](HANDOFF_AGENTE.md)

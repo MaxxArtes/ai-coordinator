@@ -11,3 +11,11 @@ Base experimental de leitura 794f319257360030e0d77985a9a764c85b2cbacb (INTEGRATI
 Dependências: Python 3.11+ e biblioteca padrão. Rodadas e sementes são fixadas pelos scripts e protocolos. Usar arquivos gzip do pacote como evidência e MANIFEST para integridade. Continuar com join em voo sob falha e cancelamento, depois reteste de memória entre missões por recibos reais do ToolBroker já publicado no INTEGRATIO.
 
 [Resultados](EXPERIMENTAL_RESULTS.md) · [Plano local](LOCAL_IMPLEMENTATION_PLAN.md) · [Benchmark](BENCHMARK_RESULTS.md)
+
+## Retomada após CP-002
+
+    python3 -m experiments.recovery
+    python3 -m experiments.adaptive_verify
+    PYTHONPATH="$PWD:/checkout/integratio/research/integratio-001:/checkout/integratio/src" python3 -m experiments.real_receipts
+
+O checkout para a última instrução usa INTEGRATIO 794f3192 e o Core original herdado de 7e216066. Executar sem rede e com arquivos de fixture. Em seguida, avançar em autonomia e antecipação. [Detalhes](stage2/RECOVERY_AND_RECEIPTS.md)

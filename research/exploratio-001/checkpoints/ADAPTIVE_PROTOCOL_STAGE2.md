@@ -1,0 +1,3 @@
+# Protocolo prévio · promoção de descobertas
+
+Com 32 sementes inéditas, testar duas escalas, cinco regimes e quatro políticas. Nenhuma permite promover hipótese não confirmada. Operações de alto risco pedem confirmação e podem ficar pendentes sob falta de orçamento. A política adaptativa combina repetição observada, custo, idade, versão e erro observado em verificações anteriores. Recebimento de prova independente é sorteado de forma pareada. Hipótese: a regra adaptativa poupa trabalho de verificação frente à política universal e preserva o total correto com diferença de até 2% em rotina; registrar qualquer aumento de respostas provisórias erradas. Medir drift e mudanças de custo separadamente. O oráculo e o orçamento são sintéticos.

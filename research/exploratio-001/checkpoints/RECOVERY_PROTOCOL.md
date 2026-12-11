@@ -1,0 +1,7 @@
+# Protocolo da segunda etapa · recuperação e memória
+
+Para recuperação, usar 32 sementes inéditas, mesmos consumidores e igual custo de leitura por caso. Comparar abandono, reenvio imediato (controle somente leitura idempotente) e reconciliação por recibo. Hipótese: reconciliar reduz em uma execução o custo de um ACK perdido, recupera as mesmas entregas autorizadas, e mantém suspenso o estado de execução desconhecido. Adotar chaves por projeto, escopo, versão e consulta exata. Falhas de executor são notificações sintéticas; seu término é assumido somente nos casos explicitamente classificados.
+
+Para reuso real, obter recibos com o ToolBroker da base pinada. Exercitar publicação persistida e reabertura por outro executor de fixture. Comparar texto sem proveniência, versão de estrutura simples, cache por versão, e proveniência com identidade, validade, escopo, metadados de ingresso e resultado. Controles: novo consumidor autorizado, consumidor revogado, consumidor de outro projeto, recibo ausente, saída alterada, snapshot novo e expiração temporal. O alvo é zero entregas indevidas no protótipo com gate. Comparadores fracos são avaliados em memória isolada e suas respostas ficam restritas ao avaliador.
+
+O ensaio adaptativo compara desabilitar promoção, verificação universal e permissão de verificar conforme risco e frequência. Uma consulta não verificada só é hipótese para reuso; o cálculo atual é comparado com referência independente. Contabilizar separadamente custo de verificação, consultas evitadas, tempo real do runner e unidades virtuais.

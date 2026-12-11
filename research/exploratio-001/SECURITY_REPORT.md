@@ -9,3 +9,5 @@
 | Isolamento | Artefatos de pesquisa separados dos produtos e dados sintéticos | Processo órfão, autorização de efeito, Windows e corrida de lançamento permanecem testes nativos |
 
 Nenhum código do ARTEX foi baixado ou executado. Nenhuma API de modelo, VPS, alvo externo ou dado sensível foi usado. Qualquer execução de produto deverá usar as autoridades e backend do Core já homologados.
+
+CP-002: um consumidor de fixture distinto revalidou escopo, janela e digest contra o SQLite real. O comparador com prova não entregou respostas com escopo divergente ou prova insuficiente. O grant atual e o término do executor no ensaio de recuperação são sintéticos; proteção contra concorrência e validação de autorização em entrega real permanecem condições de homologação.

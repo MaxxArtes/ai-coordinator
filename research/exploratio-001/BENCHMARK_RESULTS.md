@@ -18,3 +18,5 @@ Medianas. Na repetição, o braço E reduziu trabalho em 51,2% na escala 48 e em
 - Holdout de 640 rodadas. A regra conservadora não reduziu o trabalho mediano na repetição. Com mudança de versão, aumentou 8,9% o trabalho mediano em 120 tarefas, mesmo reduzindo a mediana pareada de relógio em 10 unidades. Não promover a regra.
 
 O simulador principal publica resultados imediatamente na ordem do planejador e contém um custo simplificado. O controle em voo trata a visibilidade, mas ainda usa tempos fixos. Scores de 0 a 100, tokens, CPU, RAM, intervenções de pessoas e segurança real de agentes permanecem desconhecidos. Um composto seria inválido com essas lacunas.
+
+Segunda etapa: [recuperação, reuso e verificação adaptativa](stage2/RECOVERY_AND_RECEIPTS.md). Métricas em unidades virtuais salvo tempos físicos instrumentados no consumidor dos recibos.

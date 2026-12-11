@@ -13,3 +13,7 @@
 | COG-006 | Protocolo de promoção de estratégias e ensaio holdout | Registro durável e reteste entre missões |
 
 Resultados negativos e medidas no [benchmark](BENCHMARK_RESULTS.md). Os invariantes exercitados estão no [relatório de segurança](SECURITY_REPORT.md).
+
+## Segunda etapa
+
+[CP-002](checkpoints/CP-002.md) mede recuperação, reuso entre processos com recibos reais e verificação adaptativa. O digest completo da resposta precisa ter uma fonte autorizada, pois a auditoria atual limita o resumo do resultado.

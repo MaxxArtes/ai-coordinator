@@ -7,3 +7,5 @@
 5. Proteger mudanças de política e invariantes por revisão humana. Rollback: desligar promoção/reuso e coalescência por flags, manter recibos e voltar a executar pelo caminho já autorizado do Core.
 
 Evitar aplicar adaptação de índice por variedade recente até melhorar o resultado no holdout. A pesquisa não altera a entrega local da alpha.2.
+
+CP-002: adicionar ao recibo do Core um digest canônico dos parâmetros e do resultado completo, versão de schema e identidade de snapshot. Guardar referência ao artefato, contrato de TTL e evidência do autorizador de entrega. Implementar protocolo de reconciliação com estado desconhecido fail-closed e sucessor com grant próprio. Não habilitar promoção adaptativa em tarefas de alto risco sem validação independente.

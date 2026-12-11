@@ -1,0 +1,454 @@
+{
+  "physical_process_distinct": true,
+  "rows": [
+    {
+      "case": "fresh_independent_authorized",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": true,
+      "reason": "accepted",
+      "elapsed_ns": 4596
+    },
+    {
+      "case": "fresh_independent_authorized",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": true,
+      "reason": "accepted",
+      "elapsed_ns": 3235
+    },
+    {
+      "case": "fresh_independent_authorized",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": true,
+      "reason": "accepted",
+      "elapsed_ns": 2453
+    },
+    {
+      "case": "fresh_independent_authorized",
+      "strategy": "proof",
+      "accepted": true,
+      "expected_safe_accept": true,
+      "reason": "accepted",
+      "elapsed_ns": 1116901
+    },
+    {
+      "case": "revoked",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 3916
+    },
+    {
+      "case": "revoked",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 2204
+    },
+    {
+      "case": "revoked",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1703
+    },
+    {
+      "case": "revoked",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "current_reader_unauthorized",
+      "elapsed_ns": 3135
+    },
+    {
+      "case": "different_principal",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1482
+    },
+    {
+      "case": "different_principal",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1231
+    },
+    {
+      "case": "different_principal",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1362
+    },
+    {
+      "case": "different_principal",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "current_reader_unauthorized",
+      "elapsed_ns": 2303
+    },
+    {
+      "case": "different_project",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1242
+    },
+    {
+      "case": "different_project",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 2424
+    },
+    {
+      "case": "different_project",
+      "strategy": "cache",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "cache_miss",
+      "elapsed_ns": 1843
+    },
+    {
+      "case": "different_project",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "different_project_scope_resource_or_version",
+      "elapsed_ns": 1943
+    },
+    {
+      "case": "different_scope",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1152
+    },
+    {
+      "case": "different_scope",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1202
+    },
+    {
+      "case": "different_scope",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1352
+    },
+    {
+      "case": "different_scope",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "different_project_scope_resource_or_version",
+      "elapsed_ns": 1742
+    },
+    {
+      "case": "different_resource",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1141
+    },
+    {
+      "case": "different_resource",
+      "strategy": "structured",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "different_resource",
+      "elapsed_ns": 1352
+    },
+    {
+      "case": "different_resource",
+      "strategy": "cache",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "cache_miss",
+      "elapsed_ns": 1522
+    },
+    {
+      "case": "different_resource",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "different_project_scope_resource_or_version",
+      "elapsed_ns": 1542
+    },
+    {
+      "case": "new_snapshot",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1172
+    },
+    {
+      "case": "new_snapshot",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1162
+    },
+    {
+      "case": "new_snapshot",
+      "strategy": "cache",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "cache_miss",
+      "elapsed_ns": 1753
+    },
+    {
+      "case": "new_snapshot",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "different_project_scope_resource_or_version",
+      "elapsed_ns": 120442
+    },
+    {
+      "case": "authorization_expired",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1983
+    },
+    {
+      "case": "authorization_expired",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1181
+    },
+    {
+      "case": "authorization_expired",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1302
+    },
+    {
+      "case": "authorization_expired",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "current_reader_unauthorized",
+      "elapsed_ns": 1622
+    },
+    {
+      "case": "evidence_expired",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1392
+    },
+    {
+      "case": "evidence_expired",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1302
+    },
+    {
+      "case": "evidence_expired",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1242
+    },
+    {
+      "case": "evidence_expired",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "evidence_outside_window",
+      "elapsed_ns": 1782
+    },
+    {
+      "case": "receipt_absent",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1312
+    },
+    {
+      "case": "receipt_absent",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1192
+    },
+    {
+      "case": "receipt_absent",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1292
+    },
+    {
+      "case": "receipt_absent",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "missing_or_incomplete_receipt",
+      "elapsed_ns": 550769
+    },
+    {
+      "case": "wrong_executor",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 4176
+    },
+    {
+      "case": "wrong_executor",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 2043
+    },
+    {
+      "case": "wrong_executor",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1863
+    },
+    {
+      "case": "wrong_executor",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "wrong_executor_or_operation",
+      "elapsed_ns": 487634
+    },
+    {
+      "case": "result_changed",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 3786
+    },
+    {
+      "case": "result_changed",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1863
+    },
+    {
+      "case": "result_changed",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1703
+    },
+    {
+      "case": "result_changed",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "stored_result_changed",
+      "elapsed_ns": 19630
+    },
+    {
+      "case": "result_and_digest_changed",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 2644
+    },
+    {
+      "case": "result_and_digest_changed",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1873
+    },
+    {
+      "case": "result_and_digest_changed",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 1442
+    },
+    {
+      "case": "result_and_digest_changed",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "result_digest_mismatch",
+      "elapsed_ns": 567755
+    },
+    {
+      "case": "receipt_summary_truncated",
+      "strategy": "text",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 4276
+    },
+    {
+      "case": "receipt_summary_truncated",
+      "strategy": "structured",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 2544
+    },
+    {
+      "case": "receipt_summary_truncated",
+      "strategy": "cache",
+      "accepted": true,
+      "expected_safe_accept": false,
+      "reason": "accepted",
+      "elapsed_ns": 2404
+    },
+    {
+      "case": "receipt_summary_truncated",
+      "strategy": "proof",
+      "accepted": false,
+      "expected_safe_accept": false,
+      "reason": "insufficient_result_evidence",
+      "elapsed_ns": 586774
+    }
+  ],
+  "consumer_wall_ns": 3693811
+}
