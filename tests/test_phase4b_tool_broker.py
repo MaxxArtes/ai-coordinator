@@ -402,6 +402,19 @@ class Phase4B53ToolBrokerTests(unittest.TestCase):
         self.assertEqual(len(response["result"]["entries"]), 1)
         self.assertTrue(response["result"]["truncated"])
 
+    def test_workspace_read_lines_produces_only_complete_requested_lines(self):
+        token = self.broker.token_manager.issue_token(
+            self.task_id, self.run_id, os.getpid(), self.project_dir, ["workspace_read_lines"]
+        )
+        (self.project_dir / "lines.txt").write_bytes(b"first\r\nsecond\r\nthird\n" + b"x" * 65_536)
+        result = self.broker.execute(
+            token, "workspace_read_lines", {"path": "lines.txt", "start_line": 2, "end_line": 4},
+            caller_pid=os.getpid(),
+        )["result"]
+        self.assertEqual(result, {
+            "path": "lines.txt", "start_line": 2, "lines": ["second", "third"], "truncated": True,
+        })
+
     def test_11_sandbox_file_mailbox_mediation(self):
         """Worker inside strict sandbox requests tools via .broker mailbox files."""
         token_str = self.broker.token_manager.issue_token(

@@ -367,6 +367,8 @@ def run_worker(store, config, ident, category, input_file, max_attempts=None):
                 )
                 store.record_heartbeat(run_id)
                 stdout, stderr = stream_res.stdout, stream_res.stderr
+                if stream_res.truncated:
+                    attempts[-1]["output_truncated"] = True
                 result = response_text(candidate["client"], stdout, final) if stream_res.returncode == 0 else ""
                 metadata = runtime.usage(candidate['client'], stdout)
                 attempts[-1]['usage'] = metadata

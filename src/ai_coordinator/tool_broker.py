@@ -645,13 +645,9 @@ def _bounded_size(params: dict, name: str, default: int, ceiling: int) -> int:
     return min(ceiling, value)
 
 
-def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
-    """Read file strictly inside authorized project root or worker sandbox."""
-    raw_path = params.get("path")
+def _resolve_workspace_file(ctx: ToolBrokerContext, raw_path: Any) -> Path:
     if not raw_path or not isinstance(raw_path, str):
         raise ValueError("Parametro 'path' obrigatorio")
-
-    max_bytes = _bounded_size(params, "max_bytes", 65_536, 1_048_576)
 
     # Determine base root: sandbox_root if specified, else project_root
     base_root = ctx.sandbox_root if ctx.sandbox_root else ctx.project_root
@@ -672,7 +668,13 @@ def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
         raise FileNotFoundError(f"Arquivo nao encontrado: {raw_path}")
     if not safe_target.is_file():
         raise ValueError(f"O caminho especificado nao e um arquivo regular: {raw_path}")
+    return safe_target
 
+def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
+    """Read file strictly inside authorized project root or worker sandbox."""
+    raw_path = params.get("path")
+    max_bytes = _bounded_size(params, "max_bytes", 65_536, 1_048_576)
+    safe_target = _resolve_workspace_file(ctx, raw_path)
     with safe_target.open("rb") as stream:
         received = stream.read(max_bytes + 1)
     content = received[:max_bytes]
@@ -683,6 +685,36 @@ def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
         "content": text,
         "truncated": len(received) > max_bytes,
     }
+
+
+def _builtin_workspace_read_lines(ctx: ToolBrokerContext, params: dict) -> dict:
+    """Read a bounded, inclusive range of one-based text lines."""
+    start = params.get("start_line")
+    end = params.get("end_line")
+    if type(start) is not int or type(end) is not int or not 1 <= start <= end or end - start >= 200:
+        raise ValueError("Informe um intervalo inclusivo de ate 200 linhas, numeradas a partir de 1")
+
+    raw_path = params.get("path")
+    safe_target = _resolve_workspace_file(ctx, raw_path)
+    scan_remaining = 1_048_576
+    output_remaining = 65_536
+    lines = []
+    truncated = False
+    with safe_target.open("rb") as stream:
+        for number in range(1, end + 1):
+            limit = scan_remaining if number < start else min(scan_remaining, output_remaining)
+            raw_line = stream.readline(limit + 1)
+            if not raw_line:
+                break
+            if len(raw_line) > limit:
+                truncated = True
+                break
+            scan_remaining -= len(raw_line)
+            if number >= start:
+                output_remaining -= len(raw_line)
+                lines.append(raw_line.removesuffix(b"\n").removesuffix(b"\r").decode("utf-8", errors="replace"))
+
+    return {"path": raw_path, "start_line": start, "lines": lines, "truncated": truncated}
 
 
 def _builtin_workspace_list_dir(ctx: ToolBrokerContext, params: dict) -> dict:
@@ -817,6 +849,14 @@ class ToolBroker:
             policy_mode=ToolPolicyMode.ALLOW,
             is_mutation=False,
             allowed_parameters={"path", "max_bytes"},
+        ))
+        self.registry.register(ToolDefinition(
+            name="workspace_read_lines",
+            description="Leitura autorizada de um intervalo de linhas do projeto/sandbox",
+            handler=_builtin_workspace_read_lines,
+            policy_mode=ToolPolicyMode.ALLOW,
+            is_mutation=False,
+            allowed_parameters={"path", "start_line", "end_line"},
         ))
         self.registry.register(ToolDefinition(
             name="workspace_list_dir",

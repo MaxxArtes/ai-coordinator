@@ -126,6 +126,27 @@ class StreamingAndContractsTests(unittest.TestCase):
     # -----------------------------------------------------------------------
     # Scenario 6: stdout e stderr simultâneos
     # -----------------------------------------------------------------------
+    def test_stream_budgets_count_utf8_bytes_independently(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            out_file = Path(temp_dir) / "stdout.log"
+            err_file = Path(temp_dir) / "stderr.log"
+            code = "import sys; sys.stdout.write(chr(233) * 10); sys.stderr.write(chr(233) * 9)"
+            with subprocess.Popen(
+                [sys.executable, "-X", "utf8", "-c", code], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                text=True, encoding="utf-8",
+            ) as proc:
+                consumer = SafeStreamConsumer(
+                    stdout_path=out_file, stderr_path=err_file, max_log_bytes=7, max_memory_preview=5,
+                    chunk_size=2,
+                )
+                result = consumer.consume(proc, timeout_seconds=10)
+
+            self.assertEqual((result.stdout_bytes, result.stderr_bytes), (20, 18))
+            self.assertEqual((result.stdout, result.stderr), ("éé", "éé"))
+            self.assertTrue(result.truncated)
+            self.assertEqual(out_file.read_text(encoding="utf-8"), "ééé")
+            self.assertEqual(err_file.read_text(encoding="utf-8"), "ééé")
+
     def test_simultaneous_stdout_and_stderr(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             out_file = Path(temp_dir) / "stdout.log"

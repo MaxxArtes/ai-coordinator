@@ -197,40 +197,33 @@ class SafeStreamConsumer:
 
         stdout_acc: list[str] = []
         stderr_acc: list[str] = []
-        counts = {"stdout": 0, "stderr": 0, "truncated": False}
+        counts = {"stdout": 0, "stderr": 0}
 
-        stdout_file = self.stdout_path.open("w", encoding="utf-8", buffering=1) if self.stdout_path else None
-        stderr_file = self.stderr_path.open("w", encoding="utf-8", buffering=1) if self.stderr_path else None
+        stdout_file = self.stdout_path.open("w", encoding="utf-8", newline="", buffering=1) if self.stdout_path else None
+        stderr_file = self.stderr_path.open("w", encoding="utf-8", newline="", buffering=1) if self.stderr_path else None
 
         def _reader(pipe, scrubber, file_handle, acc, key):
+            def _save(text):
+                if not text:
+                    return
+                raw = text.encode("utf-8")
+                seen = counts[key]
+                counts[key] += len(raw)
+                log_left = max(0, self.max_log_bytes - seen)
+                preview_left = max(0, self.max_memory_preview - seen)
+                if file_handle and log_left:
+                    file_handle.write(raw[:log_left].decode("utf-8", errors="ignore"))
+                if preview_left:
+                    acc.append(raw[:preview_left].decode("utf-8", errors="ignore"))
+
             try:
                 while True:
                     chunk = pipe.read(self.chunk_size)
                     if not chunk:
                         break
-                    scrubbed = scrubber.feed(chunk)
-                    if scrubbed:
-                        counts[key] += len(scrubbed)
-                        if counts[key] <= self.max_log_bytes:
-                            if file_handle:
-                                file_handle.write(scrubbed)
-                            if sum(len(s) for s in acc) < self.max_memory_preview:
-                                acc.append(scrubbed)
-                        elif not counts["truncated"]:
-                            counts["truncated"] = True
-                            marker = "\n[...TRUNCATED: LOG EXCEEDED MAXIMUM BOUND FOR SAFETY...]\n"
-                            if file_handle:
-                                file_handle.write(marker)
+                    _save(scrubber.feed(chunk))
 
-                # Stream EOF: flush remaining buffer
-                final = scrubber.flush()
-                if final:
-                    counts[key] += len(final)
-                    if counts[key] <= self.max_log_bytes:
-                        if file_handle:
-                            file_handle.write(final)
-                        if sum(len(s) for s in acc) < self.max_memory_preview:
-                            acc.append(final)
+                _save(scrubber.flush())
             finally:
                 if file_handle:
                     file_handle.flush()
@@ -311,5 +304,5 @@ class SafeStreamConsumer:
             returncode=returncode,
             stdout_bytes=counts["stdout"],
             stderr_bytes=counts["stderr"],
-            truncated=counts["truncated"],
+            truncated=any(size > min(self.max_log_bytes, self.max_memory_preview) for size in counts.values()),
         )
