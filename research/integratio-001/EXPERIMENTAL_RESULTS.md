@@ -46,3 +46,7 @@ Smoke CLI para pytest, pip, npm, Git e Bash. Cargo e PowerShell indisponíveis n
 - **Problema:** estado desconhecido do backend. **Mecanismo:** preflight fail-closed. **Garantia:** operação recusada nos ensaios. **Limites:** cenário sem Landlock, sem Windows. **Transferência:** usar os mesmos estados na homologação local.
 
 [Dados Quick 002](experiments/results/quick002.json) · [HTML](experiments/results/quick002.html) · [Gate](experiments/results/gate.log) · [Verificação](experiments/results/verification.json)
+
+## Agrupamento de leituras · CP-002
+
+Doze pares de seis leituras. Uma chamada em lote levou **5,02 ms de mediana** frente a **13,15 ms** em seis chamadas individuais. Redução de 61,8% na razão das medianas; diferença pareada mediana de −8,56 ms. Os 144 passos tiveram recibos individuais de autorização e conclusão. O payload reserializado caiu aproximadamente 7,2%. A amostra é local, com passos pequenos e serializados. [Protocolo e dados](checkpoints/CP-002.md)

@@ -15,3 +15,9 @@ Runtime do laboratório: Python 3.12.16, cryptography, MCP 1.29.0 e Pydantic 2.x
 
     python3 -m experiments.native_control
     python3 -m experiments.verify_results experiments/results/quick002.json
+
+CP-002 recomenda pilotar o batch de leitura com recibos individuais. Reproduza com:
+
+    PYTHONPATH=/caminho/alpha/src python3 -m experiments.mcp_batch_probe
+
+A disciplina de 1 a 8 passos deve permanecer limitada, com falha parcial explícita e sem reexecução automática de passos concluídos. [CP-002](checkpoints/CP-002.md)
