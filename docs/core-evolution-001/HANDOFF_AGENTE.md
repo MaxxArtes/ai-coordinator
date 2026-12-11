@@ -37,7 +37,7 @@ EFFICIENCY 002 LOCAL. Separe os custos fixos e por operação da integração co
 
 - Flags experimentais em `ea04148`/`39b158f`: `AI_COORDINATOR_BRIDGE_ALWAYS_LOAD`, `AI_COORDINATOR_BRIDGE_HINT`, `AI_COORDINATOR_BRIDGE_RECEIPT=compact`, mais `workspace_search`. A correção do CI Windows/Python 3.11 está em `ea04148`; confira o Verify do último push.
 - QB002: 18/18 aprovadas. Mediação sem ganho nas tarefas reais; ponte usada só em `quick01`.
-- Harness do QB002 adaptado no worktree `D:i-coordinator-quick-benchmark-001` (não versionado; cópia em `evidence/efficiency002/qb002`). O runner original do QB001 está em `benchmark_runner.qb001.py`.
+- Harness do QB002 adaptado no worktree `D:\ai-coordinator-quick-benchmark-001` (não versionado; cópia em `evidence/efficiency002/qb002`). O runner original do QB001 está em `benchmark_runner.qb001.py`.
 
 ## Próximos passos
 
