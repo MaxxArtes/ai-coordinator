@@ -24,7 +24,8 @@ import time
 NATIVE_READS = {"Read", "Grep", "Glob"}
 SHELLS = {"Bash", "PowerShell"}
 BRIDGE_PREFIX = "mcp__"
-BRIDGE_TOOLS = {"workspace_read_lines", "workspace_python_symbols", "read_batch", "bridge_status"}
+BRIDGE_TOOLS = {"workspace_read_lines", "workspace_python_symbols", "workspace_search", "read_batch",
+                "bridge_status"}
 
 
 def classify(tool_name: str) -> str:
@@ -60,7 +61,7 @@ def main() -> int:
             "permissionDecision": "deny",
             "permissionDecisionReason": (
                 "Leituras deste projeto passam pelo AI Coordinator. Use as ferramentas MCP "
-                "workspace_read_lines, workspace_python_symbols ou read_batch."),
+                "workspace_search, workspace_read_lines, workspace_python_symbols ou read_batch."),
         }}))
     return 0
 

@@ -25,9 +25,9 @@ def create_server():
     )
     if _bridge_active() and os.environ.get("AI_COORDINATOR_BRIDGE_HINT") == "1":
         instructions += (
-            " Read project files with workspace_read_lines (line ranges), workspace_python_symbols "
-            "(Python outline) or read_batch (up to 8 reads in one call) instead of native file tools; "
-            "each call is authorized and receipted by the Coordinator."
+            " For this project, use workspace_search (find text), workspace_python_symbols (Python "
+            "outline), workspace_read_lines (line ranges) and read_batch (up to 8 of them in one call) "
+            "instead of Grep/Glob/Read; each call is authorized and receipted by the Coordinator."
         )
     server = MCPServer("ai-coordinator", version=__version__, instructions=instructions)
 
@@ -110,7 +110,7 @@ def create_server():
 
 
 class ReadStep(TypedDict):
-    tool: Literal["workspace_read_lines", "workspace_python_symbols", "workspace_list_dir"]
+    tool: Literal["workspace_read_lines", "workspace_python_symbols", "workspace_search", "workspace_list_dir"]
     parameters: dict[str, Any]
 
 
@@ -162,6 +162,24 @@ def _register_bridge_tools(server: Any) -> None:
         Coordinator ToolBroker. Returns the lines plus an authorization and completion receipt."""
         return invoke("workspace_read_lines",
                       {"path": path, "start_line": start_line, "end_line": end_line}, operation_key)
+
+    @server.tool(meta=meta)
+    def workspace_search(
+        pattern: str, path: str = ".", glob: str | None = None, regex: bool = False,
+        ignore_case: bool = False, max_matches: int | None = None, operation_key: str | None = None,
+    ) -> dict[str, Any]:
+        """Find text in project files (literal unless regex=true; glob filters file names, e.g. *.py).
+        Returns path, line number and the clipped line for each match, through the ToolBroker."""
+        params: dict[str, Any] = {"pattern": pattern, "path": path}
+        if glob is not None:
+            params["glob"] = glob
+        if regex:
+            params["regex"] = True
+        if ignore_case:
+            params["ignore_case"] = True
+        if max_matches is not None:
+            params["max_matches"] = max_matches
+        return invoke("workspace_search", params, operation_key)
 
     @server.tool(meta=meta)
     def workspace_python_symbols(

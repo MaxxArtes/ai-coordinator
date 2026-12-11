@@ -27,6 +27,7 @@ import sqlite3
 import stat
 import subprocess
 import threading
+import fnmatch
 import re
 import time
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Union
@@ -36,7 +37,7 @@ from .fs_sandbox import FileSandboxSecurityError, validate_contained_path, PathT
 from .process import ProcessSupervisor
 
 _CORRELATION_ID_RE = re.compile(r"[0-9a-f][0-9a-f-]{11,39}")
-READ_BATCH_TOOLS = ("workspace_read_lines", "workspace_list_dir", "workspace_python_symbols")
+READ_BATCH_TOOLS = ("workspace_read_lines", "workspace_list_dir", "workspace_python_symbols", "workspace_search")
 READ_BATCH_DEFAULT_BYTES = 131_072
 READ_BATCH_MAX_BYTES = 262_144
 READ_BATCH_MAX_SECONDS = 30.0
@@ -767,6 +768,111 @@ def _builtin_workspace_python_symbols(ctx: ToolBrokerContext, params: dict) -> d
     return {"path": raw_path, "symbols": symbols, "truncated": False}
 
 
+_SEARCH_SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv", "venv",
+                     ".mypy_cache", ".pytest_cache", ".tox"}
+SEARCH_MAX_FILES = 2_000
+SEARCH_MAX_FILE_BYTES = 1_048_576
+SEARCH_SCAN_BUDGET = 16 * 1_048_576
+SEARCH_LINE_CHARS = 240
+
+
+def _builtin_workspace_search(ctx: ToolBrokerContext, params: dict) -> dict:
+    """Bounded text search inside the authorized root, returning path, line and a clipped line.
+
+    Literal by default; ``regex=True`` opts into regular expressions (pattern up to 200
+    characters). Symlinks, reparse points, the coordinator private directory, binary
+    files and common tool caches are skipped. Scan limits: 2,000 files, 1 MiB per file,
+    16 MiB in total, up to 200 matches.
+    """
+    pattern = params.get("pattern")
+    if not isinstance(pattern, str) or not 1 <= len(pattern) <= 200:
+        raise ValueError("Parametro 'pattern' deve ter de 1 a 200 caracteres")
+    use_regex = params.get("regex", False)
+    ignore_case = params.get("ignore_case", False)
+    if type(use_regex) is not bool or type(ignore_case) is not bool:
+        raise ValueError("'regex' e 'ignore_case' devem ser booleanos")
+    name_glob = params.get("glob")
+    if name_glob is not None and (not isinstance(name_glob, str) or not 1 <= len(name_glob) <= 64):
+        raise ValueError("Parametro 'glob' deve ter de 1 a 64 caracteres")
+    subpath = params.get("path", ".")
+    if not isinstance(subpath, str):
+        raise ValueError("Parametro 'path' deve ser string")
+    max_matches = max(1, _bounded_size(params, "max_matches", 50, 200))
+    try:
+        compiled = re.compile(pattern if use_regex else re.escape(pattern), re.IGNORECASE if ignore_case else 0)
+    except re.error as err:
+        raise ValueError(f"Expressao regular invalida: {err}") from err
+
+    base_root = ctx.sandbox_root if ctx.sandbox_root else ctx.project_root
+    try:
+        safe_target = validate_contained_path(subpath, base_root)
+    except (PathTraversalError, ReparseEscapeError, ValueError) as err:
+        raise ToolAccessDeniedError(f"Acesso negado: caminho escapa da raiz autorizada: {err}")
+    coord_priv = Path(ctx.coordinator_private_dir).resolve() if ctx.coordinator_private_dir else None
+
+    def private(path: Path) -> bool:
+        return coord_priv is not None and (coord_priv == path or coord_priv in path.parents)
+
+    if private(safe_target):
+        raise ToolAccessDeniedError("Acesso negado: busca em arquivos confidenciais do coordenador e proibida")
+    if not safe_target.exists():
+        raise FileNotFoundError(f"Caminho nao encontrado: {subpath}")
+
+    def candidates():
+        if safe_target.is_file():
+            yield safe_target
+            return
+        for directory, dirnames, filenames in os.walk(safe_target, followlinks=False):
+            current = Path(directory)
+            dirnames[:] = sorted(d for d in dirnames if d not in _SEARCH_SKIP_DIRS
+                                 and not is_reparse_point_or_symlink(current / d)
+                                 and not private((current / d).resolve()))
+            for filename in sorted(filenames):
+                if name_glob is None or fnmatch.fnmatch(filename, name_glob):
+                    yield current / filename
+
+    root = Path(base_root).resolve()
+    matches: list[dict] = []
+    stats = {"files_scanned": 0, "skipped_large": 0, "skipped_binary": 0, "skipped_links": 0}
+    scanned_bytes = 0
+    truncated = False
+    for file_path in candidates():
+        if is_reparse_point_or_symlink(file_path):
+            stats["skipped_links"] += 1
+            continue
+        if stats["files_scanned"] >= SEARCH_MAX_FILES:
+            truncated = True
+            break
+        try:
+            size = file_path.stat().st_size
+        except OSError:
+            continue
+        if size > SEARCH_MAX_FILE_BYTES:
+            stats["skipped_large"] += 1
+            continue
+        if scanned_bytes + size > SEARCH_SCAN_BUDGET:
+            truncated = True
+            break
+        with open(file_path, "rb") as handle:
+            data = handle.read(SEARCH_MAX_FILE_BYTES + 1)
+        stats["files_scanned"] += 1
+        scanned_bytes += len(data)
+        if b"\0" in data[:8192]:
+            stats["skipped_binary"] += 1
+            continue
+        relative = file_path.resolve().relative_to(root).as_posix()
+        for number, line in enumerate(data.decode("utf-8", errors="replace").splitlines(), 1):
+            if compiled.search(line):
+                matches.append({"path": relative, "line": number, "text": line[:SEARCH_LINE_CHARS]})
+                if len(matches) >= max_matches:
+                    truncated = True
+                    break
+        if truncated:
+            break
+    return {"pattern": pattern, "path": subpath, "matches": matches, "truncated": truncated,
+            "scanned_bytes": scanned_bytes, **stats}
+
+
 def _builtin_workspace_list_dir(ctx: ToolBrokerContext, params: dict) -> dict:
     """List directory contents safely within project or sandbox root."""
     subpath = params.get("subpath", ".")
@@ -923,6 +1029,14 @@ class ToolBroker:
             policy_mode=ToolPolicyMode.ALLOW,
             is_mutation=False,
             allowed_parameters={"subpath", "max_entries"},
+        ))
+        self.registry.register(ToolDefinition(
+            name="workspace_search",
+            description="Busca textual limitada dentro da raiz autorizada",
+            handler=_builtin_workspace_search,
+            policy_mode=ToolPolicyMode.ALLOW,
+            is_mutation=False,
+            allowed_parameters={"pattern", "regex", "ignore_case", "glob", "path", "max_matches"},
         ))
         self.registry.register(ToolDefinition(
             name="calculate_hash",

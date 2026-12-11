@@ -332,6 +332,71 @@ class Efficiency002FlagTests(BridgeGateBase):
                                  receipt_mode="none")
 
 
+class WorkspaceSearchTests(BridgeGateBase):
+    def search(self, **params):
+        return self.runtime().call("workspace_search", params)
+
+    def test_literal_search_returns_path_line_and_text(self):
+        result = self.search(pattern="def beta")["result"]
+        self.assertEqual(result["matches"], [{"path": "mod.py", "line": 9, "text": "def beta():"}])
+        self.assertFalse(result["truncated"])
+
+    def test_literal_mode_escapes_regex_and_regex_mode_is_opt_in(self):
+        self.assertEqual(self.search(pattern="be.a")["result"]["matches"], [])
+        self.assertEqual(len(self.search(pattern="be.a", regex=True)["result"]["matches"]), 1)
+        with self.assertRaises(bridge.BridgeError):
+            self.search(pattern="(", regex=True)
+
+    def test_glob_ignore_case_and_match_cap(self):
+        (self.project / "notes.md").write_text("DEF beta\n" * 5, encoding="utf-8")
+        only_py = self.search(pattern="def beta", glob="*.py")["result"]
+        self.assertEqual({m["path"] for m in only_py["matches"]}, {"mod.py"})
+        capped = self.search(pattern="def beta", ignore_case=True, max_matches=3)["result"]
+        self.assertEqual(len(capped["matches"]), 3)
+        self.assertTrue(capped["truncated"])
+
+    def test_skips_binary_and_cache_directories(self):
+        (self.project / "blob.bin").write_bytes(b"def beta\0\0")
+        (self.project / "__pycache__").mkdir()
+        (self.project / "__pycache__" / "x.py").write_text("def beta", encoding="utf-8")
+        result = self.search(pattern="def beta")["result"]
+        self.assertEqual({m["path"] for m in result["matches"]}, {"mod.py"})
+        self.assertEqual(result["skipped_binary"], 1)
+
+    def test_escaping_root_is_denied(self):
+        with self.assertRaises(bridge.BridgeError) as ctx:
+            self.search(pattern="x", path="..")
+        self.assertIn(ctx.exception.code, {"broker_denied", "operation_failed"})
+
+    def test_symlinked_directory_is_not_followed(self):
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+        (outside / "leak.py").write_text("def beta_outside", encoding="utf-8")
+        try:
+            os.symlink(outside, self.project / "linked", target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("criacao de symlink indisponivel")
+        result = self.search(pattern="beta_outside")["result"]
+        self.assertEqual(result["matches"], [])
+
+    def test_coordinator_private_dir_inside_project_is_skipped(self):
+        private = self.project / "coordinator-private"
+        private.mkdir()
+        (private / "secret.txt").write_text("PRIVATE_MARKER_7731", encoding="utf-8")
+        (self.project / "public.txt").write_text("PRIVATE_MARKER_7731", encoding="utf-8")
+        with patch.object(self.store.tool_broker, "coordinator_private_dir", str(private)):
+            result = self.search(pattern="PRIVATE_MARKER_7731")["result"]
+        self.assertEqual({m["path"] for m in result["matches"]}, {"public.txt"})
+
+    def test_search_step_in_batch_has_its_own_receipt(self):
+        response = self.runtime().call("read_batch", {"steps": [
+            {"tool": "workspace_search", "parameters": {"pattern": "class Alpha"}},
+            {"tool": "workspace_read_lines", "parameters": {"path": "mod.py", "start_line": 4, "end_line": 6}}]})
+        self.assertEqual(response["status"], "success")
+        self.assertEqual(response["steps"][0]["result"]["matches"][0]["line"], 4)
+        self.assertTrue(all(s["state"] == "completed" for s in response["receipt"]["completion"]["steps"]))
+
+
 class ExecutorObservationTests(unittest.TestCase):
     def test_observation_reports_chain_and_verification_flag(self):
         observed = bridge.observe_executor()
@@ -372,7 +437,8 @@ class McpExposureTests(unittest.TestCase):
         self.assertNotIn("workspace_read_lines", instructions)
         metas, instructions = self.listing({**session, bridge.ALWAYS_LOAD_ENV: "1", bridge.HINT_ENV: "1"})
         eager = {name for name, meta in metas.items() if meta and meta.get("anthropic/alwaysLoad")}
-        self.assertEqual(eager, {"bridge_status", "workspace_read_lines", "workspace_python_symbols", "read_batch"})
+        self.assertEqual(eager, {"bridge_status", "workspace_read_lines", "workspace_python_symbols",
+                                 "workspace_search", "read_batch"})
         self.assertIn("workspace_read_lines", instructions)
 
     def test_bridge_tools_hidden_without_feature_flag(self):

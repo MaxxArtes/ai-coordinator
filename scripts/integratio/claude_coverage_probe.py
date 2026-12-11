@@ -83,7 +83,7 @@ def run_once(variant: str, question: str, model: str, base: Path, index: int) ->
                 "AI_COORDINATOR_HOME": str(home), **extra_env}}}
     mcp.write_text(json.dumps({"mcpServers": servers}), encoding="utf-8")
     allowed = ",".join(["Read", "Grep", "Glob", "Bash", "mcp__coord__workspace_read_lines",
-                        "mcp__coord__workspace_python_symbols", "mcp__coord__read_batch",
+                        "mcp__coord__workspace_python_symbols", "mcp__coord__workspace_search", "mcp__coord__read_batch",
                         "mcp__coord__bridge_status"])
     env = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "AI_COORDINATOR_BRIDGE_SESSION")}
     started = time.monotonic()

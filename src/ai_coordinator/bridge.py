@@ -51,7 +51,7 @@ HINT_ENV = "AI_COORDINATOR_BRIDGE_HINT"              # 1 = one-line routing hint
 RECEIPT_MODES = ("full", "compact")
 BRIDGE_CONTRACT = "ai-coordinator-bridge/1"
 BATCH_TOOL = "read_batch"
-DEFAULT_TOOLS = ("workspace_read_lines", "workspace_python_symbols", BATCH_TOOL)
+DEFAULT_TOOLS = ("workspace_read_lines", "workspace_python_symbols", "workspace_search", BATCH_TOOL)
 SESSION_TOOLS = (*DEFAULT_TOOLS, "workspace_list_dir", "workspace_read_file")
 EXECUTOR_KINDS = {"claude": "claude_code", "codex": "codex", "opencode": "opencode"}
 EXPECTED_KINDS = ("claude_code", "codex", "opencode", "any")
