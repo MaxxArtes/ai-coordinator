@@ -1,0 +1,3 @@
+# Protocolo prévio · publicação persistente
+
+Comparar promover evidência e descoberta em commits separados ou em uma transação SQLite, sob saída abrupta do processo. Quatro pontos: após intenção, entre registro da prova e publicação de descoberta, após commit sem ACK e condição normal. Doze repetições por condição, armazenamento local WAL e synchronous FULL. Oráculo independente relê a tabela após encerramento. Exigir ausência de descoberta sem prova, ausência de prova órfã por interrupção entre gravações e recuperação pós-commit sem duplicar a operação. O término abrupto desta fixture não simula falha de energia nem filesystem remoto.

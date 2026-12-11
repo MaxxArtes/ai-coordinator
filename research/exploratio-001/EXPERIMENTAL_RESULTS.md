@@ -21,3 +21,5 @@ Resultados negativos e medidas no [benchmark](BENCHMARK_RESULTS.md). Os invarian
 [CP-003](checkpoints/CP-003.md) acrescenta autonomia determinística com tempo/CPU/RSS observados, escalabilidade de partição, antecipação em dois conjuntos de sementes, encerramento de subprocessos da fixture e prova experimental de digest completo.
 
 [CP-004](checkpoints/CP-004.md) valida a separação entre cancelar uma inscrição e cancelar o trabalho compartilhado em threads de fixture. Sob perda do executor, o protótipo prefere informar falha aos consumidores em vez de reexecutar autonomamente.
+
+[CP-005](checkpoints/CP-005.md) exercita publicação de evidência e conhecimento sob saída abrupta. Uma transação observável evitou publicações parciais, e o histórico da prova evitou reenvio após commit sem ACK.

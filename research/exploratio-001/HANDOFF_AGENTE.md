@@ -37,3 +37,10 @@ Linux físico para runners com getrusage/processos. Resultados: stage2/AUTONOMY_
     python3 -m unittest discover -s tests -v
 
 [Controle com threads reais](stage2/CONCURRENT_CONSUMERS.md). A persistência e a revalidação pelo autorizador do Core ainda são condições de integração.
+
+## Reproduzir CP-005
+
+    python3 -m experiments.atomic_publication
+    python3 -m experiments.verify_stage2
+
+Mover a prova de digest completo para uma fronteira transacional versionada do Core. Validar outbox se a persistência do Ledger e do grafo for separada, e testar recuperação de publicação entre processos antes de qualquer piloto.

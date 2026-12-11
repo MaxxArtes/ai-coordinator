@@ -13,3 +13,5 @@ CP-002: adicionar ao recibo do Core um digest canônico dos parâmetros e do res
 CP-003: para cálculo local barato, medir deduplicação e índice único antes de abrir novos processos. Em prefetch, registrar previsão, resposta, custo e latência em sombra. Exigir ausência de expansão de I/O em ruído antes de ligar o seletor. Integrar digest completo ao ponto de conclusão do Broker e associar identidade do executor e escopo de entrega ao registro persistente.
 
 CP-004: manter inscrição individual separada da operação coalescida. Entrega deve rever principal, escopo e versão sob a autoridade de autorização vigente. Último cancelamento só libera slot após atestar término. Integrar primeiro em leituras idempotentes, sem retransmissão implícita quando o dono falha.
+
+CP-005: persistir prova, associação ao resultado e conclusão em uma transação; quando existirem bancos distintos, explicitar estados intermediários e reconciliar por ID estável. A publicação só pode ser reutilizada após checar prova completa, identidade, versão e autorização atual. Não reexecutar após ACK perdido quando o estado de conclusão foi confirmado.

@@ -15,3 +15,5 @@ CP-002: um consumidor de fixture distinto revalidou escopo, janela e digest cont
 CP-003: comandos de teste deram início somente a subprocessos próprios, encerrados e coletados no probe; processos descendentes permanecem fora da evidência. A prova de digest completo vincula resultado e emissor confiável da fixture. Rejeitou alteração de resposta, alteração de digest, revogação e assinatura incorreta. No produto a assinatura e seu material de autenticação precisam ficar no domínio do Core, com persistência, rotação, proteção contra replay, versão de schema e autorização independente do destinatário.
 
 CP-004: 8 rodadas por condição com seis consumidores concorrentes. Revogação e troca de snapshot impediram entrega após adesão inicial. O teste representa autorização no mesmo processo sob lock; não comprova revogação redistribuída em vários processos ou máquinas.
+
+CP-005: saída abrupta de filhos da fixture testou atomicidade do SQLite local e recuperação sem duplicação. A hipótese de durabilidade após queda de energia, replicação e fencing distribuído permanece aberta.
