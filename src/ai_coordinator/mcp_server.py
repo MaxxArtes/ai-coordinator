@@ -1,8 +1,10 @@
 """Optional MCP server exposing task state and explicitly requested workers."""
 from __future__ import annotations
 
+import json
+import os
 import sys
-from typing import Any
+from typing import Any, Literal, TypedDict
 
 from . import __version__
 from .api import Coordinator
@@ -79,6 +81,8 @@ def create_server():
         with Coordinator() as coordinator:
             return coordinator.plan(category, refresh)
 
+    _register_bridge_tools(server)
+
     @server.tool()
     def delegate_to_worker(
         task_id: str,
@@ -100,6 +104,81 @@ def create_server():
             )
 
     return server
+
+
+class ReadStep(TypedDict):
+    tool: Literal["workspace_read_lines", "workspace_python_symbols", "workspace_list_dir"]
+    parameters: dict[str, Any]
+
+
+def _register_bridge_tools(server: Any) -> None:
+    """Expose the experimental bridge only when its feature flag and session are set."""
+    from . import bridge
+
+    if not bridge.enabled() or not os.environ.get(bridge.SESSION_ENV):
+        return
+    state: dict[str, Any] = {}
+
+    def runtime() -> Any:
+        if "runtime" not in state:
+            coordinator = Coordinator()
+            state["coordinator"] = coordinator
+            state["runtime"] = bridge.runtime_from_env(coordinator.store)
+        return state["runtime"]
+
+    def invoke(tool: str, params: dict[str, Any], operation_key: str | None) -> dict[str, Any]:
+        try:
+            return runtime().call(tool, params, operation_key)
+        except bridge.BridgeError as error:
+            raise RuntimeError(json.dumps(error.to_dict(), ensure_ascii=False)) from None
+
+    @server.tool()
+    def bridge_status() -> dict[str, Any]:
+        """Describe the Coordinator bridge session: task, revision, tools, budget, executor and epoch."""
+        try:
+            current = runtime()
+            if current.epoch is None:
+                current.attach()
+            return current.capabilities()
+        except bridge.BridgeError as error:
+            raise RuntimeError(json.dumps(error.to_dict(), ensure_ascii=False)) from None
+
+    @server.tool()
+    def workspace_read_lines(
+        path: str, start_line: int, end_line: int, operation_key: str | None = None,
+    ) -> dict[str, Any]:
+        """Read an inclusive line range (max 200 lines, 64 KiB) of a project file through the
+        Coordinator ToolBroker. Returns the lines plus an authorization and completion receipt."""
+        return invoke("workspace_read_lines",
+                      {"path": path, "start_line": start_line, "end_line": end_line}, operation_key)
+
+    @server.tool()
+    def workspace_python_symbols(
+        path: str, max_symbols: int | None = None, operation_key: str | None = None,
+    ) -> dict[str, Any]:
+        """List class/function declarations (name, kind, lines) of a project Python file without
+        bodies, through the Coordinator ToolBroker, with a receipt."""
+        params: dict[str, Any] = {"path": path}
+        if max_symbols is not None:
+            params["max_symbols"] = max_symbols
+        return invoke("workspace_python_symbols", params, operation_key)
+
+    @server.tool()
+    def read_batch(
+        steps: list[ReadStep],
+        max_total_bytes: int | None = None,
+        deadline_seconds: float | None = None,
+        operation_key: str | None = None,
+    ) -> dict[str, Any]:
+        """Run 1-8 read steps in one call. Each step is authorized and receipted individually;
+        the batch stops on the first refusal, deadline or aggregate byte budget and never
+        retries completed steps."""
+        params: dict[str, Any] = {"steps": [dict(step) for step in steps]}
+        if max_total_bytes is not None:
+            params["max_total_bytes"] = max_total_bytes
+        if deadline_seconds is not None:
+            params["deadline_seconds"] = deadline_seconds
+        return invoke("read_batch", params, operation_key)
 
 
 def main() -> None:

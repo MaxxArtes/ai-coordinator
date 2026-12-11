@@ -27,12 +27,19 @@ import sqlite3
 import stat
 import subprocess
 import threading
+import re
 import time
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Union
 import uuid
 
 from .fs_sandbox import FileSandboxSecurityError, validate_contained_path, PathTraversalError, ReparseEscapeError, is_reparse_point_or_symlink
 from .process import ProcessSupervisor
+
+_CORRELATION_ID_RE = re.compile(r"[0-9a-f][0-9a-f-]{11,39}")
+READ_BATCH_TOOLS = ("workspace_read_lines", "workspace_list_dir", "workspace_python_symbols")
+READ_BATCH_DEFAULT_BYTES = 131_072
+READ_BATCH_MAX_BYTES = 262_144
+READ_BATCH_MAX_SECONDS = 30.0
 
 if os.name == "nt":
     import ctypes
@@ -964,10 +971,19 @@ class ToolBroker:
         parameters: dict,
         caller_pid: Optional[int] = None,
         sandbox_root: Optional[Union[str, Path]] = None,
+        correlation_id: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Authenticate, authorize, limit, execute, and audit a tool operation."""
+        """Authenticate, authorize, limit, execute, and audit a tool operation.
+
+        ``correlation_id`` lets a trusted in-process caller pre-register the
+        receipt identifier before dispatch, so a lost acknowledgement can be
+        reconciled against the audit table instead of re-executing the step.
+        """
         start_time = time.monotonic()
-        correlation_id = uuid.uuid4().hex[:12]
+        if correlation_id is None:
+            correlation_id = uuid.uuid4().hex[:12]
+        elif not isinstance(correlation_id, str) or not _CORRELATION_ID_RE.fullmatch(correlation_id):
+            raise ValueError("correlation_id deve conter de 12 a 40 caracteres [0-9a-f-]")
         iso_time = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         param_summary = json.dumps(parameters, default=str)[:500]
 
@@ -1208,14 +1224,33 @@ class ToolBroker:
         *,
         caller_pid: Optional[int] = None,
         sandbox_root: Optional[Union[str, Path]] = None,
+        correlation_ids: Optional[list[str]] = None,
+        max_total_bytes: int = READ_BATCH_DEFAULT_BYTES,
+        deadline_seconds: Optional[float] = None,
     ) -> dict[str, Any]:
-        """Execute a small, explicit read-only plan using ordinary authorization per step."""
+        """Execute a small, explicit read-only plan using ordinary authorization per step.
+
+        Every step is authorized and audited individually by :meth:`execute`.
+        The batch stops before the next step when the deadline has passed, and
+        withholds the payload of a completed step that would exceed the
+        aggregate byte budget; its receipt is still returned. Completed steps
+        are never retried here.
+        """
         if not isinstance(steps, list) or not 1 <= len(steps) <= 8:
             raise ValueError("O lote deve conter de 1 a 8 operacoes de leitura")
+        if not isinstance(max_total_bytes, int) or not 1 <= max_total_bytes <= READ_BATCH_MAX_BYTES:
+            raise ValueError(f"max_total_bytes deve estar entre 1 e {READ_BATCH_MAX_BYTES}")
+        if deadline_seconds is not None and not 0 < float(deadline_seconds) <= READ_BATCH_MAX_SECONDS:
+            raise ValueError(f"deadline_seconds deve estar entre 0 e {READ_BATCH_MAX_SECONDS}")
+        if correlation_ids is not None and (
+            not isinstance(correlation_ids, list) or len(correlation_ids) != len(steps)
+            or len(set(correlation_ids)) != len(correlation_ids)
+        ):
+            raise ValueError("correlation_ids deve ter um identificador unico por operacao")
         for step in steps:
             if not isinstance(step, dict) or set(step) != {"tool", "parameters"}:
                 raise ValueError("Cada operacao deve conter apenas 'tool' e 'parameters'")
-            if step["tool"] not in ("workspace_read_lines", "workspace_list_dir"):
+            if step["tool"] not in READ_BATCH_TOOLS:
                 raise ValueError("Ferramenta indisponivel em lotes de leitura")
             if not isinstance(step["parameters"], dict):
                 raise ValueError("Os parametros de cada operacao devem ser um objeto")
@@ -1226,17 +1261,33 @@ class ToolBroker:
         if len(json.dumps(steps, separators=(",", ":"))) > 65_536:
             raise ValueError("O lote excede 64 KiB de parametros")
 
+        started = time.monotonic()
+        total_bytes = 0
         results = []
         for index, step in enumerate(steps):
+            if deadline_seconds is not None and index > 0 and time.monotonic() - started >= float(deadline_seconds):
+                return {"status": "partial", "completed": results, "stopped_index": index,
+                        "reason": "deadline", "total_bytes": total_bytes}
             try:
                 result = self.execute(
                     token_str, step["tool"], step["parameters"],
                     caller_pid=caller_pid, sandbox_root=sandbox_root,
+                    correlation_id=correlation_ids[index] if correlation_ids else None,
                 )
             except (ToolBrokerError, OSError, ValueError) as error:
-                return {"status": "failed", "completed": results, "failed_index": index, "error": type(error).__name__}
+                return {"status": "failed", "completed": results, "failed_index": index,
+                        "error": type(error).__name__, "total_bytes": total_bytes}
+            size = len(json.dumps(result["result"], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+            if total_bytes + size > max_total_bytes:
+                withheld = {key: value for key, value in result.items() if key != "result"}
+                withheld["result_withheld"] = True
+                withheld["result_bytes"] = size
+                results.append(withheld)
+                return {"status": "partial", "completed": results, "stopped_index": index + 1,
+                        "reason": "byte_budget", "total_bytes": total_bytes}
+            total_bytes += size
             results.append(result)
-        return {"status": "success", "completed": results}
+        return {"status": "success", "completed": results, "total_bytes": total_bytes}
 
     def approve_request(self, approval_id: str, supervisor_key: str) -> bool:
         """Approve a pending human-in-the-loop tool operation."""

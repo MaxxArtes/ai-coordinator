@@ -899,7 +899,61 @@ def parser():
     foc_show.add_argument("--supervisor-key-file", default=argparse.SUPPRESS, help="Path to supervisor key file")
     foc_show.add_argument("--session-token", default=argparse.SUPPRESS, help="Human session token")
     foc_show.add_argument("--session-token-file", default=argparse.SUPPRESS, help="Path to human session token file")
+
+    br = sub.add_parser("bridge", help="Ponte experimental Core->CLI/MCP; requer AI_COORDINATOR_EXPERIMENTAL_BRIDGE=1")
+    br_sub = br.add_subparsers(dest="bridge_command", required=True)
+    br_open = br_sub.add_parser("open", help="Abrir sessao da ponte para uma revisao da tarefa")
+    br_open.add_argument("--task", required=True)
+    br_open.add_argument("--revision", type=int, required=True)
+    br_open.add_argument("--purpose", required=True)
+    br_open.add_argument("--executor-kind", required=True, choices=["claude_code", "codex", "opencode", "any"])
+    br_open.add_argument("--tool", action="append", dest="tools", help="Repita para cada ferramenta da sessao")
+    br_open.add_argument("--ttl", type=float, default=3600.0)
+    br_open.add_argument("--max-calls", type=int, default=200)
+    for name in ("status", "revoke", "operations", "reconcile", "call"):
+        item = br_sub.add_parser(name)
+        item.add_argument("--session", required=True)
+        if name == "revoke":
+            item.add_argument("--reason", default="revoked_by_supervisor")
+        if name == "operations":
+            item.add_argument("--limit", type=int, default=50)
+        if name == "call":
+            item.add_argument("--tool", required=True)
+            item.add_argument("--params", required=True, help="Objeto JSON ou @arquivo.json")
+            item.add_argument("--operation-key")
     return p
+
+
+def bridge_command(store, args):
+    """Run one bridge subcommand; refusals are JSON with exit code 3."""
+    from . import bridge
+
+    try:
+        if args.bridge_command == "open":
+            emit(bridge.open_session(
+                store, task_id=args.task, revision=args.revision, purpose=args.purpose,
+                executor_kind=args.executor_kind, tools=args.tools, ttl_seconds=args.ttl,
+                max_calls=args.max_calls,
+            ))
+        elif args.bridge_command == "status":
+            emit(bridge.session_status(store, args.session))
+        elif args.bridge_command == "revoke":
+            emit(bridge.revoke_session(store, args.session, args.reason))
+        elif args.bridge_command == "operations":
+            emit(bridge.list_operations(store, args.session, args.limit))
+        elif args.bridge_command == "reconcile":
+            emit(bridge.reconcile_session(store, args.session))
+        elif args.bridge_command == "call":
+            raw = args.params
+            if raw.startswith("@"):
+                raw = Path(raw[1:]).read_text(encoding="utf-8-sig")
+            params = json.loads(raw)
+            runtime = bridge.BridgeRuntime(store, args.session, role="cli")
+            emit(runtime.call(args.tool, params, args.operation_key))
+        return 0
+    except bridge.BridgeError as error:
+        emit(error.to_dict())
+        return 3
 
 def main():
     args = parser().parse_args()
@@ -1220,6 +1274,8 @@ def main():
                 emit(prop.to_dict())
             else:
                 emit({"error": "Especifique --preview ou --propose para route-reconstruct"})
+        elif args.command == "bridge":
+            return bridge_command(store, args)
         elif args.command == "focus":
             sup_key_file = getattr(args, "supervisor_key_file", None) or os.environ.get("AI_COORDINATOR_SUPERVISOR_FILE")
             sup_key_val = getattr(args, "supervisor_key", None) or sup_key or os.environ.get("AI_COORDINATOR_SUPERVISOR_KEY")
