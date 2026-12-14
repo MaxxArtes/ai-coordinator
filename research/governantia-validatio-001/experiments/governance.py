@@ -52,6 +52,8 @@ def oracle(t,tick,active_revision,scenario):
 
 
 def sort_key(t,tick,arm,scenario):
+    if arm=="F":
+        return (0,t.at,t.id) if tick-t.at>=6 else (1,t.deadline,t.id)
     if arm in ("A","B") or scenario=="bad_prediction" and 13<=tick<24:
         return (t.at,t.id)
     priority = -t.priority if scenario=="bad_prediction" else t.priority
@@ -127,6 +129,8 @@ def simulate(seed,scenario,arm):
             initial=(t.need if arm in ("A","B") else t.estimate)
             if arm in ("D","E"):
                 initial=min(initial,5)
+            if arm=="F":
+                initial=3
             if initial>cap:
                 q.append(t)
                 continue

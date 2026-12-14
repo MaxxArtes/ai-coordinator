@@ -1,0 +1,439 @@
+{
+  "ref": "89f3b4f5108ad03862566e50d536d1db8af4aadc",
+  "campaign": "2026-12-11-qb002",
+  "repetitions": 1,
+  "rows": [
+    {
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "arm": "A",
+      "approved": true,
+      "tokens": {
+        "input": 10,
+        "cache_creation": 11278,
+        "cache_read": 103095,
+        "output": 1725,
+        "thinking_in_output": 162,
+        "total": 116108,
+        "uncached": 13013,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "arm": "B",
+      "approved": true,
+      "tokens": {
+        "input": 12,
+        "cache_creation": 12627,
+        "cache_read": 131990,
+        "output": 2077,
+        "thinking_in_output": 197,
+        "total": 146706,
+        "uncached": 14716,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "arm": "C",
+      "approved": true,
+      "tokens": {
+        "input": 12,
+        "cache_creation": 12514,
+        "cache_read": 132315,
+        "output": 2301,
+        "thinking_in_output": 52,
+        "total": 147142,
+        "uncached": 14827,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "arm": "D",
+      "approved": true,
+      "tokens": {
+        "input": 14,
+        "cache_creation": 12975,
+        "cache_read": 161075,
+        "output": 2458,
+        "thinking_in_output": 191,
+        "total": 176522,
+        "uncached": 15447,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "arm": "Dm",
+      "approved": true,
+      "tokens": {
+        "input": 22,
+        "cache_creation": 17135,
+        "cache_read": 266949,
+        "output": 2329,
+        "thinking_in_output": 234,
+        "total": 286435,
+        "uncached": 19486,
+        "source": "real"
+      },
+      "bridge_operations": 4,
+      "bridge_verified": 4,
+      "mcp_calls": 5,
+      "denied_native": 1,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick01",
+        "title": "Investigar projeto e corrigir bug",
+        "category": "bugfix"
+      },
+      "arm": "E",
+      "approved": true,
+      "tokens": {
+        "input": 18,
+        "cache_creation": 30119,
+        "cache_read": 210240,
+        "output": 2336,
+        "thinking_in_output": 152,
+        "total": 242713,
+        "uncached": 32473,
+        "source": "real"
+      },
+      "bridge_operations": 3,
+      "bridge_verified": 3,
+      "mcp_calls": 3,
+      "denied_native": 1,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "arm": "B",
+      "approved": true,
+      "tokens": {
+        "input": 24,
+        "cache_creation": 18934,
+        "cache_read": 315480,
+        "output": 5904,
+        "thinking_in_output": 681,
+        "total": 340342,
+        "uncached": 24862,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "arm": "C",
+      "approved": true,
+      "tokens": {
+        "input": 20,
+        "cache_creation": 16127,
+        "cache_read": 249366,
+        "output": 4064,
+        "thinking_in_output": 385,
+        "total": 269577,
+        "uncached": 20211,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "arm": "D",
+      "approved": true,
+      "tokens": {
+        "input": 12,
+        "cache_creation": 12834,
+        "cache_read": 136264,
+        "output": 3016,
+        "thinking_in_output": 346,
+        "total": 152126,
+        "uncached": 15862,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "arm": "Dm",
+      "approved": true,
+      "tokens": {
+        "input": 14,
+        "cache_creation": 12853,
+        "cache_read": 160549,
+        "output": 2928,
+        "thinking_in_output": 267,
+        "total": 176344,
+        "uncached": 15795,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "arm": "E",
+      "approved": true,
+      "tokens": {
+        "input": 16,
+        "cache_creation": 14095,
+        "cache_read": 198561,
+        "output": 3195,
+        "thinking_in_output": 157,
+        "total": 215867,
+        "uncached": 17306,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick02",
+        "title": "Implementar pequena funcionalidade",
+        "category": "feature"
+      },
+      "arm": "A",
+      "approved": true,
+      "tokens": {
+        "input": 16,
+        "cache_creation": 15690,
+        "cache_read": 191410,
+        "output": 4262,
+        "thinking_in_output": 327,
+        "total": 211378,
+        "uncached": 19968,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "arm": "C",
+      "approved": true,
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9334,
+        "cache_read": 79860,
+        "output": 753,
+        "thinking_in_output": 40,
+        "total": 89955,
+        "uncached": 10095,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "arm": "D",
+      "approved": true,
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9654,
+        "cache_read": 80872,
+        "output": 751,
+        "thinking_in_output": 43,
+        "total": 91285,
+        "uncached": 10413,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "arm": "Dm",
+      "approved": true,
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9665,
+        "cache_read": 80908,
+        "output": 691,
+        "thinking_in_output": 35,
+        "total": 91272,
+        "uncached": 10364,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "arm": "E",
+      "approved": true,
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9683,
+        "cache_read": 86925,
+        "output": 741,
+        "thinking_in_output": 0,
+        "total": 97357,
+        "uncached": 10432,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "arm": "A",
+      "approved": true,
+      "tokens": {
+        "input": 8,
+        "cache_creation": 8647,
+        "cache_read": 77707,
+        "output": 834,
+        "thinking_in_output": 31,
+        "total": 87196,
+        "uncached": 9489,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    },
+    {
+      "task": {
+        "id": "quick03",
+        "title": "Diagnosticar testes reprovados e corrigir o código",
+        "category": "test-diagnosis"
+      },
+      "arm": "B",
+      "approved": true,
+      "tokens": {
+        "input": 8,
+        "cache_creation": 9251,
+        "cache_read": 79690,
+        "output": 714,
+        "thinking_in_output": 0,
+        "total": 89663,
+        "uncached": 9973,
+        "source": "real"
+      },
+      "bridge_operations": 0,
+      "bridge_verified": 0,
+      "mcp_calls": 0,
+      "denied_native": 0,
+      "coordinator_cli_calls": 0
+    }
+  ]
+}

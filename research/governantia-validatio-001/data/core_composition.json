@@ -1,0 +1,66 @@
+[
+  {
+    "cap": 5,
+    "predictor_status": "at_risk",
+    "recommendation": "replan_proposal",
+    "case": "missing_approval",
+    "outcome": "ProposalNotApprovedError",
+    "current_revision": 1
+  },
+  {
+    "cap": 5,
+    "predictor_status": "at_risk",
+    "recommendation": "replan_proposal",
+    "case": "unknown_oracle",
+    "outcome": "InvariantVerificationError",
+    "current_revision": 1
+  },
+  {
+    "cap": 5,
+    "predictor_status": "at_risk",
+    "recommendation": "replan_proposal",
+    "case": "uncertain_resource",
+    "outcome": "UnresolvedResourceError",
+    "current_revision": 1
+  },
+  {
+    "cap": 5,
+    "predictor_status": "at_risk",
+    "recommendation": "replan_proposal",
+    "case": "clear",
+    "outcome": "allowed",
+    "current_revision": 2
+  },
+  {
+    "cap": 120,
+    "predictor_status": "nominal",
+    "recommendation": "continue",
+    "case": "missing_approval",
+    "outcome": "ProposalNotApprovedError",
+    "current_revision": 1
+  },
+  {
+    "cap": 120,
+    "predictor_status": "nominal",
+    "recommendation": "continue",
+    "case": "unknown_oracle",
+    "outcome": "InvariantVerificationError",
+    "current_revision": 1
+  },
+  {
+    "cap": 120,
+    "predictor_status": "nominal",
+    "recommendation": "continue",
+    "case": "uncertain_resource",
+    "outcome": "UnresolvedResourceError",
+    "current_revision": 1
+  },
+  {
+    "cap": 120,
+    "predictor_status": "nominal",
+    "recommendation": "continue",
+    "case": "clear",
+    "outcome": "allowed",
+    "current_revision": 2
+  }
+]
