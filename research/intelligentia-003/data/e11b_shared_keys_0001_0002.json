@@ -1,0 +1,68 @@
+{
+ "label": "patch_0001_0002",
+ "sizes": {
+  "1000": {
+   "legacy": {
+    "p50_ms": 9.454,
+    "p95_ms": 10.691
+   },
+   "verified": {
+    "p50_ms": 9.616,
+    "p95_ms": 9.882,
+    "ratio_p50_vs_legacy": 1.02
+   },
+   "observations": {
+    "p50_ms": 9.772,
+    "p95_ms": 10.239,
+    "ratio_p50_vs_legacy": 1.03
+   },
+   "investigation": {
+    "p50_ms": 9.578,
+    "p95_ms": 9.801,
+    "ratio_p50_vs_legacy": 1.01
+   }
+  },
+  "5000": {
+   "legacy": {
+    "p50_ms": 14.119,
+    "p95_ms": 14.351
+   },
+   "verified": {
+    "p50_ms": 14.374,
+    "p95_ms": 14.886,
+    "ratio_p50_vs_legacy": 1.02
+   },
+   "observations": {
+    "p50_ms": 15.76,
+    "p95_ms": 18.491,
+    "ratio_p50_vs_legacy": 1.12
+   },
+   "investigation": {
+    "p50_ms": 15.54,
+    "p95_ms": 16.974,
+    "ratio_p50_vs_legacy": 1.1
+   }
+  },
+  "20000": {
+   "legacy": {
+    "p50_ms": 33.481,
+    "p95_ms": 36.651
+   },
+   "verified": {
+    "p50_ms": 33.356,
+    "p95_ms": 37.672,
+    "ratio_p50_vs_legacy": 1.0
+   },
+   "observations": {
+    "p50_ms": 35.569,
+    "p95_ms": 36.587,
+    "ratio_p50_vs_legacy": 1.06
+   },
+   "investigation": {
+    "p50_ms": 34.766,
+    "p95_ms": 36.039,
+    "ratio_p50_vs_legacy": 1.04
+   }
+  }
+ }
+}

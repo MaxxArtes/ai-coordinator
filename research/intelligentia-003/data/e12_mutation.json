@@ -1,0 +1,81 @@
+{
+ "killed": 14,
+ "total": 15,
+ "results": [
+  {
+   "mutant": "M01 set_default_trust sem checar supervisor",
+   "status": "survived",
+   "summary": "35 passed in 0.68s"
+  },
+  {
+   "mutant": "M02 override de ambiente invalido aceito",
+   "status": "killed",
+   "summary": "1 failed, 1 passed in 0.10s"
+  },
+  {
+   "mutant": "M03 portao de troca ignora limite",
+   "status": "killed",
+   "summary": "1 failed, 5 passed in 0.14s"
+  },
+  {
+   "mutant": "M04 rollback aceita verified",
+   "status": "killed",
+   "summary": "1 failed, 14 passed in 0.39s"
+  },
+  {
+   "mutant": "M05 aplicar plano sem conferir digest",
+   "status": "killed",
+   "summary": "1 failed, 4 passed in 0.12s"
+  },
+  {
+   "mutant": "M06 plano usa sha atual em vez do registrado",
+   "status": "killed",
+   "summary": "1 failed, 15 passed in 0.39s"
+  },
+  {
+   "mutant": "M07 precedente sem vinculo passa no modo verificado",
+   "status": "killed",
+   "summary": "1 failed, 11 passed in 0.15s"
+  },
+  {
+   "mutant": "M08 rejeitado conta a propria entrada",
+   "status": "killed",
+   "summary": "1 failed, 12 passed in 0.17s"
+  },
+  {
+   "mutant": "M09 contradicao inclui estados inativos",
+   "status": "killed",
+   "summary": "1 failed, 12 passed in 0.16s"
+  },
+  {
+   "mutant": "M10 contradicao ignora controle de acesso",
+   "status": "killed",
+   "summary": "1 failed, 16 passed in 0.40s"
+  },
+  {
+   "mutant": "M11 inventario conta observacao nao verificada como sumida",
+   "status": "killed",
+   "summary": "1 failed, 2 passed in 0.11s"
+  },
+  {
+   "mutant": "M12 padrao pre-migracao vira verified",
+   "status": "killed",
+   "summary": "1 failed in 0.10s"
+  },
+  {
+   "mutant": "M13 inventario sem escopo do principal",
+   "status": "killed",
+   "summary": "1 failed, 9 passed in 0.14s"
+  },
+  {
+   "mutant": "M14 validade pre-carregada ignorada (sempre sem vinculo)",
+   "status": "killed",
+   "summary": "1 failed, 5 passed in 0.12s"
+  },
+  {
+   "mutant": "M15 log de migracao sem registro na troca",
+   "status": "killed",
+   "summary": "1 failed, 6 passed in 0.14s"
+  }
+ ]
+}
