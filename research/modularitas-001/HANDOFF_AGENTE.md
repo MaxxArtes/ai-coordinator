@@ -13,3 +13,11 @@ Execute no diretório research/modularitas-001. Use checkout 89f3b4f5108ad038625
     python3 -m experiments.npm_lab /checkout/alpha2 > /tmp/mod-npm.json
 
 A execução de callbacks usa um substituto de registro MCP. Para homologar um SDK real compatível, substitua o controle negativo por uma campanha stdio separada e preserve os dados anteriores. O wheelhouse alternativo deve conter uma variante compatível de cada dependência transitiva esperada para este laboratório. Os testes atuais excluem credenciais, clientes reais, produção e ponte operacional. Veja [instruções para a implantação futura](NEXT_IMPLEMENTATION_INSTRUCTIONS.md).
+
+## CP-002
+
+    python3 -m experiments.mcp_transport /checkout/alpha2 > /tmp/mod-mcp.json
+    python3 -m experiments.schema_lab /checkout/stable /checkout/alpha2 > /tmp/mod-schema.json
+    python3 -m experiments.sbom > /tmp/mod-sbom.json
+
+M07 usa MCP 1.29.0 só no adaptador de consulta em laboratório. Ele não é um fallback recomendado para o servidor interno, nem substitui ensaio com SDK 2.x e UNIVERSALIS. M08 verificou schema físico igual nas versões testadas. Implantação ainda requer backup/restore entre esquemas divergentes numa cópia autorizada.

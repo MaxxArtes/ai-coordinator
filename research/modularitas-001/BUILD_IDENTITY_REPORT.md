@@ -14,3 +14,7 @@ M03 construiu e instalou dois artefatos chamados ai_coordinator-0.7.0a2-py3-none
 | Dependências efetivas e plataforma | Registrar nome, versão, origem, hash e tags de compatibilidade |
 
 Fluxo proposto: build gera manifesto determinístico e publica attestation externa vinculada ao hash. A identidade de runtime compara versão do Core carregado, caminho de instalação administrativamente seguro, manifesto e schema. Antes de expor capacidades com efeito, valida compatibilidade e sessão. Evitar colocar no wheel um digest autorreferente do próprio wheel. Vetar artefato desconhecido no gate de ativação, permitindo diagnóstico controlado. [RECORD de pacotes instalados](https://packaging.python.org/en/latest/specifications/recording-installed-packages/).
+
+## CP-002 · Schema identificado na prática
+
+Nos seis ensaios 0.6.1 ↔ 0.7.0a2, a assinatura física de schema foi idêntica, user_version 0, e checkpoint posterior foi legível em ambas. Dois bancos sintéticos distintos também tinham user_version 0. Expor versão persistida e intervalos de compatibilidade declarados pelo Core e tratar assinatura física como diagnóstico adicional. Não promover rollback com migração irreversível tendo apenas esta evidência. [Dados](data/schema.json)

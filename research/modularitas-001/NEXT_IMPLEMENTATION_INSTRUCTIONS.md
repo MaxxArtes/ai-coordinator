@@ -13,3 +13,7 @@
 **Alternativas descartadas na forma testada:** usar versão semântica como identidade completa, chamar resume por três interfaces esperando efeitos iguais, usar export .ts do OpenCode como SDK universal e promover o protótipo local a transporte Web. Não separar pacote Core/CLI por antecipação sem benefício medido.
 
 **Implantação:** primeiro distribuível offline em staging, depois compatibilidade em sombra, rollout com operadores autorizados e gates do painel. Em falha, drenar sessões, preservar reservas indeterminadas e voltar ao artefato anterior apenas quando schema for compatível. Caso contrário, restaurar backup identificado com escrita suspensa. Não substituir a ponte operacional nem repetir automaticamente uma operação de efeito indeterminado.
+
+## Evidência adicional CP-002
+
+Reutilizar [M07](experiments/mcp_transport.py) apenas como modelo de transporte/contrato. Executar homologação separada com o SDK 2.x do produto e a revisão de protocolo acordada. Registrar as versões de protocolo e do contrato do Core como campos distintos ao descobrir capacidades. Implementar schema de aplicação e lista de compatibilidade; M08 mostra que user_version 0 não identifica formatos. Gerar SBOM a partir do wheelhouse do fornecedor autorizado, usando o inventário experimental como formato de referência.

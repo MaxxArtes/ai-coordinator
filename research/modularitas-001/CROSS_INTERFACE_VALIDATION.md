@@ -11,3 +11,7 @@
 | Node e CLI | Rotas | 24 pares iguais; desconexão e reconexão permitiram a mesma identidade de tarefa |
 
 O dublê não valida initialize, stdio, Streamable HTTP, autenticação, tolerância a versão de SDK ou cancelamento em trânsito. A gestão de efeitos de execução, política de autorização completa, logs equivalentes e workers reais exigem fixtures da candidata. Ausência de processo em testes administrativos corresponde a zero workers reais.
+
+## CP-002 · Transporte real, adaptador de laboratório
+
+M07 exercitou stdio do MCP 1.29.0 em três diretórios e seis sessões, com inicialização MCP 2025-11-25, listagem, consulta e reconexão. O adaptador cadastra somente consulta/capacidades e delega ao Core público. O estado do fixture permaneceu sem efeitos. Isso amplia a evidência de integração de um aplicativo externo, sem validar o servidor interno alpha.2 exigente de SDK 2.x nem a ponte UNIVERSALIS. [Resultados](data/mcp-transport.json)

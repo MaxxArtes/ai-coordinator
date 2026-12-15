@@ -20,3 +20,7 @@ O Core público 0.7.0a2 funcionou em instalação limpa mínima Linux e foi oper
 - Os registros GOV-078 e GOV-084 previamente recuperados são referências de escopo, sem promoção de hipóteses a requisitos. Continuidade dos relatórios periódicos além do material disponível ficou em aberto.
 
 **Entrega para implementação** [Instruções para o agente local](NEXT_IMPLEMENTATION_INSTRUCTIONS.md) · [Contratos](UNIVERSAL_OPERATION_CONTRACT.md) · [Matriz de critérios](MODULARITY_CRITERIA_REGISTER.md) · [Resultados e dados](MODULARITY_EXPERIMENTAL_RESULTS.md) · [Reprodução](HANDOFF_AGENTE.md).
+
+## CP-002 · Os dois limites confirmados
+
+O laboratório separou duas validações. Seis sessões MCP 1.29 negociaram stdio e preservaram estado no adaptador de consulta, com SDK interno 2.x ainda pendente. Seis travessias de esquema 0.6.1↔0.7.0a2 preservaram estrutura de SQLite e funcionaram no fluxo de checkpoint, em versões com schema físico idêntico. Portanto não há evidência de reversão de uma migração estrutural. [CP-002](checkpoints/CP-002.md)

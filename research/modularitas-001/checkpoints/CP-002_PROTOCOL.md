@@ -1,0 +1,5 @@
+# CP-002 · Transporte e recuperação
+
+M07 executa MCP 1.29 real via stdio, com um adaptador explícito de laboratório (não o servidor interno, que requer SDK 2.x). Provar inicialização, lista de capacidades, consulta de tarefa existente, resultado de tarefa ausente, desconexão e reabertura. Com cada conexão nova, conferir mesma tarefa e revisão pela API/SQLite. Nenhuma mutação exposta. O estado persistido é preparado fora do servidor por fixture administrativa. Repetir em três diretórios temporários. Verificar runtime interno da alpha.2 com SDK disponível por controle negativo prévio.
+
+M08 compara schema físico entre o produto estável e alpha.2 em cópias descartáveis do mesmo banco. Medir user_version, PRAGMA schema_version, assinatura canônica da árvore de tabelas/índices/gatilhos, integridade e snapshot da tarefa. Teste de downgrade cobre leitura e checkpoint depois de abrir em alpha.2; não representa migração arbitrária. Repetir em seis projetos/cópias. Reprovar declaração de compatibilidade baseada exclusivamente em número de versão ou PRAGMA user_version quando distinguir mal os esquemas.

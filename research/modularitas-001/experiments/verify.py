@@ -45,6 +45,13 @@ def verify_results():
     assert all(row["active"] == ("new" if row["case"] in ("normal", "after_exchange") else "old") for row in posix)
     assert read("npm")["repeated_bytes_equal"] and read("npm")["reason"] == "ENOTCACHED"
     assert len(read("sources")["product_blobs"]) == 58
+    mcp = read("mcp-transport")
+    assert not mcp["internal_transport"] and sum(r["connections"] for r in mcp["scenarios"]) == 6
+    assert all(r["persisted_effects"] == 0 for r in mcp["scenarios"])
+    schema = read("schema")
+    assert len(schema["trials"]) == 6 and all(t["task_revision_preserved"] for t in schema["trials"])
+    assert schema["synthetic_control"]["same_user_version"] and not schema["synthetic_control"]["same_signature"]
+    assert len(read("sbom-lab.cdx")["components"]) == 3
 
 
 if __name__ == "__main__":

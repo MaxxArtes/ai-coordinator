@@ -1,0 +1,39 @@
+{
+  "sdk": "1.29.0",
+  "internal_transport": false,
+  "scenarios": [
+    {
+      "rep": 0,
+      "protocol": "2025-11-25",
+      "tools": [
+        "capabilities",
+        "task_get"
+      ],
+      "revision": 1,
+      "connections": 2,
+      "persisted_effects": 0
+    },
+    {
+      "rep": 1,
+      "protocol": "2025-11-25",
+      "tools": [
+        "capabilities",
+        "task_get"
+      ],
+      "revision": 1,
+      "connections": 2,
+      "persisted_effects": 0
+    },
+    {
+      "rep": 2,
+      "protocol": "2025-11-25",
+      "tools": [
+        "capabilities",
+        "task_get"
+      ],
+      "revision": 1,
+      "connections": 2,
+      "persisted_effects": 0
+    }
+  ]
+}

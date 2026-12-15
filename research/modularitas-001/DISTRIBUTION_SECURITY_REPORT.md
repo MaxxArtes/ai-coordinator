@@ -11,3 +11,7 @@
 Na homologação, rodar SCA em SBOM CycloneDX/SPDX por plataforma e data de base, com dependências de build, opcionais e transitivas separadas. Não houve varredura de vulnerabilidades com feed autorizado nesta sessão. Exigir revisão de licenças e release, teste de downgrade após migração, configuração de privilégio mínimo e validação da assinatura/política do instalador. Transporte não cria tokens nem concede permissões em nome do Core. Remover segredo e caminhos privados do diagnóstico público; equipe local mantém a evidência sensível.
 
 Janela de rollback: se schema incompatível, restaurar backup verificado com escrita suspensa e autorização. Se só binário mudou e o schema segue compatível, voltar ao ponteiro anterior após drenar sessões. O protótipo testa somente o ponteiro em staging. Locks entre deploys, revalidação do conteúdo no mount de execução e fencing entre grupos de workers são pendências explícitas.
+
+## CP-002 · Inventário e feedback ao pipeline
+
+Incluído [SBOM CycloneDX experimental](data/sbom-lab.cdx.json), gerado de evidência instalada em Linux, com três dependências, grafo e hashes. Os hashes dessas dependências identificam somente os arquivos reconstruídos no ambiente. É inventário de laboratório, não SBOM oficial, attestation do fabricante ou resultado de SCA.

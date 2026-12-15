@@ -10,3 +10,9 @@
 | Proveniência | [Referências](data/sources.json) | [Verificador](experiments/verify.py) | Manifesto da pesquisa e integridade de dados |
 
 O tempo das chamadas reais pode variar. Repetições de ativação/consistência são casos determinísticos com concorrência na aplicação; identidade do vencedor pode variar. Não há RNG no protocolo. O benchmark Node mede latência em um host Linux sem concorrência de produção. Reproduzir na arquitetura alvo antes de usar números como SLO.
+
+| ID | Dados | Script | Tipo |
+|---|---|---|---|
+| M07 | [MCP stdio](data/mcp-transport.json) | [transporte](experiments/mcp_transport.py) | SDK 1.29.0 real, adaptador de laboratório, seis sessões |
+| M08 | [schema](data/schema.json) | [schema lab](experiments/schema_lab.py) | Seis travessias de versão de banco, com controle sintético |
+| Inventário | [SBOM](data/sbom-lab.cdx.json) | [gerador](experiments/sbom.py) | CycloneDX da instalação observada, sem feed SCA |
