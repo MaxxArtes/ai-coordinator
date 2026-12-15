@@ -1,0 +1,28 @@
+{
+  "research": "INTELLIGENTIA 002",
+  "base_product": "feature/core-evolution-001@89f3b4f (alpha.2)",
+  "previous": "1d5658a",
+  "files": {
+    "INTELLIGENTIA_002_REPORT.md": "aec540bee7bd4708a6bda80235a35f006fa68d40e95501b8f62af01397494801",
+    "NEXT_IMPLEMENTATION_INSTRUCTIONS.md": "8e74987cf2810a41d2da1e23b133ce5f7127428c994bafc8084041cbbc23b26f",
+    "README.md": "1803fac6d9e4ed9f0d2f3bef90e083eee432b4a5b729729279148b756eba500c",
+    "checkpoints/CP-001.md": "1aa84b7b1378821f79cf5dcfc705d549009b70a14128a0fbe7d6cad5404d2496",
+    "checkpoints/CP-002.md": "f7be7447545a94b76be4ecb0de9844fcbda5817b41cac73a485aac41bdcf5496",
+    "checkpoints/CP-003.md": "2cfc3fe3e019e785eae068751b34596d953104f777ff8d1255d396e61ebc882b",
+    "data/e2b_rerun_on_patched_core.json": "251b7b917a00db944bc5a5c3ef11c32b6cad342ca66fd2f318ccffc5ccc1bf26",
+    "data/e6_fastpath.json": "2fdcb066e17b23623641a26317eff38b3573e99f3fadd21596f047cc1a3d6e4e",
+    "data/e7_scheduler.json": "b502c4bf9b76c9cf9427ce77a90a3a298c180e0aa4c33e54518fd785bafd449d",
+    "data/e8_mutation.json": "1f0cc3523e1ba868794b9c248d5b90189aad75653c972134cbbaf5498d5561f5",
+    "data/e9_overhead.json": "882a941f490979181fd2950a05dfd46bf212b60a343becd54fdf4b88eefd5aff",
+    "data/regression_full_suite_alpha2.txt": "a99548f526eab69bf4b0679ceb222564d7ef6945125079ff592239fe4fe8dc5a",
+    "data/regression_full_suite_patched.txt": "3c45dab793472d760d12d92549be099b71301510bdb67797bd91f081d5f7a03d",
+    "experiments/e6_fastpath.py": "69fccdfb6fcd9badf0bd99bcdde2cabc84d210ae95bd0b201cf324946923fe32",
+    "experiments/e7_scheduler.py": "523c090369ded6e3153e1eeda967e8a04dd68745417aeed9bb9d2f3b7c8ebf03",
+    "experiments/e8_mutation.py": "3edfa24797a6ebbd90ad2889e0a6c2a0bd2c9b0b436b2404820535a73b172fcf",
+    "experiments/e9_overhead.py": "8348bb31e0674c2950a1c2a5256a281affced8163f93ec00c0515e6c58e29c8b",
+    "patches/0001-knowledge-verified-retrieval.patch": "4ef0124f5b1cc7ec7831d00b787d842325f053b960ca9031e71aeff7681375a6",
+    "prototypes/hybrid_scheduler.py": "bc3197b5237998ed6df78850c9d126bc2d2beed1a89214003e569e258d63af5b",
+    "prototypes/token_router.py": "122ed807be336a731e02315cb8dd9c3bd8ab05645d5b6db2659a7a95594927b1",
+    "tests/test_verified_retrieval.py": "fc6de4e057728b641d4ce40faf1affe6c1991801ac12e2a812a0c8b6344d766f"
+  }
+}
