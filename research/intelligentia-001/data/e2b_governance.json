@@ -1,0 +1,33 @@
+{
+ "quorum_attack": {
+  "by_principal": {
+   "false_promoted_of_20": 0,
+   "contradiction_detected": true,
+   "promoted_while_contradiction_open": false
+  },
+  "by_claims": {
+   "false_promoted_of_20": 20,
+   "contradiction_detected": true,
+   "promoted_while_contradiction_open": false
+  }
+ },
+ "alpha2_core": {
+  "agente_grava_oracle_verified": "negado",
+  "agente_publica_global": "negado",
+  "agente_grava_em_projeto_alheio": "negado",
+  "busca_padrao_retorna_observacao_nao_verificada_de_outro_agente": true,
+  "busca_padrao_retorna_hipotese": false,
+  "busca_padrao_retorna_as_duas_observacoes_contraditorias": true,
+  "evidence_level_das_observacoes": [
+   "unverified"
+  ],
+  "b1_ve_P1": false,
+  "filtro_oracle_verified_exclui_contaminacao": true,
+  "agente_aceita_propria_observacao": "negado",
+  "colunas_de_validade_ou_sha_de_fonte": [
+   "source_kind",
+   "source_id"
+  ],
+  "recuperacao_apos_reabrir": 3
+ }
+}

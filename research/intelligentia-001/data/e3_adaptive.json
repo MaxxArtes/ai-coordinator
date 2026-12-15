@@ -1,0 +1,1337 @@
+{
+ "seeds": 40,
+ "queue": {
+  "interleaved:accurate:fifo": {
+   "on_time_med": 35.5,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.524,
+   "big_on_time": 0.078,
+   "p95_wait_med": 249.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1058.5
+  },
+  "interleaved:accurate:sjf_pred": {
+   "on_time_med": 72.0,
+   "paired_vs_fifo_med": 34.5,
+   "ci95": [
+    31.5,
+    42.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.2,
+   "p95_wait_med": 277.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1166.5
+  },
+  "interleaved:accurate:edf_age": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1628.0
+  },
+  "interleaved:accurate:hybrid": {
+   "on_time_med": 72.0,
+   "paired_vs_fifo_med": 34.5,
+   "ci95": [
+    31.5,
+    42.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.2,
+   "p95_wait_med": 277.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1569.0
+  },
+  "interleaved:accurate:hybrid_nohyst": {
+   "on_time_med": 72.0,
+   "paired_vs_fifo_med": 34.5,
+   "ci95": [
+    31.5,
+    42.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.2,
+   "p95_wait_med": 277.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1564.5
+  },
+  "interleaved:accurate:hybrid_rank": {
+   "on_time_med": 72.0,
+   "paired_vs_fifo_med": 34.5,
+   "ci95": [
+    31.5,
+    42.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.2,
+   "p95_wait_med": 277.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1550.5
+  },
+  "interleaved:accurate:hybrid_laxity_perclass": {
+   "on_time_med": 34.5,
+   "paired_vs_fifo_med": -2.5,
+   "ci95": [
+    -7.0,
+    4.0
+   ],
+   "wins": 17,
+   "losses": 23,
+   "small_on_time": 0.504,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.5,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 3197.0
+  },
+  "interleaved:partial:fifo": {
+   "on_time_med": 35.5,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.524,
+   "big_on_time": 0.078,
+   "p95_wait_med": 249.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1074.5
+  },
+  "interleaved:partial:sjf_pred": {
+   "on_time_med": 71.0,
+   "paired_vs_fifo_med": 35.0,
+   "ci95": [
+    29.5,
+    41.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.186,
+   "p95_wait_med": 282.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1210.5
+  },
+  "interleaved:partial:edf_age": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1697.0
+  },
+  "interleaved:partial:hybrid": {
+   "on_time_med": 71.0,
+   "paired_vs_fifo_med": 35.0,
+   "ci95": [
+    29.5,
+    41.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.186,
+   "p95_wait_med": 282.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1645.0
+  },
+  "interleaved:partial:hybrid_nohyst": {
+   "on_time_med": 71.0,
+   "paired_vs_fifo_med": 35.0,
+   "ci95": [
+    29.5,
+    41.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.186,
+   "p95_wait_med": 282.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1681.0
+  },
+  "interleaved:partial:hybrid_rank": {
+   "on_time_med": 71.0,
+   "paired_vs_fifo_med": 35.0,
+   "ci95": [
+    29.5,
+    39.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.998,
+   "big_on_time": 0.185,
+   "p95_wait_med": 266.0,
+   "switches_mean": 2.17,
+   "pred_share": 0.658,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1791.5
+  },
+  "interleaved:partial:hybrid_laxity_perclass": {
+   "on_time_med": 36.5,
+   "paired_vs_fifo_med": 3.5,
+   "ci95": [
+    -2.0,
+    7.5
+   ],
+   "wins": 24,
+   "losses": 16,
+   "small_on_time": 0.555,
+   "big_on_time": 0.071,
+   "p95_wait_med": 251.5,
+   "switches_mean": 0.6,
+   "pred_share": 0.936,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 3207.5
+  },
+  "interleaved:wrong:fifo": {
+   "on_time_med": 35.5,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.524,
+   "big_on_time": 0.078,
+   "p95_wait_med": 249.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1044.5
+  },
+  "interleaved:wrong:sjf_pred": {
+   "on_time_med": 39.5,
+   "paired_vs_fifo_med": 3.5,
+   "ci95": [
+    0.0,
+    8.0
+   ],
+   "wins": 25,
+   "losses": 12,
+   "small_on_time": 0.514,
+   "big_on_time": 0.154,
+   "p95_wait_med": 273.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1561.0
+  },
+  "interleaved:wrong:edf_age": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1668.0
+  },
+  "interleaved:wrong:hybrid": {
+   "on_time_med": 42.5,
+   "paired_vs_fifo_med": 5.5,
+   "ci95": [
+    1.0,
+    11.0
+   ],
+   "wins": 27,
+   "losses": 12,
+   "small_on_time": 0.642,
+   "big_on_time": 0.072,
+   "p95_wait_med": 252.5,
+   "switches_mean": 1,
+   "pred_share": 0.007,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2581.0
+  },
+  "interleaved:wrong:hybrid_nohyst": {
+   "on_time_med": 42.5,
+   "paired_vs_fifo_med": 5.5,
+   "ci95": [
+    1.0,
+    11.0
+   ],
+   "wins": 27,
+   "losses": 12,
+   "small_on_time": 0.642,
+   "big_on_time": 0.072,
+   "p95_wait_med": 252.5,
+   "switches_mean": 1,
+   "pred_share": 0.007,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2657.0
+  },
+  "interleaved:wrong:hybrid_rank": {
+   "on_time_med": 43.0,
+   "paired_vs_fifo_med": 7.5,
+   "ci95": [
+    2.0,
+    13.0
+   ],
+   "wins": 28,
+   "losses": 11,
+   "small_on_time": 0.658,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.5,
+   "switches_mean": 1,
+   "pred_share": 0.007,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2647.0
+  },
+  "interleaved:wrong:hybrid_laxity_perclass": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    11.0
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.616,
+   "big_on_time": 0.075,
+   "p95_wait_med": 252.0,
+   "switches_mean": 2,
+   "pred_share": 0.006,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2933.5
+  },
+  "interleaved:missing:fifo": {
+   "on_time_med": 35.5,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.524,
+   "big_on_time": 0.078,
+   "p95_wait_med": 249.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1067.5
+  },
+  "interleaved:missing:sjf_pred": {
+   "on_time_med": 35.5,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.524,
+   "big_on_time": 0.078,
+   "p95_wait_med": 249.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1301.5
+  },
+  "interleaved:missing:edf_age": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1659.0
+  },
+  "interleaved:missing:hybrid": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2422.5
+  },
+  "interleaved:missing:hybrid_nohyst": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2360.5
+  },
+  "interleaved:missing:hybrid_rank": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2353.5
+  },
+  "interleaved:missing:hybrid_laxity_perclass": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    -1.0,
+    10.5
+   ],
+   "wins": 25,
+   "losses": 15,
+   "small_on_time": 0.614,
+   "big_on_time": 0.074,
+   "p95_wait_med": 252.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2447.0
+  },
+  "interleaved:stale:fifo": {
+   "on_time_med": 33.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.441,
+   "big_on_time": 0.079,
+   "p95_wait_med": 261.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1220.5
+  },
+  "interleaved:stale:sjf_pred": {
+   "on_time_med": 68.0,
+   "paired_vs_fifo_med": 35.0,
+   "ci95": [
+    33.0,
+    41.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.991,
+   "big_on_time": 0.142,
+   "p95_wait_med": 301.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1337.5
+  },
+  "interleaved:stale:edf_age": {
+   "on_time_med": 39.0,
+   "paired_vs_fifo_med": 7.0,
+   "ci95": [
+    3.5,
+    9.0
+   ],
+   "wins": 32,
+   "losses": 8,
+   "small_on_time": 0.561,
+   "big_on_time": 0.074,
+   "p95_wait_med": 269.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1989.5
+  },
+  "interleaved:stale:hybrid": {
+   "on_time_med": 62.0,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    36.5
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.917,
+   "big_on_time": 0.126,
+   "p95_wait_med": 277.0,
+   "switches_mean": 2,
+   "pred_share": 0.41,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2337.5
+  },
+  "interleaved:stale:hybrid_nohyst": {
+   "on_time_med": 62.0,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    36.5
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.917,
+   "big_on_time": 0.126,
+   "p95_wait_med": 277.0,
+   "switches_mean": 2.6,
+   "pred_share": 0.591,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2210.0
+  },
+  "interleaved:stale:hybrid_rank": {
+   "on_time_med": 68.0,
+   "paired_vs_fifo_med": 35.0,
+   "ci95": [
+    32.5,
+    41.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.984,
+   "big_on_time": 0.138,
+   "p95_wait_med": 294.0,
+   "switches_mean": 2,
+   "pred_share": 0.786,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2014.0
+  },
+  "interleaved:stale:hybrid_laxity_perclass": {
+   "on_time_med": 31.5,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    -4.5,
+    4.5
+   ],
+   "wins": 19,
+   "losses": 19,
+   "small_on_time": 0.446,
+   "big_on_time": 0.074,
+   "p95_wait_med": 268.0,
+   "switches_mean": 1,
+   "pred_share": 0.868,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 3716.0
+  },
+  "short_urgent:accurate:fifo": {
+   "on_time_med": 17.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.159,
+   "big_on_time": 0.104,
+   "p95_wait_med": 190.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 874.0
+  },
+  "short_urgent:accurate:sjf_pred": {
+   "on_time_med": 78.0,
+   "paired_vs_fifo_med": 59.5,
+   "ci95": [
+    56.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.92,
+   "big_on_time": 0.09,
+   "p95_wait_med": 193.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 782.5
+  },
+  "short_urgent:accurate:edf_age": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1077.5
+  },
+  "short_urgent:accurate:hybrid": {
+   "on_time_med": 78.0,
+   "paired_vs_fifo_med": 59.5,
+   "ci95": [
+    56.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.92,
+   "big_on_time": 0.09,
+   "p95_wait_med": 193.5,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1026.5
+  },
+  "short_urgent:accurate:hybrid_nohyst": {
+   "on_time_med": 78.0,
+   "paired_vs_fifo_med": 59.5,
+   "ci95": [
+    56.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.92,
+   "big_on_time": 0.09,
+   "p95_wait_med": 193.5,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1013.5
+  },
+  "short_urgent:accurate:hybrid_rank": {
+   "on_time_med": 78.0,
+   "paired_vs_fifo_med": 59.5,
+   "ci95": [
+    56.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.92,
+   "big_on_time": 0.09,
+   "p95_wait_med": 193.5,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1002.0
+  },
+  "short_urgent:accurate:hybrid_laxity_perclass": {
+   "on_time_med": 28.0,
+   "paired_vs_fifo_med": 12.0,
+   "ci95": [
+    7.0,
+    15.5
+   ],
+   "wins": 35,
+   "losses": 4,
+   "small_on_time": 0.329,
+   "big_on_time": 0.061,
+   "p95_wait_med": 195.5,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2168.0
+  },
+  "short_urgent:partial:fifo": {
+   "on_time_med": 17.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.159,
+   "big_on_time": 0.104,
+   "p95_wait_med": 190.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 871.0
+  },
+  "short_urgent:partial:sjf_pred": {
+   "on_time_med": 77.0,
+   "paired_vs_fifo_med": 60.0,
+   "ci95": [
+    57.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.915,
+   "big_on_time": 0.087,
+   "p95_wait_med": 199.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 762.0
+  },
+  "short_urgent:partial:edf_age": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1056.5
+  },
+  "short_urgent:partial:hybrid": {
+   "on_time_med": 77.0,
+   "paired_vs_fifo_med": 60.0,
+   "ci95": [
+    57.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.915,
+   "big_on_time": 0.087,
+   "p95_wait_med": 199.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1056.5
+  },
+  "short_urgent:partial:hybrid_nohyst": {
+   "on_time_med": 77.0,
+   "paired_vs_fifo_med": 60.0,
+   "ci95": [
+    57.5,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.915,
+   "big_on_time": 0.087,
+   "p95_wait_med": 199.0,
+   "switches_mean": 0,
+   "pred_share": 1.0,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1033.0
+  },
+  "short_urgent:partial:hybrid_rank": {
+   "on_time_med": 77.0,
+   "paired_vs_fifo_med": 59.5,
+   "ci95": [
+    57.0,
+    62.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.91,
+   "big_on_time": 0.087,
+   "p95_wait_med": 200.0,
+   "switches_mean": 2.05,
+   "pred_share": 0.743,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 1061.5
+  },
+  "short_urgent:partial:hybrid_laxity_perclass": {
+   "on_time_med": 28.5,
+   "paired_vs_fifo_med": 10.5,
+   "ci95": [
+    8.5,
+    15.0
+   ],
+   "wins": 33,
+   "losses": 4,
+   "small_on_time": 0.35,
+   "big_on_time": 0.057,
+   "p95_wait_med": 196.0,
+   "switches_mean": 0.6,
+   "pred_share": 0.944,
+   "human_flags_mean": 120,
+   "violations": 0,
+   "decision_us_med": 2092.5
+  },
+  "short_urgent:wrong:fifo": {
+   "on_time_med": 17.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.159,
+   "big_on_time": 0.104,
+   "p95_wait_med": 190.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 843.5
+  },
+  "short_urgent:wrong:sjf_pred": {
+   "on_time_med": 25.0,
+   "paired_vs_fifo_med": 8.0,
+   "ci95": [
+    5.5,
+    11.0
+   ],
+   "wins": 37,
+   "losses": 3,
+   "small_on_time": 0.242,
+   "big_on_time": 0.162,
+   "p95_wait_med": 205.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1427.5
+  },
+  "short_urgent:wrong:edf_age": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1032.5
+  },
+  "short_urgent:wrong:hybrid": {
+   "on_time_med": 43.5,
+   "paired_vs_fifo_med": 26.0,
+   "ci95": [
+    18.5,
+    28.5
+   ],
+   "wins": 36,
+   "losses": 4,
+   "small_on_time": 0.462,
+   "big_on_time": 0.045,
+   "p95_wait_med": 194.0,
+   "switches_mean": 1,
+   "pred_share": 0.009,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1597.0
+  },
+  "short_urgent:wrong:hybrid_nohyst": {
+   "on_time_med": 43.5,
+   "paired_vs_fifo_med": 26.0,
+   "ci95": [
+    18.5,
+    28.5
+   ],
+   "wins": 36,
+   "losses": 4,
+   "small_on_time": 0.462,
+   "big_on_time": 0.045,
+   "p95_wait_med": 194.0,
+   "switches_mean": 1,
+   "pred_share": 0.009,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1571.0
+  },
+  "short_urgent:wrong:hybrid_rank": {
+   "on_time_med": 41.0,
+   "paired_vs_fifo_med": 25.0,
+   "ci95": [
+    13.0,
+    28.0
+   ],
+   "wins": 36,
+   "losses": 4,
+   "small_on_time": 0.453,
+   "big_on_time": 0.046,
+   "p95_wait_med": 194.0,
+   "switches_mean": 1.05,
+   "pred_share": 0.011,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1574.5
+  },
+  "short_urgent:wrong:hybrid_laxity_perclass": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.0,
+   "ci95": [
+    25.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.553,
+   "big_on_time": 0.042,
+   "p95_wait_med": 198.0,
+   "switches_mean": 2,
+   "pred_share": 0.014,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1805.0
+  },
+  "short_urgent:missing:fifo": {
+   "on_time_med": 17.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.159,
+   "big_on_time": 0.104,
+   "p95_wait_med": 190.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 845.0
+  },
+  "short_urgent:missing:sjf_pred": {
+   "on_time_med": 17.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.159,
+   "big_on_time": 0.104,
+   "p95_wait_med": 190.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1050.5
+  },
+  "short_urgent:missing:edf_age": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1026.0
+  },
+  "short_urgent:missing:hybrid": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1467.0
+  },
+  "short_urgent:missing:hybrid_nohyst": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1498.5
+  },
+  "short_urgent:missing:hybrid_rank": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1501.0
+  },
+  "short_urgent:missing:hybrid_laxity_perclass": {
+   "on_time_med": 46.5,
+   "paired_vs_fifo_med": 28.5,
+   "ci95": [
+    26.0,
+    33.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.554,
+   "big_on_time": 0.042,
+   "p95_wait_med": 197.0,
+   "switches_mean": 0,
+   "pred_share": 0.0,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1548.0
+  },
+  "short_urgent:stale:fifo": {
+   "on_time_med": 17.0,
+   "paired_vs_fifo_med": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "small_on_time": 0.158,
+   "big_on_time": 0.104,
+   "p95_wait_med": 215.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 979.0
+  },
+  "short_urgent:stale:sjf_pred": {
+   "on_time_med": 60.5,
+   "paired_vs_fifo_med": 43.0,
+   "ci95": [
+    41.0,
+    46.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.744,
+   "big_on_time": 0.044,
+   "p95_wait_med": 226.0,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 936.5
+  },
+  "short_urgent:stale:edf_age": {
+   "on_time_med": 44.5,
+   "paired_vs_fifo_med": 27.0,
+   "ci95": [
+    23.5,
+    28.5
+   ],
+   "wins": 39,
+   "losses": 0,
+   "small_on_time": 0.505,
+   "big_on_time": 0.043,
+   "p95_wait_med": 221.5,
+   "switches_mean": 0,
+   "pred_share": null,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1367.0
+  },
+  "short_urgent:stale:hybrid": {
+   "on_time_med": 54.5,
+   "paired_vs_fifo_med": 36.0,
+   "ci95": [
+    33.0,
+    38.5
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.658,
+   "big_on_time": 0.043,
+   "p95_wait_med": 219.0,
+   "switches_mean": 1.98,
+   "pred_share": 0.266,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1736.5
+  },
+  "short_urgent:stale:hybrid_nohyst": {
+   "on_time_med": 54.5,
+   "paired_vs_fifo_med": 36.0,
+   "ci95": [
+    33.0,
+    38.5
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.658,
+   "big_on_time": 0.043,
+   "p95_wait_med": 222.0,
+   "switches_mean": 2.55,
+   "pred_share": 0.409,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1604.5
+  },
+  "short_urgent:stale:hybrid_rank": {
+   "on_time_med": 57.0,
+   "paired_vs_fifo_med": 40.0,
+   "ci95": [
+    36.0,
+    43.0
+   ],
+   "wins": 40,
+   "losses": 0,
+   "small_on_time": 0.699,
+   "big_on_time": 0.044,
+   "p95_wait_med": 222.0,
+   "switches_mean": 3.05,
+   "pred_share": 0.627,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 1452.0
+  },
+  "short_urgent:stale:hybrid_laxity_perclass": {
+   "on_time_med": 28.0,
+   "paired_vs_fifo_med": 11.5,
+   "ci95": [
+    7.0,
+    15.5
+   ],
+   "wins": 35,
+   "losses": 4,
+   "small_on_time": 0.327,
+   "big_on_time": 0.059,
+   "p95_wait_med": 220.0,
+   "switches_mean": 1,
+   "pred_share": 0.777,
+   "human_flags_mean": 0,
+   "violations": 0,
+   "decision_us_med": 2682.5
+  }
+ },
+ "agents": {
+  "round_robin": {
+   "success_med": 287.5,
+   "success_mean": 288.2,
+   "perm_violations": 0,
+   "human_reviews_mean": 131.7,
+   "fallbacks_mean": 0,
+   "detect_delay_med": null,
+   "detected_runs": 0,
+   "paired_vs_greedy_med": -18.5,
+   "ci95_vs_greedy": [
+    -22.5,
+    -9.5
+   ]
+  },
+  "greedy": {
+   "success_med": 305.0,
+   "success_mean": 304.0,
+   "perm_violations": 0,
+   "human_reviews_mean": 104.6,
+   "fallbacks_mean": 0,
+   "detect_delay_med": null,
+   "detected_runs": 0,
+   "paired_vs_greedy_med": 0.0,
+   "ci95_vs_greedy": [
+    0.0,
+    0.0
+   ]
+  },
+  "eps_greedy": {
+   "success_med": 313.0,
+   "success_mean": 310.4,
+   "perm_violations": 0,
+   "human_reviews_mean": 108.5,
+   "fallbacks_mean": 0,
+   "detect_delay_med": null,
+   "detected_runs": 0,
+   "paired_vs_greedy_med": 6.5,
+   "ci95_vs_greedy": [
+    0.5,
+    14.0
+   ]
+  },
+  "hybrid_ph": {
+   "success_med": 313.5,
+   "success_mean": 311.8,
+   "perm_violations": 0,
+   "human_reviews_mean": 121.2,
+   "fallbacks_mean": 2.27,
+   "detect_delay_med": 23,
+   "detected_runs": 37,
+   "paired_vs_greedy_med": 7.5,
+   "ci95_vs_greedy": [
+    0.5,
+    16.0
+   ]
+  },
+  "oracle": {
+   "success_med": 336.0,
+   "success_mean": 334.3,
+   "perm_violations": 0,
+   "human_reviews_mean": 109.9,
+   "fallbacks_mean": 0,
+   "detect_delay_med": null,
+   "detected_runs": 0,
+   "paired_vs_greedy_med": 28.0,
+   "ci95_vs_greedy": [
+    22.0,
+    34.0
+   ]
+  }
+ }
+}

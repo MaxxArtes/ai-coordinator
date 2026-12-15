@@ -1,0 +1,272 @@
+{
+ "source": "research/cloud/efficiency-002 @ 5a2cbc3 (telemetria real, Claude Code 2.1.345)",
+ "files": [
+  [
+   "haiku-r3/stream-A-0.jsonl",
+   "04b8f7fdaa666f55c477e9f1ea238e9952cf0404dcdab285c341beed03da20af"
+  ],
+  [
+   "haiku-r3/stream-A-1.jsonl",
+   "76305a4b1da7e86be75f03e0c1409fea9ed507bcfa913758cca959ad444cc115"
+  ],
+  [
+   "haiku-r3/stream-A-2.jsonl",
+   "c1f0bc4f55fccc9a883501e1d7b8675e404b8ff5644e0bae11b49ae8156d871c"
+  ],
+  [
+   "haiku-r3/stream-B-0.jsonl",
+   "3673304659a9c66c2343cf2798ce24dfc97bfe9db3f0e282824401f26b454072"
+  ],
+  [
+   "haiku-r3/stream-B-1.jsonl",
+   "f775c71c057d843a1f5af7cd97139e3c3806bb4deb6e9e9d77a2fe00d3115a5c"
+  ],
+  [
+   "haiku-r3/stream-B-2.jsonl",
+   "2b063f037a1f0e34aac4afe81949a07ac813457c03854661abf63ad32919098a"
+  ],
+  [
+   "haiku-r3/stream-C-0.jsonl",
+   "5adad952101fc1de12b454409db20e7910ee52f5f3c20133b948b281e88bbb39"
+  ],
+  [
+   "haiku-r3/stream-C-1.jsonl",
+   "aa1e7e79b650761089d050b79724200a7595aebcec36e651b71eb167f2d3241a"
+  ],
+  [
+   "haiku-r3/stream-C-2.jsonl",
+   "330532bac396074c4604acddbc49800c9bf7cba2dcb4c4aa031e3e69656db14a"
+  ],
+  [
+   "haiku-r3/stream-D-0.jsonl",
+   "8d260cc4dde1b00191535ade18faac12d1484a1118777cdf0a37b0a8ca1c783f"
+  ],
+  [
+   "haiku-r3/stream-D-1.jsonl",
+   "9bd347cd5ffaecc2dd26dec75e2f89e097d7cd18ca195ae304587fa5fa9b2be6"
+  ],
+  [
+   "haiku-r3/stream-D-2.jsonl",
+   "b5327ffa0df34b069d1f4e30713db2437b2f72df8d4af387f70e38e6b5417826"
+  ],
+  [
+   "haiku-r3/stream-E-0.jsonl",
+   "6a263bc6039ce74bac4c89476e28eb22b4d6912b23ff8dde01551d9e3fa39b99"
+  ],
+  [
+   "haiku-r3/stream-E-1.jsonl",
+   "e7d6186b4354a9fa2169b13ce9e3864a08d071587dce4af883d39b3ff311b1cb"
+  ],
+  [
+   "haiku-r3/stream-E-2.jsonl",
+   "d3001f6149316d6b6e37dad94843611ce4a5cf3558fda9a40c1b217e929b142b"
+  ],
+  [
+   "haiku-r3/stream-F-0.jsonl",
+   "8d7995f96dc81c582d5bb5384bd567a71a8e4880cf1fce613c60f01bb5b24fe8"
+  ],
+  [
+   "haiku-r3/stream-F-1.jsonl",
+   "aac40091c313eff115898d7e113200a367faa878ccbb2db0cdfa5684543c4272"
+  ],
+  [
+   "haiku-r3/stream-F-2.jsonl",
+   "687669c906666fdf9ad17e6feed574a85fa16e47b5f1718d3bad5a55c99e6b08"
+  ],
+  [
+   "haiku-ts-r3/stream-G-0.jsonl",
+   "83355dfb4f324f53ba5bb1d030ec4127d7337c018862d8b6b87b0dd9fc591e9b"
+  ],
+  [
+   "haiku-ts-r3/stream-G-1.jsonl",
+   "d3b05a9184b68cd01e391779d0b802672ba6fef7f5b42770b873aaf511352050"
+  ],
+  [
+   "haiku-ts-r3/stream-G-2.jsonl",
+   "4e690910fd0b3c52f1109f5600f52185f796a96e3ca7987eca69a8bc13b48b98"
+  ],
+  [
+   "haiku-ts-r3/stream-H-0.jsonl",
+   "f0a375fcc03c38564101f69b0e56a3f99a4f2eef708c45321e84b1c3867740fa"
+  ],
+  [
+   "haiku-ts-r3/stream-H-1.jsonl",
+   "52c1799f0d4914fc3c46c5a74b024f4790bff33955036de1a96dc8b316ea8482"
+  ],
+  [
+   "haiku-ts-r3/stream-H-2.jsonl",
+   "356041b96d9f3184906b1b4e29d234663cdd31cb600b67839aeaa8a6cffe76ac"
+  ],
+  [
+   "haiku-ts-r3/stream-I-0.jsonl",
+   "cbfad85ebbf7c08021c8f00f4338c4c9b8220dcf046c1039ea4fc0657cb94560"
+  ],
+  [
+   "haiku-ts-r3/stream-I-1.jsonl",
+   "038c02ea52fcaf59d0fb901d37321d116168718362fbcb3ddef41f56e87352d9"
+  ],
+  [
+   "haiku-ts-r3/stream-I-2.jsonl",
+   "150a3c4f65bc96b7a0b303a3c5dd5dab009350f9da884ba157b8db2007b0c10f"
+  ],
+  [
+   "haiku-ts-r3/stream-J-0.jsonl",
+   "ee293965f7919aaaeed005d51df5a7022b9b0aca86ed914e0a05c88550e04568"
+  ],
+  [
+   "haiku-ts-r3/stream-J-1.jsonl",
+   "37c5975d03a326784471dd6cb7afeeb3e772af001d710c0e912e462b20e62b84"
+  ],
+  [
+   "haiku-ts-r3/stream-J-2.jsonl",
+   "5b5fe349c6aa1f6889aab6a5fb73443c2eaf587cb07176d49d243257a2b73b80"
+  ],
+  [
+   "sonnet-r2/stream-A-0.jsonl",
+   "84bfba66accc3d3b1408ff850f8e1a353bffdbc46368025283123c9bc7214f6e"
+  ],
+  [
+   "sonnet-r2/stream-A-1.jsonl",
+   "daef7f8781a8bd8f55c0eaf8c43b4fc620165832fdb53963081ee7b8c9a5fc6c"
+  ],
+  [
+   "sonnet-r2/stream-E-0.jsonl",
+   "e6c0cc5af63cc1692554f4c1f8797e49f9ee0ac4a292c0d9362e9f2a43bc003a"
+  ],
+  [
+   "sonnet-r2/stream-E-1.jsonl",
+   "4094aa5f4996fbabfe066a874f4df2620ddd2f96594defa4ebf3fc6420c6941e"
+  ],
+  [
+   "sonnet-r2/stream-H-0.jsonl",
+   "0f1ff694c46d61e2522ef0d99fd00cb4dadffd59035ff867524fa1f87dbcf5a3"
+  ],
+  [
+   "sonnet-r2/stream-H-1.jsonl",
+   "0a766165f7ebd13785b602cbe4c20db6a0946400bbb14b7f62dc754c503215d4"
+  ],
+  [
+   "sonnet-r2/stream-I-0.jsonl",
+   "645da03590c702af1cf6e99227f7481ceb23235618da8198cd24f59d676e0913"
+  ],
+  [
+   "sonnet-r2/stream-I-1.jsonl",
+   "c289291c2b0e618c50f21e62253c420b5d9f3165507c4b9cdffa98c23909d6cc"
+  ]
+ ],
+ "per_arm": {
+  "haiku:A": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 7703,
+   "total_input_med": 24018,
+   "prefix_share_med": 0.962
+  },
+  "haiku:B": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 8309,
+   "total_input_med": 26892,
+   "prefix_share_med": 0.927
+  },
+  "haiku:C": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 8310,
+   "total_input_med": 26591,
+   "prefix_share_med": 0.937
+  },
+  "haiku:D": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 4645,
+   "total_input_med": 16451,
+   "prefix_share_med": 0.847
+  },
+  "haiku:E": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 7703,
+   "total_input_med": 24356,
+   "prefix_share_med": 0.949
+  },
+  "haiku:F": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 8310,
+   "total_input_med": 26589,
+   "prefix_share_med": 0.938
+  },
+  "haiku:G": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 8490,
+   "total_input_med": 29745,
+   "prefix_share_med": 0.856
+  },
+  "haiku:H": {
+   "n": 3,
+   "requests_med": 4,
+   "prefix_tokens_med": 8492,
+   "total_input_med": 38199,
+   "prefix_share_med": 0.889
+  },
+  "haiku:I": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 8217,
+   "total_input_med": 26642,
+   "prefix_share_med": 0.925
+  },
+  "haiku:J": {
+   "n": 3,
+   "requests_med": 3,
+   "prefix_tokens_med": 7609,
+   "total_input_med": 23748,
+   "prefix_share_med": 0.961
+  },
+  "sonnet:A": {
+   "n": 2,
+   "requests_med": 2.0,
+   "prefix_tokens_med": 6879.0,
+   "total_input_med": 14081.5,
+   "prefix_share_med": 0.977
+  },
+  "sonnet:E": {
+   "n": 2,
+   "requests_med": 2.5,
+   "prefix_tokens_med": 6878.5,
+   "total_input_med": 17811.5,
+   "prefix_share_med": 0.968
+  },
+  "sonnet:H": {
+   "n": 2,
+   "requests_med": 3.5,
+   "prefix_tokens_med": 7668.0,
+   "total_input_med": 29110.0,
+   "prefix_share_med": 0.925
+  },
+  "sonnet:I": {
+   "n": 2,
+   "requests_med": 2.0,
+   "prefix_tokens_med": 7394.0,
+   "total_input_med": 15055.0,
+   "prefix_share_med": 0.982
+  }
+ },
+ "bytes_to_tokens_calibration": {
+  "pairs": 78,
+  "intercept_tokens": 232.8,
+  "tokens_per_byte": 0.4616,
+  "bytes_per_token": 2.17,
+  "r2": 0.919,
+  "large_results_n": 22,
+  "large_results_bytes_per_token_med": 1.87
+ },
+ "haiku_total_input_vs_requests": {
+  "intercept": -8478,
+  "tokens_per_extra_request": 11140,
+  "r2": 0.613,
+  "n": 30
+ }
+}

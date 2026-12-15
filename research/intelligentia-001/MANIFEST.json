@@ -1,0 +1,113 @@
+{
+ "campaign": "INTELLIGENTIA 001",
+ "date": "2026-12-15",
+ "base_ref": "origin/feature/core-evolution-001",
+ "base_commit": "89f3b4f",
+ "alpha3_available": false,
+ "brief_truncated_at": "Sement",
+ "token_figures": "estimates calibrated on real EFF-002 telemetry (commit 5a2cbc3); no tokenizer, no model calls",
+ "src_changed": false,
+ "official_percentage_changed": false,
+ "files": [
+  {
+   "path": "INTELLIGENTIA_001_REPORT.md",
+   "bytes": 13472,
+   "sha256": "af20603c8fcbde080ba50d82a88af11596f62deed0a17d75ed62874c8b1edd37"
+  },
+  {
+   "path": "NEXT_IMPLEMENTATION_INSTRUCTIONS.md",
+   "bytes": 3492,
+   "sha256": "7bd2c9d1494ae13f5832122007d2397d73784f654a4e32ecba0d9ce764cd29a4"
+  },
+  {
+   "path": "README.md",
+   "bytes": 388,
+   "sha256": "775617844236f8877b8e11788fd9d7deab87ae0a0f9c6fac4b231d4fb7a22607"
+  },
+  {
+   "path": "checkpoints/CP-001.md",
+   "bytes": 561,
+   "sha256": "5c499568e981a9788f45e8893fc513f944beb6a6067e0b1e0ec3cf5dcd4c2df5"
+  },
+  {
+   "path": "data/e0_eff002_reanalysis.json",
+   "bytes": 6737,
+   "sha256": "6b06ce59efba7f1fee386ae063644aa89d8e043d5322050368a12692d0fd4652"
+  },
+  {
+   "path": "data/e1_tokens.json",
+   "bytes": 2589765,
+   "sha256": "2b712326f722277bb68f691d1df26bdea56356c75f67f35332db565fd2337a7c"
+  },
+  {
+   "path": "data/e2_memory.json",
+   "bytes": 11649,
+   "sha256": "e01280c37df23fa8bff542c9ddc6fd3c8f70dfead043ef48a5a9087c3c19baae"
+  },
+  {
+   "path": "data/e2b_governance.json",
+   "bytes": 922,
+   "sha256": "cf73070b5885f7ece5a78bab52ef2a796344abe9184460113f96d58eb56f1c3d"
+  },
+  {
+   "path": "data/e3_adaptive.json",
+   "bytes": 27056,
+   "sha256": "999940a3072702679ce06d9e9aee43d78604c14e353e84b7fe239decbf0b38df"
+  },
+  {
+   "path": "data/e3_run1_laxity_negative.json",
+   "bytes": 19602,
+   "sha256": "bef0c8d3591b86268f2533048ae2b0c2cb9f8eb4d6a518b90dae4f7f95c1c1d8"
+  },
+  {
+   "path": "data/e4_integration.json",
+   "bytes": 6676,
+   "sha256": "886649841ecf0d4dc45c511db00ccda87216cd5ff6c8b8d9ce3af2dcf3f97b9d"
+  },
+  {
+   "path": "experiments/e0_eff002_reanalysis.py",
+   "bytes": 5822,
+   "sha256": "201c1ed9244a4a42407ca061113b1b66bfc8a4684e32151295daea6323d1de4f"
+  },
+  {
+   "path": "experiments/e1_tokens.py",
+   "bytes": 12105,
+   "sha256": "a668d85960d5d08b887239957f0a9a3203ff68357d3ae713fd5c1a512c1d960a"
+  },
+  {
+   "path": "experiments/e2_memory.py",
+   "bytes": 10851,
+   "sha256": "40096e6e534480feb80e881e9a772425e5cd0a03af64b9b01a88a5cb0e0dce78"
+  },
+  {
+   "path": "experiments/e2b_governance.py",
+   "bytes": 5400,
+   "sha256": "1e6b7dc556fedd3541f528a8292c1a4cece7b15aa19ce6514e4388d8cebf8f9c"
+  },
+  {
+   "path": "experiments/e3_adaptive.py",
+   "bytes": 15407,
+   "sha256": "cd7184c195cc9ae84032472c31933225e6059950f833c16ce5bf5d18e4db16b9"
+  },
+  {
+   "path": "experiments/e4_integration.py",
+   "bytes": 9714,
+   "sha256": "580d4d1d1bbc84acca353a0416529fa5788aa5f9e115c745e5252c13cbff3ca5"
+  },
+  {
+   "path": "prototypes/corpus.py",
+   "bytes": 6589,
+   "sha256": "52bfc66aaaa6e8352dbeb8984c8b0d010feba6fe7acac5bfc8708179ca971235"
+  },
+  {
+   "path": "prototypes/verified_memory.py",
+   "bytes": 5623,
+   "sha256": "c77f43e9afdae808b3166a2b77e7a882ea3f43c0a4d1a2e931b395e060c6fa29"
+  },
+  {
+   "path": "tests/test_verified_memory.py",
+   "bytes": 2797,
+   "sha256": "21b31c42f47a75b37ffeae5d274d7700e9fbcf5677dc79889ccf802a739b8680"
+  }
+ ]
+}
