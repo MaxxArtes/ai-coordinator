@@ -1,0 +1,134 @@
+{
+ "campaign": "INTELLIGENTIA 003",
+ "date": "2026-12-15",
+ "base_commit": "a60af86",
+ "candidate": "alpha.2 89f3b4f + CORRECTIO (7) + 0001 + 0002",
+ "real_tokens_measured": false,
+ "files": [
+  {
+   "path": "INTELLIGENTIA_003_REPORT.md",
+   "sha256": "c227f35fdefc12e84df1dd6b13d1fe47b301baf2863d1234b06f690d9acc9cd1",
+   "bytes": 4775
+  },
+  {
+   "path": "NEXT_IMPLEMENTATION_INSTRUCTIONS.md",
+   "sha256": "f15843ec9ec8c2ead98783b807b78418620a6f739806442b7f128e1361e30912",
+   "bytes": 3241
+  },
+  {
+   "path": "README.md",
+   "sha256": "7d1c5f0a122e943446ffe384d8e2d042c19462141f18bed6e95e1830590e6b5c",
+   "bytes": 1176
+  },
+  {
+   "path": "checkpoints/CP-001.md",
+   "sha256": "e251169c0f1c0f085f17da542660a148f2a6d5fbf060d9afd195f58d9ecf2172",
+   "bytes": 1900
+  },
+  {
+   "path": "checkpoints/CP-002.md",
+   "sha256": "94427b3f78b9249a9990608ee8be2c24535dd724204e054bac10bdf19f0deae7",
+   "bytes": 2656
+  },
+  {
+   "path": "data/e10_size_sources.json",
+   "sha256": "aa2852c448af799a4bc6714659e1c31e4bc49c91681bcadd1f6c814261e5b0f0",
+   "bytes": 168973
+  },
+  {
+   "path": "data/e11_overhead_0001.json",
+   "sha256": "005b5b4e7598f7495f3e23f4621497694d3d5565eb1f7894270b667203713e1c",
+   "bytes": 1194
+  },
+  {
+   "path": "data/e11_overhead_0001_0002.json",
+   "sha256": "97b65d06b3697c6b71a68ee0acdca9cc5a7739a9fe70311a67f568ce37cf9449",
+   "bytes": 1198
+  },
+  {
+   "path": "data/e11b_shared_keys_0001.json",
+   "sha256": "e5d2ca966ee6c73d39462288c7707ba0936785a2676d537987ea99708acdb20b",
+   "bytes": 1192
+  },
+  {
+   "path": "data/e11b_shared_keys_0001_0002.json",
+   "sha256": "40fb56320060f04ad0792991fc62e543595b98d8f3dca9a612706d90d2f46413",
+   "bytes": 1195
+  },
+  {
+   "path": "data/e12_mutation.json",
+   "sha256": "cf2f106b0b7c1ed84d21ea8d0da74c1df8158d86c599e9af1e74bc5f96bbcba9",
+   "bytes": 2055
+  },
+  {
+   "path": "data/suite_postcorrectio_0001.txt",
+   "sha256": "9db605810f47c0f4d688f2005284be893297eead0efc67c4c5a8dc0369c1bdb3",
+   "bytes": 2675
+  },
+  {
+   "path": "data/suite_postcorrectio_0001_0002.txt",
+   "sha256": "9a70d98a220ae6da95ef816b8cf568407cb89bb8b4083b39bb9feaa3d0f82711",
+   "bytes": 2675
+  },
+  {
+   "path": "data/suite_postcorrectio_base.txt",
+   "sha256": "8a9f855130ad1922f33ed45b6a9c95d6b31e1fdff27bdff0cdfbd9cd5e98089b",
+   "bytes": 2675
+  },
+  {
+   "path": "experiments/e10_size_sources.py",
+   "sha256": "6de5128fef1bed807460d1ccf476434843b5173f88b1df03e49652d3a25c2bc9",
+   "bytes": 9337
+  },
+  {
+   "path": "experiments/e11_overhead.py",
+   "sha256": "98794212af37509f7cacc66986682a11d8700081d570b41cd4a1940057ac85aa",
+   "bytes": 2790
+  },
+  {
+   "path": "experiments/e11b_overhead_shared_keys.py",
+   "sha256": "1159bd3e433e40d3fb303461b53288b31fe3fa6be3dad90b6c52f7e145804f6b",
+   "bytes": 2847
+  },
+  {
+   "path": "experiments/e12_mutation.py",
+   "sha256": "472bc7606c879a4fd82949a439545297ff68d14342d488a46fbd4c7925d43acd",
+   "bytes": 4353
+  },
+  {
+   "path": "harness/PROTOCOL.md",
+   "sha256": "0b708cf20c6fd011d8a2ec2866e8a22d2d1d79746bce0d7cb826d27f4dfae845",
+   "bytes": 5447
+  },
+  {
+   "path": "harness/token_harness.py",
+   "sha256": "685370e90dc4f7ee3e5a56b7af9041d0594097a0eadb585f718ec2d1416a8f67",
+   "bytes": 37763
+  },
+  {
+   "path": "harness/token_router_compat.py",
+   "sha256": "d4937ef3ce76c2d308ecbc69754826f21c5db58e1a1ce19062b72555f8929142",
+   "bytes": 366
+  },
+  {
+   "path": "patches/0002-knowledge-migration-and-batched-observations.patch",
+   "sha256": "feb21d9c6fefc3fe6a2256b39c4f5aa9c4742439b8927b8e5468fd98dddf7a3c",
+   "bytes": 47757
+  },
+  {
+   "path": "prototypes/size_resolver.py",
+   "sha256": "254d4d7c5c83618cbb42ea84a99ea89481a67f19e73775d21676d4d16632d2bb",
+   "bytes": 4072
+  },
+  {
+   "path": "tests/test_knowledge_migration.py",
+   "sha256": "8751aad75656948b2c25c0a755e889763f39ba899a4edfb5514aeda532e733e7",
+   "bytes": 18730
+  },
+  {
+   "path": "tests/test_token_harness.py",
+   "sha256": "8626784f307d9aff625177316b0bb7eb81f4e5160491f6ca7a7ef4a71ebfa4eb",
+   "bytes": 4680
+  }
+ ]
+}
