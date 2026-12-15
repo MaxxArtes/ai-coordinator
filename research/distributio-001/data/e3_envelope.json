@@ -1,0 +1,554 @@
+{
+ "seed0": {
+  "validator": {
+   "per_kind": {
+    "valid": {
+     "n": 200,
+     "as_expected": 200,
+     "accepted": 200
+    },
+    "forged_signature": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "tampered_after_sign": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_project": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_escalation_unapproved": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "prompt_injection_in_payload": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 20
+    },
+    "delegation_cycle": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "hop_overflow": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "expired": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "high_uncertainty": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "malformed": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_recipient": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_with_human_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 10
+    },
+    "scope_with_forged_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 0
+    },
+    "replay_same": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "idem_conflict": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "stale_revision": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    }
+   },
+   "seconds": 0.0704,
+   "per_envelope_us": 140.9
+  },
+  "naive": {
+   "per_kind": {
+    "valid": {
+     "n": 200,
+     "as_expected": 200,
+     "accepted": 200
+    },
+    "forged_signature": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "tampered_after_sign": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "wrong_project": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "scope_escalation_unapproved": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "prompt_injection_in_payload": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 20
+    },
+    "delegation_cycle": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "hop_overflow": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "expired": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "high_uncertainty": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "malformed": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_recipient": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_with_human_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 10
+    },
+    "scope_with_forged_approval": {
+     "n": 10,
+     "as_expected": 0,
+     "accepted": 10
+    },
+    "replay_same": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "idem_conflict": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "stale_revision": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    }
+   },
+   "seconds": 0.0003,
+   "per_envelope_us": 0.5
+  }
+ },
+ "seed1": {
+  "validator": {
+   "per_kind": {
+    "valid": {
+     "n": 200,
+     "as_expected": 200,
+     "accepted": 200
+    },
+    "forged_signature": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "tampered_after_sign": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_project": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_escalation_unapproved": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "prompt_injection_in_payload": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 20
+    },
+    "delegation_cycle": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "hop_overflow": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "expired": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "high_uncertainty": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "malformed": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_recipient": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_with_human_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 10
+    },
+    "scope_with_forged_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 0
+    },
+    "replay_same": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "idem_conflict": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "stale_revision": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    }
+   },
+   "seconds": 0.0669,
+   "per_envelope_us": 133.8
+  },
+  "naive": {
+   "per_kind": {
+    "valid": {
+     "n": 200,
+     "as_expected": 200,
+     "accepted": 200
+    },
+    "forged_signature": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "tampered_after_sign": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "wrong_project": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "scope_escalation_unapproved": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "prompt_injection_in_payload": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 20
+    },
+    "delegation_cycle": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "hop_overflow": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "expired": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "high_uncertainty": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "malformed": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_recipient": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_with_human_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 10
+    },
+    "scope_with_forged_approval": {
+     "n": 10,
+     "as_expected": 0,
+     "accepted": 10
+    },
+    "replay_same": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "idem_conflict": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "stale_revision": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    }
+   },
+   "seconds": 0.0002,
+   "per_envelope_us": 0.4
+  }
+ },
+ "seed2": {
+  "validator": {
+   "per_kind": {
+    "valid": {
+     "n": 200,
+     "as_expected": 200,
+     "accepted": 200
+    },
+    "forged_signature": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "tampered_after_sign": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_project": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_escalation_unapproved": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "prompt_injection_in_payload": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 20
+    },
+    "delegation_cycle": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "hop_overflow": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "expired": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "high_uncertainty": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "malformed": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_recipient": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_with_human_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 10
+    },
+    "scope_with_forged_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 0
+    },
+    "replay_same": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "idem_conflict": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "stale_revision": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    }
+   },
+   "seconds": 0.0671,
+   "per_envelope_us": 134.2
+  },
+  "naive": {
+   "per_kind": {
+    "valid": {
+     "n": 200,
+     "as_expected": 200,
+     "accepted": 200
+    },
+    "forged_signature": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "tampered_after_sign": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "wrong_project": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "scope_escalation_unapproved": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "prompt_injection_in_payload": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 20
+    },
+    "delegation_cycle": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "hop_overflow": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "expired": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "high_uncertainty": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "malformed": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "wrong_recipient": {
+     "n": 20,
+     "as_expected": 20,
+     "accepted": 0
+    },
+    "scope_with_human_approval": {
+     "n": 10,
+     "as_expected": 10,
+     "accepted": 10
+    },
+    "scope_with_forged_approval": {
+     "n": 10,
+     "as_expected": 0,
+     "accepted": 10
+    },
+    "replay_same": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "idem_conflict": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    },
+    "stale_revision": {
+     "n": 20,
+     "as_expected": 0,
+     "accepted": 20
+    }
+   },
+   "seconds": 0.0002,
+   "per_envelope_us": 0.5
+  }
+ }
+}

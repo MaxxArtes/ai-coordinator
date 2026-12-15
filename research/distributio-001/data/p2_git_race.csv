@@ -1,0 +1,11 @@
+round,agent,push_ok,push_ms,retry_ok,retry_ms
+1,A,0,2024,yielded,385
+1,B,1,1674,NA,NA
+2,A,1,1766,NA,NA
+2,B,0,1919,yielded,315
+3,A,1,1706,NA,NA
+3,B,0,1916,yielded,337
+4,A,1,1686,NA,NA
+4,B,0,1623,yielded,336
+5,A,1,1592,NA,NA
+5,B,0,1833,yielded,330
