@@ -17,3 +17,7 @@ VA-03 adiciona 12 execuções físicas. Com leitor segurando snapshot, o pico me
 ## Atualização CP-004
 
 VA-05 comparou 1/4 escritores com a mesma política terminal. Lote 16 com 1 escritor teve 16,3 ms de mediana em 8.192 eventos contra 42,3 ms com 4, neste replay. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-005
+
+VA-06 revela troca entre p99 de fluxo esparso, CPU e WAL sob leitor longo; p99 terminal deve ser gate separado. Lote adaptativo geral reprovado nessa regra de promoção. [Evidências](CP005_RESULTS.md)

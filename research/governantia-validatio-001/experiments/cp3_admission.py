@@ -36,8 +36,12 @@ def fixture(seed,regime):
     return jobs
 
 
-def simulate(seed,regime,arm):
-    jobs=fixture(seed,regime)
+def simulate(seed,regime,arm,*,jobs=None):
+    jobs=fixture(seed,regime) if jobs is None else jobs
+    arrivals={}
+    for job in jobs:
+        arrivals.setdefault(job.at,[]).append(job)
+    last_arrival=max(arrivals)
     queue=[]
     active={}
     emitted=[]
@@ -47,7 +51,7 @@ def simulate(seed,regime,arm):
     large=sum(j.allowed and j.demand>=4 for j in jobs)
     cap=12
 
-    for t in range(210):
+    for t in range(max(j.expires for j in jobs)+max(j.runtime for j in jobs)+1):
         for j,end,amount in list(active.values()):
             if end==t:
                 if j.estimate is not None:
@@ -62,54 +66,60 @@ def simulate(seed,regime,arm):
                     stats["revoked_outputs"]+=1
                 emitted.append((t,"release",j.key,amount))
                 del active[j.key]
-        for j in jobs:
-            if j.at==t and j.allowed:
+        for j in arrivals.get(t,()):
+            if j.allowed:
                 if len(queue)<45:
                     queue.append(j)
                 else:
                     stats["queue_refused"]+=1
         queue=[j for j in queue if j.expires>t]
         observed_good=len(errors)>=5 and sum(errors)/len(errors)<=.25
-        order=arm in ("predicted","hybrid","aging") or (arm=="calibrated" and observed_good)
+        order=arm in ("predicted","hybrid","aging","protected") or (arm=="calibrated" and observed_good)
         stats["adapt_ticks"]+=bool(order and queue and any(j.estimate is not None for j in queue))
 
         def rank(j):
             if not order or j.estimate is None:
                 return (0,j.at,j.key)
             score=j.deadline - (j.estimate if arm=="predicted" else 0)
-            if arm=="aging" and t-j.at>=10:
+            if arm in ("aging","protected") and t-j.at>=10:
                 return (-1,j.at,j.key)
             return (0,score,j.key)
 
         q=[]
-        for j in sorted(queue,key=rank):
+        ordered=sorted(queue,key=rank)
+        for position,j in enumerate(ordered):
             remaining=cap-sum(k[2] for k in active.values())
             reserved=j.demand
             if arm=="reservation_only" and j.estimate is not None:
                 reserved=max(j.demand,min(8,int(j.estimate)))
             if reserved>remaining:
+                if arm=="protected" and j.demand>=4 and t-j.at>=10:
+                    q.extend(ordered[position:])
+                    break
                 q.append(j)
                 continue
             active[j.key]=(j,t+j.runtime,reserved)
             stats["reserved_ticks"]+=reserved*j.runtime
             emitted.append((t,"start",j.key,reserved))
         queue=q
-        if t>29 and not active and not queue:
+        if t>last_arrival and not active and not queue:
             break
     return {**stats,"seed":seed,"regime":regime,"arm":arm,
             "small_rate":stats["small"]/small,"large_rate":stats["large"]/large,
             "trace":emitted}
 
 
-def verify(seed,regime,trace):
-    jobs={j.key:j for j in fixture(seed,regime)}
+def verify(seed,regime,trace,*,jobs=None):
+    jobs={j.key:j for j in (fixture(seed,regime) if jobs is None else jobs)}
     active={}
+    started=set()
     delivered=set()
     for tick,event,key,units in trace:
         j=jobs[key]
         if event=="start":
-            assert j.allowed and j.at<=tick<j.expires and key not in active
+            assert j.allowed and j.at<=tick<j.expires and key not in started
             assert j.demand<=units and sum(u for _,u in active.values())+units<=12
+            started.add(key)
             active[key]=(tick,units)
         elif event=="finish":
             began,amount=active[key]

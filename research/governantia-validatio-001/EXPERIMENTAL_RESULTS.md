@@ -22,3 +22,7 @@ GV-04: oito composições físicas do Core alpha.2. Mudança da recomendação p
 ## Atualização CP-004
 
 CP-003/004 adicionam 3.840 rodadas simuladas e 236 ensaios locais, mais um smoke de empacotamento. A primeira asserção de paridade integral falhou e está documentada em PR-03. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-005
+
+CP-005 acrescentou 3.456 rodadas sintéticas e 128 ensaios físicos, todos disponíveis com script e protocolo. Duas simulações reproduzidas byte a byte. [Evidências](CP005_RESULTS.md)

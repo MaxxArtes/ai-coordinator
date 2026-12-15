@@ -7,3 +7,7 @@ WPS-02 já havia mostrado justiça por missão acompanhada de menor vazão. A re
 ## Atualização CP-004
 
 Envelhecimento por fila/prazo ganhou dentro da mesma forma de carga. Recuo por confiança teve IC incluindo zero; transferir só como teste em sombra. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-005
+
+GV-07 ganhou em três formatos quando houve previsão presente, pela política de prazo e idade, e empatou com FIFO sem previsão. A proteção rígida para grandes reprovou inclusive para essa classe. [Evidências](CP005_RESULTS.md)

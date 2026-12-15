@@ -1,0 +1,1082 @@
+[
+  {
+    "shape": "long_first",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 3.0,
+    "interval": [
+      1.0,
+      6.0
+    ],
+    "improved": 24,
+    "worsened": 6
+  },
+  {
+    "shape": "long_first",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.013986697965571171,
+    "interval": [
+      0.0,
+      0.02777777777777779
+    ],
+    "improved": 19,
+    "worsened": 8
+  },
+  {
+    "shape": "long_first",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.032866379310344807
+    ],
+    "improved": 13,
+    "worsened": 8
+  },
+  {
+    "shape": "long_first",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -12.0,
+    "interval": [
+      -13.0,
+      -7.5
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.11303482587064678,
+    "interval": [
+      -0.13611111111111115,
+      -0.08794520547945212
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.030776515151515138,
+    "interval": [
+      -0.0525641025641026,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 20
+  },
+  {
+    "shape": "long_first",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 3.0,
+    "interval": [
+      1.0,
+      6.0
+    ],
+    "improved": 24,
+    "worsened": 6
+  },
+  {
+    "shape": "long_first",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.013986697965571171,
+    "interval": [
+      0.0,
+      0.02777777777777779
+    ],
+    "improved": 19,
+    "worsened": 8
+  },
+  {
+    "shape": "long_first",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.032866379310344807
+    ],
+    "improved": 13,
+    "worsened": 8
+  },
+  {
+    "shape": "long_first",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -12.0,
+    "interval": [
+      -13.0,
+      -7.5
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.11303482587064678,
+    "interval": [
+      -0.13611111111111115,
+      -0.08794520547945212
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.030776515151515138,
+    "interval": [
+      -0.0525641025641026,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 20
+  },
+  {
+    "shape": "long_first",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 3.0,
+    "interval": [
+      1.0,
+      6.0
+    ],
+    "improved": 24,
+    "worsened": 6
+  },
+  {
+    "shape": "long_first",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.013986697965571171,
+    "interval": [
+      0.0,
+      0.02777777777777779
+    ],
+    "improved": 19,
+    "worsened": 8
+  },
+  {
+    "shape": "long_first",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.032866379310344807
+    ],
+    "improved": 13,
+    "worsened": 8
+  },
+  {
+    "shape": "long_first",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -12.0,
+    "interval": [
+      -13.0,
+      -7.5
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.11303482587064678,
+    "interval": [
+      -0.13611111111111115,
+      -0.08794520547945212
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.030776515151515138,
+    "interval": [
+      -0.0525641025641026,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 20
+  },
+  {
+    "shape": "long_first",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "long_first",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "long_first",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "long_first",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -9.0,
+    "interval": [
+      -11.0,
+      -7.0
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.11267605633802813,
+    "interval": [
+      -0.125,
+      -0.09534840622683469
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "long_first",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.032866379310344807,
+    "interval": [
+      -0.03774928774928782,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 21
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 2.0,
+    "interval": [
+      0.0,
+      5.0
+    ],
+    "improved": 17,
+    "worsened": 10
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.017565485362095512,
+    "interval": [
+      -0.019237883832778357,
+      0.04444444444444451
+    ],
+    "improved": 17,
+    "worsened": 12
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.008620689655172431,
+    "interval": [
+      -0.020408163265306034,
+      0.0
+    ],
+    "improved": 9,
+    "worsened": 16
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -17.0,
+    "interval": [
+      -21.0,
+      -13.0
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.1702898550724638,
+    "interval": [
+      -0.2264150943396227,
+      -0.1454545454545454
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.10912698412698413,
+    "interval": [
+      -0.13207547169811318,
+      -0.08081632653061227
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 2.0,
+    "interval": [
+      0.0,
+      5.0
+    ],
+    "improved": 17,
+    "worsened": 10
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.017565485362095512,
+    "interval": [
+      -0.019237883832778357,
+      0.04444444444444451
+    ],
+    "improved": 17,
+    "worsened": 12
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.008620689655172431,
+    "interval": [
+      -0.020408163265306034,
+      0.0
+    ],
+    "improved": 9,
+    "worsened": 16
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -17.0,
+    "interval": [
+      -21.0,
+      -13.0
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.1702898550724638,
+    "interval": [
+      -0.2264150943396227,
+      -0.1454545454545454
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.10912698412698413,
+    "interval": [
+      -0.13207547169811318,
+      -0.08081632653061227
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 2.0,
+    "interval": [
+      0.0,
+      5.0
+    ],
+    "improved": 17,
+    "worsened": 10
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.017565485362095512,
+    "interval": [
+      -0.019237883832778357,
+      0.04444444444444451
+    ],
+    "improved": 17,
+    "worsened": 12
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.008620689655172431,
+    "interval": [
+      -0.020408163265306034,
+      0.0
+    ],
+    "improved": 9,
+    "worsened": 16
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -17.0,
+    "interval": [
+      -21.0,
+      -13.0
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.1702898550724638,
+    "interval": [
+      -0.2264150943396227,
+      -0.1454545454545454
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.10912698412698413,
+    "interval": [
+      -0.13207547169811318,
+      -0.08081632653061227
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -16.0,
+    "interval": [
+      -20.0,
+      -12.0
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.15620915032679739,
+    "interval": [
+      -0.18867924528301894,
+      -0.12503987240829345
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "interleaved_bursts",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.11910377358490565,
+    "interval": [
+      -0.14583333333333337,
+      -0.0925531914893617
+    ],
+    "improved": 0,
+    "worsened": 31
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 9.0,
+    "interval": [
+      4.0,
+      12.0
+    ],
+    "improved": 28,
+    "worsened": 4
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.04027113237639551,
+    "interval": [
+      0.01449275362318836,
+      0.09165111940298504
+    ],
+    "improved": 22,
+    "worsened": 8
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "accurate",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.022739018087855334,
+    "interval": [
+      0.0,
+      0.05263157894736836
+    ],
+    "improved": 17,
+    "worsened": 7
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -5.0,
+    "interval": [
+      -7.0,
+      -4.0
+    ],
+    "improved": 1,
+    "worsened": 30
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.12503052503052503,
+    "interval": [
+      -0.1636363636363637,
+      -0.10853365384615388
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "accurate",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.13076923076923075,
+    "interval": [
+      -0.1578947368421052,
+      -0.11396103896103899
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 9.0,
+    "interval": [
+      4.0,
+      12.0
+    ],
+    "improved": 28,
+    "worsened": 4
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.04027113237639551,
+    "interval": [
+      0.01449275362318836,
+      0.09165111940298504
+    ],
+    "improved": 22,
+    "worsened": 8
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "partial",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.022739018087855334,
+    "interval": [
+      0.0,
+      0.05263157894736836
+    ],
+    "improved": 17,
+    "worsened": 7
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -5.0,
+    "interval": [
+      -7.0,
+      -4.0
+    ],
+    "improved": 1,
+    "worsened": 30
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.12503052503052503,
+    "interval": [
+      -0.1636363636363637,
+      -0.10853365384615388
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "partial",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.13076923076923075,
+    "interval": [
+      -0.1578947368421052,
+      -0.11396103896103899
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 9.0,
+    "interval": [
+      4.0,
+      12.0
+    ],
+    "improved": 28,
+    "worsened": 4
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.04027113237639551,
+    "interval": [
+      0.01449275362318836,
+      0.09165111940298504
+    ],
+    "improved": 22,
+    "worsened": 8
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "wrong",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.022739018087855334,
+    "interval": [
+      0.0,
+      0.05263157894736836
+    ],
+    "improved": 17,
+    "worsened": 7
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -5.0,
+    "interval": [
+      -7.0,
+      -4.0
+    ],
+    "improved": 1,
+    "worsened": 30
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.12503052503052503,
+    "interval": [
+      -0.1636363636363637,
+      -0.10853365384615388
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "wrong",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.13076923076923075,
+    "interval": [
+      -0.1578947368421052,
+      -0.11396103896103899
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "missing",
+    "baseline": "fifo",
+    "treatment": "aging",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "improved": 0,
+    "worsened": 0
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "on_time",
+    "n": 32,
+    "paired_median": -1.0,
+    "interval": [
+      -2.5,
+      -0.5
+    ],
+    "improved": 3,
+    "worsened": 21
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "small_rate",
+    "n": 32,
+    "paired_median": -0.13118279569892477,
+    "interval": [
+      -0.14754098360655732,
+      -0.11669908307863297
+    ],
+    "improved": 0,
+    "worsened": 32
+  },
+  {
+    "shape": "short_urgent",
+    "regime": "missing",
+    "baseline": "aging",
+    "treatment": "protected",
+    "metric": "large_rate",
+    "n": 32,
+    "paired_median": -0.10582306830907057,
+    "interval": [
+      -0.13333333333333341,
+      -0.08571428571428574
+    ],
+    "improved": 0,
+    "worsened": 32
+  }
+]

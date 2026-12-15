@@ -22,3 +22,7 @@ GV-04 compôs APIs reais no snapshot 89f3b4f, em oito bancos SQLite descartávei
 ## Atualização CP-004
 
 Atribuir à estimativa de capacidade a maior perda observada no novo fixture. Preservar separação Predictor, Oracle e Ledger; a confiança estimada não justificou promoção. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-005
+
+GV-07 fez holdout por formato de carga, regime de previsão e classe. Não promover heurísticas com perda de prazo ou injustiça. Preservar separação de prioridade, capacidade e autoridade. [Evidências](CP005_RESULTS.md)

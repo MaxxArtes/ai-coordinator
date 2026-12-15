@@ -15,3 +15,7 @@ O próximo estudo humano deve avaliar interpretação correta de estado, tempo a
 ## Atualização CP-004
 
 GOV-084 reduziu espera já admitida e trabalho do executor, com espera integral estável no reteste longo. Priorizar métrica chegada até decisão, expor demanda antes da admissão e preservar cada aprovação. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-005
+
+HU-04 preservou avisos críticos e aprovações individuais ao agrupar avisos informativos. A política prioritária com envelhecimento falhou no p95 crítico com disponibilidade intermitente. Custos de explicação e reabertura foram hipóteses sintéticas. [Evidências](CP005_RESULTS.md)

@@ -25,7 +25,8 @@ def schema(db):
                      "CREATE TABLE terminal(id INTEGER PRIMARY KEY);")
 
 
-def sample(policy,held,rep):
+def sample(policy,held,rep,*,checkpoint_policy=None,burst_size=32):
+    adaptive_checkpoint = policy=="adaptive" if checkpoint_policy is None else checkpoint_policy=="selective"
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/"store.sqlite"
         writer=sqlite3.connect(path)
@@ -42,7 +43,7 @@ def sample(policy,held,rep):
             start.wait()
             for i in range(total):
                 items.put((i,perf_counter_ns()))
-                if i%32==31:
+                if i%burst_size==burst_size-1:
                     sleep(.0008)  # Define an identical paced-arrival workload.
             items.put(None)
 
@@ -50,6 +51,7 @@ def sample(policy,held,rep):
         thread.start()
         ages=[]
         terminal=0
+        terminal_ages=[]
         bytes_peak=0
         max_debt=0
         checkpoints=0
@@ -90,16 +92,17 @@ def sample(policy,held,rep):
             now=perf_counter_ns()
             ages.extend(now-t for _,t in backlog)
             commits+=1
-            for i,_ in backlog:
+            for i,arrived in backlog:
                 if i%64==0:
                     writer.execute("INSERT INTO terminal VALUES (?)",(i,))
                     writer.commit()
                     terminal+=1
+                    terminal_ages.append(perf_counter_ns()-arrived)
             backlog.clear()
             wal=Path(str(path)+"-wal").stat().st_size
             bytes_peak=max(bytes_peak,wal)
             due=commits%16==0
-            if policy=="adaptive":
+            if adaptive_checkpoint:
                 due=(commits%16==0 and previous_debt<32) or commits%64==0
             if due:
                 _,frames,moved=writer.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()
@@ -120,6 +123,7 @@ def sample(policy,held,rep):
         return dict(policy=policy,held=held,rep=rep,records=total,terminal=terminal,
                     elapsed_ns=perf_counter_ns()-started,cpu_ns=process_time_ns()-cpu,
                     p50=percentile(ages,.50),p95=percentile(ages,.95),p99=percentile(ages,.99),
+                    terminal_p99=percentile(terminal_ages,.99),
                     wal_peak_bytes=bytes_peak,max_frame_debt=max_debt,commits=commits,
                     checkpoints=checkpoints,rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 

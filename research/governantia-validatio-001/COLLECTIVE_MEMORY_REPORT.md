@@ -7,3 +7,7 @@ Produto ainda precisa vincular digest canônico completo, tamanho e versão ao a
 ## Atualização CP-004
 
 CM-02 mediu 0 erros do verificador contra mediana de 151 respostas incorretas do cache simples. Com recomputação barata, verificar foi mais caro. Definir custo de referência por cenário. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-005
+
+CM-03 revalidou escopo, revisão e evidência no momento da entrega, em sessão diferente. Eliminou recomputação em 40% dos casos autorizados, com benefício temporal condicionado ao custo da tarefa. [Evidências](CP005_RESULTS.md)
