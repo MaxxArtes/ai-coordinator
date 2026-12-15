@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.activation_lab import approved_fixtures
-from experiments.verify import verify_cp004, verify_cp005, verify_cp006, verify_cp007, verify_cp008, verify_results
+from experiments.verify import verify_cp004, verify_cp005, verify_cp006, verify_cp007, verify_cp008, verify_cp009, verify_cp010, verify_results
 from prototypes.build_identity import verdict
 from prototypes.cutover import collect_leftovers, schema_signature, verify_record
 from prototypes.activation import activate
@@ -110,6 +110,23 @@ class VerificationTests(unittest.TestCase):
 
     def test_cp008_evidence_is_consistent(self):
         verify_cp008()
+
+    def test_cp009_evidence_is_consistent(self):
+        verify_cp009()
+
+    def test_cp010_evidence_is_consistent(self):
+        verify_cp010()
+
+    def test_schema_guard_refuses_newer_epoch(self):
+        import sqlite3
+        import tempfile
+        from prototypes import schema_guard as g
+        with tempfile.TemporaryDirectory() as tmp:
+            sqlite3.connect(Path(tmp) / "coordination.sqlite").execute("CREATE TABLE t(a)").connection.commit()
+            g.stamp(tmp, 5)
+            with self.assertRaises(g.SchemaRefused):
+                g.enforce(tmp, 4)
+            self.assertEqual(g.enforce(tmp, 5)["epoch"], 5)
 
 if __name__ == "__main__":
     unittest.main()

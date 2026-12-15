@@ -196,6 +196,45 @@ def verify_cp008():
     assert all(c["ok"] == c["n"] for c in b["concurrency"]) and b["concurrency_unique_ids"]
 
 
+def verify_cp009():
+    """CP-009 evidence: M25 original PyPI wheels, offline installs and negative controls."""
+    d = read("wheels")
+    pv = d["provenance"]
+    assert pv["files"] == 34 and pv["all_match"] and not pv["yanked"]
+    assert len(pv["attested"]) == 22 and len(pv["not_attested"]) == 6
+    sc = d["scenarios"]
+    for k in ("core_py313", "core_py311", "full_py313", "embedded_py314"):
+        assert sc[k]["install_rc"] == 0 and not sc[k]["record"]["mismatched"], k
+    for k in ("core_py313", "core_py311"):
+        assert sc[k]["mcp_importable"] is False and sc[k]["smoke"]["new_rc"] == sc[k]["smoke"]["resume_rc"] == 0
+    assert sc["core_py312"]["install_rc"] != 0
+    assert sc["full_py313"]["mcp"]["tools"] == 8 and not sc["full_py313"]["mcp"]["error"]
+    assert sc["embedded_py314"]["path_has_space"] and "AI Coordinator/runtime" in sc["embedded_py314"]["executable"]
+    n = d["negatives"]
+    assert all(n[k]["rc"] != 0 for k in ("tampered_wheel", "missing_wheel", "incompatible_abi", "wrong_pin", "unhashed_extra"))
+    assert "DO NOT MATCH THE HASHES" in n["tampered_wheel"]["out"] or "Expected sha256" in n["tampered_wheel"]["out"]
+    assert n["tampered_and_relocked"]["install_rc"] == 0 and not n["tampered_and_relocked"]["independent_check"]["match"]
+    assert n["post_install_tamper"]["mismatched"] == ["cryptography/__about__.py"]
+
+
+def verify_cp010():
+    """CP-010 evidence: M26 read-only concurrency and schema guard; M27 MCP tools without quota."""
+    d = read("concurrency-guard")
+    assert all(l["errors"] == l["torn"] == l["regressions"] == 0 for l in d["loads"])
+    ro = {l["readers"]: l["calls"] for l in d["loads"] if l["mode"] == "readonly"}
+    api = {l["readers"]: l["calls"] for l in d["loads"] if l["mode"] == "api"}
+    assert ro[8] > 2 * api[8]
+    cases = {c["case"]: c for c in d["schema_guard"]["cases"]}
+    assert cases["v051_guarded_supported_1"]["rc"] == cases["v051_guarded_checkpoint"]["rc"] == 3
+    assert cases["foreign_database"]["rc"] == 3 and cases["alpha2_guarded_supported_2"]["rc"] == 0
+    assert cases["v051_without_guard_control"]["rc"] == 0
+    assert all(c["db_unchanged"] for c in cases.values() if c["rc"] == 3)
+    assert d["schema_guard"]["after_v051_unguarded"]["epoch"] == 2
+    m = read("mcp-quota")
+    assert m["rc"] == 0 and all(not v["error"] for k, v in m["calls"].items() if k != "tools")
+    assert [k for k, v in m["classification"].items() if v["quota"] != "none"] == ["delegate_to_worker"]
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -207,4 +246,6 @@ if __name__ == "__main__":
     verify_cp006()
     verify_cp007()
     verify_cp008()
+    verify_cp009()
+    verify_cp010()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")
