@@ -1,0 +1,877 @@
+{
+  "versions": {
+    "old": "0.5.1",
+    "mid": "0.6.1",
+    "new": "0.7.0a2"
+  },
+  "trials": [
+    {
+      "rep": 0,
+      "user_versions": [
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        29,
+        30,
+        30
+      ],
+      "added_tables": 1,
+      "added_columns": {
+        "cognitive_telemetry": [
+          "cache_creation_tokens",
+          "cache_read_tokens",
+          "cost_provenance",
+          "created_at",
+          "error_category",
+          "error_message",
+          "generation_duration_ms",
+          "generation_duration_provenance",
+          "id",
+          "input_tokens",
+          "latency_provenance",
+          "metadata",
+          "model_name",
+          "output_tokens",
+          "plan_revision",
+          "pricing_version",
+          "provider",
+          "retries_count",
+          "run_id",
+          "stream_chunks_count",
+          "success",
+          "supervisor_overhead_ms",
+          "task_id",
+          "tokens_provenance",
+          "tool_calls_count",
+          "tool_duration_ms",
+          "total_cost_usd",
+          "total_duration_ms",
+          "total_tokens",
+          "ttft_ms",
+          "worker_identity",
+          "worker_pid"
+        ]
+      },
+      "signature_changed_by_mid": true,
+      "signature_changed_by_new": false,
+      "revision_chain": [
+        1,
+        2,
+        2
+      ],
+      "summary_preserved": true,
+      "downgrade_resume_exit": 0,
+      "downgrade_checkpoint_exit": 0,
+      "downgrade_schema_kept_new": true,
+      "reopened_by_new_revision": 3,
+      "reopened_summary": "escrito pela 0.5.1 após migração",
+      "backup_sha256": "e822c365b6aa0b4915b13a87dfeb5da58fbe89aa92b7aae8e380a58531f3583d",
+      "restored_signature_equals_pre": true,
+      "restored_revision": 2,
+      "integrity": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "rep": 1,
+      "user_versions": [
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        29,
+        30,
+        30
+      ],
+      "added_tables": 1,
+      "added_columns": {
+        "cognitive_telemetry": [
+          "cache_creation_tokens",
+          "cache_read_tokens",
+          "cost_provenance",
+          "created_at",
+          "error_category",
+          "error_message",
+          "generation_duration_ms",
+          "generation_duration_provenance",
+          "id",
+          "input_tokens",
+          "latency_provenance",
+          "metadata",
+          "model_name",
+          "output_tokens",
+          "plan_revision",
+          "pricing_version",
+          "provider",
+          "retries_count",
+          "run_id",
+          "stream_chunks_count",
+          "success",
+          "supervisor_overhead_ms",
+          "task_id",
+          "tokens_provenance",
+          "tool_calls_count",
+          "tool_duration_ms",
+          "total_cost_usd",
+          "total_duration_ms",
+          "total_tokens",
+          "ttft_ms",
+          "worker_identity",
+          "worker_pid"
+        ]
+      },
+      "signature_changed_by_mid": true,
+      "signature_changed_by_new": false,
+      "revision_chain": [
+        1,
+        2,
+        2
+      ],
+      "summary_preserved": true,
+      "downgrade_resume_exit": 0,
+      "downgrade_checkpoint_exit": 0,
+      "downgrade_schema_kept_new": true,
+      "reopened_by_new_revision": 3,
+      "reopened_summary": "escrito pela 0.5.1 após migração",
+      "backup_sha256": "ba7f0e285d9c78f54700640374c3a3f8a5b80734d76a59144ee9cb6d4839d54f",
+      "restored_signature_equals_pre": true,
+      "restored_revision": 2,
+      "integrity": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "rep": 2,
+      "user_versions": [
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        29,
+        30,
+        30
+      ],
+      "added_tables": 1,
+      "added_columns": {
+        "cognitive_telemetry": [
+          "cache_creation_tokens",
+          "cache_read_tokens",
+          "cost_provenance",
+          "created_at",
+          "error_category",
+          "error_message",
+          "generation_duration_ms",
+          "generation_duration_provenance",
+          "id",
+          "input_tokens",
+          "latency_provenance",
+          "metadata",
+          "model_name",
+          "output_tokens",
+          "plan_revision",
+          "pricing_version",
+          "provider",
+          "retries_count",
+          "run_id",
+          "stream_chunks_count",
+          "success",
+          "supervisor_overhead_ms",
+          "task_id",
+          "tokens_provenance",
+          "tool_calls_count",
+          "tool_duration_ms",
+          "total_cost_usd",
+          "total_duration_ms",
+          "total_tokens",
+          "ttft_ms",
+          "worker_identity",
+          "worker_pid"
+        ]
+      },
+      "signature_changed_by_mid": true,
+      "signature_changed_by_new": false,
+      "revision_chain": [
+        1,
+        2,
+        2
+      ],
+      "summary_preserved": true,
+      "downgrade_resume_exit": 0,
+      "downgrade_checkpoint_exit": 0,
+      "downgrade_schema_kept_new": true,
+      "reopened_by_new_revision": 3,
+      "reopened_summary": "escrito pela 0.5.1 após migração",
+      "backup_sha256": "40f773351a1a1ae6239e1a8cd6d57613bfe22adc8bf138ef9b3e98f5b2946f1c",
+      "restored_signature_equals_pre": true,
+      "restored_revision": 2,
+      "integrity": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "rep": 3,
+      "user_versions": [
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        29,
+        30,
+        30
+      ],
+      "added_tables": 1,
+      "added_columns": {
+        "cognitive_telemetry": [
+          "cache_creation_tokens",
+          "cache_read_tokens",
+          "cost_provenance",
+          "created_at",
+          "error_category",
+          "error_message",
+          "generation_duration_ms",
+          "generation_duration_provenance",
+          "id",
+          "input_tokens",
+          "latency_provenance",
+          "metadata",
+          "model_name",
+          "output_tokens",
+          "plan_revision",
+          "pricing_version",
+          "provider",
+          "retries_count",
+          "run_id",
+          "stream_chunks_count",
+          "success",
+          "supervisor_overhead_ms",
+          "task_id",
+          "tokens_provenance",
+          "tool_calls_count",
+          "tool_duration_ms",
+          "total_cost_usd",
+          "total_duration_ms",
+          "total_tokens",
+          "ttft_ms",
+          "worker_identity",
+          "worker_pid"
+        ]
+      },
+      "signature_changed_by_mid": true,
+      "signature_changed_by_new": false,
+      "revision_chain": [
+        1,
+        2,
+        2
+      ],
+      "summary_preserved": true,
+      "downgrade_resume_exit": 0,
+      "downgrade_checkpoint_exit": 0,
+      "downgrade_schema_kept_new": true,
+      "reopened_by_new_revision": 3,
+      "reopened_summary": "escrito pela 0.5.1 após migração",
+      "backup_sha256": "2a660c4854da153fde8f1a3dc014d4b11155e5f9afa04ee53b572ede75ed38e9",
+      "restored_signature_equals_pre": true,
+      "restored_revision": 2,
+      "integrity": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "rep": 4,
+      "user_versions": [
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        29,
+        30,
+        30
+      ],
+      "added_tables": 1,
+      "added_columns": {
+        "cognitive_telemetry": [
+          "cache_creation_tokens",
+          "cache_read_tokens",
+          "cost_provenance",
+          "created_at",
+          "error_category",
+          "error_message",
+          "generation_duration_ms",
+          "generation_duration_provenance",
+          "id",
+          "input_tokens",
+          "latency_provenance",
+          "metadata",
+          "model_name",
+          "output_tokens",
+          "plan_revision",
+          "pricing_version",
+          "provider",
+          "retries_count",
+          "run_id",
+          "stream_chunks_count",
+          "success",
+          "supervisor_overhead_ms",
+          "task_id",
+          "tokens_provenance",
+          "tool_calls_count",
+          "tool_duration_ms",
+          "total_cost_usd",
+          "total_duration_ms",
+          "total_tokens",
+          "ttft_ms",
+          "worker_identity",
+          "worker_pid"
+        ]
+      },
+      "signature_changed_by_mid": true,
+      "signature_changed_by_new": false,
+      "revision_chain": [
+        1,
+        2,
+        2
+      ],
+      "summary_preserved": true,
+      "downgrade_resume_exit": 0,
+      "downgrade_checkpoint_exit": 0,
+      "downgrade_schema_kept_new": true,
+      "reopened_by_new_revision": 3,
+      "reopened_summary": "escrito pela 0.5.1 após migração",
+      "backup_sha256": "8f3e033c843ec0fdaa079131853093f4d956dd0fb2f98a9a93c53e3a6fb410ed",
+      "restored_signature_equals_pre": true,
+      "restored_revision": 2,
+      "integrity": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "rep": 5,
+      "user_versions": [
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        29,
+        30,
+        30
+      ],
+      "added_tables": 1,
+      "added_columns": {
+        "cognitive_telemetry": [
+          "cache_creation_tokens",
+          "cache_read_tokens",
+          "cost_provenance",
+          "created_at",
+          "error_category",
+          "error_message",
+          "generation_duration_ms",
+          "generation_duration_provenance",
+          "id",
+          "input_tokens",
+          "latency_provenance",
+          "metadata",
+          "model_name",
+          "output_tokens",
+          "plan_revision",
+          "pricing_version",
+          "provider",
+          "retries_count",
+          "run_id",
+          "stream_chunks_count",
+          "success",
+          "supervisor_overhead_ms",
+          "task_id",
+          "tokens_provenance",
+          "tool_calls_count",
+          "tool_duration_ms",
+          "total_cost_usd",
+          "total_duration_ms",
+          "total_tokens",
+          "ttft_ms",
+          "worker_identity",
+          "worker_pid"
+        ]
+      },
+      "signature_changed_by_mid": true,
+      "signature_changed_by_new": false,
+      "revision_chain": [
+        1,
+        2,
+        2
+      ],
+      "summary_preserved": true,
+      "downgrade_resume_exit": 0,
+      "downgrade_checkpoint_exit": 0,
+      "downgrade_schema_kept_new": true,
+      "reopened_by_new_revision": 3,
+      "reopened_summary": "escrito pela 0.5.1 após migração",
+      "backup_sha256": "c7c7fa26e772e764075172eabe0ef83a27ae82d5fb19e4d995abddf788e3e652",
+      "restored_signature_equals_pre": true,
+      "restored_revision": 2,
+      "integrity": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    }
+  ],
+  "interruptions": [
+    {
+      "delay_ms": 0,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 2,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 5,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 10,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 20,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 35,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 50,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 75,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 100,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 103,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 106,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 109,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 112,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 115,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 118,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 121,
+      "finished_before_kill": false,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 124,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 127,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 130,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 133,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 136,
+      "finished_before_kill": false,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 139,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 142,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 145,
+      "finished_before_kill": false,
+      "state_after_kill": "old",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 29,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 148,
+      "finished_before_kill": false,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 151,
+      "finished_before_kill": true,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 154,
+      "finished_before_kill": false,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 157,
+      "finished_before_kill": true,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 160,
+      "finished_before_kill": true,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 200,
+      "finished_before_kill": true,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    },
+    {
+      "delay_ms": 300,
+      "finished_before_kill": true,
+      "state_after_kill": "migrated",
+      "integrity_after_kill": "ok",
+      "tables_after_kill": 30,
+      "rerun_exit": 0,
+      "final_matches_reference": true,
+      "final_integrity": "ok",
+      "leftover_journal": [
+        "coordination.sqlite-shm",
+        "coordination.sqlite-wal"
+      ]
+    }
+  ]
+}

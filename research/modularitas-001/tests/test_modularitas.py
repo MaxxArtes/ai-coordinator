@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.activation_lab import approved_fixtures
-from experiments.verify import verify_results
+from experiments.verify import verify_cp004, verify_results
+from prototypes.cutover import schema_signature, verify_record
 from prototypes.activation import activate
 from prototypes.normalize_sdist import normalized
 
@@ -44,6 +45,28 @@ class VerificationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 activate(root, "schema-only", approved_fixtures(), 1, 1)
             self.assertEqual(json.loads((root / "active.json").read_bytes())["name"], "old")
+
+
+    def test_cp004_evidence_is_consistent(self):
+        verify_cp004()
+
+    def test_cutover_record_detects_tampered_file(self):
+        from base64 import urlsafe_b64encode
+        from hashlib import sha256
+        with TemporaryDirectory() as scratch:
+            site = Path(scratch)
+            (site / "pkg").mkdir()
+            (site / "pkg" / "a.py").write_bytes(b"x = 1\n")
+            digest = urlsafe_b64encode(sha256(b"x = 1\n").digest()).decode().rstrip("=")
+            (site / "pkg-1.dist-info").mkdir()
+            (site / "pkg-1.dist-info" / "RECORD").write_text(f"pkg/a.py,sha256={digest},6\npkg-1.dist-info/RECORD,,\n")
+            self.assertEqual(verify_record(site), 1)
+            (site / "pkg" / "a.py").write_bytes(b"x = 2\n")
+            with self.assertRaises(SystemExit):
+                verify_record(site)
+
+    def test_schema_signature_absent_database(self):
+        self.assertIsNone(schema_signature(Path("/nonexistent/coordination.sqlite")))
 
 
 if __name__ == "__main__":

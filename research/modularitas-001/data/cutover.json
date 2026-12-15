@@ -1,0 +1,395 @@
+{
+  "steps": [
+    "locked",
+    "staged",
+    "verified",
+    "schema_ok",
+    "smoke_ok",
+    "symlink_ready",
+    "swapped"
+  ],
+  "schema_changed": true,
+  "wheels": {
+    "0.5.1": "2257c5a9d1273e09037727558d422484354b9d63f96790a5fd4383644639403d",
+    "0.6.1": "96ec539804fcdfa8c9a5439175ccc759dfb23de5017d5a45a7c2ba9911ae0994",
+    "0.7.0a2": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a",
+    "tampered": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a"
+  },
+  "lifecycle": {
+    "sequence": [
+      [
+        "install 0.5.1",
+        0
+      ],
+      [
+        "upgrade 0.6.1",
+        0
+      ],
+      [
+        "upgrade 0.7.0a2",
+        0
+      ],
+      [
+        "rollback 0.6.1",
+        0
+      ],
+      [
+        "rollback 0.5.1 after migration",
+        1
+      ],
+      [
+        "tampered same version",
+        1
+      ]
+    ],
+    "blocked_reason": "schema incompatible with release",
+    "tampered_reason": "artifact hash mismatch",
+    "health": {
+      "target": "releases/0.6.1",
+      "record_ok": true,
+      "version": "0.6.1",
+      "stages_left": 0,
+      "tmp_links_left": 0
+    },
+    "task_goal_kept": true
+  },
+  "interruptions": [
+    {
+      "step": "locked",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "locked",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "locked",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "staged",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 1,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "staged",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 1,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "staged",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 1,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "verified",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 1,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "verified",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 1,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "verified",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 1,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "schema_ok",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "schema_ok",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "schema_ok",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "smoke_ok",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "smoke_ok",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "smoke_ok",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "symlink_ready",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 1
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "symlink_ready",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 1
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "symlink_ready",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.6.1",
+        "record_ok": true,
+        "version": "0.6.1",
+        "stages_left": 0,
+        "tmp_links_left": 1
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "swapped",
+      "rep": 0,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.7.0a2",
+        "record_ok": true,
+        "version": "0.7.0a2",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "swapped",
+      "rep": 1,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.7.0a2",
+        "record_ok": true,
+        "version": "0.7.0a2",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    },
+    {
+      "step": "swapped",
+      "rep": 2,
+      "exit": -9,
+      "after_kill": {
+        "target": "releases/0.7.0a2",
+        "record_ok": true,
+        "version": "0.7.0a2",
+        "stages_left": 0,
+        "tmp_links_left": 0
+      },
+      "retry_exit": 0,
+      "after_retry_version": "0.7.0a2",
+      "after_retry_record": true
+    }
+  ],
+  "readers_during_swaps": {
+    "swaps": 121,
+    "seconds": 29.3,
+    "reads": "{'0.7.0a2': 74, '0.6.1': 76}"
+  },
+  "concurrent_activators": {
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "health": {
+      "target": "releases/0.6.1",
+      "record_ok": true,
+      "version": "0.6.1",
+      "stages_left": 0,
+      "tmp_links_left": 0
+    }
+  }
+}

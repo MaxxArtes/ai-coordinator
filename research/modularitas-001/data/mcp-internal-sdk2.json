@@ -1,0 +1,184 @@
+{
+  "sdk": "2.3.0",
+  "python": "3.13.18",
+  "scenarios": [
+    {
+      "project": 0,
+      "sessions": [
+        {
+          "protocol": "2025-11-25",
+          "server": "0.7.0a2",
+          "init_ms": 692.7,
+          "tools": [
+            "bootstrap_project",
+            "create_task",
+            "delegate_to_worker",
+            "list_active_tasks",
+            "list_routes",
+            "plan_worker",
+            "resume_task",
+            "save_checkpoint"
+          ],
+          "query_effect_free": true,
+          "resumed_revision": 1,
+          "resumed_status": "active",
+          "missing_is_error": true,
+          "active_count": 1,
+          "created": false,
+          "tasks_delta": 0
+        },
+        {
+          "protocol": "2025-11-25",
+          "server": "0.7.0a2",
+          "init_ms": 605.3,
+          "tools": [
+            "bootstrap_project",
+            "create_task",
+            "delegate_to_worker",
+            "list_active_tasks",
+            "list_routes",
+            "plan_worker",
+            "resume_task",
+            "save_checkpoint"
+          ],
+          "query_effect_free": true,
+          "resumed_revision": 1,
+          "resumed_status": "active",
+          "missing_is_error": true,
+          "active_count": 1,
+          "created": true,
+          "tasks_delta": 1
+        }
+      ],
+      "cli_resume_status": "active",
+      "cli_resume_runs": 0
+    },
+    {
+      "project": 1,
+      "sessions": [
+        {
+          "protocol": "2025-11-25",
+          "server": "0.7.0a2",
+          "init_ms": 602.1,
+          "tools": [
+            "bootstrap_project",
+            "create_task",
+            "delegate_to_worker",
+            "list_active_tasks",
+            "list_routes",
+            "plan_worker",
+            "resume_task",
+            "save_checkpoint"
+          ],
+          "query_effect_free": true,
+          "resumed_revision": 1,
+          "resumed_status": "active",
+          "missing_is_error": true,
+          "active_count": 1,
+          "created": false,
+          "tasks_delta": 0
+        },
+        {
+          "protocol": "2025-11-25",
+          "server": "0.7.0a2",
+          "init_ms": 564.2,
+          "tools": [
+            "bootstrap_project",
+            "create_task",
+            "delegate_to_worker",
+            "list_active_tasks",
+            "list_routes",
+            "plan_worker",
+            "resume_task",
+            "save_checkpoint"
+          ],
+          "query_effect_free": true,
+          "resumed_revision": 1,
+          "resumed_status": "active",
+          "missing_is_error": true,
+          "active_count": 1,
+          "created": true,
+          "tasks_delta": 1
+        }
+      ],
+      "cli_resume_status": "active",
+      "cli_resume_runs": 0
+    },
+    {
+      "project": 2,
+      "sessions": [
+        {
+          "protocol": "2025-11-25",
+          "server": "0.7.0a2",
+          "init_ms": 593.6,
+          "tools": [
+            "bootstrap_project",
+            "create_task",
+            "delegate_to_worker",
+            "list_active_tasks",
+            "list_routes",
+            "plan_worker",
+            "resume_task",
+            "save_checkpoint"
+          ],
+          "query_effect_free": true,
+          "resumed_revision": 1,
+          "resumed_status": "active",
+          "missing_is_error": true,
+          "active_count": 1,
+          "created": false,
+          "tasks_delta": 0
+        },
+        {
+          "protocol": "2025-11-25",
+          "server": "0.7.0a2",
+          "init_ms": 878.4,
+          "tools": [
+            "bootstrap_project",
+            "create_task",
+            "delegate_to_worker",
+            "list_active_tasks",
+            "list_routes",
+            "plan_worker",
+            "resume_task",
+            "save_checkpoint"
+          ],
+          "query_effect_free": true,
+          "resumed_revision": 1,
+          "resumed_status": "active",
+          "missing_is_error": true,
+          "active_count": 1,
+          "created": true,
+          "tasks_delta": 1
+        }
+      ],
+      "cli_resume_status": "active",
+      "cli_resume_runs": 0
+    }
+  ],
+  "concurrency": [
+    {
+      "n": 2,
+      "wall_ms": 879.5,
+      "errors": [],
+      "ok": 2,
+      "tasks_total": 3
+    },
+    {
+      "n": 4,
+      "wall_ms": 933.0,
+      "errors": [],
+      "ok": 4,
+      "tasks_total": 7
+    },
+    {
+      "n": 8,
+      "wall_ms": 1873.6,
+      "errors": [],
+      "ok": 8,
+      "tasks_total": 15
+    }
+  ],
+  "concurrency_integrity": "ok",
+  "concurrency_unique_ids": true
+}

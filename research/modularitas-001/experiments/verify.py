@@ -60,10 +60,51 @@ def verify_results():
     assert len(rss["positions"]) == 12 and all(r["returncode"] == 0 for r in rss["positions"])
 
 
+def verify_cp004():
+    """CP-004 evidence: M11–M15."""
+    migration = read("migration")
+    assert len(migration["trials"]) == 6 and len(migration["interruptions"]) == 31
+    for trial in migration["trials"]:
+        assert trial["tables"][1] == trial["tables"][0] + 1 and trial["user_versions"] == [0, 0, 0]
+        assert trial["summary_preserved"] and trial["restored_signature_equals_pre"]
+        assert trial["downgrade_checkpoint_exit"] == 0  # product does not refuse an old binary
+    assert all(i["state_after_kill"] in ("old", "migrated") and i["final_matches_reference"]
+               and i["integrity_after_kill"] == "ok" for i in migration["interruptions"])
+    independence = read("independence")
+    assert independence["graph"]["api_imports_cli"] and independence["graph"]["mcp_importers"] == ["mcp_server"]
+    blocked = [r for r in independence["runs"] if "mcp" in r.get("blocked", [])]
+    healthy = [r for r in blocked if r["api_exit"] == 0]
+    assert len(healthy) == 5 and all(r["mcp_entry_exit"] == 2 and not r["mcp_entry_traceback"] for r in healthy)
+    panic = [r for r in independence["runs"] if r["api_exit"] != 0]
+    assert panic and all(r["python"] == "python3.11" and "cryptography" not in r["blocked"] for r in panic)
+    assert all(r["api_exit"] == 0 for r in independence["runs"] if "cryptography" in r.get("blocked", []))
+    mcp2 = read("mcp-internal-sdk2")
+    assert mcp2["sdk"].startswith("2.")
+    sessions = [s for sc in mcp2["scenarios"] for s in sc["sessions"]]
+    assert len(sessions) == 6 and all(s["query_effect_free"] and s["missing_is_error"] for s in sessions)
+    assert all(c["ok"] == c["n"] for c in mcp2["concurrency"]) and mcp2["concurrency_unique_ids"]
+    dist = read("distribution")
+    clean = [b for b in dist["builds"] if b["variant"] == "clean"]
+    assert len({b["wheel_sha256"] for b in clean}) == 1 and clean[0]["wheel_from_sdist_sha256"] == clean[0]["wheel_sha256"]
+    assert dist["builds"][2]["wheel"] == clean[0]["wheel"] and dist["builds"][2]["wheel_sha256"] != clean[0]["wheel_sha256"]
+    bundle = dist["bundle"]
+    assert bundle["tampered_exit"] != 0 and bundle["relocated_console_script_exit"] != 0
+    assert bundle["relocated_launcher_new_exit"] == 0 and bundle["resume_same_task"]
+    assert bundle["hidden_python3_exit"] != 0 and dist["zipapp"]["cli_new_exit"] != 0
+    cut = read("cutover")
+    codes = dict(cut["lifecycle"]["sequence"])
+    assert codes["rollback 0.5.1 after migration"] != 0 and codes["tampered same version"] != 0
+    assert len(cut["interruptions"]) == 21 and all(k["after_kill"]["record_ok"] and k["retry_exit"] == 0
+                                                     for k in cut["interruptions"])
+    assert "FAIL" not in cut["readers_during_swaps"]["reads"]
+    assert set(cut["concurrent_activators"]["exits"]) == {0}
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
     documented = json.loads((ROOT / "MANIFEST.json").read_bytes())
     assert documented == manifest()
     verify_results()
+    verify_cp004()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")

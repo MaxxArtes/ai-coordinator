@@ -1,0 +1,64 @@
+{
+  "toolchain": {
+    "python": "3.14.5",
+    "setuptools": "80.10.2",
+    "wheel": "0.47.0",
+    "pip": "26.1.1",
+    "sqlite": "3.50.4"
+  },
+  "builds": [
+    {
+      "variant": "clean",
+      "wheel": "ai_coordinator-0.7.0a2-py3-none-any.whl",
+      "wheel_sha256": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a",
+      "sdist_sha256": "0c14c33db0089b4054581e0df964f07ab55e6b3d423f65dbf569894c80c8103a",
+      "payload": "7c588352a8527c589a63cb31657bae040afc3b0ed827e6746afac3dc376d0edd",
+      "wheel_from_sdist_sha256": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a",
+      "build_s": 2.48
+    },
+    {
+      "variant": "clean",
+      "wheel": "ai_coordinator-0.7.0a2-py3-none-any.whl",
+      "wheel_sha256": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a",
+      "sdist_sha256": "07653ece550bc6ff7891cb9ae52005de9c5efa85e09a29ceea16b3e28e9a8bb2",
+      "payload": "7c588352a8527c589a63cb31657bae040afc3b0ed827e6746afac3dc376d0edd",
+      "wheel_from_sdist_sha256": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a",
+      "build_s": 1.9
+    },
+    {
+      "variant": "benign",
+      "wheel": "ai_coordinator-0.7.0a2-py3-none-any.whl",
+      "wheel_sha256": "b8dbf344267dc1baee3d2b75788a1c21336260eb5137ca1bd42d1d257b6e6561",
+      "sdist_sha256": "43b934ac92816f3bd9888bdda4304907c930f6ffa0fdbfa14feca5c124f716e5",
+      "payload": "b16aae6b82ee7f1d0bcd494f0617af7a5de41f31195ff13b2c5176b165f08f7f",
+      "wheel_from_sdist_sha256": "b8dbf344267dc1baee3d2b75788a1c21336260eb5137ca1bd42d1d257b6e6561",
+      "build_s": 1.88
+    }
+  ],
+  "bundle": {
+    "install_s": 0.96,
+    "pip_check": 0,
+    "files_bytes": 91217730,
+    "tar_gz_bytes": 32429991,
+    "tampered_exit": 1,
+    "tampered_reason": "hash",
+    "relocated_console_script_exit": 127,
+    "relocated_console_script_error": "/tmp/modularitas-dist-8o8gqz0n/outro lugar/AI Coordinator/runtime/bin/ai-coordinator: 2: exec: /tmp/modularitas-dist-8o8gqz0n/Distribuição Offline/AI Coordinato",
+    "relocated_launcher_new_exit": 0,
+    "relocated_launcher_err": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinator.cli'; this may result in unpredictable behaviour\n",
+    "resume_exit": 0,
+    "resume_ms": 220.4,
+    "resume_same_task": true,
+    "api_probe": "True 46.0.7 3.14.5",
+    "api_exit": 0,
+    "hidden_python3_exit": 126,
+    "hidden_abs_python_exit": 126
+  },
+  "zipapp": {
+    "bytes": 12832680,
+    "cli_new_exit": 1,
+    "cli_new_error": "NotADirectoryError: [Errno 20] Not a directory: '/tmp/modularitas-dist-8o8gqz0n/ai-coordinator.pyz/ai_coordinator/routes.example.json'",
+    "native_import_from_zip_exit": 1,
+    "native_error": "ImportError: cannot import name 'exceptions' from 'cryptography.hazmat.bindings._rust' (unknown location)"
+  }
+}
