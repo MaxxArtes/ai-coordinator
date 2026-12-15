@@ -32,3 +32,8 @@ Na projeção testada e com a toolchain fixa, normalizar metadados do sdist pres
 ## CP-004 · Migração real, MCP 2.x interno e pacote sem Python instalado
 
 Continuidade após a interrupção da sessão anterior. O servidor MCP interno da alpha.2 funcionou com o SDK 2.3.0 real via stdio, com consulta sem efeito e criação concorrente consistente. A migração 0.5.1 → 0.6.1 adicionou uma tabela e resistiu a 31 interrupções, mas a 0.5.1 grava no banco migrado sem recusar. Um pacote com CPython relocável rodou sem nenhum Python do sistema, e o cutover com releases reais recusou rollback incompatível e artefato adulterado. [CP-004](checkpoints/CP-004.md)
+
+## CP-005 · Identidade verificável, contrato tipado, Desktop e portabilidade
+
+Um manifesto de payload publicado distinguiu build limpo, build de mesma versão com conteúdo diferente e adulteração local, o que a versão e o RECORD sozinhos não fazem. CLI, API, MCP 2.3.0 e Node entregaram a mesma tarefa, e tipos TypeScript gerados de uma resposta do Core passaram nos positivos e recusaram os negativos; os tipos escritos à mão e a tipagem atual do cliente falharam. O Desktop concentra o acesso ao host em uma função com 17 comandos, e 84% das linhas são reutilizáveis na Web. Portabilidade para Windows e macOS segue sem execução real. [CP-005](checkpoints/CP-005.md)
+

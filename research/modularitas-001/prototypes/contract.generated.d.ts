@@ -1,0 +1,3 @@
+// GENERATED from a Core 0.7.0a2 task.get sample by contract_lab.py; do not edit.
+export interface Task { "ai_memory_workstream_id": string | null; "created": string; "drift_status": string; "flight_plan": string | null; "flight_plan_id": string | null; "goal": string; "id": string; "landing_checks": unknown[]; "project": string; "revision": number; "snapshot": {"changed_files": unknown[]; "checks": unknown[]; "decisions": unknown[]; "next_step": string; "pending": unknown[]; "summary": string;}; "status": string; "step_count": number; "uncheckpointed_steps": number; "updated": string; }
+export interface TaskGetResult { task: Task; recent_runs: unknown[]; }

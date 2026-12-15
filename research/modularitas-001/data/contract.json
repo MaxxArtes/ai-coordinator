@@ -1,0 +1,120 @@
+{
+  "top_level_keys": {
+    "cli_resume": [
+      "contextual_insights",
+      "recent_runs",
+      "task"
+    ],
+    "api_resume": [
+      "recent_runs",
+      "task"
+    ],
+    "mcp2_resume_task": [
+      "recent_runs",
+      "task"
+    ],
+    "node_task_get": [
+      "recent_runs",
+      "task"
+    ]
+  },
+  "task_keys_equal": {
+    "cli_resume": true,
+    "api_resume": true,
+    "mcp2_resume_task": true,
+    "node_task_get": true
+  },
+  "shape_equal_to_api": {
+    "cli_resume": false,
+    "api_resume": true,
+    "mcp2_resume_task": true,
+    "node_task_get": true
+  },
+  "core_fields_equal": {
+    "cli_resume": true,
+    "api_resume": true,
+    "mcp2_resume_task": true,
+    "node_task_get": true
+  },
+  "extra_top_level_vs_api": {
+    "cli_resume": [
+      "contextual_insights"
+    ],
+    "api_resume": [],
+    "mcp2_resume_task": [],
+    "node_task_get": []
+  },
+  "missing_top_level_vs_api": {
+    "cli_resume": [],
+    "api_resume": [],
+    "mcp2_resume_task": [],
+    "node_task_get": []
+  },
+  "task_fields_missing_in_handwritten_types": [
+    "ai_memory_workstream_id",
+    "drift_status",
+    "flight_plan",
+    "flight_plan_id",
+    "landing_checks",
+    "step_count",
+    "uncheckpointed_steps"
+  ],
+  "typescript_handwritten_v1": {
+    "cli_resume": {
+      "exit": 2,
+      "first_error": "cli_resume.mts(2,380): error TS2353: Object literal may only specify known properties, and '\"ai_memory_workstream_id\"' does not exist in type 'Task'."
+    },
+    "api_resume": {
+      "exit": 2,
+      "first_error": "api_resume.mts(2,380): error TS2353: Object literal may only specify known properties, and '\"ai_memory_workstream_id\"' does not exist in type 'Task'."
+    },
+    "mcp2_resume_task": {
+      "exit": 2,
+      "first_error": "mcp2_resume_task.mts(2,380): error TS2353: Object literal may only specify known properties, and '\"ai_memory_workstream_id\"' does not exist in type 'Task'."
+    },
+    "node_task_get": {
+      "exit": 2,
+      "first_error": "node_task_get.mts(2,380): error TS2353: Object literal may only specify known properties, and '\"ai_memory_workstream_id\"' does not exist in type 'Task'."
+    },
+    "sdk_consumer_query": {
+      "exit": 2,
+      "first_error": " error TS2339: Property 'revision' does not exist on type '{ candidates: RouteCandidate[]; } | { id: string; goal: string; revision: number; status: string; }'."
+    },
+    "negative_sdk_effect_operation": {
+      "exit": 2,
+      "first_error": "neg2.mts(3,17): error TS2345: Argument of type '\"task.create\"' is not assignable to parameter of type 'Operation'."
+    }
+  },
+  "typescript_generated": {
+    "cli_resume": {
+      "exit": 2,
+      "first_error": "g_cli_resume.mts(2,574): error TS2353: Object literal may only specify known properties, and '\"contextual_insights\"' does not exist in type 'TaskGetResult'."
+    },
+    "api_resume": {
+      "exit": 0,
+      "first_error": ""
+    },
+    "mcp2_resume_task": {
+      "exit": 0,
+      "first_error": ""
+    },
+    "node_task_get": {
+      "exit": 0,
+      "first_error": ""
+    },
+    "negative_missing_revision": {
+      "exit": 2,
+      "first_error": "les: never[]; checks: never[]; pending: never[]; next_step: string; }; created: string; ... 7 more ...; landing_checks: never[]; }' but required in type 'Task'."
+    },
+    "sdk_v2_consumer_query": {
+      "exit": 0,
+      "first_error": ""
+    },
+    "negative_sdk_v2_effect_operation": {
+      "exit": 2,
+      "first_error": "neg3.mts(4,17): error TS2769: No overload matches this call."
+    }
+  },
+  "tsc_version": "Version 6.0.2",
+  "node_version": "v22.23.5"
+}

@@ -1,0 +1,66 @@
+{
+  "published": {
+    "name": "ai-coordinator",
+    "version": "0.7.0a2",
+    "artifact_sha256": "4ba450972353aa6549b881dd74f5051aa4606c989d4c77a62a005ac170e6398a",
+    "payload": "6c3088650f9a0dc975962d5d754cab16aa4515653a5f243c49fd822824578dad",
+    "files": 53
+  },
+  "runtime_version_strings": {
+    "clean": "0.7.0a2",
+    "benign": "0.7.0a2"
+  },
+  "cases": {
+    "wheel_clean": "MATCH",
+    "wheel_from_sdist": "MATCH",
+    "wheel_benign_same_version": "SAME_VERSION_DIFFERENT_PAYLOAD",
+    "installed_py314": "MATCH",
+    "installed_py313": "MATCH",
+    "installed_benign": "SAME_VERSION_DIFFERENT_PAYLOAD",
+    "installed_after_compileall": "MATCH",
+    "installed_file_modified": "TAMPERED_LOCAL",
+    "record_rewritten_local_check": "OK",
+    "record_rewritten_vs_published": "SAME_VERSION_DIFFERENT_PAYLOAD"
+  },
+  "contract": {
+    "0.6.1": {
+      "digest": "bff199842b525d2e9bec5974a0b8e79d8dfee35cf6240ab8b0fe50a555610249",
+      "counts": {
+        "cli": 29,
+        "mcp": 8,
+        "api": 10
+      }
+    },
+    "0.7.0a2": {
+      "digest": "f7ce8c645d61d36f9198602afffea0a6d04e84fa386f8d931b9f9803fd43bc7c",
+      "counts": {
+        "cli": 31,
+        "mcp": 13,
+        "api": 10
+      }
+    }
+  },
+  "contract_delta": {
+    "cli": {
+      "added": [
+        "bridge",
+        "open"
+      ],
+      "removed": []
+    },
+    "mcp": {
+      "added": [
+        "('bridge_status', [])",
+        "('read_batch', ['deadline_seconds', 'max_total_bytes', 'operation_key', 'steps'])",
+        "('workspace_python_symbols', ['max_symbols', 'operation_key', 'path'])",
+        "('workspace_read_lines', ['end_line', 'operation_key', 'path', 'start_line'])",
+        "('workspace_search', ['glob', 'ignore_case', 'max_matches', 'operation_key', 'path', 'pattern', 'regex'])"
+      ],
+      "removed": []
+    },
+    "api": {
+      "added": [],
+      "removed": []
+    }
+  }
+}

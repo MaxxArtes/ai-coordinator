@@ -1,0 +1,376 @@
+{
+ "product": "alpha2",
+ "desktop": {
+  "production_files": 45,
+  "test_files": 23,
+  "production_lines": 10400,
+  "files_importing_tauri": [
+   {
+    "file": "desktop/src/App.tsx",
+    "imports": [
+     "@tauri-apps/api/core"
+    ]
+   },
+   {
+    "file": "desktop/src/components/settings/UpdatesSection.tsx",
+    "imports": [
+     "@tauri-apps/api/event"
+    ]
+   }
+  ],
+  "portable_files": 43,
+  "portable_lines": 8780,
+  "portable_line_share": 0.844,
+  "host_commands": {
+   "get_process_tree_metrics": 1,
+   "get_runtime_status": 1,
+   "ping": 1,
+   "profile_authorize_project": 1,
+   "terminal_close_session": 2,
+   "terminal_create_session": 3,
+   "terminal_create_tab": 1,
+   "terminal_get_output": 1,
+   "terminal_list_interpreters": 1,
+   "terminal_list_tabs": 1,
+   "terminal_resize": 1,
+   "terminal_validate_interpreter": 1,
+   "terminal_write": 1,
+   "updater_check": 2,
+   "updater_download_and_install": 1,
+   "updater_get_channel_info": 2,
+   "updater_restart_app": 1
+  },
+  "host_events": {
+   "updater-progress": 1
+  },
+  "node_only_imports": [
+   {
+    "file": "desktop/src/styles/testing/cssSource.ts",
+    "module": "node:fs"
+   },
+   {
+    "file": "desktop/src/styles/testing/cssSource.ts",
+    "module": "node:path"
+   },
+   {
+    "file": "desktop/src/styles/testing/cssSource.ts",
+    "module": "node:url"
+   }
+  ]
+ },
+ "portability": {
+  "summary": {
+   "fs_semantics:os.chmod": {
+    "count": 3,
+    "unguarded": 0
+   },
+   "hardcoded_posix_path": {
+    "count": 3,
+    "unguarded": 0
+   },
+   "posix_call:os.geteuid": {
+    "count": 1,
+    "unguarded": 0
+   },
+   "posix_call:os.killpg": {
+    "count": 3,
+    "unguarded": 1
+   },
+   "posix_call:os.sysconf": {
+    "count": 4,
+    "unguarded": 4
+   },
+   "posix_executable_literal:bash": {
+    "count": 3,
+    "unguarded": 2
+   },
+   "posix_executable_literal:python3": {
+    "count": 1,
+    "unguarded": 1
+   },
+   "posix_executable_literal:sh": {
+    "count": 1,
+    "unguarded": 1
+   },
+   "posix_module:fcntl": {
+    "count": 4,
+    "unguarded": 0
+   },
+   "posix_module:pwd": {
+    "count": 1,
+    "unguarded": 0
+   },
+   "posix_module:resource": {
+    "count": 2,
+    "unguarded": 0
+   },
+   "posix_signal:SIGKILL": {
+    "count": 5,
+    "unguarded": 5
+   },
+   "windows_module:msvcrt": {
+    "count": 5,
+    "unguarded": 1
+   },
+   "windows_module:winreg": {
+    "count": 1,
+    "unguarded": 0
+   }
+  },
+  "files_with_findings": {
+   "src/ai_coordinator/process.py": 13,
+   "src/ai_coordinator/worker_audit.py": 5,
+   "src/ai_coordinator/openrouter/atomic_quota.py": 4,
+   "src/ai_coordinator/bridge.py": 3,
+   "desktop/terminal/interpreters.py": 3,
+   "src/ai_coordinator/storage.py": 2,
+   "desktop/auth/file_lock.py": 2,
+   "desktop/ipc/collector.py": 2,
+   "src/ai_coordinator/fs_sandbox.py": 1,
+   "src/ai_coordinator/openrouter/benchmark_4c2.py": 1,
+   "desktop/terminal/manager.py": 1
+  },
+  "findings": {
+   "posix_executable_literal:python3": [
+    {
+     "file": "src/ai_coordinator/bridge.py",
+     "line": 60,
+     "guarded": false
+    }
+   ],
+   "posix_executable_literal:bash": [
+    {
+     "file": "src/ai_coordinator/bridge.py",
+     "line": 61,
+     "guarded": false
+    },
+    {
+     "file": "desktop/terminal/interpreters.py",
+     "line": 150,
+     "guarded": false
+    },
+    {
+     "file": "desktop/terminal/interpreters.py",
+     "line": 81,
+     "guarded": true
+    }
+   ],
+   "posix_executable_literal:sh": [
+    {
+     "file": "src/ai_coordinator/bridge.py",
+     "line": 61,
+     "guarded": false
+    }
+   ],
+   "hardcoded_posix_path": [
+    {
+     "file": "src/ai_coordinator/fs_sandbox.py",
+     "line": 570,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 1575,
+     "guarded": true
+    },
+    {
+     "file": "desktop/terminal/manager.py",
+     "line": 245,
+     "guarded": true
+    }
+   ],
+   "windows_module:msvcrt": [
+    {
+     "file": "src/ai_coordinator/openrouter/atomic_quota.py",
+     "line": 1138,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/openrouter/atomic_quota.py",
+     "line": 1074,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 1537,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/worker_audit.py",
+     "line": 24,
+     "guarded": true
+    },
+    {
+     "file": "desktop/auth/file_lock.py",
+     "line": 68,
+     "guarded": true
+    }
+   ],
+   "posix_module:fcntl": [
+    {
+     "file": "src/ai_coordinator/openrouter/atomic_quota.py",
+     "line": 1141,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/openrouter/atomic_quota.py",
+     "line": 1077,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/worker_audit.py",
+     "line": 26,
+     "guarded": true
+    },
+    {
+     "file": "desktop/auth/file_lock.py",
+     "line": 72,
+     "guarded": true
+    }
+   ],
+   "posix_module:resource": [
+    {
+     "file": "src/ai_coordinator/openrouter/benchmark_4c2.py",
+     "line": 94,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 946,
+     "guarded": true
+    }
+   ],
+   "posix_call:os.sysconf": [
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 310,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 701,
+     "guarded": false
+    },
+    {
+     "file": "desktop/ipc/collector.py",
+     "line": 1232,
+     "guarded": false
+    },
+    {
+     "file": "desktop/ipc/collector.py",
+     "line": 1233,
+     "guarded": false
+    }
+   ],
+   "posix_call:os.killpg": [
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 918,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 931,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 925,
+     "guarded": true
+    }
+   ],
+   "posix_signal:SIGKILL": [
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 931,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 881,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 877,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 879,
+     "guarded": false
+    },
+    {
+     "file": "src/ai_coordinator/process.py",
+     "line": 821,
+     "guarded": false
+    }
+   ],
+   "posix_module:pwd": [
+    {
+     "file": "src/ai_coordinator/storage.py",
+     "line": 161,
+     "guarded": true
+    }
+   ],
+   "posix_call:os.geteuid": [
+    {
+     "file": "src/ai_coordinator/storage.py",
+     "line": 162,
+     "guarded": true
+    }
+   ],
+   "fs_semantics:os.chmod": [
+    {
+     "file": "src/ai_coordinator/worker_audit.py",
+     "line": 732,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/worker_audit.py",
+     "line": 750,
+     "guarded": true
+    },
+    {
+     "file": "src/ai_coordinator/worker_audit.py",
+     "line": 157,
+     "guarded": true
+    }
+   ],
+   "windows_module:winreg": [
+    {
+     "file": "desktop/terminal/interpreters.py",
+     "line": 38,
+     "guarded": true
+    }
+   ]
+  },
+  "core_files_with_findings": [
+   "src/ai_coordinator/process.py",
+   "src/ai_coordinator/worker_audit.py",
+   "src/ai_coordinator/openrouter/atomic_quota.py",
+   "src/ai_coordinator/bridge.py",
+   "src/ai_coordinator/storage.py",
+   "src/ai_coordinator/fs_sandbox.py",
+   "src/ai_coordinator/openrouter/benchmark_4c2.py"
+  ],
+  "import_probe_python313": {
+   "baseline": {
+    "modules": 43,
+    "failed": {}
+   },
+   "posix_modules_blocked_only": {
+    "exit": 1,
+    "stderr": "ile \"/home/claude/co/alpha2/src/ai_coordinator/__init__.py\", line 23, in <module>\n    from .worker_audit import (\n    ...<6 lines>...\n    )\n  File \"/home/claude/co/alpha2/src/ai_coordinator/worker_audit.py\", line 26, in <module>\n    import fcntl\n  File \"<string>\", line 7, in find_spec\n    raise ImportError(\"blocked for portability probe: \" + name)\nImportError: blocked for portability probe: fcntl\n"
+   },
+   "simulated_nt_import_surface": {
+    "exit": 1,
+    "stderr": "^^^^^\n  File \"/usr/lib/python3.13/pathlib/_abc.py\", line 135, in with_segments\n    return type(self)(*pathsegments)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 860, in __new__\n    raise UnsupportedOperation(\n        f\"cannot instantiate {cls.__name__!r} on your system\")\npathlib._abc.UnsupportedOperation: cannot instantiate 'WindowsPath' on your system\n"
+   },
+   "simulated_nt_without_cryptography": {
+    "exit": 1,
+    "stderr": "^^^^^\n  File \"/usr/lib/python3.13/pathlib/_abc.py\", line 135, in with_segments\n    return type(self)(*pathsegments)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 860, in __new__\n    raise UnsupportedOperation(\n        f\"cannot instantiate {cls.__name__!r} on your system\")\npathlib._abc.UnsupportedOperation: cannot instantiate 'WindowsPath' on your system\n"
+   }
+  }
+ }
+}

@@ -100,6 +100,37 @@ def verify_cp004():
     assert set(cut["concurrent_activators"]["exits"]) == {0}
 
 
+def verify_cp005():
+    """CP-005 evidence: M16-M19."""
+    ident = read("identity")
+    cases = ident["cases"]
+    assert cases["wheel_clean"] == cases["wheel_from_sdist"] == cases["installed_py314"] == "MATCH"
+    assert cases["installed_py313"] == cases["installed_after_compileall"] == "MATCH"
+    assert cases["wheel_benign_same_version"] == cases["installed_benign"] == "SAME_VERSION_DIFFERENT_PAYLOAD"
+    assert cases["installed_file_modified"] == "TAMPERED_LOCAL"
+    assert cases["record_rewritten_local_check"] == "OK"  # local RECORD alone cannot detect a coherent rewrite
+    assert cases["record_rewritten_vs_published"] == "SAME_VERSION_DIFFERENT_PAYLOAD"
+    assert len(set(ident["runtime_version_strings"].values())) == 1  # __version__ cannot tell them apart
+    assert ident["contract"]["0.6.1"]["digest"] != ident["contract"]["0.7.0a2"]["digest"]
+    assert ident["contract_delta"]["api"] == {"added": [], "removed": []}
+    contract = read("contract")
+    assert all(contract["task_keys_equal"].values()) and all(contract["core_fields_equal"].values())
+    assert contract["extra_top_level_vs_api"]["cli_resume"] == ["contextual_insights"]
+    assert contract["task_fields_missing_in_handwritten_types"]
+    hand, gen = contract["typescript_handwritten_v1"], contract["typescript_generated"]
+    assert all(hand[k]["exit"] != 0 for k in ("api_resume", "mcp2_resume_task", "node_task_get", "sdk_consumer_query"))
+    assert all(gen[k]["exit"] == 0 for k in ("api_resume", "mcp2_resume_task", "node_task_get", "sdk_v2_consumer_query"))
+    assert gen["cli_resume"]["exit"] != 0 and "contextual_insights" in gen["cli_resume"]["first_error"]
+    assert gen["negative_missing_revision"]["exit"] != 0 and "required in type 'Task'" in gen["negative_missing_revision"]["first_error"]
+    assert gen["negative_sdk_v2_effect_operation"]["exit"] != 0 and hand["negative_sdk_effect_operation"]["exit"] != 0
+    surface = read("surface")
+    desk = surface["desktop"]
+    assert len(desk["files_importing_tauri"]) == 2 and desk["portable_line_share"] > 0.8
+    assert len(desk["host_commands"]) == 17
+    probe = surface["portability"]["import_probe_python313"]
+    assert probe["baseline"]["failed"] == {} and probe["simulated_nt_import_surface"]["exit"] != 0
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -107,4 +138,5 @@ if __name__ == "__main__":
     assert documented == manifest()
     verify_results()
     verify_cp004()
+    verify_cp005()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")

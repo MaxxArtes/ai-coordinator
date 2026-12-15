@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.activation_lab import approved_fixtures
-from experiments.verify import verify_cp004, verify_results
+from experiments.verify import verify_cp004, verify_cp005, verify_results
+from prototypes.build_identity import verdict
 from prototypes.cutover import schema_signature, verify_record
 from prototypes.activation import activate
 from prototypes.normalize_sdist import normalized
@@ -68,6 +69,16 @@ class VerificationTests(unittest.TestCase):
     def test_schema_signature_absent_database(self):
         self.assertIsNone(schema_signature(Path("/nonexistent/coordination.sqlite")))
 
+
+    def test_cp005_evidence_is_consistent(self):
+        verify_cp005()
+
+    def test_identity_verdict_distinguishes_same_version(self):
+        published = {"version": "0.7.0a2", "payload": "a"}
+        self.assertEqual(verdict(published, {"version": "0.7.0a2", "payload": "a"}), "MATCH")
+        self.assertEqual(verdict(published, {"version": "0.7.0a2", "payload": "b"}), "SAME_VERSION_DIFFERENT_PAYLOAD")
+        self.assertEqual(verdict(published, {"version": "0.7.0a2", "payload": "a", "record_ok": False}), "TAMPERED_LOCAL")
+        self.assertEqual(verdict(published, {"version": "0.6.1", "payload": "a"}), "OTHER_VERSION")
 
 if __name__ == "__main__":
     unittest.main()
