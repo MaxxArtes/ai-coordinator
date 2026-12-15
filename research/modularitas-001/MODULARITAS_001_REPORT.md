@@ -45,3 +45,13 @@ Uma abertura somente leitura que reaproveita as consultas do próprio Store resp
 
 Um patch de quatro arquivos aplicado a uma cópia da alpha.2 resolveu, medido, quatro negativos anteriores: Python 3.11 voltou a passar os 79 testes do Core, a API deixou de carregar CLI e cryptography, o zipapp passou a funcionar e a consulta somente leitura deixou de esperar o escritor. Os testes seguiram passando em 3.12, 3.13 e 3.14. A evidência indica que a dimensão não exige reescrever o Core. [CP-007](checkpoints/CP-007.md)
 
+## CP-008 · Suíte completa do produto com o patch mínimo
+
+A suíte inteira do produto (1.333 testes) deu o mesmo resultado na alpha.2 original e com o patch do CP-007: 1.276 aprovados, 55 pulados e as mesmas duas falhas de ambiente. O MCP interno com SDK 2.3.0 repetiu o M13 sobre o Core corrigido. [CP-008](checkpoints/CP-008.md)
+
+## Fechamento desta continuidade
+
+Resolvido experimentalmente: migração entre schemas diferentes com interrupção, MCP interno com o SDK 2.x do produto, distribuição offline sem Python instalado, atualização e rollback com releases reais, identidade de build verificável por manifesto, contrato CLI/API/MCP/Node com tipos gerados, separação entre consulta e reconciliação, reuso do Desktop na Web (estático) e um caminho de correção sem reescrever o Core, validado pela suíte completa.
+
+Continua pendente: alpha.3 (não disponível), Windows e macOS em execução real, wheels originais das dependências baixados e verificados, build e e2e do Desktop/Web, assinatura e SBOM de fornecedor, painel oficial com IDs e denominador. O estado informado de 73% não foi recalculado.
+

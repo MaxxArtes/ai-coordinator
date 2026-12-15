@@ -53,3 +53,12 @@ distribution_lab precisa de unshare para ocultar os Pythons do sistema; query_la
 
 Copia a alpha.2 para diretório temporário, aplica o patch e mede original × patch. O checkout informado não é alterado.
 
+## CP-008
+
+    git -C /checkout/alpha2 worktree add --detach /tmp/alpha2-patched 89f3b4f
+    git -C /tmp/alpha2-patched apply $PWD/prototypes/core_minimal.patch
+    (cd /tmp/alpha2-patched && AI_COORDINATOR_HOME=$(mktemp -d) PYTHONPATH=src python3.13 -m pytest -q -p no:cacheprovider tests)
+    python3.13 -m experiments.mcp_internal_lab /tmp/alpha2-patched > /tmp/mod-mcp2-patched.json
+
+Rodar a partir de checkout git (o preflight do piloto lê git rev-parse HEAD) e sem rede: alguns testes tentam openrouter.ai.
+

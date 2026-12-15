@@ -1,0 +1,53 @@
+{
+ "python": "3.13.18",
+ "collected": 1333,
+ "alpha2_commit": "89f3b4f",
+ "original": {
+  "summary": "2 failed, 1276 passed, 55 skipped, 6 subtests passed in 66.94s (0:01:06)",
+  "counts": {
+   "failed": 2,
+   "passed": 1276,
+   "skipped": 55
+  },
+  "failed": [
+   "tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution",
+   "tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present"
+  ]
+ },
+ "patched_git_worktree": {
+  "summary": "2 failed, 1276 passed, 55 skipped, 6 subtests passed in 70.53s (0:01:10)",
+  "counts": {
+   "failed": 2,
+   "passed": 1276,
+   "skipped": 55
+  },
+  "failed": [
+   "tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution",
+   "tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present"
+  ]
+ },
+ "patched_copy_without_git": {
+  "summary": "8 failed, 1270 passed, 55 skipped, 6 subtests passed in 66.64s (0:01:06)",
+  "counts": {
+   "failed": 8,
+   "passed": 1270,
+   "skipped": 55
+  },
+  "failed": [
+   "tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_07_authorization_manifest_validation_and_divergence",
+   "tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_09_single_attempt_guarantee_on_http_error",
+   "tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_10_e2e_simulated_live_execution_full_flow",
+   "tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_11_e2e_simulated_live_blocked_if_spend_cap_unverified",
+   "tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified",
+   "tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_18_execute_live_pilot_blocks_without_custom_transport",
+   "tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution",
+   "tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present"
+  ]
+ },
+ "environment_failures": {
+  "tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution": "Private site-packages missing from sys.path",
+  "tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present": "dist/index.html must exist (frontend not built; npm dependencies not installed)"
+ },
+ "method_note": "The copy without .git failed 6 pilot preflight tests because scripts/prepare_pilot_text_call.py needs git rev-parse HEAD; on a git worktree with the same patch they pass.",
+ "network": "Some product tests try openrouter.ai and an invalid host; the session proxy refused every attempt (HTTP 403). No credentials were present and nothing reached a paid service."
+}

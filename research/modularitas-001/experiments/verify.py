@@ -182,6 +182,20 @@ def verify_cp007():
     assert (ROOT / "prototypes" / "core_minimal.patch").read_text().count("\n+++ b/src/") == 4
 
 
+def verify_cp008():
+    """CP-008 evidence: M24 full product suite and MCP with the patched Core."""
+    d = read("full-suite")
+    assert d["original"]["counts"] == d["patched_git_worktree"]["counts"] == {"failed": 2, "passed": 1276, "skipped": 55}
+    assert d["original"]["failed"] == d["patched_git_worktree"]["failed"] == sorted(d["environment_failures"])
+    extra = set(d["patched_copy_without_git"]["failed"]) - set(d["original"]["failed"])
+    assert len(extra) == 6 and all("pilot_preflight" in t for t in extra)
+    a, b = read("mcp-internal-sdk2"), read("mcp-internal-sdk2-patched")
+    sessions = [s for sc in b["scenarios"] for s in sc["sessions"]]
+    assert b["sdk"] == a["sdk"] and len(sessions) == 6
+    assert all(s["query_effect_free"] and s["missing_is_error"] for s in sessions)
+    assert all(c["ok"] == c["n"] for c in b["concurrency"]) and b["concurrency_unique_ids"]
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -192,4 +206,5 @@ if __name__ == "__main__":
     verify_cp005()
     verify_cp006()
     verify_cp007()
+    verify_cp008()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")
