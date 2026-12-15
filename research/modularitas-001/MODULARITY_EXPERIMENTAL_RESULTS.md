@@ -38,6 +38,7 @@ O tempo das chamadas reais pode variar. Repetições de ativação/consistência
 | M26 | [concorrência e guarda](data/concurrency-guard.json) | [concurrency_guard_lab](experiments/concurrency_guard_lab.py), [schema_guard](prototypes/schema_guard.py) | Leitura somente leitura sob escrita contínua; recusa de binário antigo e de banco estranho |
 | M27 | [MCP sem cota](data/mcp-quota.json) | [mcp_quota_lab](experiments/mcp_quota_lab.py) | Ferramentas MCP padrão sem rede; classificação de consumo de cota |
 | M28 | [plataformas](data/platforms.json), [lock-core-312](data/lock-core-312.txt) | [platform_lab](experiments/platform_lab.py) | Wheels conferidos para Windows, macOS arm64 e Intel; Core mínimo offline no 3.12 |
+| M29 | [leitores na migração](data/migration-readers.json) | [migration_readers_lab](experiments/migration_readers_lab.py) | 4 leitores somente leitura enquanto a alpha.2 migra um banco 0.5.1 |
 
 Tempos de M13, M20 e M21 vêm de um único host Linux e servem para comparação relativa, não como meta de desempenho.
 

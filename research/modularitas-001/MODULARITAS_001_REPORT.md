@@ -67,3 +67,7 @@ M26: leitura somente leitura sob escrita contínua sem erros e com 3 vezes mais 
 ## CP-011 · 15/12/2026 12:38 Cuiabá (16:38 UTC)
 
 M28: o conjunto fixado existe com hashes conferidos para Windows amd64 e macOS arm64. O Python 3.12 passou offline com wheels cp312 no lock. O cryptography 50.0.1 não tem wheel para Mac Intel; a 48.0.1 (universal2) resolve. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-011.md)
+
+## CP-012 · 15/12/2026 12:39 Cuiabá (16:39 UTC)
+
+M29: quatro leitores somente leitura fizeram 21.136 leituras sem erro enquanto a alpha.2 migrava um banco da 0.5.1 (tabela nova, assinatura diferente). Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-012.md)

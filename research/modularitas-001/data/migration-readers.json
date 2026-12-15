@@ -1,0 +1,29 @@
+{
+  "tables_before": {
+    "tables": 30,
+    "schema_sha256": "77e5b6a2371d6055"
+  },
+  "alpha2_reader_on_051_schema": {
+    "ok": 1192,
+    "errors": 0,
+    "kinds": [],
+    "revisions": [
+      1
+    ]
+  },
+  "migration": {
+    "rc": 0,
+    "ms": 412,
+    "tables_after": {
+      "tables": 31,
+      "schema_sha256": "7612372d813a83b0"
+    }
+  },
+  "readers_during_migration": {
+    "ok": 21136,
+    "errors": 0,
+    "kinds": []
+  },
+  "guard_reader_newer_binary": "allowed",
+  "integrity": "ok"
+}

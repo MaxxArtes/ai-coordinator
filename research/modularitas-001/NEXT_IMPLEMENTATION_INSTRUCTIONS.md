@@ -79,7 +79,7 @@ Novas evidências que mudam as ordens acima:
 | Recusa de dependência adulterada, ausente, incompatível ou sem hash | Sim, 6 controles (M25) | Repetir no pipeline da alpha.3 |
 | Verificação independente contra o PyPI | Sim, pega o relock (M25) | Verificação Sigstore criptográfica dos atestados; 6 pacotes sem atestado |
 | Identidade de build por manifesto | Sim (M16) | Manifesto assinado da alpha.3 |
-| Consulta somente leitura | Sim, 8 leitores, zero erros (M20, M26a) | Implementação no Core; disco lento e Windows (bloqueios de arquivo) |
+| Consulta somente leitura | Sim, 8 leitores sob escrita e 4 leitores durante migração real, zero erros (M20, M26a, M29) | Implementação no Core; disco lento e Windows (bloqueios de arquivo) |
 | Guarda de época de schema | Protótipo fora do Core (M26b) | Dentro do Core, na transação de migração, com interrupção |
 | Cutover e rollback | Sim, 14 interrupções (M15, M22) | Windows (sem symlink atômico igual) e macOS |
 | MCP com SDK 2.x, sem cota | Sim, sem rede (M13, M25, M27) | alpha.3; ponte ativada pela campanha dona |

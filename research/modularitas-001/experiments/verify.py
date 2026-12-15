@@ -249,6 +249,17 @@ def verify_cp011():
     assert x["smoke"]["new_rc"] == x["smoke"]["resume_rc"] == 0
 
 
+
+def verify_cp012():
+    """CP-012 evidence: M29 read-only readers during a real 0.5.1 -> alpha.2 migration."""
+    d = read("migration-readers")
+    assert d["tables_before"]["schema_sha256"] != d["migration"]["tables_after"]["schema_sha256"]
+    assert d["migration"]["tables_after"]["tables"] == d["tables_before"]["tables"] + 1
+    assert d["migration"]["rc"] == 0 and d["integrity"] == "ok"
+    assert d["alpha2_reader_on_051_schema"]["errors"] == 0 and d["readers_during_migration"]["errors"] == 0
+    assert d["readers_during_migration"]["ok"] > 1000
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -263,4 +274,5 @@ if __name__ == "__main__":
     verify_cp009()
     verify_cp010()
     verify_cp011()
+    verify_cp012()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")

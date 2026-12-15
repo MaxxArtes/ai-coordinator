@@ -74,3 +74,4 @@ CP-009 e CP-010 (wheels originais baixados com autorização; repetir o download
 
 Toda instalação do M25 roda em `unshare -rn` (sem rede). O M27 não chama delegate_to_worker.
     python3 -m experiments.platform_lab /tmp/m25 > /tmp/platforms.json   # requer dl312, win313, macarm313, macx86313 baixados
+    python3 -m experiments.migration_readers_lab /checkout/alpha2 /checkout/v051 > /tmp/migration-readers.json
