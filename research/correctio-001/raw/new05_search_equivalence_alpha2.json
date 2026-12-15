@@ -1,0 +1,178 @@
+{
+ "ai_coordinator_file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+ "cases": 50,
+ "candidates": {
+  "c1_bytes_prefilter_naive": {
+   "differences": 5,
+   "examples": [
+    {
+     "pattern": "\\u0131",
+     "ignore_case": true,
+     "reference": 13,
+     "candidate": 4
+    },
+    {
+     "pattern": "\\ufffd",
+     "ignore_case": false,
+     "reference": 3,
+     "candidate": 0
+    },
+    {
+     "pattern": "\\ufffd",
+     "ignore_case": true,
+     "reference": 3,
+     "candidate": 0
+    },
+    {
+     "pattern": "\\ud800",
+     "ignore_case": false,
+     "reference": 0,
+     "candidate": "error ValueError"
+    },
+    {
+     "pattern": "\\ud800",
+     "ignore_case": true,
+     "reference": 0,
+     "candidate": "error ValueError"
+    }
+   ]
+  },
+  "c2_lower_contains": {
+   "differences": 6,
+   "examples": [
+    {
+     "pattern": "istanbul",
+     "ignore_case": true,
+     "reference": 4,
+     "candidate": 2
+    },
+    {
+     "pattern": "\\u0130stanbul",
+     "ignore_case": true,
+     "reference": 4,
+     "candidate": 1
+    },
+    {
+     "pattern": "\\u0131",
+     "ignore_case": true,
+     "reference": 13,
+     "candidate": 1
+    },
+    {
+     "pattern": "\\u03bf\\u03b4\\u03bf\\u03c2",
+     "ignore_case": true,
+     "reference": 3,
+     "candidate": 2
+    },
+    {
+     "pattern": "\\u039f\\u0394\\u039f\\u03a3",
+     "ignore_case": true,
+     "reference": 3,
+     "candidate": 2
+    },
+    {
+     "pattern": "sun",
+     "ignore_case": true,
+     "reference": 3,
+     "candidate": 2
+    }
+   ]
+  },
+  "c3_casefold_contains": {
+   "differences": 6,
+   "examples": [
+    {
+     "pattern": "strasse",
+     "ignore_case": true,
+     "reference": 2,
+     "candidate": 4
+    },
+    {
+     "pattern": "stra\\xdfe",
+     "ignore_case": true,
+     "reference": 2,
+     "candidate": 4
+    },
+    {
+     "pattern": "STRASSE",
+     "ignore_case": true,
+     "reference": 2,
+     "candidate": 4
+    },
+    {
+     "pattern": "istanbul",
+     "ignore_case": true,
+     "reference": 4,
+     "candidate": 2
+    },
+    {
+     "pattern": "\\u0130stanbul",
+     "ignore_case": true,
+     "reference": 4,
+     "candidate": 1
+    },
+    {
+     "pattern": "\\u0131",
+     "ignore_case": true,
+     "reference": 13,
+     "candidate": 1
+    }
+   ]
+  },
+  "c4_newline_split": {
+   "differences": 11,
+   "examples": [
+    {
+     "pattern": "\\u0131",
+     "ignore_case": true,
+     "reference": 13,
+     "candidate": 11
+    },
+    {
+     "pattern": "two",
+     "ignore_case": false,
+     "reference": 1,
+     "candidate": 1
+    },
+    {
+     "pattern": "two",
+     "ignore_case": true,
+     "reference": 1,
+     "candidate": 1
+    },
+    {
+     "pattern": "five",
+     "ignore_case": false,
+     "reference": 1,
+     "candidate": 1
+    },
+    {
+     "pattern": "five",
+     "ignore_case": true,
+     "reference": 1,
+     "candidate": 1
+    },
+    {
+     "pattern": "six",
+     "ignore_case": false,
+     "reference": 1,
+     "candidate": 1
+    }
+   ]
+  },
+  "c5_safe_prefilter": {
+   "differences": 0,
+   "examples": []
+  }
+ },
+ "performance_1500_files": {
+  "reference": {
+   "median_s": 0.1404,
+   "matches": 15
+  },
+  "c5_safe_prefilter": {
+   "median_s": 0.0213,
+   "matches": 15
+  }
+ }
+}

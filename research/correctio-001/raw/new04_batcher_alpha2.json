@@ -1,0 +1,98 @@
+{
+ "ai_coordinator_file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+ "N": 2000,
+ "individual": {
+  "wall_s": 0.142,
+  "cpu_s": 0.121,
+  "p50_ms": 0.052,
+  "p99_ms": 0.2009,
+  "persisted": 2000
+ },
+ "batched_16": {
+  "wall_s_until_durable": 0.098,
+  "cpu_s": 0.093,
+  "submit_p50_ms": 0.0011,
+  "submit_p99_ms": 0.0037,
+  "persisted": 2000,
+  "stats": {
+   "accepted": 2000,
+   "persisted": 2000,
+   "batches": 125,
+   "pending": 0
+  }
+ },
+ "batched_64": {
+  "wall_s_until_durable": 0.085,
+  "cpu_s": 0.084,
+  "submit_p50_ms": 0.001,
+  "submit_p99_ms": 0.0021,
+  "persisted": 2000,
+  "stats": {
+   "accepted": 2000,
+   "persisted": 2000,
+   "batches": 32,
+   "pending": 0
+  }
+ },
+ "batched_256": {
+  "wall_s_until_durable": 0.082,
+  "cpu_s": 0.081,
+  "submit_p50_ms": 0.001,
+  "submit_p99_ms": 0.0053,
+  "persisted": 2000,
+  "stats": {
+   "accepted": 2000,
+   "persisted": 2000,
+   "batches": 8,
+   "pending": 0
+  }
+ },
+ "sparse_time_to_durable_s": [
+  0.255,
+  0.254,
+  0.256,
+  0.253,
+  0.256
+ ],
+ "transient_failure": {
+  "stats": {
+   "accepted": 500,
+   "persist_errors": 5,
+   "persisted": 500,
+   "batches": 8,
+   "pending": 0
+  },
+  "persisted": 500,
+  "expected": 500
+ },
+ "persistent_failure_then_recovery": {
+  "first": {
+   "accepted": 300,
+   "persist_errors": 15,
+   "spilled": 300,
+   "pending": 0
+  },
+  "recovered": 300,
+  "persisted": 300,
+  "expected": 300
+ },
+ "backpressure": {
+  "submit_max_ms": 0.0458,
+  "stats": {
+   "accepted": 2000,
+   "dropped": 1900,
+   "persisted": 100,
+   "batches": 4,
+   "pending": 0
+  },
+  "persisted": 100,
+  "accounted": 2000
+ },
+ "abrupt_exit": {
+  "critical_persisted": 50,
+  "critical_expected": 50,
+  "observational_persisted": 960,
+  "observational_lost": 40,
+  "loss_bound_max_pending": 4096
+ }
+}
