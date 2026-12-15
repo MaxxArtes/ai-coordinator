@@ -1,0 +1,125 @@
+{
+  "version": "0.7.0a2",
+  "python": "3.13.5",
+  "real_mcp_exit": 2,
+  "mcp_callback_double": true,
+  "cases": [
+    {
+      "scenario": "admin_inventory_0",
+      "operations": 3,
+      "mcp_semantics": "in_process_callback_double",
+      "cli_stale_exit": 2,
+      "agents_started": false,
+      "task_version_increment": 1
+    },
+    {
+      "scenario": "admin_inventory_1",
+      "operations": 3,
+      "mcp_semantics": "in_process_callback_double",
+      "cli_stale_exit": 2,
+      "agents_started": false,
+      "task_version_increment": 1
+    },
+    {
+      "scenario": "admin_inventory_4",
+      "operations": 3,
+      "mcp_semantics": "in_process_callback_double",
+      "cli_stale_exit": 2,
+      "agents_started": false,
+      "task_version_increment": 1
+    },
+    {
+      "scenario": "resume_effects",
+      "before_api": "reserved",
+      "after_cli": "interrupted",
+      "cli_only_keys": [
+        "contextual_insights"
+      ],
+      "execution_started": false
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 0,
+      "winner": "api",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 1,
+      "winner": "api",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 2,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 3,
+      "winner": "api",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 4,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 5,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 6,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 7,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 8,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 9,
+      "winner": "api",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 10,
+      "winner": "mcp_callback",
+      "writes": 1,
+      "revision_increment": 1
+    },
+    {
+      "scenario": "checkpoint_contention",
+      "rep": 11,
+      "winner": "api",
+      "writes": 1,
+      "revision_increment": 1
+    }
+  ]
+}

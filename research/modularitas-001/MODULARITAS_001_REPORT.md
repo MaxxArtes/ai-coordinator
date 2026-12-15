@@ -1,0 +1,22 @@
+# MODULARITAS 001 · Relatório de pesquisa
+
+O Core público 0.7.0a2 funcionou em instalação limpa mínima Linux e foi operado com CLI, API e uma aplicação Node sem iniciar agentes. Recomenda-se consolidar o contrato de consultas e operações com efeito e identificar builds antes de separar novos pacotes. O percentual de 73% foi informado na missão. O painel oficial, a candidata 0.7.0a3 e os identificadores e denominadores aplicáveis não estavam disponíveis para validação. Nenhuma porcentagem foi recalculada.
+
+| Decisão | Evidência | Estado |
+|---|---|---|
+| Core Python com extra opcional MCP, plugins distribuídos separadamente | Wheel instalável sem MCP e sem agentes; nenhuma necessidade do Desktop | Viável no recorte Linux, instalação completa pendente |
+| Contratos explícitos de operação | CLI resume reconcilia, API e callback MCP consultam. 24 contendas de checkpoint preservaram a revisão | Evidência para implementação |
+| Identidade composta | Mesmo nome e versão, payload e digests distintos após instalação | Necessário para atualização e negociação |
+| SDK fino delegando ao Core | Node reproduziu resposta de rotas via processo persistente com menor latência no laboratório | Promissor, distribuição/TS/HTTP pendentes |
+| Corte de versão por staging e ponteiro | 36 casos POSIX com interrupção controlada, validação e volta ao anterior | Prova de conceito, falta migrador e garantia Windows |
+| Publicar SDK genérico pelo plugin atual | Pacote OpenCode exporta TypeScript e usa dependência latest. Instalação em cache vazio falhou offline | Rejeitar como SDK genérico nesta forma |
+
+## Proveniência
+
+- [GOVERNANTIA + VALIDATIO + HUMANITAS e CP-001–006](https://github.com/MaxxArtes/ai-coordinator/tree/4cbedc2ae64f117ace1c9807bdbd1f064a5b8a3d/research/governantia-validatio-001). Conferidos os hashes publicados; recuperadas matrizes, instrução 11, protocolos, dados e relatórios disponíveis.
+- [CORE EVOLUTION, fonte pública alpha.2](https://github.com/MaxxArtes/ai-coordinator/tree/89f3b4f5108ad03862566e50d536d1db8af4aadc). Projeção de 58 blobs para execução e empacotamento em cópia descartável, verificados contra Git. [Baseline estável](https://github.com/MaxxArtes/ai-coordinator/tree/678e0f6dd8f1e8c2aaf3a88210a1f1a02f318f73).
+- [INTEGRATIO](https://github.com/MaxxArtes/ai-coordinator/tree/794f319257360030e0d77985a9a764c85b2cbacb/research/integratio-001). Integração de ferramentas, identidade e evidência de mediação como controles reutilizáveis. O trabalho anterior não demonstrou paridade universal.
+- CONSOLIDATIO, FIRMITAS e SECURITAS foram reconciliados com os registros do CP-006 e relatos históricos disponíveis. Relatos da ponte CONSOLIDATIO 2.4.0 distinguem sua instalação independente. Nenhuma validação nova da ponte ou da SECURITAS. Branch de consolidação retornou 404. A divergência 0.7.0a3 da UNIVERSALIS segue relatada, sem obter as duas instalações operacionais.
+- Os registros GOV-078 e GOV-084 previamente recuperados são referências de escopo, sem promoção de hipóteses a requisitos. Continuidade dos relatórios periódicos além do material disponível ficou em aberto.
+
+**Entrega para implementação** [Instruções para o agente local](NEXT_IMPLEMENTATION_INSTRUCTIONS.md) · [Contratos](UNIVERSAL_OPERATION_CONTRACT.md) · [Matriz de critérios](MODULARITY_CRITERIA_REGISTER.md) · [Resultados e dados](MODULARITY_EXPERIMENTAL_RESULTS.md) · [Reprodução](HANDOFF_AGENTE.md).

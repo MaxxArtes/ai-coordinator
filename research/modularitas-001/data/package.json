@@ -1,0 +1,86 @@
+{
+  "python": "3.12.16",
+  "dependencies_origin": "local_record_reconstruction",
+  "dependency_entries": {
+    "cryptography-50.0.0-cp311-abi3-manylinux_2_34_x86_64.whl": {
+      "sha256": "fb7e382baaf7c86198a8a622355516a03bbfe76148e1a430bede16738a67987d",
+      "verified_origin_entries": 119
+    },
+    "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+      "sha256": "2a61b471262d9b345db55f6de8ad65b8aa91d72c1593ab59740ccbaed176a540",
+      "verified_origin_entries": 30
+    },
+    "pycparser-3.0-py3-none-any.whl": {
+      "sha256": "bab4c987a7d23cc04f7317bccb6aa6d5ef1d7e794470b31ed3ae7bec62ff8f9a",
+      "verified_origin_entries": 12
+    }
+  },
+  "installed_record": {
+    "ai-coordinator": {
+      "version": "0.7.0a2",
+      "verified": 58
+    },
+    "cryptography": {
+      "version": "50.0.0",
+      "verified": 122
+    },
+    "cffi": {
+      "version": "2.1.1",
+      "verified": 34
+    },
+    "pycparser": {
+      "version": "3.0",
+      "verified": 15
+    }
+  },
+  "pip_check": "No broken requirements found.",
+  "alpha_wheel_bytes": 328524,
+  "alpha_wheel_sha256": "37a7ad4d2a0c8b0b8dcd8e5609d106ab4a2a51be32bbf276c7191a7516681e8c",
+  "wheel_entries": 54,
+  "sdist_bytes": 312123,
+  "sdist_sha256": "46e460ccf7cc713468084b1c12ff54ee991017cccf52d1a75eb69aef526eedbc",
+  "sdist_repeated_sha256": "c2bd8e55fab5ad13581faa3a8df48146219da0c7dd2ffde8af6adedf3e124646",
+  "sdist_payload_equal": true,
+  "sdist_wheel_payload_equal": true,
+  "sdist_wheel_sha256": "37a7ad4d2a0c8b0b8dcd8e5609d106ab4a2a51be32bbf276c7191a7516681e8c",
+  "sdist_wheel_byte_equal": true,
+  "contender_wheel_sha256": "7784f08f2d8e5ef21b7a62554634b0659618ac011ab64ecb7898b31329e7c75d",
+  "same_version_changed_files": [
+    "ai_coordinator/COORDINATOR.example.md"
+  ],
+  "installed_payload_hashes": {
+    "original": "1d0a562820b965cd4a6411140783911054c63bad23ce539fdb8cf46a5fbf8819",
+    "different_build": "1d4dc920c04e8374b6953caa4cc03b977c1881723582ccbdc165d827f110b783",
+    "restored": "1d0a562820b965cd4a6411140783911054c63bad23ce539fdb8cf46a5fbf8819"
+  },
+  "hash_locked_installs": true,
+  "exits": {
+    "mcp_absent": 2,
+    "mcp_extra_unresolved": 1,
+    "corrupt_rejected": 1
+  },
+  "state_preserved": [
+    "upgrade",
+    "downgrade",
+    "uninstall",
+    "reinstall",
+    "corrupt_rejected"
+  ],
+  "elapsed_ms": {
+    "stable_install": 700.047711,
+    "upgrade": 525.614884,
+    "downgrade": 448.753142,
+    "reinstall": 565.725478,
+    "cli_startup": [
+      151.758292,
+      135.924904,
+      164.701963,
+      164.079618,
+      142.629217,
+      178.449213,
+      151.407849,
+      138.709331,
+      162.242205
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "package": "@maxxartes/ai-coordinator-opencode",
+  "version": "0.7.0-alpha.2",
+  "bytes": 6725,
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "entry": "./index.ts",
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "index.ts",
+    "package.json",
+    "skills/ai-coordinator/SKILL.md",
+    "src/index.ts"
+  ],
+  "npm_version": "11.21.3",
+  "sha256": "e68c9b851d8265eceef60bdd4aff3b64d740c3b1cef8ac8750b6b7d1285eb0ea",
+  "repeated_bytes_equal": true,
+  "offline_exit": 1,
+  "reason": "ENOTCACHED",
+  "installed": false
+}

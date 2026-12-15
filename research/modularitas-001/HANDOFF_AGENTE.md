@@ -1,0 +1,15 @@
+# Reprodução e retomada
+
+Execute no diretório research/modularitas-001. Use checkout 89f3b4f5108ad03862566e50d536d1db8af4aadc da alpha.2 para M01–04, M06, e 678e0f6dd8f1e8c2aaf3a88210a1f1a02f318f73 para baseline M01. Assumir Python 3.12 com pip, setuptools e wheel para build, e Node/npm para os ensaios correspondentes. Os comandos escrevem resultados apenas no destino informado; ambientes rodados em diretórios temporários.
+
+    python3 -m experiments.verify
+    python3 -m unittest discover -s tests -v
+    python3 -m experiments.package_lab /checkout/alpha2 /checkout/stable > /tmp/mod-package.json
+    python3 -m experiments.package_lab /checkout/alpha2 /checkout/stable --dependency-wheelhouse /wheelhouse > /tmp/mod-vendor.json
+    python3 -m experiments.consistency /checkout/alpha2 > /tmp/mod-consistency.json
+    /usr/bin/python3.13 -m experiments.consistency /checkout/alpha2 > /tmp/mod-consistency313.json
+    python3 -m experiments.node_lab /checkout/alpha2 > /tmp/mod-node.json
+    python3 -m experiments.activation_lab > /tmp/mod-activation.json
+    python3 -m experiments.npm_lab /checkout/alpha2 > /tmp/mod-npm.json
+
+A execução de callbacks usa um substituto de registro MCP. Para homologar um SDK real compatível, substitua o controle negativo por uma campanha stdio separada e preserve os dados anteriores. O wheelhouse alternativo deve conter uma variante compatível de cada dependência transitiva esperada para este laboratório. Os testes atuais excluem credenciais, clientes reais, produção e ponte operacional. Veja [instruções para a implantação futura](NEXT_IMPLEMENTATION_INSTRUCTIONS.md).

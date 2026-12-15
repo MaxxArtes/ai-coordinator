@@ -1,0 +1,290 @@
+[
+  {
+    "rep": 0,
+    "case": "normal",
+    "process_exit": 0,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 0,
+    "case": "before_exchange",
+    "process_exit": 33,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 1
+  },
+  {
+    "rep": 0,
+    "case": "after_exchange",
+    "process_exit": 34,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 0,
+    "case": "schema-only",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 0,
+    "case": "contract-v2",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 0,
+    "case": "changed_payload",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 1,
+    "case": "normal",
+    "process_exit": 0,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 1,
+    "case": "before_exchange",
+    "process_exit": 33,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 1
+  },
+  {
+    "rep": 1,
+    "case": "after_exchange",
+    "process_exit": 34,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 1,
+    "case": "schema-only",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 1,
+    "case": "contract-v2",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 1,
+    "case": "changed_payload",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 2,
+    "case": "normal",
+    "process_exit": 0,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 2,
+    "case": "before_exchange",
+    "process_exit": 33,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 1
+  },
+  {
+    "rep": 2,
+    "case": "after_exchange",
+    "process_exit": 34,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 2,
+    "case": "schema-only",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 2,
+    "case": "contract-v2",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 2,
+    "case": "changed_payload",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 3,
+    "case": "normal",
+    "process_exit": 0,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 3,
+    "case": "before_exchange",
+    "process_exit": 33,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 1
+  },
+  {
+    "rep": 3,
+    "case": "after_exchange",
+    "process_exit": 34,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 3,
+    "case": "schema-only",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 3,
+    "case": "contract-v2",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 3,
+    "case": "changed_payload",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 4,
+    "case": "normal",
+    "process_exit": 0,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 4,
+    "case": "before_exchange",
+    "process_exit": 33,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 1
+  },
+  {
+    "rep": 4,
+    "case": "after_exchange",
+    "process_exit": 34,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 4,
+    "case": "schema-only",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 4,
+    "case": "contract-v2",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 4,
+    "case": "changed_payload",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 5,
+    "case": "normal",
+    "process_exit": 0,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 5,
+    "case": "before_exchange",
+    "process_exit": 33,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 1
+  },
+  {
+    "rep": 5,
+    "case": "after_exchange",
+    "process_exit": 34,
+    "active": "new",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 5,
+    "case": "schema-only",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 5,
+    "case": "contract-v2",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  },
+  {
+    "rep": 5,
+    "case": "changed_payload",
+    "process_exit": 1,
+    "active": "old",
+    "rollback": true,
+    "abandoned_candidates": 0
+  }
+]
