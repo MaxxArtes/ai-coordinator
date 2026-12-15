@@ -22,7 +22,7 @@ M20–M22: consulta somente leitura × reconciliação, testes do Core em 3.11�
 
 M23: patch mínimo de quatro arquivos sobre cópia da alpha.2. 3.11 volta a passar os testes do Core, API sem CLI e sem cryptography no carregamento, zipapp funcional, consulta sem espera. Cerca de 47 dos 82 minutos usados. Alpha.3 indisponível. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-007.md)
 
-## CP-008 · 15/12/2026 12:22 Cuiabá (16:22 UTC)
+## CP-008 · 15/12/2026 12:19 Cuiabá (16:19 UTC)
 
-M24: suíte completa (1.333 testes) igual no original e no corrigido; MCP SDK 2.3.0 repetido com o Core corrigido. Cerca de 54 dos 82 minutos usados. Alpha.3 indisponível. Estado informado de 73% preservado. Próximo passo: agente local aplica as instruções a partir do patch mínimo. [Checkpoint](checkpoints/CP-008.md) · [Instruções](NEXT_IMPLEMENTATION_INSTRUCTIONS.md)
+M24: suíte completa (1.333 testes) igual no original e no corrigido; MCP SDK 2.3.0 repetido com o Core corrigido. Cerca de 51 dos 82 minutos usados. Alpha.3 indisponível. Estado informado de 73% preservado. Próximo passo: agente local aplica as instruções a partir do patch mínimo. [Checkpoint](checkpoints/CP-008.md) · [Instruções](NEXT_IMPLEMENTATION_INSTRUCTIONS.md)
 
