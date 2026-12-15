@@ -1,0 +1,4 @@
+DEF-03 three-state (2026-12-15, Linux, Python 3.13.18)
+alpha.2: 1 failed, 1 skipped
+patched: 1 passed, 1 skipped
+mutant (zombie-only detection returns False): 1 failed, 1 skipped
