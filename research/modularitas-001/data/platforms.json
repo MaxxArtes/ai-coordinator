@@ -1,0 +1,78 @@
+{
+  "targets": {
+    "linux_cp312": {
+      "files": 28,
+      "all_match": true,
+      "native": [
+        "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+        "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      ],
+      "pins_differ": {}
+    },
+    "windows_amd64_cp313": {
+      "files": 28,
+      "all_match": true,
+      "native": [
+        "cffi-2.1.1-cp313-cp313-win_amd64.whl",
+        "cryptography-50.0.1-cp311-abi3-win_amd64.whl",
+        "pydantic_core-2.50.5-cp313-cp313-win_amd64.whl",
+        "rpds_py-2026.9.1-cp313-cp313-win_amd64.whl"
+      ],
+      "pins_differ": {}
+    },
+    "macos_arm64_cp313": {
+      "files": 28,
+      "all_match": true,
+      "native": [
+        "cffi-2.1.1-cp313-cp313-macosx_11_0_arm64.whl",
+        "cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+        "pydantic_core-2.50.5-cp313-cp313-macosx_11_0_arm64.whl",
+        "rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl"
+      ],
+      "pins_differ": {}
+    },
+    "macos_x86_64_cp313": {
+      "files": 28,
+      "all_match": true,
+      "native": [
+        "cffi-2.1.1-cp313-cp313-macosx_10_15_x86_64.whl",
+        "cryptography-48.0.1-cp311-abi3-macosx_10_9_universal2.whl",
+        "pydantic_core-2.50.5-cp313-cp313-macosx_10_12_x86_64.whl",
+        "rpds_py-2026.9.1-cp313-cp313-macosx_10_12_x86_64.whl"
+      ],
+      "pins_differ": {
+        "cryptography": "48.0.1"
+      }
+    }
+  },
+  "cryptography_50_0_1_macos_wheels": [
+    "cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+    "cryptography-50.0.1-cp314-cp314t-macosx_11_0_arm64.whl",
+    "cryptography-50.0.1-cp39-abi3-macosx_11_0_arm64.whl",
+    "cryptography-50.0.1-pp311-pypy311_pp73-macosx_11_0_arm64.whl"
+  ],
+  "core_py312_with_cp312_lock": {
+    "install_rc": 0,
+    "dists": [
+      "ai-coordinator",
+      "cffi",
+      "cryptography",
+      "pip",
+      "pycparser"
+    ],
+    "record": {
+      "files": 729,
+      "mismatched": [],
+      "outside_target": 6
+    },
+    "smoke": {
+      "new_rc": 0,
+      "resume_rc": 0,
+      "task": "da3c07745d884fea",
+      "api_rc": 0,
+      "api_loaded": "[\"ai_coordinator.cli\", \"cryptography\", \"cryptography.__about__\", \"cryptography.exceptions\", \"cryptography.hazmat\", \"cryptography.hazmat.bindings\", \"cryptography.hazmat.bindings._rust\", \"cryptography.hazmat.primitives\", \"cryptography.hazmat.primitives._serialization\", \"cryptography.hazmat.primitives.asymmetric\", \"cryptography.hazmat.primitives.asymmetric.ed25519\", \"cryptography.hazmat.primitives.hashes\", \"cryptography.utils\"]"
+    }
+  }
+}

@@ -73,7 +73,7 @@ Novas evidências que mudam as ordens acima:
 
 | Mecanismo | Comprovado aqui (Linux x86_64, alpha.2) | Exige homologação |
 |---|---|---|
-| Instalação offline com lock fixado e hashes | Sim, 3.11, 3.13 e 3.14, sem rede (M25) | alpha.3; Windows e macOS com wheels próprios; 3.12 no lock |
+| Instalação offline com lock fixado e hashes | Sim, 3.11, 3.12, 3.13 e 3.14, sem rede (M25, M28) | alpha.3; execução em Windows e macOS (wheels já conferidos no M28) |
 | Core mínimo sem MCP, agentes ou interface | Sim, CLI new e resume (M25) | alpha.3; Windows e macOS |
 | Python embutido relocável | Sim, pasta com espaço, CLI e MCP (M14, M25) | Runtime dedicado menor; assinatura no Windows; notarização no macOS |
 | Recusa de dependência adulterada, ausente, incompatível ou sem hash | Sim, 6 controles (M25) | Repetir no pipeline da alpha.3 |
@@ -85,5 +85,7 @@ Novas evidências que mudam as ordens acima:
 | MCP com SDK 2.x, sem cota | Sim, sem rede (M13, M25, M27) | alpha.3; ponte ativada pela campanha dona |
 | Patch mínimo do Core | Sim, suíte completa sem regressão (M23, M24) | Revisão, SECURITAS e aplicação na alpha.3 |
 | Desktop reusado na Web | Só análise estática (M18) | Build e e2e |
+
+| Dependências para Windows e macOS | Wheels existem e batem com o PyPI para Windows amd64 e macOS arm64 (M28) | Mac Intel: cryptography 50 não tem wheel; decidir lock por plataforma, fixar 48.0.1 ou retirar o suporte |
 
 O estado informado de 73% não foi recalculado.

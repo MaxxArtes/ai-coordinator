@@ -235,6 +235,20 @@ def verify_cp010():
     assert [k for k, v in m["classification"].items() if v["quota"] != "none"] == ["delegate_to_worker"]
 
 
+
+def verify_cp011():
+    """CP-011 evidence: M28 per-platform wheel availability and the Python 3.12 lock."""
+    d = read("platforms")
+    t = d["targets"]
+    assert all(v["files"] == 28 and v["all_match"] for v in t.values())
+    assert t["windows_amd64_cp313"]["pins_differ"] == {} and t["macos_arm64_cp313"]["pins_differ"] == {}
+    assert t["macos_x86_64_cp313"]["pins_differ"] == {"cryptography": "48.0.1"}
+    assert not any("x86_64" in f or "universal2" in f for f in d["cryptography_50_0_1_macos_wheels"])
+    x = d["core_py312_with_cp312_lock"]
+    assert x["install_rc"] == 0 and not x["record"]["mismatched"]
+    assert x["smoke"]["new_rc"] == x["smoke"]["resume_rc"] == 0
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -248,4 +262,5 @@ if __name__ == "__main__":
     verify_cp008()
     verify_cp009()
     verify_cp010()
+    verify_cp011()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")

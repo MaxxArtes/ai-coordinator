@@ -37,6 +37,7 @@ O tempo das chamadas reais pode variar. Repetições de ativação/consistência
 | M25 | [wheels](data/wheels.json), [lock-full](data/lock-full.txt), [lock-core](data/lock-core.txt) | [wheels_lab](experiments/wheels_lab.py) | Wheels originais do PyPI, procedência, instalação offline mínima, completa e embutida, seis controles negativos |
 | M26 | [concorrência e guarda](data/concurrency-guard.json) | [concurrency_guard_lab](experiments/concurrency_guard_lab.py), [schema_guard](prototypes/schema_guard.py) | Leitura somente leitura sob escrita contínua; recusa de binário antigo e de banco estranho |
 | M27 | [MCP sem cota](data/mcp-quota.json) | [mcp_quota_lab](experiments/mcp_quota_lab.py) | Ferramentas MCP padrão sem rede; classificação de consumo de cota |
+| M28 | [plataformas](data/platforms.json), [lock-core-312](data/lock-core-312.txt) | [platform_lab](experiments/platform_lab.py) | Wheels conferidos para Windows, macOS arm64 e Intel; Core mínimo offline no 3.12 |
 
 Tempos de M13, M20 e M21 vêm de um único host Linux e servem para comparação relativa, não como meta de desempenho.
 

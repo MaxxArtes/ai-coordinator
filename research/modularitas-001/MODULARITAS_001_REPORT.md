@@ -63,3 +63,7 @@ Campanha estendida com autorização do Maxx para baixar os wheels originais do 
 ## CP-010 · 15/12/2026 12:37 Cuiabá (16:37 UTC)
 
 M26: leitura somente leitura sob escrita contínua sem erros e com 3 vezes mais vazão; guarda de época de schema recusa a 0.5.1 diante de banco mais novo, enquanto o controle sem guarda abre. M27: 7 das 8 ferramentas MCP padrão rodam sem rede; só delegate_to_worker pode consumir cota. Instruções consolidadas com a tabela do que está comprovado e do que exige homologação. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-010.md)
+
+## CP-011 · 15/12/2026 12:38 Cuiabá (16:38 UTC)
+
+M28: o conjunto fixado existe com hashes conferidos para Windows amd64 e macOS arm64. O Python 3.12 passou offline com wheels cp312 no lock. O cryptography 50.0.1 não tem wheel para Mac Intel; a 48.0.1 (universal2) resolve. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-011.md)

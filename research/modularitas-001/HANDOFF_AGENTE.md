@@ -73,3 +73,4 @@ CP-009 e CP-010 (wheels originais baixados com autorização; repetir o download
     python3 -m experiments.mcp_quota_lab /tmp/m25/runs/full_py313/bin/python /checkout/alpha2 $(mktemp -d) > /tmp/mcp-quota.json
 
 Toda instalação do M25 roda em `unshare -rn` (sem rede). O M27 não chama delegate_to_worker.
+    python3 -m experiments.platform_lab /tmp/m25 > /tmp/platforms.json   # requer dl312, win313, macarm313, macx86313 baixados
