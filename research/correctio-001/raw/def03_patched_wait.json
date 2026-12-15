@@ -1,0 +1,100 @@
+{
+ "ai_coordinator_file": "/tmp/cx/src/ai_coordinator/__init__.py",
+ "platform": "linux",
+ "kernel": "6.18.44-fc-v1782",
+ "trials": [
+  {
+   "shim": false,
+   "terminate_reason": "normal",
+   "terminate_s": 0.002,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": true,
+    "double_fork_daemon": true
+   }
+  },
+  {
+   "shim": true,
+   "terminate_reason": "normal",
+   "terminate_s": 0.519,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": false,
+    "double_fork_daemon": false
+   }
+  },
+  {
+   "shim": false,
+   "terminate_reason": "normal",
+   "terminate_s": 0.002,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": true,
+    "double_fork_daemon": true
+   }
+  },
+  {
+   "shim": true,
+   "terminate_reason": "normal",
+   "terminate_s": 0.521,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": false,
+    "double_fork_daemon": false
+   }
+  },
+  {
+   "shim": false,
+   "terminate_reason": "normal",
+   "terminate_s": 0.002,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": true,
+    "double_fork_daemon": true
+   }
+  },
+  {
+   "shim": true,
+   "terminate_reason": "normal",
+   "terminate_s": 0.053,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": false,
+    "double_fork_daemon": false
+   }
+  },
+  {
+   "timeout": 1.0,
+   "shim": false,
+   "terminate_reason": "normal",
+   "terminate_s": 0.002,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": true,
+    "double_fork_daemon": true
+   }
+  },
+  {
+   "timeout": 2.0,
+   "shim": false,
+   "terminate_reason": "normal",
+   "terminate_s": 0.002,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": true,
+    "double_fork_daemon": true
+   }
+  },
+  {
+   "timeout": 8.0,
+   "shim": false,
+   "terminate_reason": "normal",
+   "terminate_s": 0.002,
+   "survivors": {
+    "same_group": false,
+    "setsid_escapee": true,
+    "double_fork_daemon": true
+   }
+  }
+ ]
+}

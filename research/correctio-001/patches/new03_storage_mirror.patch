@@ -1,0 +1,135 @@
+diff --git a/src/ai_coordinator/storage.py b/src/ai_coordinator/storage.py
+index 3099b09..6289992 100644
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -145,6 +145,37 @@ def project_path(path: Union[str, Path]) -> str:
+         raise ValueError(f"Diretorio do projeto nao existe: {resolved}")
+     return str(resolved)
+ 
++@contextlib.contextmanager
++def _mirror_file_lock(lock_path: Path):
++    """Cross-process exclusive lock for one task mirror (flock on POSIX, msvcrt on Windows)."""
++    fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o600)
++    try:
++        if os.name == "nt":
++            import msvcrt
++            deadline = time.monotonic() + 10.0
++            while True:
++                try:
++                    msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
++                    break
++                except OSError:
++                    if time.monotonic() > deadline:
++                        raise
++                    time.sleep(0.01)
++        else:
++            import fcntl
++            fcntl.flock(fd, fcntl.LOCK_EX)
++        yield
++    finally:
++        try:
++            if os.name == "nt":
++                import msvcrt
++                os.lseek(fd, 0, 0)
++                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
++        except OSError:
++            pass
++        os.close(fd)
++
++
+ def atomic_json(path: Path, data: Any) -> None:
+     path.parent.mkdir(parents=True, exist_ok=True)
+     tmp = path.with_suffix(f".tmp-{uuid.uuid4().hex[:8]}")
+@@ -385,6 +416,7 @@ class Store:
+         from .tool_broker import ToolBroker
+         self.tool_broker = ToolBroker(store=self)
+         self._post_commit_scopes: List[List[Callable[[], Any]]] = []
++        self.mirror_failures: List[Dict[str, Any]] = []
+ 
+     def enter_savepoint_scope(self) -> None:
+         """Create a new scope level for post-commit actions inside an inner savepoint."""
+@@ -1021,7 +1053,11 @@ class Store:
+                         actions.extend(s)
+                     self._post_commit_scopes.clear()
+                     for act in actions:
+-                        act()
++                        try:
++                            act()
++                        except Exception as exc:  # noqa: BLE001 - the transaction is already committed
++                            self.mirror_failures.append({"task_id": None, "revision": None,
++                                                         "error": f"{type(exc).__name__}: {exc}"})
+ 
+     def _record_event(
+         self,
+@@ -1060,8 +1096,38 @@ class Store:
+         value["landing_checks"] = self.mission_control.get_landing_checks(ident)
+         return value
+ 
+-    def mirror(self, value: Dict[str, Any]) -> None:
+-        atomic_json(self.root / "tasks" / value["id"] / "state.json", value)
++    def mirror(self, value: Dict[str, Any], force: bool = False) -> None:
++        """Write the derived disk mirror. SQLite is the authority: a mirror write is monotonic per task
++        (an older revision never replaces a newer one) and retried on transient sharing violations."""
++        path = self.root / "tasks" / value["id"] / "state.json"
++        path.parent.mkdir(parents=True, exist_ok=True)
++        with _mirror_file_lock(path.with_name("state.json.lock")):
++            try:
++                on_disk = json.loads(path.read_text(encoding="utf-8")).get("revision")
++            except (OSError, ValueError, AttributeError):
++                on_disk = None
++            if not force and isinstance(on_disk, int) and isinstance(value.get("revision"), int) and on_disk >= value["revision"]:
++                return
++            delay = 0.01
++            for attempt in range(6):
++                try:
++                    atomic_json(path, value)
++                    return
++                except PermissionError:
++                    if attempt == 5:
++                        raise
++                    time.sleep(delay)
++                    delay *= 2
++
++    def _safe_mirror(self, value: Dict[str, Any]) -> str:
++        """Post-commit mirror that never turns a committed write into a reported failure."""
++        try:
++            self.mirror(value)
++            return "ok"
++        except Exception as exc:  # noqa: BLE001 - mirror is a cache; reconcile_task_mirrors repairs it
++            self.mirror_failures.append({"task_id": value.get("id"), "revision": value.get("revision"),
++                                         "error": f"{type(exc).__name__}: {exc}"})
++            return "stale"
+ 
+     def reconcile_task_mirrors(self) -> Dict[str, Any]:
+         """Reconcile disk mirrors with SQLite: quarantine unverified folders, ignore symlinks/system dirs,
+@@ -1130,7 +1196,8 @@ class Store:
+             if needs_repair:
+                 try:
+                     task_data = self.task(tid)
+-                    self.mirror(task_data)
++                    # SQLite is the authority: reconciliation may move a mirror backwards (e.g. corrupt revision 9999).
++                    self.mirror(task_data, force=True)
+                     report["repaired"].append(tid)
+                 except Exception:
+                     pass
+@@ -1186,7 +1253,7 @@ class Store:
+             created_task = self.task(ident)
+         # Mirror is executed ONLY after the outermost transaction has committed!
+         if mirror:
+-            self.defer_post_commit(lambda: self.mirror(created_task))
++            self.defer_post_commit(lambda: self._safe_mirror(created_task))
+         return created_task
+ 
+     def context(self, project: Union[str, Path]) -> List[Dict[str, Any]]:
+@@ -1221,7 +1288,10 @@ class Store:
+             )
+             self.mission_control.on_checkpoint_recorded(ident)
+             updated_task = self.task(ident)
+-        self.defer_post_commit(lambda: self.mirror(updated_task))
++        outcome: Dict[str, str] = {}
++        mirror_value = dict(updated_task)
++        self.defer_post_commit(lambda: outcome.setdefault("mirror", self._safe_mirror(mirror_value)))
++        updated_task["mirror_status"] = outcome.get("mirror", "deferred")
+         return updated_task
+ 
+     def runs(self, ident: str) -> List[Dict[str, Any]]:

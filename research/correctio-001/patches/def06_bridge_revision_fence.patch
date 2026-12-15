@@ -1,0 +1,16 @@
+diff --git a/src/ai_coordinator/bridge.py b/src/ai_coordinator/bridge.py
+index 695d418..6807d5d 100644
+--- a/src/ai_coordinator/bridge.py
++++ b/src/ai_coordinator/bridge.py
+@@ -591,6 +591,11 @@ class BridgeRuntime:
+ 
+     def _call(self, tool: str, params: dict[str, Any], operation_key: Optional[str]) -> dict[str, Any]:
+         row = _session_row(self.store, self.session_id)
++        current = self.store.db.execute("SELECT revision FROM tasks WHERE id=?", (row["task_id"],)).fetchone()
++        if current is None or int(current[0]) != int(row["revision"]):
++            raise BridgeError("revision_stale",
++                              f"Sessao vinculada a revisao {row['revision']}; tarefa esta na revisao "
++                              f"{current[0] if current else '?'}. Abra nova sessao.")
+         session_tools = json.loads(row["tools_json"])
+         if tool not in session_tools:
+             raise BridgeError("tool_not_in_session", f"Ferramenta '{tool}' fora do escopo da sessao")

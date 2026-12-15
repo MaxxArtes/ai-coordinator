@@ -1,0 +1,59 @@
+{
+ "ai_coordinator_file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+ "python": "3.13.18",
+ "platform": "linux",
+ "mirror_failure": {
+  "first_call": {
+   "reported": "FAILURE PermissionError"
+  },
+  "db_revision_after_first_call": 2,
+  "committed_but_reported_failure": true,
+  "client_retry_same_revision": "ValueError: Revisao mudou: releia resume antes de gravar",
+  "disk_revision": 1
+ },
+ "stale_overwrite": [
+  {
+   "a_committed_rev": 2,
+   "b_committed_rev": 3,
+   "db_revision": 3,
+   "disk_revision": 2,
+   "old_revision_overwrote_new": true
+  },
+  {
+   "a_committed_rev": 2,
+   "b_committed_rev": 3,
+   "db_revision": 3,
+   "disk_revision": 2,
+   "old_revision_overwrote_new": true
+  },
+  {
+   "a_committed_rev": 2,
+   "b_committed_rev": 3,
+   "db_revision": 3,
+   "disk_revision": 2,
+   "old_revision_overwrote_new": true
+  },
+  {
+   "a_committed_rev": 2,
+   "b_committed_rev": 3,
+   "db_revision": 3,
+   "disk_revision": 2,
+   "old_revision_overwrote_new": true
+  },
+  {
+   "a_committed_rev": 2,
+   "b_committed_rev": 3,
+   "db_revision": 3,
+   "disk_revision": 2,
+   "old_revision_overwrote_new": true
+  }
+ ],
+ "concurrent_same_revision": {
+  "results": {
+   "ValueError": 7,
+   "ok": 1
+  },
+  "db_revision": 2,
+  "disk_revision": 2
+ }
+}

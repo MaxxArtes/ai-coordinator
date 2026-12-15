@@ -1,0 +1,48 @@
+diff --git a/src/ai_coordinator/process.py b/src/ai_coordinator/process.py
+index 7c15de4..b0c3cb5 100644
+--- a/src/ai_coordinator/process.py
++++ b/src/ai_coordinator/process.py
+@@ -908,6 +908,28 @@ class PosixProcessController:
+             if pidfd is not None:
+                 os.close(pidfd)
+ 
++    @staticmethod
++    def _group_only_zombies(pgid: int) -> bool:
++        if not sys.platform.startswith("linux"):
++            return False
++        found = False
++        try:
++            entries = os.listdir("/proc")
++        except OSError:
++            return False
++        for entry in entries:
++            if not entry.isdigit():
++                continue
++            try:
++                fields = Path(f"/proc/{entry}/stat").read_text(encoding="ascii", errors="replace").rsplit(")", 1)[1].split()
++            except (OSError, IndexError):
++                continue
++            if len(fields) > 2 and fields[2] == str(pgid):
++                found = True
++                if fields[0] not in ("Z", "X"):
++                    return False
++        return found
++
+     @classmethod
+     def terminate_process_group(cls, pgid: int, timeout_seconds: float = 5.0) -> TerminationResult:
+         """Terminate an entire process group safely."""
+@@ -923,9 +945,13 @@ class PosixProcessController:
+         while time.monotonic() < deadline:
+             try:
+                 os.killpg(pgid, 0)
+-                time.sleep(0.05)
+             except ProcessLookupError:
+                 return TerminationResult(True, None, "terminated", time.monotonic() - start, "Process group terminated with SIGTERM")
++            # CORRECTIO DEF-03: an unreaped (zombie) leader keeps the group "alive" for killpg(…, 0);
++            # on Linux the group is done when every remaining member is a zombie.
++            if cls._group_only_zombies(pgid):
++                return TerminationResult(True, None, "terminated", time.monotonic() - start, "Process group terminated with SIGTERM")
++            time.sleep(0.05)
+ 
+         try:
+             os.killpg(pgid, signal.SIGKILL)

@@ -1,0 +1,18 @@
+{
+ "ai_coordinator_file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+ "call_at_open_revision": "success",
+ "task_revision_now": 2,
+ "session_revision": 1,
+ "call_after_task_advanced": "success",
+ "fresh_attach_after_advance": "success",
+ "open_session_with_stale_revision": "rejected BridgeError: Revisao 1 difere da revisao atual 2 da tarefa"
+}
+{
+ "ai_coordinator_file": "/tmp/cx6/src/ai_coordinator/__init__.py",
+ "call_at_open_revision": "success",
+ "task_revision_now": 2,
+ "session_revision": 1,
+ "call_after_task_advanced": "BridgeError: revision_stale Sessao vinculada a revisao 1; tarefa esta na revisao 2. Abra nova sessao.",
+ "fresh_attach_after_advance": "BridgeError: revision_stale Sessao vinculada a revisao 1; tarefa esta na revisao 2. Abra nova sessao.",
+ "open_session_with_stale_revision": "rejected BridgeError: Revisao 1 difere da revisao atual 2 da tarefa"
+}
