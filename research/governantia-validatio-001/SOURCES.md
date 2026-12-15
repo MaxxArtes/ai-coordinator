@@ -22,3 +22,11 @@ feature/consolidatio-core-001 retornou 404; a011304 não foi resolvido pelo GitH
 Verificação posterior do snapshot público: compare 8161b5b→89f3b4f identificou quatro arquivos relevantes de src/tests alterados. A árvore reconstruída conferiu **119/119 blobs de src/tests** contra GitHub. Testes puderam usar esse snapshot sem desabilitar validação TLS para Git. REMOTE LAB: além do SHA externo, 33 entradas do manifesto do tar foram conferidas sem executar o código. No ramo de Resource Governor, 8 testes passaram e um Windows-only foi ignorado.
 
 No ramo 657479bd, ATB significa **Adaptive Transition Buffer**, protocolo de transição, conforme docs/atb-specification.md. Ele não foi tomado como evidência de um componente chamado Adaptive Task Broker. Escopo oficial ou fonte adicional desse nome permanece em aberto.
+
+## Continuidade · 15/12/2026
+
+GOV-084: resumo recuperado do relatório periódico 128 confirma hipótese de capacidade humana limitante. O texto completo e evidência humana do relatório não foram recuperados. Continua diferença entre hipótese, estudos públicos e simulação.
+
+O relato local mais novo associa a ativação da 0.7.0a3 a b427e5f, 16/16 estruturais, 16/16 estabilidade, SECURITAS 001 com 18 critérios registrados e 20/21 casos adversariais. A falha resume no Windows e esses totais seguem sem reteste neste laboratório. A branch consolidatio e b427e5f não puderam ser resolvidos no GitHub. Os resultados apenas fazem referência a dados informados, sem acesso à instalação ou às credenciais.
+
+QB002 e EFFICIENCY públicos: recontados na origem pinada em data/cp3. Os 38 registros projetados têm somente estatísticas necessárias. Sem chamadas novas a modelos nem inclusão de prompts ou credenciais.

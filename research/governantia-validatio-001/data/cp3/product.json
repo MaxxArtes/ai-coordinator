@@ -1,0 +1,16 @@
+{
+  "baseline": "ai-coordinator 0.6.1",
+  "upgraded": "ai-coordinator 0.7.0a2",
+  "resume_shared_fields_equal": true,
+  "resume_cli_only_fields": [
+    "contextual_insights"
+  ],
+  "unicode_preserved": true,
+  "state_preserved_after_package_uninstall": true,
+  "runtime_deps_inherited": true,
+  "workers": 0,
+  "wheel_sha256": {
+    "ai_coordinator-0.6.1-py3-none-any.whl": "4b184094251529515a787ea8a2a70db7a4fb3049dbf2b8507fb22b5807e68b2c",
+    "ai_coordinator-0.7.0a2-py3-none-any.whl": "61b85f5aa11d101b177766359abbfe87cbf56ecb5cf48068a9c6fea86340eaed"
+  }
+}

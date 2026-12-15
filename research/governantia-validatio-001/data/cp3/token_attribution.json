@@ -1,0 +1,165 @@
+{
+  "published": {
+    "arms": {
+      "A": {
+        "input": 34,
+        "cache_creation": 35615,
+        "cache_read": 372212,
+        "output": 6821,
+        "total": 414682,
+        "n": 3,
+        "bridge_operations": 0
+      },
+      "B": {
+        "input": 44,
+        "cache_creation": 40812,
+        "cache_read": 527160,
+        "output": 8695,
+        "total": 576711,
+        "n": 3,
+        "bridge_operations": 0
+      },
+      "C": {
+        "input": 40,
+        "cache_creation": 37975,
+        "cache_read": 461541,
+        "output": 7118,
+        "total": 506674,
+        "n": 3,
+        "bridge_operations": 0
+      },
+      "D": {
+        "input": 34,
+        "cache_creation": 35463,
+        "cache_read": 378211,
+        "output": 6225,
+        "total": 419933,
+        "n": 3,
+        "bridge_operations": 0
+      },
+      "Dm": {
+        "input": 44,
+        "cache_creation": 39653,
+        "cache_read": 508406,
+        "output": 5948,
+        "total": 554051,
+        "n": 3,
+        "bridge_operations": 4
+      },
+      "E": {
+        "input": 42,
+        "cache_creation": 53897,
+        "cache_read": 495726,
+        "output": 6272,
+        "total": 555937,
+        "n": 3,
+        "bridge_operations": 3
+      }
+    },
+    "e_minus_a": {
+      "input": 8,
+      "cache_creation": 18282,
+      "cache_read": 123514,
+      "output": -549,
+      "total": 141255
+    }
+  },
+  "synthetic_budget": [
+    {
+      "arm": "complete",
+      "category": "tool_schema",
+      "bytes": 3080,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "intermediate_calls",
+      "bytes": 1394,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "repeated_context",
+      "bytes": 6480,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "receipts",
+      "bytes": 3400,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "coordination",
+      "bytes": 1634,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "search_results",
+      "bytes": 4375,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "resend",
+      "bytes": 2255,
+      "tokens": null
+    },
+    {
+      "arm": "complete",
+      "category": "shared_memory",
+      "bytes": 860,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "tool_schema",
+      "bytes": 3080,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "intermediate_calls",
+      "bytes": 697,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "repeated_context",
+      "bytes": 1620,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "receipts",
+      "bytes": 680,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "coordination",
+      "bytes": 980,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "search_results",
+      "bytes": 1750,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "resend",
+      "bytes": 0,
+      "tokens": null
+    },
+    {
+      "arm": "combined",
+      "category": "shared_memory",
+      "bytes": 1032,
+      "tokens": null
+    }
+  ]
+}
