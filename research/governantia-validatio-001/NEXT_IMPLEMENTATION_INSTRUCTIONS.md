@@ -14,3 +14,7 @@ Cada página é autônoma. Conciliar primeiro com o painel oficial e o snapshot 
 10. [Processamento distribuído](instructions/10.md) · Promissora, necessitando validação adicional
 11. [Modularidade e distribuição](instructions/11.md) · Pronta para implementação
 12. [Facilidade de instalação e utilização comercial](instructions/12.md) · Bloqueada
+
+## Atualização CP-004
+
+As 12 páginas possuem addendum CP-004. Executar primeiro os gates de contrato resume/alpha.3, depois lote durável e instrumentação de tokens. Ordenação adaptativa permanece em sombra. [Resultados e limites](CP004_RESULTS.md)

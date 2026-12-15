@@ -1,0 +1,90 @@
+[
+  {
+    "fixture": 0,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 1,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 2,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 3,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 4,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 5,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 6,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  },
+  {
+    "fixture": 7,
+    "before_api": "reserved",
+    "after_cli": "interrupted",
+    "after_api": "interrupted",
+    "exit_code": null,
+    "ended": null,
+    "cli_contextual_insights": true,
+    "api_contextual_insights": false,
+    "worker_started": false
+  }
+]

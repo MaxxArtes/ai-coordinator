@@ -22,3 +22,7 @@ Base pública 89f3b4f, [pyproject](https://github.com/MaxxArtes/ai-coordinator/b
 | Configuração, documentação e portabilidade | Matriz de suporte e README públicos | Instalação limpa Windows/Linux/macOS, localidade, compatibilidade com paths, diagnóstico orientado à pessoa. |
 
 A licença declarada no pyproject é PolyForm Noncommercial. Conversão em oferta comercial exige decisão do titular sobre distribuição e licença; este relatório não a decide. Não iniciar interface nesta etapa. Governança e autoridade devem ser comuns a todos os consumidores.
+
+## Atualização CP-004
+
+Core/CLI/API: PR-03 achou diferença de efeitos em fixture alpha.2. MCP: ligação verificada por fonte, transporte pendente. pip: roda atualização offline com dependências herdadas. npm, SDKs, Desktop, Web e Docker: exigir testes próprios conforme estado confirmado no checkout; nenhuma interface implementada. [Resultados e limites](CP004_RESULTS.md)

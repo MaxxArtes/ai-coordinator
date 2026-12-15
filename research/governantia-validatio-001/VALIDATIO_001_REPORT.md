@@ -9,3 +9,7 @@ A matriz valida a origem de cada afirmação. Onde o painel oficial não foi rec
 A reconstrução de 89f3b4f conferiu 119/119 blobs de src/tests. O Resource Governor foi testado independentemente no commit 1d170c5b: 8 aprovados e um skip Windows-only. Isso comprova o recorte Linux de uma branch separada. O binário Codex disponível mostrou 0.172.0-alpha.2; Claude Code, AGY, OpenCode, Gemini CLI e PowerShell não estavam no PATH consultado. Não confundir o binário Codex presente com sessão autenticada ou homologação de qualquer adaptador.
 
 GV-04 exercitou APIs reais do Core público em oito fixtures de ativação. Nenhuma alteração operacional, privada ou nas branches de produto.
+
+## Atualização CP-004
+
+VA-05 confirma relevância de commit em lote sob saturação; PR-03 comprova diferença Linux CLI/API. Gate alpha.3 e homologação de canal permanecem pendentes. [Resultados e limites](CP004_RESULTS.md)

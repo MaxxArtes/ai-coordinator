@@ -18,3 +18,7 @@
 ## GOV-078 já existe em parte no Core público
 
 GV-04 compôs APIs reais no snapshot 89f3b4f, em oito bancos SQLite descartáveis. O mesmo plano, com orçamento 5 versus 120, mudou `at_risk / replan_proposal` para `nominal / continue`. Em ambas as condições: ausência de aprovação causou ProposalNotApprovedError; Oracle sem prova, InvariantVerificationError; recurso incerto, UnresolvedResourceError. Revisão continuou em 1 nos seis bloqueios e avançou para 2 nas duas combinações aptas. Não havia workers vivos nem efeitos externos. Evidência de que a fronteira já opera no gate de ativação da revisão. Próximo incremento é validar as fronteiras compostas e medir capacidade real global, evitando reimplementar a separação demonstrada.
+
+## Atualização CP-004
+
+Atribuir à estimativa de capacidade a maior perda observada no novo fixture. Preservar separação Predictor, Oracle e Ledger; a confiança estimada não justificou promoção. [Resultados e limites](CP004_RESULTS.md)

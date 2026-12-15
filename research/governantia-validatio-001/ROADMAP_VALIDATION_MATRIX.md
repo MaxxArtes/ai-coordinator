@@ -20,3 +20,7 @@ Os nomes seguem a lista fornecida. **Denominadores oficiais ausentes ficam como 
 HUMANITAS é trilha do próximo ciclo. Sem linha ou pontuação adicional.
 
 GV-04 acrescenta evidência às dimensões 2, 3 e 9: a separação GOV-078 já opera no gate de revisão da alpha.2 pública em oito fixtures, mas não resolve o gate de capacidade no backend produtivo.
+
+## Atualização CP-004
+
+CP-004 atualiza as evidências das mesmas 12 dimensões, preservando denominadores e critérios do painel. Os 16/16 reportados em cada conjunto local, os 18 critérios de segurança e os 20/21 adversariais aguardam reconciliação documental e por versão. [Resultados e limites](CP004_RESULTS.md)

@@ -18,3 +18,7 @@ VA-03: 12 ensaios físicos adicionais de leitor SQLite, validando 4.096 registro
 RG-R1: 8 testes aprovados e 1 ignorado em 1d170c5b, ramo de Resource Governor. O caso ignorado exige Win32. Não agregar os testes ao denominador de estabilidade do painel.
 
 GV-04: oito composições físicas do Core alpha.2. Mudança da recomendação preditiva, mesmos seis bloqueios exigidos e dois avanços de revisão quando aptos. As fixtures não executam workers.
+
+## Atualização CP-004
+
+CP-003/004 adicionam 3.840 rodadas simuladas e 236 ensaios locais, mais um smoke de empacotamento. A primeira asserção de paridade integral falhou e está documentada em PR-03. [Resultados e limites](CP004_RESULTS.md)

@@ -17,3 +17,16 @@ Ordem sugerida: recuperar painel oficial e a011304, refazer gate alpha.3 e worke
 Para separar hipótese de implementação existente, reproduzir o probe composto GOV-078 do Core público a partir deste diretório:
 
     PYTHONPATH=/checkout/alpha2/src python3 -m experiments.core_composition
+
+## Continuidade a partir do CP-004
+
+No diretório de pesquisa, use os comandos abaixo. Os quatro conjuntos simulados e a auditoria pareada são determinísticos. SQLite, memória, empacotamento e resume requerem novas medições locais; seus tempos variam.
+
+    python3 -m experiments.cp4_reproduce
+    python3 -m experiments.cp4_sqlite_writers > /tmp/gv-va05.json
+    python3 -m experiments.cp3_sqlite > /tmp/gv-va04.json
+    python3 -m experiments.cp3_memory > /tmp/gv-cm02.json
+    PYTHONPATH=/checkout/alpha2/src python3 -m experiments.cp4_resume_semantics > /tmp/gv-pr03.json
+    python3 -m experiments.cp3_product --alpha /checkout/alpha2 --stable /checkout/stable
+
+Próximo lote útil: rodar campanha de pareamento com formatos de carga distintos, testar o contrato resume na candidata homologável, executar escritor único com entradas sustentadas e deadline de flush, e obter telemetria real de uma ablação de tokens autorizada. Preservar o estado das filas antes da admissão ao estudar GOV-084. Ler [retestes e limitações](CP004_RESULTS.md).

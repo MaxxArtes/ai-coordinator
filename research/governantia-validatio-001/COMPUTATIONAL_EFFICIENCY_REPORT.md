@@ -13,3 +13,7 @@ Lote de 32 completou o processamento ~5,05× mais rápido, mas sua cauda mediana
 INTEGRATIO CP-002 já testou leitura agrupada. EXPLORATIO CP-003 encontrou índice local melhor que subprocessos nas cargas ensaiadas. Os ativos devem ser medidos por rota: diferença CPU, bytes, turnos e qualidade. Não houve evidência nova que justifique portar o Core para Rust/Go. Suítes na máquina local devem reproduzir contexto de p99 da FIRMITAS separadamente.
 
 VA-03 adiciona 12 execuções físicas. Com leitor segurando snapshot, o pico mediano de WAL cresceu de 156.592 para 1.203.072 bytes (~7,68×); a mediana de p99 por commit foi de 0,216 para 0,230 ms. No checkpoint passivo típico final, 292 frames com dois transferidos, frente a 36/36 sem leitor. Soltar o leitor permitiu truncamento e os 4.096 registros permaneceram íntegros. Monitorar idade do leitor, frames e tamanho de WAL no piloto. Extrapolar perda em disco ou congestionamento multimeios exige ensaio específico.
+
+## Atualização CP-004
+
+VA-05 comparou 1/4 escritores com a mesma política terminal. Lote 16 com 1 escritor teve 16,3 ms de mediana em 8.192 eventos contra 42,3 ms com 4, neste replay. [Resultados e limites](CP004_RESULTS.md)

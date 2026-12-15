@@ -16,3 +16,7 @@
 | 12. Facilidade de instalação e utilização comercial | Bloqueada | Gate comercial depende de decisão de licenciamento; validação de instalação limpa pode começar. |
 
 A classe identifica o incremento descrito, nunca maturidade percentual do produto. Checkpoint e teste são evidências para revisão. Gate experimental novo não substitui denominador oficial.
+
+## Atualização CP-004
+
+Próximo gate executável: contrato de consulta/reconciliação e protótipo de writer único com lote e rollback. Permanece a exigência de homologação alpha.3, política de revisão humana e baseline oficial. [Resultados e limites](CP004_RESULTS.md)

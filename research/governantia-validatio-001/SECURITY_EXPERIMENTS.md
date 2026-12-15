@@ -7,3 +7,7 @@ O Core dirigido teve 59 aprovações e três skips. REMOTE LAB 002 documenta tes
 O tratamento para evidência obrigatória desconhecida é manter a operação suspensa, não reenviar nem liberar reserva por timeout apenas. Revisão com incerteza material >20% continua sob política humana vigente. Debito de duração de reserva deve ser observado separadamente do resultado.
 
 GV-04 confirma composição real de gate de aprovação, Oracle e Ledger para ativação de revisão em α2 pública. Predictor alternou a recomendação mantendo os mesmos bloqueios. A execução autorizada foi apenas ativação de registro em bancos descartáveis, sem efeitos externos ou worker ativo.
+
+## Atualização CP-004
+
+GV-05 manteve o mesmo Oracle/Ledger e passou verificação de cada rastro. Evidência local relatada de Windows não foi reproduzida. Solicitar confirmação de commit, ambiente, dump restrito e escopo do teste antes de mudar o gate. [Resultados e limites](CP004_RESULTS.md)

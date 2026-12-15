@@ -1,0 +1,177 @@
+{
+  "effects": [
+    {
+      "regime": "accurate",
+      "baseline": "fifo",
+      "treatment": "calibrated",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": 0.5,
+      "interval": [
+        -2.5,
+        2.5
+      ],
+      "improved": 16,
+      "worsened": 13
+    },
+    {
+      "regime": "accurate",
+      "baseline": "fifo",
+      "treatment": "aging",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": 2.0,
+      "interval": [
+        1.0,
+        5.5
+      ],
+      "improved": 22,
+      "worsened": 10
+    },
+    {
+      "regime": "accurate",
+      "baseline": "fifo",
+      "treatment": "reservation_only",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": -9.0,
+      "interval": [
+        -10.0,
+        -7.0
+      ],
+      "improved": 0,
+      "worsened": 32
+    },
+    {
+      "regime": "wrong",
+      "baseline": "fifo",
+      "treatment": "calibrated",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    {
+      "regime": "wrong",
+      "baseline": "fifo",
+      "treatment": "aging",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": 2.0,
+      "interval": [
+        1.0,
+        5.5
+      ],
+      "improved": 22,
+      "worsened": 10
+    },
+    {
+      "regime": "wrong",
+      "baseline": "fifo",
+      "treatment": "reservation_only",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": -9.5,
+      "interval": [
+        -12.0,
+        -6.0
+      ],
+      "improved": 4,
+      "worsened": 27
+    },
+    {
+      "regime": "shock",
+      "baseline": "fifo",
+      "treatment": "calibrated",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": 1.0,
+      "interval": [
+        -2.0,
+        3.0
+      ],
+      "improved": 17,
+      "worsened": 12
+    },
+    {
+      "regime": "shock",
+      "baseline": "fifo",
+      "treatment": "aging",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": 2.0,
+      "interval": [
+        1.0,
+        5.5
+      ],
+      "improved": 22,
+      "worsened": 10
+    },
+    {
+      "regime": "shock",
+      "baseline": "fifo",
+      "treatment": "reservation_only",
+      "metric": "on_time",
+      "n": 32,
+      "paired_median": -8.0,
+      "interval": [
+        -10.0,
+        -6.0
+      ],
+      "improved": 1,
+      "worsened": 30
+    },
+    {
+      "regime": "limited_480",
+      "baseline": "compute",
+      "treatment": "human",
+      "metric": "approved",
+      "n": 32,
+      "paired_median": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "improved": 9,
+      "worsened": 8
+    },
+    {
+      "regime": "limited_480",
+      "baseline": "compute",
+      "treatment": "human",
+      "metric": "end_to_end_delay",
+      "n": 32,
+      "paired_median": 1.5,
+      "interval": [
+        -0.75,
+        2.5
+      ],
+      "improved": 18,
+      "worsened": 13
+    },
+    {
+      "regime": "limited_480",
+      "baseline": "compute",
+      "treatment": "human",
+      "metric": "worker_ticks",
+      "n": 32,
+      "paired_median": -414.5,
+      "interval": [
+        -421.0,
+        -404.0
+      ],
+      "improved": 0,
+      "worsened": 32
+    }
+  ],
+  "historical_run_counts": {
+    "haiku-r3": 18,
+    "haiku-ts-r3": 12,
+    "sonnet-r2": 8
+  }
+}
