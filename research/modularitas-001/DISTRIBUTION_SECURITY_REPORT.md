@@ -19,3 +19,7 @@ Incluído [SBOM CycloneDX experimental](data/sbom-lab.cdx.json), gerado de evid�
 ## Atualização CP-006
 
 Lock de hash recusou wheel adulterado de mesma versão no pacote offline e no cutover; a nova tentativa após interrupção coleta resíduos sem tocar a release ativa. [M14](data/distribution.json) · [M15](data/cutover.json) · [M22](data/cutover-gc.json)
+
+## Atualização CP-009/CP-010
+
+Com os wheels originais do PyPI (M25): procedência conferida em leitura independente do PyPI, lock fixado com hashes, instalação totalmente offline e seis controles negativos recusados. O ponto fraco medido é o atacante que troca o wheel e reescreve o lock: o pip aceita, e só o inventário independente com os digests do PyPI detecta. Seis dependências (annotated-types, cffi, h11, opentelemetry-api, pycparser, pydantic-core) não têm atestado de publicação. [CP-009](checkpoints/CP-009.md)

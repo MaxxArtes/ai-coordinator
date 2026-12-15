@@ -34,6 +34,9 @@ O tempo das chamadas reais pode variar. Repetições de ativação/consistência
 | M21 | [interpretadores](data/interpreters.json) | [interpreter_lab](experiments/interpreter_lab.py) | 82 testes do próprio Core em 3.11, 3.12, 3.13 e 3.14 |
 | M22 | [limpeza](data/cutover-gc.json) | [cutover_gc_lab](experiments/cutover_gc_lab.py) | 14 interrupções e nova tentativa com coleta de resíduos |
 | M23 | [patch mínimo](data/core-patch.json) | [patch_lab](experiments/patch_lab.py), [patch](prototypes/core_minimal.patch) | Quatro correções locais em cópia da alpha.2, testes do Core em 3.11–3.14 |
+| M25 | [wheels](data/wheels.json), [lock-full](data/lock-full.txt), [lock-core](data/lock-core.txt) | [wheels_lab](experiments/wheels_lab.py) | Wheels originais do PyPI, procedência, instalação offline mínima, completa e embutida, seis controles negativos |
+| M26 | [concorrência e guarda](data/concurrency-guard.json) | [concurrency_guard_lab](experiments/concurrency_guard_lab.py), [schema_guard](prototypes/schema_guard.py) | Leitura somente leitura sob escrita contínua; recusa de binário antigo e de banco estranho |
+| M27 | [MCP sem cota](data/mcp-quota.json) | [mcp_quota_lab](experiments/mcp_quota_lab.py) | Ferramentas MCP padrão sem rede; classificação de consumo de cota |
 
 Tempos de M13, M20 e M21 vêm de um único host Linux e servem para comparação relativa, não como meta de desempenho.
 

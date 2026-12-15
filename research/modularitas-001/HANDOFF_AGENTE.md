@@ -62,3 +62,14 @@ Copia a alpha.2 para diretório temporário, aplica o patch e mede original × p
 
 Rodar a partir de checkout git (o preflight do piloto lê git rev-parse HEAD) e sem rede: alguns testes tentam openrouter.ai.
 
+
+CP-009 e CP-010 (wheels originais baixados com autorização; repetir o download só com aprovação):
+
+    for v in 3.11 3.13 3.14; do python3 -m pip download --only-binary=:all: --python-version $v --implementation cp \
+      --platform manylinux_2_34_x86_64 --platform manylinux2014_x86_64 --platform manylinux_2_17_x86_64 \
+      -d /tmp/m25/dl${v/./} "mcp==2.3.0" "cryptography==50.0.1"; done
+    python3 -m experiments.wheels_lab /tmp/m25 /checkout/alpha2 > /tmp/wheels.json
+    python3 -m experiments.concurrency_guard_lab /checkout/alpha2 /checkout/v051 $(mktemp -d) > /tmp/concurrency-guard.json
+    python3 -m experiments.mcp_quota_lab /tmp/m25/runs/full_py313/bin/python /checkout/alpha2 $(mktemp -d) > /tmp/mcp-quota.json
+
+Toda instalação do M25 roda em `unshare -rn` (sem rede). O M27 não chama delegate_to_worker.

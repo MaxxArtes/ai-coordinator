@@ -55,3 +55,11 @@ Resolvido experimentalmente: migração entre schemas diferentes com interrupç�
 
 Continua pendente: alpha.3 (não disponível), Windows e macOS em execução real, wheels originais das dependências baixados e verificados, build e e2e do Desktop/Web, assinatura e SBOM de fornecedor, painel oficial com IDs e denominador. O estado informado de 73% não foi recalculado.
 
+
+## CP-009 · 15/12/2026 12:35 Cuiabá (16:35 UTC)
+
+Campanha estendida com autorização do Maxx para baixar os wheels originais do PyPI. M25: 34 wheels de 28 pacotes, todos com hash igual ao PyPI, 22 com atestado de origem. Instalação offline com hashes passou no Core mínimo (3.11 e 3.13), no completo com MCP (3.13) e no Python embutido movido de pasta (3.14). Seis controles negativos falharam fechado; o caso adulterado e relockado só foi pego pela verificação independente. [Checkpoint](checkpoints/CP-009.md)
+
+## CP-010 · 15/12/2026 12:37 Cuiabá (16:37 UTC)
+
+M26: leitura somente leitura sob escrita contínua sem erros e com 3 vezes mais vazão; guarda de época de schema recusa a 0.5.1 diante de banco mais novo, enquanto o controle sem guarda abre. M27: 7 das 8 ferramentas MCP padrão rodam sem rede; só delegate_to_worker pode consumir cota. Instruções consolidadas com a tabela do que está comprovado e do que exige homologação. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-010.md)

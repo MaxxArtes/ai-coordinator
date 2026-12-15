@@ -57,3 +57,33 @@ Cada ordem abaixo vem de um resultado medido. Não reescrever o Core: as mudanç
 
 As ordens 1, 3 e 4 acima já têm uma forma mínima medida: [core_minimal.patch](prototypes/core_minimal.patch), aplicável com `git apply` na raiz do repositório da alpha.2 (89f3b4f). Usar como ponto de partida, não como entrega: revisar, rodar a suíte completa e o SECURITAS da candidata, e combinar Store.open_readonly com o marcador de schema da ordem 2. Aceite: [M23](data/core-patch.json) reproduzido na candidata, com 3.11 coletando ou o pyproject exigindo 3.12, e a suíte completa sem regressão como no [M24](data/full-suite.json).
 
+
+## Consolidação final · CP-009 e CP-010 (M25–M27)
+
+Novas evidências que mudam as ordens acima:
+
+- **Ordem 2 (schema):** forma mínima pronta em [schema_guard.py](prototypes/schema_guard.py). Usar `PRAGMA application_id` fixo e a época em `PRAGMA user_version`, conferir antes de importar o Core e recusar com código próprio. A gravação da época deve entrar na transação da migração. Aceite: [M26b](data/concurrency-guard.json) reproduzido dentro do Core, com teste de interrupção entre migrar e marcar.
+- **Ordem 3 (Python 3.11):** com o wheel original do cryptography o 3.11 funciona sem patch ([M25](data/wheels.json)). O import preguiçoso continua recomendado para a API não carregar CLI e cryptography, mas deixa de ser bloqueio do 3.11.
+- **Ordem 5 (distribuição):** usar os locks [lock-core](data/lock-core.txt) e [lock-full](data/lock-full.txt) como modelo: versões fixadas, todos os hashes de plataforma, `--no-index --require-hashes --only-binary=:all:`. Oferecer dois perfis: Core mínimo (4 pacotes, cerca de 31 MB, sem MCP) e completo com MCP (30 pacotes, cerca de 54 MB). Incluir no lock um wheel para cada interpretador suportado: o 3.12 falhou fechado por falta de cp312.
+- **Ordem 6 (identidade):** além do manifesto da app, publicar fora do pacote o inventário das dependências com o sha256 do PyPI. O caso adulterado e relockado passou pelo pip e só foi pego por esse inventário independente. Depois da instalação, conferir o RECORD de todas as distribuições, não só a do Core.
+- **Consulta (ordem 1):** sob escrita contínua, o somente leitura deu 3 vezes mais vazão com 8 leitores, sem erro nem leitura rasgada ([M26a](data/concurrency-guard.json)).
+- **MCP sem cota:** marcar no describe quais ferramentas podem consumir cota. Hoje só `delegate_to_worker` pode; as outras 7 padrão e as 5 da ponte são locais ([M27](data/mcp-quota.json)).
+
+### O que está comprovado e o que ainda exige homologação
+
+| Mecanismo | Comprovado aqui (Linux x86_64, alpha.2) | Exige homologação |
+|---|---|---|
+| Instalação offline com lock fixado e hashes | Sim, 3.11, 3.13 e 3.14, sem rede (M25) | alpha.3; Windows e macOS com wheels próprios; 3.12 no lock |
+| Core mínimo sem MCP, agentes ou interface | Sim, CLI new e resume (M25) | alpha.3; Windows e macOS |
+| Python embutido relocável | Sim, pasta com espaço, CLI e MCP (M14, M25) | Runtime dedicado menor; assinatura no Windows; notarização no macOS |
+| Recusa de dependência adulterada, ausente, incompatível ou sem hash | Sim, 6 controles (M25) | Repetir no pipeline da alpha.3 |
+| Verificação independente contra o PyPI | Sim, pega o relock (M25) | Verificação Sigstore criptográfica dos atestados; 6 pacotes sem atestado |
+| Identidade de build por manifesto | Sim (M16) | Manifesto assinado da alpha.3 |
+| Consulta somente leitura | Sim, 8 leitores, zero erros (M20, M26a) | Implementação no Core; disco lento e Windows (bloqueios de arquivo) |
+| Guarda de época de schema | Protótipo fora do Core (M26b) | Dentro do Core, na transação de migração, com interrupção |
+| Cutover e rollback | Sim, 14 interrupções (M15, M22) | Windows (sem symlink atômico igual) e macOS |
+| MCP com SDK 2.x, sem cota | Sim, sem rede (M13, M25, M27) | alpha.3; ponte ativada pela campanha dona |
+| Patch mínimo do Core | Sim, suíte completa sem regressão (M23, M24) | Revisão, SECURITAS e aplicação na alpha.3 |
+| Desktop reusado na Web | Só análise estática (M18) | Build e e2e |
+
+O estado informado de 73% não foi recalculado.
