@@ -1,0 +1,16 @@
+{
+  "raw_hashes": [
+    "f8670c4fb3b43c186cef39a7d45ef7368ecba1bc5b6c34fa783c31dd228ab3b9",
+    "5d4f518847da5dd97cb32d6a3bcfd8dc594fbe1e7eb3fe4a0c95fe555fec4d67"
+  ],
+  "normalized_hashes": [
+    "1101d7c829afc727e04e93770ddd2af0de78eef5e1d5d0f8303f1c7243672579",
+    "1101d7c829afc727e04e93770ddd2af0de78eef5e1d5d0f8303f1c7243672579"
+  ],
+  "wheel_sha256": "37a7ad4d2a0c8b0b8dcd8e5609d106ab4a2a51be32bbf276c7191a7516681e8c",
+  "files_preserved": 59,
+  "canonical_wheel_equal": true,
+  "normalized_reproducible": true,
+  "normalized_bytes": 301641,
+  "raw_bytes": 312146
+}

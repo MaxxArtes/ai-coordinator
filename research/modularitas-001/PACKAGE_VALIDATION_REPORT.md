@@ -15,3 +15,7 @@ M01 usou Python 3.12.16 em ambiente virtual sem dependências herdadas, índice 
 | npm | Duas cópias idênticas, 6.725 bytes, sete arquivos; dependência ausente no cache bloqueou instalação |
 
 Durações de instalação local na campanha entre aproximadamente 0,45 e 0,70 s. CLI --version teve nove amostras; valores brutos e distribuição em [package.json](data/package.json). Sem medição de download, RSS ou atualização de produção. Publicação PyPI/npm não foi acionada. Proposta de homologação com wheelhouse original, travas por plataforma, metadados e licenças, sdist normalizado e verificação de assinatura antes de ativar. [Pip offline](https://pip.pypa.io/en/stable/user_guide/) · [Pip secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/).
+
+## CP-003 · Normalização do sdist experimental
+
+M09 preservou 59 digests internos e reproduziu o mesmo wheel em duas versões do sdist normalizado. Os sdists brutos diferiram entre si. A normalização fixa metadados, ordem e gzip, com perda intencional de timestamps/usuários da cópia provisória. Aplicar em pipeline apenas após testar o source tree completo, assinatura do artefato final e consumidores oficiais. [Prova](data/sdist-normalization.json)

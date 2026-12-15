@@ -1,0 +1,90 @@
+{
+  "comparison": "first_use_then_exit",
+  "positions": [
+    {
+      "rep": 0,
+      "mode": "cli",
+      "wall_ms": 154.370851,
+      "peak_rss_kib": 27324,
+      "returncode": 0
+    },
+    {
+      "rep": 0,
+      "mode": "reader",
+      "wall_ms": 184.822982,
+      "peak_rss_kib": 28752,
+      "returncode": 0
+    },
+    {
+      "rep": 1,
+      "mode": "reader",
+      "wall_ms": 155.996119,
+      "peak_rss_kib": 28756,
+      "returncode": 0
+    },
+    {
+      "rep": 1,
+      "mode": "cli",
+      "wall_ms": 202.51717,
+      "peak_rss_kib": 27324,
+      "returncode": 0
+    },
+    {
+      "rep": 2,
+      "mode": "cli",
+      "wall_ms": 146.443426,
+      "peak_rss_kib": 27324,
+      "returncode": 0
+    },
+    {
+      "rep": 2,
+      "mode": "reader",
+      "wall_ms": 160.667813,
+      "peak_rss_kib": 28756,
+      "returncode": 0
+    },
+    {
+      "rep": 3,
+      "mode": "reader",
+      "wall_ms": 172.748404,
+      "peak_rss_kib": 28756,
+      "returncode": 0
+    },
+    {
+      "rep": 3,
+      "mode": "cli",
+      "wall_ms": 239.244579,
+      "peak_rss_kib": 27380,
+      "returncode": 0
+    },
+    {
+      "rep": 4,
+      "mode": "cli",
+      "wall_ms": 175.640196,
+      "peak_rss_kib": 27324,
+      "returncode": 0
+    },
+    {
+      "rep": 4,
+      "mode": "reader",
+      "wall_ms": 192.609112,
+      "peak_rss_kib": 28752,
+      "returncode": 0
+    },
+    {
+      "rep": 5,
+      "mode": "reader",
+      "wall_ms": 225.165681,
+      "peak_rss_kib": 28748,
+      "returncode": 0
+    },
+    {
+      "rep": 5,
+      "mode": "cli",
+      "wall_ms": 170.545606,
+      "peak_rss_kib": 27328,
+      "returncode": 0
+    }
+  ],
+  "units": "Linux ru_maxrss KiB"
+}

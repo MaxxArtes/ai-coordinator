@@ -24,3 +24,7 @@ O Core público 0.7.0a2 funcionou em instalação limpa mínima Linux e foi oper
 ## CP-002 · Os dois limites confirmados
 
 O laboratório separou duas validações. Seis sessões MCP 1.29 negociaram stdio e preservaram estado no adaptador de consulta, com SDK interno 2.x ainda pendente. Seis travessias de esquema 0.6.1↔0.7.0a2 preservaram estrutura de SQLite e funcionaram no fluxo de checkpoint, em versões com schema físico idêntico. Portanto não há evidência de reversão de uma migração estrutural. [CP-002](checkpoints/CP-002.md)
+
+## CP-003 · Receita reproduzível para o sdist
+
+Na projeção testada e com a toolchain fixa, normalizar metadados do sdist preservou os 59 arquivos e produziu dois arquivos compactados idênticos. O wheel reconstruído conservou o hash original. A medição de primeiro uso do leitor persistente não mostrou ganho; a vantagem ficou nas consultas repetidas. Isso favorece wrapper simples para uso eventual e processo persistente quando o perfil justificar. [CP-003](checkpoints/CP-003.md)

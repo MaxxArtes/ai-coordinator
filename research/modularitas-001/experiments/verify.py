@@ -52,6 +52,12 @@ def verify_results():
     assert len(schema["trials"]) == 6 and all(t["task_revision_preserved"] for t in schema["trials"])
     assert schema["synthetic_control"]["same_user_version"] and not schema["synthetic_control"]["same_signature"]
     assert len(read("sbom-lab.cdx")["components"]) == 3
+    reproducible = read("sdist-normalization")
+    assert reproducible["files_preserved"] == 59
+    assert len(set(reproducible["normalized_hashes"])) == 1
+    assert reproducible["wheel_sha256"] == package["alpha_wheel_sha256"]
+    rss = read("rss")
+    assert len(rss["positions"]) == 12 and all(r["returncode"] == 0 for r in rss["positions"])
 
 
 if __name__ == "__main__":

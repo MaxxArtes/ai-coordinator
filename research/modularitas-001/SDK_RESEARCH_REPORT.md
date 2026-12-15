@@ -13,3 +13,7 @@
 O ensaio alternou ordem do par e comparou objetos de rotas inteiros. Não mede throughput concorrente ou uso de RAM. O reader prototype usa pipe privado de processo filho e define versão de esquema de mensagens. Recusa operações com efeito e versões desconhecidas, rejeita solicitação pendente ao desconectar e abre nova sessão explicitamente. Não é protocolo MCP, API de rede ou SDK homologado. Para o produto, especificar timeouts, limites de mensagem e backpressure, erro estável e sinalização de estado desconhecido. A declaração .d.mts é experimental e exige checagem real em TypeScript com consumidores.
 
 React: selecionar componentes de apresentação sem invoke/listen, serialização de estado e modelos de view testados. Isolar integração Tauri, updater, shell, armazenamento nativo e eventos de vida em porta de plataforma; Web deve operar por interface autenticada, sem emular permissões do Desktop. Fonte histórica: [Desktop no snapshot CORE EVOLUTION](https://github.com/MaxxArtes/ai-coordinator/tree/7e21606601d5558ee1e8a298ad1fa03090a07475/desktop).
+
+## CP-003 · Primeiro uso e RSS de pico
+
+M10, seis pares de processos com estado novo, formou o mesmo catálogo de rotas. A mediana CLI foi 173,1 ms e 27.324 KiB de RSS de pico. O leitor, inicializado até responder e sair, teve 178,8 ms e 28.754 KiB. O custo fixo depende do host. A redução já observada aplica-se às chamadas subsequentes em processo iniciado; não foi demonstrada economia de memória persistente. [Dados](data/rss.json)

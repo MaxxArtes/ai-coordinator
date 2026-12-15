@@ -21,3 +21,10 @@ A execução de callbacks usa um substituto de registro MCP. Para homologar um S
     python3 -m experiments.sbom > /tmp/mod-sbom.json
 
 M07 usa MCP 1.29.0 só no adaptador de consulta em laboratório. Ele não é um fallback recomendado para o servidor interno, nem substitui ensaio com SDK 2.x e UNIVERSALIS. M08 verificou schema físico igual nas versões testadas. Implantação ainda requer backup/restore entre esquemas divergentes numa cópia autorizada.
+
+## CP-003
+
+    python3 -m experiments.repro_sdist /checkout/alpha2 > /tmp/mod-sdist.json
+    python3 -m experiments.rss_lab /checkout/alpha2 > /tmp/mod-rss.json
+
+O build reproduzível foi validado na projeção de pacote Linux. Para próxima etapa, usar duplo build em checkouts novos do commit integral. Conferir o painel local, duas instalações alpha.3 reportadas e a identidade do artefato de cada canal. Os 82 minutos eram janela desejada; cerca de 21 foram observados neste ciclo. A homologação comercial não foi fechada.

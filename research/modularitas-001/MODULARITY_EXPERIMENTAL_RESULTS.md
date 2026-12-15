@@ -16,3 +16,6 @@ O tempo das chamadas reais pode variar. Repetições de ativação/consistência
 | M07 | [MCP stdio](data/mcp-transport.json) | [transporte](experiments/mcp_transport.py) | SDK 1.29.0 real, adaptador de laboratório, seis sessões |
 | M08 | [schema](data/schema.json) | [schema lab](experiments/schema_lab.py) | Seis travessias de versão de banco, com controle sintético |
 | Inventário | [SBOM](data/sbom-lab.cdx.json) | [gerador](experiments/sbom.py) | CycloneDX da instalação observada, sem feed SCA |
+
+- M09 · [Dados do sdist normalizado](data/sdist-normalization.json) e [script](experiments/repro_sdist.py). Preservação de 59 arquivos e round-trip para wheel.
+- M10 · [Medições de primeiro uso e RSS](data/rss.json) e [script](experiments/rss_lab.py). Seis pares Linux, mesmo objeto de resposta.

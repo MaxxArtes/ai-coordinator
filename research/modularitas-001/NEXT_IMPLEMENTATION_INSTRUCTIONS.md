@@ -17,3 +17,7 @@
 ## Evidência adicional CP-002
 
 Reutilizar [M07](experiments/mcp_transport.py) apenas como modelo de transporte/contrato. Executar homologação separada com o SDK 2.x do produto e a revisão de protocolo acordada. Registrar as versões de protocolo e do contrato do Core como campos distintos ao descobrir capacidades. Implementar schema de aplicação e lista de compatibilidade; M08 mostra que user_version 0 não identifica formatos. Gerar SBOM a partir do wheelhouse do fornecedor autorizado, usando o inventário experimental como formato de referência.
+
+## Evidência adicional CP-003
+
+Testar reprodução de sdist no pipeline usando o normalizador somente como candidato isolado. Recalcular hashes/attestation após normalização e confirmar que código, licenças, README e fixtures de distribuição final foram mantidos. Adotar processo persistente por evidência de reutilização e orçamento de memória, mantendo wrapper simples para uso episódico. Medir a sessão completa, inclusive inicialização, RSS e encerramento seguro.
