@@ -37,3 +37,7 @@ Continuidade após a interrupção da sessão anterior. O servidor MCP interno d
 
 Um manifesto de payload publicado distinguiu build limpo, build de mesma versão com conteúdo diferente e adulteração local, o que a versão e o RECORD sozinhos não fazem. CLI, API, MCP 2.3.0 e Node entregaram a mesma tarefa, e tipos TypeScript gerados de uma resposta do Core passaram nos positivos e recusaram os negativos; os tipos escritos à mão e a tipagem atual do cliente falharam. O Desktop concentra o acesso ao host em uma função com 17 comandos, e 84% das linhas são reutilizáveis na Web. Portabilidade para Windows e macOS segue sem execução real. [CP-005](checkpoints/CP-005.md)
 
+## CP-006 · Consulta separada, interpretadores e limpeza do cutover
+
+Uma abertura somente leitura que reaproveita as consultas do próprio Store respondeu igual à API, funcionou em disco somente leitura e não esperou o escritor, enquanto a abertura atual do Core esperou 3,1 s. Os testes do Core passaram em Python 3.12, 3.13 e 3.14; em 3.11 o import de cryptography impediu a coleta. A coleta de resíduos no cutover fechou a pendência de interrupção do CP-004. Instruções, registro de critérios, plano de homologação e estratégia de rollback foram atualizados. [CP-006](checkpoints/CP-006.md) · [Instruções](NEXT_IMPLEMENTATION_INSTRUCTIONS.md)
+

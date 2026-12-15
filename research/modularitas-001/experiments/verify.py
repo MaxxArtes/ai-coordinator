@@ -131,6 +131,34 @@ def verify_cp005():
     assert probe["baseline"]["failed"] == {} and probe["simulated_nt_import_surface"]["exit"] != 0
 
 
+def verify_cp006():
+    """CP-006 evidence: M20-M22."""
+    q = read("query")
+    assert all(q["queries"][k] for k in ("api_content_unchanged", "files_unchanged", "api_outputs_identical",
+                                         "readonly_equals_api"))
+    assert q["queries"]["run_status_seen"] == "reserved"
+    w = q["writer_contention"]
+    assert w["api_exit"] == w["readonly_exit"] == 0 and w["api_ms"] >= 2500 and w["readonly_ms"] < 1000
+    ro = q["readonly_storage"]
+    assert ro["control_write_exit"] != 0 and ro["api_exit"] == 0 and ro["readonly_exit"] == 0
+    assert ro["readonly_equals_writable_api"] and ro["api_output_equals_writable"]
+    rec = q["reconciliation"]
+    assert rec["cli_exit"] == [0, 0] and rec["first_changed_content"] and not rec["second_changed_content"]
+    assert rec["run_status_after"] == "interrupted" and rec["api_after_equals_readonly"]
+    runs = {r["python"].rsplit(".", 1)[0]: r for r in read("interpreters")["runs"]}
+    assert all(runs[v]["exit"] == 0 and runs[v]["counts"].get("passed") == 79 for v in ("3.12", "3.13", "3.14"))
+    assert runs["3.11"]["exit"] != 0 and runs["3.11"]["counts"].get("passed") is None
+    gc = read("cutover-gc")
+    assert len(gc["runs"]) == 14 and all(r["kill_exit"] != 0 for r in gc["runs"])
+    assert any(r["before_retry"]["stages_left"] for r in gc["runs"])
+    assert any(r["before_retry"]["tmp_links_left"] for r in gc["runs"])
+    assert all(r["retry_exit"] == 0 and r["after_retry"]["version"] == "0.7.0a2" and r["after_retry"]["record_ok"]
+               and r["after_retry"]["stages_left"] == 0 and r["after_retry"]["tmp_links_left"] == 0
+               for r in gc["runs"])
+    guard = gc["live_guard"]
+    assert guard["exit"] == 0 and guard["after"]["version"] == "0.6.1" and guard["after"]["stages_left"] == 0
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -139,4 +167,5 @@ if __name__ == "__main__":
     verify_results()
     verify_cp004()
     verify_cp005()
+    verify_cp006()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")

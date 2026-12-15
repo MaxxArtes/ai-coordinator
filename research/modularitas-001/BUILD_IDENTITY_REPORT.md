@@ -18,3 +18,7 @@ Fluxo proposto: build gera manifesto determinístico e publica attestation exter
 ## CP-002 · Schema identificado na prática
 
 Nos seis ensaios 0.6.1 ↔ 0.7.0a2, a assinatura física de schema foi idêntica, user_version 0, e checkpoint posterior foi legível em ambas. Dois bancos sintéticos distintos também tinham user_version 0. Expor versão persistida e intervalos de compatibilidade declarados pelo Core e tratar assinatura física como diagnóstico adicional. Não promover rollback com migração irreversível tendo apenas esta evidência. [Dados](data/schema.json)
+
+## Atualização CP-006
+
+Manifesto de payload publicado separa MATCH, mesma versão com conteúdo diferente e adulteração local; RECORD reescrito só é detectado contra o manifesto externo, e __version__ não distingue builds. [M16](data/identity.json) · [CP-005](checkpoints/CP-005.md)

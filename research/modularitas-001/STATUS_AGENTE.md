@@ -1,4 +1,4 @@
-# MODULARITAS 001 · CP-005
+# MODULARITAS 001 · CP-006
 
 15/12/2026, cerca de 10:08 Cuiabá (14:08 UTC). Base da missão GOVERNANTIA CP-006, branch research/cloud/modularitas-001. Aproximadamente 21 minutos observados da janela de 82. Três baterias, dados e scripts reproduzíveis. O Core público alpha.2 funcionou no laboratório Linux com instalação mínima, CLI/API e integração Node, e um adaptador por MCP 1.29 demonstrou consulta por stdio. Duplicidade de versão foi detectada por hash e o sdist foi normalizado sem alterar o wheel.
 
@@ -10,7 +10,11 @@ Pendências: critérios e denominador oficiais, alpha.3 local, MCP interno SDK 2
 
 Continuidade da sessão interrompida. M11–M15 executados: migração estrutural real com interrupção, independência em Python 3.11–3.13, MCP interno alpha.2 com SDK 2.3.0, build e pacote offline com Python 3.14 embutido, cutover com releases reais. Cerca de 32 dos 82 minutos usados. Alpha.3 indisponível. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-004.md)
 
-## CP-005 · 15/12/2026 12:10 Cuiabá (16:10 UTC)
+## CP-005 · 15/12/2026 12:07 Cuiabá (16:07 UTC)
 
 M16–M19: identidade de build por manifesto de payload, contrato CLI/API/MCP/Node com tipos gerados, reuso Desktop → Web e varredura de portabilidade. Cerca de 43 dos 82 minutos usados. Alpha.3 indisponível. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-005.md)
+
+## CP-006 · 15/12/2026 12:13 Cuiabá (16:13 UTC)
+
+M20–M22: consulta somente leitura × reconciliação, testes do Core em 3.11–3.14, coleta de resíduos no cutover. Relatórios, registro, instruções, homologação e rollback atualizados. Cerca de 45 dos 82 minutos usados. Alpha.3 indisponível. Estado informado de 73% preservado. [Checkpoint](checkpoints/CP-006.md)
 

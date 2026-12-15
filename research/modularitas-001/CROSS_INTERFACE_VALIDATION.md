@@ -15,3 +15,7 @@ O dublê não valida initialize, stdio, Streamable HTTP, autenticação, tolerâ
 ## CP-002 · Transporte real, adaptador de laboratório
 
 M07 exercitou stdio do MCP 1.29.0 em três diretórios e seis sessões, com inicialização MCP 2025-11-25, listagem, consulta e reconexão. O adaptador cadastra somente consulta/capacidades e delega ao Core público. O estado do fixture permaneceu sem efeitos. Isso amplia a evidência de integração de um aplicativo externo, sem validar o servidor interno alpha.2 exigente de SDK 2.x nem a ponte UNIVERSALIS. [Resultados](data/mcp-transport.json)
+
+## Atualização CP-006
+
+Consulta sem efeito em API e protótipo somente leitura; CLI resume reconcilia uma vez e é idempotente; a abertura do Core espera escritor e o protótipo não. [M17](data/contract.json) · [M20](data/query.json)

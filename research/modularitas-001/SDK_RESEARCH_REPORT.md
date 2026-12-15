@@ -17,3 +17,7 @@ React: selecionar componentes de apresentação sem invoke/listen, serializaçã
 ## CP-003 · Primeiro uso e RSS de pico
 
 M10, seis pares de processos com estado novo, formou o mesmo catálogo de rotas. A mediana CLI foi 173,1 ms e 27.324 KiB de RSS de pico. O leitor, inicializado até responder e sair, teve 178,8 ms e 28.754 KiB. O custo fixo depende do host. A redução já observada aplica-se às chamadas subsequentes em processo iniciado; não foi demonstrada economia de memória persistente. [Dados](data/rss.json)
+
+## Atualização CP-006
+
+Tipos gerados do Core passam no tsc --strict para API, MCP 2.3.0 e Node e recusam os negativos; tipos à mão e a união atual do cliente falharam. [M17](data/contract.json) · [cliente v2](prototypes/reader_client.v2.d.mts)

@@ -1,0 +1,59 @@
+{
+ "python": "python3.13",
+ "queries": {
+  "api_content_unchanged": true,
+  "files_unchanged": true,
+  "api_outputs_identical": true,
+  "readonly_equals_api": true,
+  "run_status_seen": "reserved",
+  "api_ms": [
+   163.7,
+   162.0,
+   230.5
+  ],
+  "readonly_ms": [
+   140.7,
+   181.7,
+   171.9
+  ]
+ },
+ "writer_contention": {
+  "hold_seconds": 3,
+  "api_exit": 0,
+  "api_ms": 3150.5,
+  "readonly_exit": 0,
+  "readonly_ms": 153.0,
+  "api_error": []
+ },
+ "readonly_storage": {
+  "control_write_exit": 1,
+  "control_error": [
+   "OSError: [Errno 30] Read-only file system: '/tmp/mod-query-ams_yeg3/data/probe'"
+  ],
+  "wal_files_present": [
+   "coordination.sqlite-wal",
+   "coordination.sqlite-shm"
+  ],
+  "api_output_equals_writable": true,
+  "api_exit": 0,
+  "api_error": [],
+  "readonly_exit": 0,
+  "readonly_equals_writable_api": true
+ },
+ "reconciliation": {
+  "cli_exit": [
+   0,
+   0
+  ],
+  "cli_ms": 146.6,
+  "first_changed_content": true,
+  "second_changed_content": false,
+  "run_status_after": "interrupted",
+  "cli_top_level": [
+   "contextual_insights",
+   "recent_runs",
+   "task"
+  ],
+  "api_after_equals_readonly": true
+ }
+}

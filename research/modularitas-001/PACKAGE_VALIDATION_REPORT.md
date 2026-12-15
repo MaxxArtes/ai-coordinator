@@ -19,3 +19,7 @@ Durações de instalação local na campanha entre aproximadamente 0,45 e 0,70 s
 ## CP-003 · Normalização do sdist experimental
 
 M09 preservou 59 digests internos e reproduziu o mesmo wheel em duas versões do sdist normalizado. Os sdists brutos diferiram entre si. A normalização fixa metadados, ordem e gzip, com perda intencional de timestamps/usuários da cópia provisória. Aplicar em pipeline apenas após testar o source tree completo, assinatura do artefato final e consumidores oficiais. [Prova](data/sdist-normalization.json)
+
+## Atualização CP-006
+
+Wheel reproduzível com CPython 3.14.5 relocável e setuptools 80.10.2; pacote autocontido funcionou movido e sem Python do sistema; zipapp descartado. [M14](data/distribution.json) · [CP-004](checkpoints/CP-004.md)

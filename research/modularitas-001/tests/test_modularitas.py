@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.activation_lab import approved_fixtures
-from experiments.verify import verify_cp004, verify_cp005, verify_results
+from experiments.verify import verify_cp004, verify_cp005, verify_cp006, verify_results
 from prototypes.build_identity import verdict
-from prototypes.cutover import schema_signature, verify_record
+from prototypes.cutover import collect_leftovers, schema_signature, verify_record
 from prototypes.activation import activate
 from prototypes.normalize_sdist import normalized
 
@@ -79,6 +79,21 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual(verdict(published, {"version": "0.7.0a2", "payload": "b"}), "SAME_VERSION_DIFFERENT_PAYLOAD")
         self.assertEqual(verdict(published, {"version": "0.7.0a2", "payload": "a", "record_ok": False}), "TAMPERED_LOCAL")
         self.assertEqual(verdict(published, {"version": "0.6.1", "payload": "a"}), "OTHER_VERSION")
+
+    def test_cp006_evidence_is_consistent(self):
+        verify_cp006()
+
+    def test_leftover_collection_keeps_live_release(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "releases" / "0.6.1").mkdir(parents=True)
+            (root / "releases" / ".stage-x-1" / "site").mkdir(parents=True)
+            (root / "current").symlink_to(Path("releases") / "0.6.1")
+            (root / ".current-7").symlink_to(Path("releases") / "0.6.1")
+            removed = collect_leftovers(root)
+            self.assertEqual(sorted(removed), [".current-7", "releases/.stage-x-1"])
+            self.assertTrue((root / "releases" / "0.6.1").is_dir())
+            self.assertEqual(str((root / "current").readlink()), "releases/0.6.1")
 
 if __name__ == "__main__":
     unittest.main()

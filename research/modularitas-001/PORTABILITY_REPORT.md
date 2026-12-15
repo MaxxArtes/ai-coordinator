@@ -10,3 +10,7 @@
 | Navegador | App Node não representa Web | Autenticação, autorização, desconexão e client HTTP com teste real |
 
 Windows 0xC0000005 permanece relato anterior sem homologação na candidata. Os diretórios com espaço e acento foram exercitados em Linux. Operações de SQLite locais não comprovam portabilidade para disco remoto.
+
+## Atualização CP-006
+
+79 testes do Core passam em 3.12, 3.13 e 3.14; 3.11 não coleta por pânico do cryptography nativo; nenhuma API POSIX fora de guarda; Windows e macOS seguem sem execução. [M19](data/surface.json) · [M21](data/interpreters.json)

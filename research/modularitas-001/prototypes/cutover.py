@@ -53,11 +53,29 @@ def verify_record(site):
     return checked
 
 
+def collect_leftovers(root):
+    """Remove debris of interrupted activations. Call only while holding the activation lock.
+
+    Only private names are touched: releases/.stage-* directories and .current-* links. A finished
+    release directory and the live 'current' link are never removed."""
+    removed = []
+    for stage in sorted((root / "releases").glob(".stage-*")) if (root / "releases").exists() else []:
+        shutil.rmtree(stage)
+        removed.append(str(stage.relative_to(root)))
+    for link in sorted(root.glob(".current-*")):
+        if link.is_symlink():
+            link.unlink()
+            removed.append(link.name)
+    return removed
+
+
 def activate(root, python, wheel, expected_sha, release_id, schemas, database):
     root.mkdir(parents=True, exist_ok=True)
     with open(root / ".lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         checkpoint("locked")
+        if os.environ.get("CUTOVER_GC") == "1":
+            collect_leftovers(root)
         if sha256(wheel.read_bytes()).hexdigest() != expected_sha:
             raise SystemExit("artifact hash mismatch")
         stage = root / "releases" / f".stage-{release_id}-{os.getpid()}"

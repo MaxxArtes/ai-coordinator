@@ -28,3 +28,22 @@ M07 usa MCP 1.29.0 só no adaptador de consulta em laboratório. Ele não é um 
     python3 -m experiments.rss_lab /checkout/alpha2 > /tmp/mod-rss.json
 
 O build reproduzível foi validado na projeção de pacote Linux. Para próxima etapa, usar duplo build em checkouts novos do commit integral. Conferir o painel local, duas instalações alpha.3 reportadas e a identidade do artefato de cada canal. Os 82 minutos eram janela desejada; cerca de 21 foram observados neste ciclo. A homologação comercial não foi fechada.
+
+## CP-004 a CP-006
+
+Checkouts: v0.5.1 9346a0c, 0.6.1 678e0f6, alpha.2 89f3b4f. RUNTIME é um CPython relocável com setuptools ≥77 (no laboratório: python-build-standalone 3.14.5). M13 e M20 usam um Python com mcp 2.x e pytest presentes (no laboratório: python3.13). Tudo roda em diretórios temporários e escreve só na saída indicada.
+
+    python3 -m experiments.migration_lab /checkout/v051 /checkout/stable /checkout/alpha2 > /tmp/mod-migration.json
+    python3 -m experiments.independence_lab /checkout/alpha2 > /tmp/mod-independence.json
+    python3.13 -m experiments.mcp_internal_lab /checkout/alpha2 > /tmp/mod-mcp2.json
+    python3 -m experiments.distribution_lab /checkout/alpha2 $RUNTIME > /tmp/mod-distribution.json
+    python3 -m experiments.cutover_lab /checkout/v051 /checkout/stable /checkout/alpha2 $RUNTIME > /tmp/mod-cutover.json
+    python3 -m experiments.identity_lab /checkout/alpha2 /checkout/stable $RUNTIME > /tmp/mod-identity.json
+    python3 -m experiments.contract_lab /checkout/alpha2 > /tmp/mod-contract.json
+    python3 -m experiments.surface_lab /checkout/alpha2 > /tmp/mod-surface.json
+    python3 -m experiments.query_lab /checkout/alpha2 python3.13 > /tmp/mod-query.json
+    python3 -m experiments.interpreter_lab /checkout/alpha2 $RUNTIME/bin/python3 > /tmp/mod-interpreters.json
+    python3 -m experiments.cutover_gc_lab /checkout/stable /checkout/alpha2 $RUNTIME > /tmp/mod-gc.json
+
+distribution_lab precisa de unshare para ocultar os Pythons do sistema; query_lab usa unshare para a montagem somente leitura. contract_lab precisa de tsc e node. A alpha.3 não estava disponível: nenhum resultado aqui homologa a alpha.3. A ordem de implementação está em [instruções](NEXT_IMPLEMENTATION_INSTRUCTIONS.md#evidência-adicional-cp-004-a-cp-006-m11m22).
+

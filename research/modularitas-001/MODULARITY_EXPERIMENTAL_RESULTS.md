@@ -19,3 +19,20 @@ O tempo das chamadas reais pode variar. Repetições de ativação/consistência
 
 - M09 · [Dados do sdist normalizado](data/sdist-normalization.json) e [script](experiments/repro_sdist.py). Preservação de 59 arquivos e round-trip para wheel.
 - M10 · [Medições de primeiro uso e RSS](data/rss.json) e [script](experiments/rss_lab.py). Seis pares Linux, mesmo objeto de resposta.
+
+| ID | Dados | Script | Tipo |
+|---|---|---|---|
+| M11 | [migração](data/migration.json) | [migration_lab](experiments/migration_lab.py) | 0.5.1 → 0.6.1 → alpha.2, downgrade, backup e 31 SIGKILL |
+| M12 | [independência](data/independence.json) | [independence_lab](experiments/independence_lab.py) | Grafo AST e execuções 3.11–3.13 com mcp/cryptography bloqueados |
+| M13 | [MCP SDK 2](data/mcp-internal-sdk2.json) | [mcp_internal_lab](experiments/mcp_internal_lab.py) | Servidor interno real, stdio, 6 sessões e concorrência 2/4/8 |
+| M14 | [distribuição](data/distribution.json) | [distribution_lab](experiments/distribution_lab.py) | Builds duplos, pacote com CPython 3.14 relocável, zipapp |
+| M15 | [cutover](data/cutover.json) | [cutover_lab](experiments/cutover_lab.py), [protótipo](prototypes/cutover.py) | Instalação, atualização, rollback, 21 interrupções, leitores e ativadores |
+| M16 | [identidade](data/identity.json) | [identity_lab](experiments/identity_lab.py), [protótipo](prototypes/build_identity.py) | Manifesto de payload e digest de contrato |
+| M17 | [contrato](data/contract.json) | [contract_lab](experiments/contract_lab.py) | CLI/API/MCP/Node e tsc --strict com tipos gerados |
+| M18–M19 | [superfície](data/surface.json) | [surface_lab](experiments/surface_lab.py) | Reuso Desktop → Web e varredura de portabilidade |
+| M20 | [consulta](data/query.json) | [query_lab](experiments/query_lab.py), [protótipo](prototypes/readonly_query.py) | Consulta × reconciliação, armazenamento somente leitura, disputa com escritor |
+| M21 | [interpretadores](data/interpreters.json) | [interpreter_lab](experiments/interpreter_lab.py) | 82 testes do próprio Core em 3.11, 3.12, 3.13 e 3.14 |
+| M22 | [limpeza](data/cutover-gc.json) | [cutover_gc_lab](experiments/cutover_gc_lab.py) | 14 interrupções e nova tentativa com coleta de resíduos |
+
+Tempos de M13, M20 e M21 vêm de um único host Linux e servem para comparação relativa, não como meta de desempenho.
+

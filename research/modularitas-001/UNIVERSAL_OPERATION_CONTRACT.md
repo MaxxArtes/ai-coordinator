@@ -22,3 +22,7 @@ Toda resposta tipada inclui ID de solicitação. Com efeito, registrar ID da ope
 Os nomes acima são contrato proposto. No produto público a CLI resume invoca reconciliação; API resume e MCP resume_task consultam no cenário testado. A fachada deve manter consulta e reconciliação como capacidades distintas, preservar compatibilidade legada e anunciar diferenças. Inicializar Coordinator pode executar setup/migração. A garantia de consulta sem efeitos de tarefa não equivale a abertura read-only do banco.
 
 Mapeamento desejado: CLI por operação/subcomando; Python via fachada vinculada ao Core; MCP por ferramentas e versão do próprio transporte; Desk/Web/SDKs consomem adaptadores com os mesmos IDs e estados. Nenhum módulo mantém um Ledger ou concessões paralelos. [MCP Lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle).
+
+## Atualização CP-006
+
+M20 mostrou que task.get pode ser servido por abertura somente leitura que reaproveita Store.task e Store.runs, com resultado idêntico ao da API e sem esperar escritor. Propõe-se ainda uma operação identity, sem efeito, com versão, payload publicado, digest de contrato e assinatura de schema (M16). describe deve listar as ferramentas MCP que só existem com a ponte ativa (M17). [M20](data/query.json)

@@ -15,3 +15,7 @@ Janela de rollback: se schema incompatível, restaurar backup verificado com esc
 ## CP-002 · Inventário e feedback ao pipeline
 
 Incluído [SBOM CycloneDX experimental](data/sbom-lab.cdx.json), gerado de evidência instalada em Linux, com três dependências, grafo e hashes. Os hashes dessas dependências identificam somente os arquivos reconstruídos no ambiente. É inventário de laboratório, não SBOM oficial, attestation do fabricante ou resultado de SCA.
+
+## Atualização CP-006
+
+Lock de hash recusou wheel adulterado de mesma versão no pacote offline e no cutover; a nova tentativa após interrupção coleta resíduos sem tocar a release ativa. [M14](data/distribution.json) · [M15](data/cutover.json) · [M22](data/cutover-gc.json)

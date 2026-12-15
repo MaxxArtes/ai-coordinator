@@ -13,3 +13,7 @@
 | MCP UNIVERSALIS independente | Projeto e SDK próprios; Core é capacidade opcional | Bridge operacional não usada | Contrato proposto; modo autônomo não homologado pelo laboratório |
 
 Manter pacote Python com extras e artefatos separados para as superfícies que tenham ciclo de vida próprio. Split imediato de Python em CLI/Core e MCP/Python adicionais não tem ganho medido. Restrições de versão do plugin e SDK devem ser conferidas isoladamente; dependências dev JS não pertencem ao Core.
+
+## Atualização CP-006
+
+api.py importa cli.py; mcp só via mcp_server; cryptography carregado no __init__ do pacote; Desktop concentra o host em 2 arquivos e 17 comandos. [M12](data/independence.json) · [M18](data/surface.json)
