@@ -33,6 +33,7 @@ O tempo das chamadas reais pode variar. Repetições de ativação/consistência
 | M20 | [consulta](data/query.json) | [query_lab](experiments/query_lab.py), [protótipo](prototypes/readonly_query.py) | Consulta × reconciliação, armazenamento somente leitura, disputa com escritor |
 | M21 | [interpretadores](data/interpreters.json) | [interpreter_lab](experiments/interpreter_lab.py) | 82 testes do próprio Core em 3.11, 3.12, 3.13 e 3.14 |
 | M22 | [limpeza](data/cutover-gc.json) | [cutover_gc_lab](experiments/cutover_gc_lab.py) | 14 interrupções e nova tentativa com coleta de resíduos |
+| M23 | [patch mínimo](data/core-patch.json) | [patch_lab](experiments/patch_lab.py), [patch](prototypes/core_minimal.patch) | Quatro correções locais em cópia da alpha.2, testes do Core em 3.11–3.14 |
 
 Tempos de M13, M20 e M21 vêm de um único host Linux e servem para comparação relativa, não como meta de desempenho.
 

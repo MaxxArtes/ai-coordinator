@@ -1,0 +1,131 @@
+{
+ "patch": {
+  "files": 4,
+  "added": 121,
+  "removed": 87
+ },
+ "tests": {
+  "original": [
+   {
+    "python": "3.11.18",
+    "exit": 2,
+    "summary": "6 errors in 0.32s",
+    "counts": {
+     "error": 6
+    }
+   },
+   {
+    "python": "3.12.3",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 3.77s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   },
+   {
+    "python": "3.13.18",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 3.96s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   },
+   {
+    "python": "3.14.5",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 4.36s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   }
+  ],
+  "patched": [
+   {
+    "python": "3.11.18",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 3.87s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   },
+   {
+    "python": "3.12.3",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 3.87s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   },
+   {
+    "python": "3.13.18",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 3.73s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   },
+   {
+    "python": "3.14.5",
+    "exit": 0,
+    "summary": "79 passed, 3 skipped in 4.15s",
+    "counts": {
+     "passed": 79,
+     "skipped": 3
+    }
+   }
+  ]
+ },
+ "python311_core": {
+  "original": {
+   "exit": 1,
+   "last_stderr": "pyo3_runtime.PanicException: Python API call failed"
+  },
+  "patched": {
+   "exit": 0,
+   "last_stderr": "",
+   "id": "a1c9aaa06f5147f5",
+   "cli_loaded": false,
+   "crypto_loaded": false
+  }
+ },
+ "layering_python313": {
+  "original": {
+   "id": "6131b1d9cf7f4964",
+   "cli_loaded": true,
+   "crypto_loaded": true
+  },
+  "patched": {
+   "id": "0794a44c43034e6a",
+   "cli_loaded": false,
+   "crypto_loaded": false
+  }
+ },
+ "lazy_signature_python313": {
+  "exit": 0,
+  "stdout": "Ed25519Signer True"
+ },
+ "zipapp": {
+  "original": {
+   "new_exit": 1,
+   "last_stderr": "NotADirectoryError: [Errno 20] Not a directory: '/tmp/mod-patch-5jf0esek/original.pyz/ai_coordinator/routes.example.json'"
+  },
+  "patched": {
+   "new_exit": 0,
+   "last_stderr": "",
+   "resume_exit": 0,
+   "routes_seeded": true
+  }
+ },
+ "open_readonly": {
+  "equals_api": true,
+  "under_writer_exit": 0,
+  "under_writer_ms": 196,
+  "under_writer_equals_api": true
+ }
+}

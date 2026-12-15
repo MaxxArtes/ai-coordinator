@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiments.activation_lab import approved_fixtures
-from experiments.verify import verify_cp004, verify_cp005, verify_cp006, verify_results
+from experiments.verify import verify_cp004, verify_cp005, verify_cp006, verify_cp007, verify_results
 from prototypes.build_identity import verdict
 from prototypes.cutover import collect_leftovers, schema_signature, verify_record
 from prototypes.activation import activate
@@ -94,6 +94,19 @@ class VerificationTests(unittest.TestCase):
             self.assertEqual(sorted(removed), [".current-7", "releases/.stage-x-1"])
             self.assertTrue((root / "releases" / "0.6.1").is_dir())
             self.assertEqual(str((root / "current").readlink()), "releases/0.6.1")
+
+    def test_cp007_evidence_is_consistent(self):
+        verify_cp007()
+
+    def test_lazy_init_rewrites_guarded_block(self):
+        from experiments.patch_lab import lazy_init
+        text = ("x = 1\ntry:\n    from .manifest_auth import (\n        A,\n        B,\n    )\n"
+                "    from .openrouter import (\n        C as D,\n    )\nexcept ImportError:\n    # optional\n    pass\n")
+        new, count = lazy_init(text)
+        self.assertEqual(count, 3)
+        self.assertIn('"D": ("openrouter", "C")', new)
+        self.assertNotIn("except ImportError", new)
+        compile(new, "init", "exec")
 
 if __name__ == "__main__":
     unittest.main()

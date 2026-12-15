@@ -53,3 +53,7 @@ Cada ordem abaixo vem de um resultado medido. Não reescrever o Core: as mudanç
 - Interrupção em qualquer passo deixa current na release anterior ou na nova, nunca parcial; a próxima ativação coleta resíduos (M15, M22).
 - Não repetir automaticamente operações de efeito indeterminado; reservas abertas ficam para reconciliação explícita.
 
+## Evidência adicional CP-007 (M23)
+
+As ordens 1, 3 e 4 acima já têm uma forma mínima medida: [core_minimal.patch](prototypes/core_minimal.patch), aplicável com `git apply` na raiz do repositório da alpha.2 (89f3b4f). Usar como ponto de partida, não como entrega: revisar, rodar a suíte completa e o SECURITAS da candidata, e combinar Store.open_readonly com o marcador de schema da ordem 2. Aceite: [M23](data/core-patch.json) reproduzido na candidata, com 3.11 coletando ou o pyproject exigindo 3.12.
+

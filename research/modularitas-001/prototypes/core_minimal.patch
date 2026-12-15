@@ -1,0 +1,246 @@
+diff -ruN -x __pycache__ a/src/ai_coordinator/__init__.py b/src/ai_coordinator/__init__.py
+--- a/src/ai_coordinator/__init__.py
++++ b/src/ai_coordinator/__init__.py
+@@ -234,91 +234,96 @@
+     load_private_key,
+     build_pkcs1_v15_padding,
+ )
+-try:
+-    from .manifest_auth import (
+-        CanonicalAuthorizationManifest,
+-        SignedAuthorizationManifest,
+-        SignatureMetadata,
+-        HumanOperationalApproval,
+-        HumanOperationalAuthority,
+-        Ed25519Signer,
+-        Ed25519Verifier,
+-        TrustedKeyEntry,
+-        TrustStore,
+-        TripartiteVerificationResult,
+-        TripartiteAuthorizationVerifier,
+-        ManifestSecurityError,
+-        CanonicalSerializationError,
+-        CryptographicSignatureError,
+-        TrustStoreKeyError,
+-        KeyAuthorityError,
+-        HumanOperationalAuthorizationError,
+-        ReplayAuthorizationError,
+-        SCHEMA_VERSION_1_0,
+-        PERMISSION_DISPATCH_OPENROUTER_FREE,
+-        PERMISSION_AUDIT_VERIFY,
+-        KEY_STATUS_ACTIVE,
+-        KEY_STATUS_REVOKED,
+-        KEY_STATUS_SUSPENDED,
+-    )
+-    from .openrouter import (
+-        ModelModality,
+-        ModelPricing,
+-        ModelCatalogEntry,
+-        FreeModelRegistry,
+-        PricingStatus,
+-        InvalidPricingError,
+-        StaleCatalogError,
+-        FreeCostGuard,
+-        CostGuardError,
+-        UnauthorizedModelError,
+-        PaidFallbackBlockedError,
+-        AmbiguousRoutingError,
+-        AvailabilityEventType,
+-        AvailabilityEvent,
+-        AvailabilityLedger,
+-        AuditPersistenceError,
+-        SlidingWindowRateLimiter,
+-        SQLiteQuotaStore,
+-        QuotaPersistenceError,
+-        CircuitState,
+-        CircuitBreaker,
+-        CircuitOpenError,
+-        RateLimitExceededError,
+-        RetryPolicy,
+-        OpenRouterHttpTransport,
+-        HttpResponse,
+-        GovernedEgressRequiredError,
+-        LiveNetworkDisabledError,
+-        IncompatibleModalityEndpointError,
+-        BaseModelAdapter,
+-        TextModelAdapter,
+-        EmbeddingModelAdapter,
+-        RerankModelAdapter,
+-        DecisionModelAdapter,
+-        SpeechModelAdapter,
+-        AdapterResponse,
+-        MetricProvenance as OpenRouterMetricProvenance,
+-        IncompatibleModalityError,
+-        ConfidentialDataDetectedError,
+-        scrub_outbound_payload,
+-        ModelBenchmarkRunner,
+-        ModelBenchmarkRunResult,
+-        AtomicDispatchQuotaStore,
+-        TransactionalOutboxProjector,
+-        GovernedFallbackEngine,
+-        DispatchReservation,
+-        FallbackDecision,
+-        QuotaSecurityError,
+-        BudgetExhaustedError,
+-        IllegalStateTransitionError,
+-        ReservationNotFoundError,
+-        PersistentReplayAttackError,
+-        LedgerCorruptionError,
+-    )
+-except ImportError:
+-    # manifest_auth and openrouter require optional/extended cryptographic dependencies
+-    pass
++_LAZY = {
++    "CanonicalAuthorizationManifest": ("manifest_auth", "CanonicalAuthorizationManifest"),
++    "SignedAuthorizationManifest": ("manifest_auth", "SignedAuthorizationManifest"),
++    "SignatureMetadata": ("manifest_auth", "SignatureMetadata"),
++    "HumanOperationalApproval": ("manifest_auth", "HumanOperationalApproval"),
++    "HumanOperationalAuthority": ("manifest_auth", "HumanOperationalAuthority"),
++    "Ed25519Signer": ("manifest_auth", "Ed25519Signer"),
++    "Ed25519Verifier": ("manifest_auth", "Ed25519Verifier"),
++    "TrustedKeyEntry": ("manifest_auth", "TrustedKeyEntry"),
++    "TrustStore": ("manifest_auth", "TrustStore"),
++    "TripartiteVerificationResult": ("manifest_auth", "TripartiteVerificationResult"),
++    "TripartiteAuthorizationVerifier": ("manifest_auth", "TripartiteAuthorizationVerifier"),
++    "ManifestSecurityError": ("manifest_auth", "ManifestSecurityError"),
++    "CanonicalSerializationError": ("manifest_auth", "CanonicalSerializationError"),
++    "CryptographicSignatureError": ("manifest_auth", "CryptographicSignatureError"),
++    "TrustStoreKeyError": ("manifest_auth", "TrustStoreKeyError"),
++    "KeyAuthorityError": ("manifest_auth", "KeyAuthorityError"),
++    "HumanOperationalAuthorizationError": ("manifest_auth", "HumanOperationalAuthorizationError"),
++    "ReplayAuthorizationError": ("manifest_auth", "ReplayAuthorizationError"),
++    "SCHEMA_VERSION_1_0": ("manifest_auth", "SCHEMA_VERSION_1_0"),
++    "PERMISSION_DISPATCH_OPENROUTER_FREE": ("manifest_auth", "PERMISSION_DISPATCH_OPENROUTER_FREE"),
++    "PERMISSION_AUDIT_VERIFY": ("manifest_auth", "PERMISSION_AUDIT_VERIFY"),
++    "KEY_STATUS_ACTIVE": ("manifest_auth", "KEY_STATUS_ACTIVE"),
++    "KEY_STATUS_REVOKED": ("manifest_auth", "KEY_STATUS_REVOKED"),
++    "KEY_STATUS_SUSPENDED": ("manifest_auth", "KEY_STATUS_SUSPENDED"),
++    "ModelModality": ("openrouter", "ModelModality"),
++    "ModelPricing": ("openrouter", "ModelPricing"),
++    "ModelCatalogEntry": ("openrouter", "ModelCatalogEntry"),
++    "FreeModelRegistry": ("openrouter", "FreeModelRegistry"),
++    "PricingStatus": ("openrouter", "PricingStatus"),
++    "InvalidPricingError": ("openrouter", "InvalidPricingError"),
++    "StaleCatalogError": ("openrouter", "StaleCatalogError"),
++    "FreeCostGuard": ("openrouter", "FreeCostGuard"),
++    "CostGuardError": ("openrouter", "CostGuardError"),
++    "UnauthorizedModelError": ("openrouter", "UnauthorizedModelError"),
++    "PaidFallbackBlockedError": ("openrouter", "PaidFallbackBlockedError"),
++    "AmbiguousRoutingError": ("openrouter", "AmbiguousRoutingError"),
++    "AvailabilityEventType": ("openrouter", "AvailabilityEventType"),
++    "AvailabilityEvent": ("openrouter", "AvailabilityEvent"),
++    "AvailabilityLedger": ("openrouter", "AvailabilityLedger"),
++    "AuditPersistenceError": ("openrouter", "AuditPersistenceError"),
++    "SlidingWindowRateLimiter": ("openrouter", "SlidingWindowRateLimiter"),
++    "SQLiteQuotaStore": ("openrouter", "SQLiteQuotaStore"),
++    "QuotaPersistenceError": ("openrouter", "QuotaPersistenceError"),
++    "CircuitState": ("openrouter", "CircuitState"),
++    "CircuitBreaker": ("openrouter", "CircuitBreaker"),
++    "CircuitOpenError": ("openrouter", "CircuitOpenError"),
++    "RateLimitExceededError": ("openrouter", "RateLimitExceededError"),
++    "RetryPolicy": ("openrouter", "RetryPolicy"),
++    "OpenRouterHttpTransport": ("openrouter", "OpenRouterHttpTransport"),
++    "HttpResponse": ("openrouter", "HttpResponse"),
++    "GovernedEgressRequiredError": ("openrouter", "GovernedEgressRequiredError"),
++    "LiveNetworkDisabledError": ("openrouter", "LiveNetworkDisabledError"),
++    "IncompatibleModalityEndpointError": ("openrouter", "IncompatibleModalityEndpointError"),
++    "BaseModelAdapter": ("openrouter", "BaseModelAdapter"),
++    "TextModelAdapter": ("openrouter", "TextModelAdapter"),
++    "EmbeddingModelAdapter": ("openrouter", "EmbeddingModelAdapter"),
++    "RerankModelAdapter": ("openrouter", "RerankModelAdapter"),
++    "DecisionModelAdapter": ("openrouter", "DecisionModelAdapter"),
++    "SpeechModelAdapter": ("openrouter", "SpeechModelAdapter"),
++    "AdapterResponse": ("openrouter", "AdapterResponse"),
++    "OpenRouterMetricProvenance": ("openrouter", "MetricProvenance"),
++    "IncompatibleModalityError": ("openrouter", "IncompatibleModalityError"),
++    "ConfidentialDataDetectedError": ("openrouter", "ConfidentialDataDetectedError"),
++    "scrub_outbound_payload": ("openrouter", "scrub_outbound_payload"),
++    "ModelBenchmarkRunner": ("openrouter", "ModelBenchmarkRunner"),
++    "ModelBenchmarkRunResult": ("openrouter", "ModelBenchmarkRunResult"),
++    "AtomicDispatchQuotaStore": ("openrouter", "AtomicDispatchQuotaStore"),
++    "TransactionalOutboxProjector": ("openrouter", "TransactionalOutboxProjector"),
++    "GovernedFallbackEngine": ("openrouter", "GovernedFallbackEngine"),
++    "DispatchReservation": ("openrouter", "DispatchReservation"),
++    "FallbackDecision": ("openrouter", "FallbackDecision"),
++    "QuotaSecurityError": ("openrouter", "QuotaSecurityError"),
++    "BudgetExhaustedError": ("openrouter", "BudgetExhaustedError"),
++    "IllegalStateTransitionError": ("openrouter", "IllegalStateTransitionError"),
++    "ReservationNotFoundError": ("openrouter", "ReservationNotFoundError"),
++    "PersistentReplayAttackError": ("openrouter", "PersistentReplayAttackError"),
++    "LedgerCorruptionError": ("openrouter", "LedgerCorruptionError"),
++}
++
++
++def __getattr__(name):
++    """Load signature support only when used, so a broken native cryptography cannot stop the Core."""
++    if name not in _LAZY:
++        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++    import importlib
++    module, attribute = _LAZY[name]
++    value = getattr(importlib.import_module(f"{__name__}.{module}"), attribute)
++    globals()[name] = value
++    return value
+ 
+ __all__ = [
+     "HumanWorkspace",
+diff -ruN -x __pycache__ a/src/ai_coordinator/api.py b/src/ai_coordinator/api.py
+--- a/src/ai_coordinator/api.py
++++ b/src/ai_coordinator/api.py
+@@ -7,7 +7,22 @@
+ from typing import Any
+ 
+ from . import runtime
+-from .cli import Store, bootstrap as _bootstrap, export_context as _export_context, run_worker as _run_worker
++from .storage import Store
++
++
++def _bootstrap(*args, **kwargs):
++    from .cli import bootstrap
++    return bootstrap(*args, **kwargs)
++
++
++def _export_context(*args, **kwargs):
++    from .cli import export_context
++    return export_context(*args, **kwargs)
++
++
++def _run_worker(*args, **kwargs):
++    from .cli import run_worker
++    return run_worker(*args, **kwargs)
+ from .data import initialize_data_dir
+ 
+ 
+diff -ruN -x __pycache__ a/src/ai_coordinator/data.py b/src/ai_coordinator/data.py
+--- a/src/ai_coordinator/data.py
++++ b/src/ai_coordinator/data.py
+@@ -30,5 +30,6 @@
+     ):
+         destination = directory / local
+         if not destination.exists():
+-            shutil.copyfile(PACKAGE_DIR / packaged, destination)
++            from importlib.resources import files
++            destination.write_bytes(files(__package__).joinpath(packaged).read_bytes())
+     return directory
+diff -ruN -x __pycache__ a/src/ai_coordinator/storage.py b/src/ai_coordinator/storage.py
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -321,6 +321,19 @@
+ class Store:
+     """Atomic SQLite state persistence with optimistic revision fencing and conservative reconciliation."""
+ 
++    @classmethod
++    def open_readonly(cls, root: Union[str, Path]) -> "Store":
++        """Query-only view: no schema setup, no secrets, no journal change, never waits for writers."""
++        store = cls.__new__(cls)
++        store.root = Path(root)
++        store._lock = threading.RLock()
++        uri = (store.root / "coordination.sqlite").resolve().as_uri() + "?mode=ro"
++        store.db = sqlite3.connect(uri, uri=True, timeout=1.0, check_same_thread=False)
++        store.db.row_factory = sqlite3.Row
++        store.db.execute("PRAGMA query_only=1")
++        store.mission_control = MissionControl(store)
++        return store
++
+     def __init__(self, root: Union[str, Path], supervisor_key: Optional[str] = None):
+         self.root = Path(root)
+         self.root.mkdir(parents=True, exist_ok=True)

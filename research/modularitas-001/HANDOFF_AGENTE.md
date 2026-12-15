@@ -47,3 +47,9 @@ Checkouts: v0.5.1 9346a0c, 0.6.1 678e0f6, alpha.2 89f3b4f. RUNTIME é um CPython
 
 distribution_lab precisa de unshare para ocultar os Pythons do sistema; query_lab usa unshare para a montagem somente leitura. contract_lab precisa de tsc e node. A alpha.3 não estava disponível: nenhum resultado aqui homologa a alpha.3. A ordem de implementação está em [instruções](NEXT_IMPLEMENTATION_INSTRUCTIONS.md#evidência-adicional-cp-004-a-cp-006-m11m22).
 
+## CP-007
+
+    python3 -m experiments.patch_lab /checkout/alpha2 $RUNTIME/bin/python3 /tmp/core_minimal.patch > /tmp/mod-patch.json
+
+Copia a alpha.2 para diretório temporário, aplica o patch e mede original × patch. O checkout informado não é alterado.
+

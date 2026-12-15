@@ -41,3 +41,7 @@ Um manifesto de payload publicado distinguiu build limpo, build de mesma versão
 
 Uma abertura somente leitura que reaproveita as consultas do próprio Store respondeu igual à API, funcionou em disco somente leitura e não esperou o escritor, enquanto a abertura atual do Core esperou 3,1 s. Os testes do Core passaram em Python 3.12, 3.13 e 3.14; em 3.11 o import de cryptography impediu a coleta. A coleta de resíduos no cutover fechou a pendência de interrupção do CP-004. Instruções, registro de critérios, plano de homologação e estratégia de rollback foram atualizados. [CP-006](checkpoints/CP-006.md) · [Instruções](NEXT_IMPLEMENTATION_INSTRUCTIONS.md)
 
+## CP-007 · Correções mínimas no Core, sem reescrita
+
+Um patch de quatro arquivos aplicado a uma cópia da alpha.2 resolveu, medido, quatro negativos anteriores: Python 3.11 voltou a passar os 79 testes do Core, a API deixou de carregar CLI e cryptography, o zipapp passou a funcionar e a consulta somente leitura deixou de esperar o escritor. Os testes seguiram passando em 3.12, 3.13 e 3.14. A evidência indica que a dimensão não exige reescrever o Core. [CP-007](checkpoints/CP-007.md)
+

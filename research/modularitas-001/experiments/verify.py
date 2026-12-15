@@ -159,6 +159,29 @@ def verify_cp006():
     assert guard["exit"] == 0 and guard["after"]["version"] == "0.6.1" and guard["after"]["stages_left"] == 0
 
 
+def verify_cp007():
+    """CP-007 evidence: M23 minimal Core patch on a copy of alpha.2."""
+    d = read("core-patch")
+    assert d["patch"]["files"] == 4
+    for label in ("original", "patched"):
+        by = {r["python"].rsplit(".", 1)[0]: r for r in d["tests"][label]}
+        for v in ("3.12", "3.13", "3.14"):
+            assert by[v]["exit"] == 0 and by[v]["counts"].get("passed") == 79
+    orig311 = [r for r in d["tests"]["original"] if r["python"].startswith("3.11")][0]
+    new311 = [r for r in d["tests"]["patched"] if r["python"].startswith("3.11")][0]
+    assert orig311["exit"] != 0 and new311["exit"] == 0 and new311["counts"].get("passed") == 79
+    assert d["python311_core"]["original"]["exit"] != 0 and d["python311_core"]["patched"]["exit"] == 0
+    assert d["layering_python313"]["original"]["cli_loaded"] and d["layering_python313"]["original"]["crypto_loaded"]
+    assert not d["layering_python313"]["patched"]["cli_loaded"] and not d["layering_python313"]["patched"]["crypto_loaded"]
+    assert d["lazy_signature_python313"] == {"exit": 0, "stdout": "Ed25519Signer True"}
+    assert d["zipapp"]["original"]["new_exit"] != 0
+    assert d["zipapp"]["patched"]["new_exit"] == 0 and d["zipapp"]["patched"]["resume_exit"] == 0
+    ro = d["open_readonly"]
+    assert ro["equals_api"] and ro["under_writer_exit"] == 0 and ro["under_writer_equals_api"]
+    assert ro["under_writer_ms"] < 1500
+    assert (ROOT / "prototypes" / "core_minimal.patch").read_text().count("\n+++ b/src/") == 4
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--manifest":
         (ROOT / "MANIFEST.json").write_text(json.dumps(manifest(), indent=2) + "\n")
@@ -168,4 +191,5 @@ if __name__ == "__main__":
     verify_cp004()
     verify_cp005()
     verify_cp006()
+    verify_cp007()
     print(f"Manifesto e evidências conferidos: {len(documented)} arquivos")
