@@ -1,0 +1,80 @@
+{
+ "python": "3.13.18",
+ "identity": {
+  "alpha2": {
+   "version": "0.7.0a2",
+   "file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+   "payload_sha256": "7ab353c94d86de1c5bad816a8f3cffdd7d0ea5cf68a59a53e95093d26c131bd4",
+   "files": 47,
+   "loaded_modules": 43
+  },
+  "patched": {
+   "version": "0.7.0a2",
+   "file": "/tmp/cxall/src/ai_coordinator/__init__.py",
+   "payload_sha256": "a3b80e58776242a6e093b4a089ab7f0137261e8c166bc74d6ed5ce027fca5f6f",
+   "files": 47,
+   "loaded_modules": 43
+  }
+ },
+ "same_version_different_payload": true,
+ "gate_report_patched_running_alpha2": {
+  "verdict": "SAME_VERSION_DIFFERENT_PAYLOAD",
+  "running_file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+  "version": "0.7.0a2",
+  "differing_files": [
+   "api.py",
+   "cli.py",
+   "openrouter/atomic_quota.py",
+   "process.py",
+   "storage.py",
+   "tool_broker.py"
+  ],
+  "allow_effectful_capabilities": false
+ },
+ "gate_report_patched_running_patched": {
+  "verdict": "MATCH",
+  "running_file": "/tmp/cxall/src/ai_coordinator/__init__.py",
+  "version": "0.7.0a2",
+  "differing_files": [],
+  "allow_effectful_capabilities": true
+ },
+ "optional_deps_blocked": {
+  "alpha2": {
+   "core_import": "ok",
+   "mcp_server_import": "ok",
+   "search_regex_False": "ok",
+   "search_regex_True": "ok"
+  },
+  "patched": {
+   "core_import": "ok",
+   "mcp_server_import": "ok",
+   "search_regex_False": "ok",
+   "search_regex_True": "ValueError: Busca com regex=True requer o motor limitado 'regex'; use busca literal"
+  }
+ },
+ "ledger_written_by_alpha2": {
+  "dup": {
+   "rows": 2,
+   "distinct_canonical": 1
+  },
+  "clean": {
+   "rows": 1,
+   "distinct_canonical": 1
+  }
+ },
+ "upgrade_patched_opens_dup": {
+  "open": "LedgerCorruptionError: Pre-existing duplicate budget registration for canonical manifest 168103b59879cc4cb937158bdc94f84580130ca1f82b"
+ },
+ "upgrade_patched_opens_clean": {
+  "open": "ok",
+  "distinct_new": "ACCEPTED",
+  "equivalent_replay": "PersistentReplayAttackError",
+  "unique_index": true
+ },
+ "rollback_alpha2_opens_clean_after_patched": {
+  "open": "ok",
+  "distinct_new": "ACCEPTED",
+  "equivalent_replay": "PersistentReplayAttackError",
+  "unique_index": true
+ }
+}

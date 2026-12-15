@@ -1,0 +1,53 @@
+diff --git a/src/ai_coordinator/mcp_server.py b/src/ai_coordinator/mcp_server.py
+index 27c9345..938714b 100644
+--- a/src/ai_coordinator/mcp_server.py
++++ b/src/ai_coordinator/mcp_server.py
+@@ -1,9 +1,11 @@
+ """Optional MCP server exposing task state and explicitly requested workers."""
+ from __future__ import annotations
+ 
++import atexit
+ import json
+ import os
+ import sys
++import threading
+ from typing import Any, Literal, TypedDict
+ 
+ from . import __version__
+@@ -120,6 +122,13 @@ def _bridge_active() -> bool:
+     return bridge.enabled() and bool(os.environ.get(bridge.SESSION_ENV))
+ 
+ 
++def _close_bridge_state(state: dict[str, Any]) -> None:
++    coordinator = state.pop("coordinator", None)
++    state.pop("runtime", None)
++    if coordinator is not None:
++        coordinator.close()
++
++
+ def _register_bridge_tools(server: Any) -> None:
+     """Expose the experimental bridge only when its feature flag and session are set."""
+     from . import bridge
+@@ -129,13 +138,17 @@ def _register_bridge_tools(server: Any) -> None:
+     # Selective eager loading: only bridge tools skip Claude Code tool search.
+     meta = {"anthropic/alwaysLoad": True} if os.environ.get(bridge.ALWAYS_LOAD_ENV) == "1" else None
+     state: dict[str, Any] = {}
++    init_lock = threading.Lock()
+ 
+     def runtime() -> Any:
+-        if "runtime" not in state:
+-            coordinator = Coordinator()
+-            state["coordinator"] = coordinator
+-            state["runtime"] = bridge.runtime_from_env(coordinator.store)
+-        return state["runtime"]
++        # Single runtime per server: concurrent first calls must not each attach (and fence) the session.
++        with init_lock:
++            if "runtime" not in state:
++                coordinator = Coordinator()
++                state["coordinator"] = coordinator
++                state["runtime"] = bridge.runtime_from_env(coordinator.store)
++                atexit.register(_close_bridge_state, state)
++            return state["runtime"]
+ 
+     def invoke(tool: str, params: dict[str, Any], operation_key: str | None) -> dict[str, Any]:
+         try:

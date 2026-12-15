@@ -1,0 +1,45 @@
+{
+ "ai_coordinator_file": "/tmp/cxmcp/src/ai_coordinator/__init__.py",
+ "lazy_runtime_race_8_threads": [
+  {
+   "errors": {},
+   "final_epoch": 1
+  },
+  {
+   "errors": {},
+   "final_epoch": 1
+  },
+  {
+   "errors": {},
+   "final_epoch": 1
+  },
+  {
+   "errors": {},
+   "final_epoch": 1
+  },
+  {
+   "errors": {},
+   "final_epoch": 1
+  }
+ ],
+ "expiry": {
+  "before": "success",
+  "after_ttl": "{\"status\": \"denied\", \"code\": \"session_expired\", \"message\": \"Sessao da ponte expirada\"}"
+ },
+ "revocation_race": {
+  "results": {
+   "ok_before": 468,
+   "ok_after": 1,
+   "denied:{\"status\": \"denied\", \"code\": \"session_re": 2755
+  },
+  "operations_recorded_after_revoke": 0
+ },
+ "two_clients_two_sessions": {
+  "client_a_after_b_started": "ok"
+ },
+ "same_session_second_server": {
+  "first_server_after_second_attached": "{\"status\": \"denied\", \"code\": \"epoch_fenced\", \"message\": \"Outra instancia assumiu"
+ },
+ "coordinators_alive_after_tests": 11,
+ "server_has_shutdown_hook": false
+}

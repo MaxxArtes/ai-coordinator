@@ -1,0 +1,58 @@
+{
+ "src": "/tmp/cxall/src",
+ "python": "3.13.18",
+ "reps": 7,
+ "cases": {
+  "import_package": {
+   "cold_median_ms": 277.2,
+   "cold_max_ms": 316.8,
+   "warm_median_ms": 152.1,
+   "warm_max_ms": 165.9,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "import_cli": {
+   "cold_median_ms": 251.9,
+   "cold_max_ms": 302.0,
+   "warm_median_ms": 130.3,
+   "warm_max_ms": 168.1,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "import_mcp_server": {
+   "cold_median_ms": 248.5,
+   "cold_max_ms": 276.9,
+   "warm_median_ms": 129.6,
+   "warm_max_ms": 164.4,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "open_store_existing_data": {
+   "cold_median_ms": 250.4,
+   "cold_max_ms": 266.1,
+   "warm_median_ms": 129.0,
+   "warm_max_ms": 144.2,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "cli_help": {
+   "cold_median_ms": 250.2,
+   "cold_max_ms": 266.6,
+   "warm_median_ms": 135.4,
+   "warm_max_ms": 146.3,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  }
+ },
+ "python_baseline_ms": 10.3
+}

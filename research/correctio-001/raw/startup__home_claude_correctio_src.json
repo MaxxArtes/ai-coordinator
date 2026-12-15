@@ -1,0 +1,58 @@
+{
+ "src": "/home/claude/correctio/src",
+ "python": "3.13.18",
+ "reps": 7,
+ "cases": {
+  "import_package": {
+   "cold_median_ms": 265.8,
+   "cold_max_ms": 326.8,
+   "warm_median_ms": 144.8,
+   "warm_max_ms": 168.0,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "import_cli": {
+   "cold_median_ms": 253.1,
+   "cold_max_ms": 276.5,
+   "warm_median_ms": 143.6,
+   "warm_max_ms": 171.5,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "import_mcp_server": {
+   "cold_median_ms": 284.8,
+   "cold_max_ms": 331.3,
+   "warm_median_ms": 133.8,
+   "warm_max_ms": 164.1,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "open_store_existing_data": {
+   "cold_median_ms": 266.9,
+   "cold_max_ms": 294.4,
+   "warm_median_ms": 135.3,
+   "warm_max_ms": 143.8,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  },
+  "cli_help": {
+   "cold_median_ms": 275.7,
+   "cold_max_ms": 292.4,
+   "warm_median_ms": 143.8,
+   "warm_max_ms": 172.3,
+   "exit_codes": [
+    0
+   ],
+   "stderr_tail": ""
+  }
+ },
+ "python_baseline_ms": 10.1
+}
