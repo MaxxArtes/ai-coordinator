@@ -16,12 +16,14 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 |---|---|---|---|---|
 | DUET-000 | claude-duet | DONE | Teste de comunicação: confirmar leitura desta fila, registrar resultado `DUET_INBOX_OK` e marcar DONE. Não executar pesquisa, inferência adicional em outros modelos ou alterações no código. | `DUET_INBOX_OK` (2026-12-15T21:35Z UTC) |
 
-| DUET-001 | claude-duet | READY | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | Pendente |
+| DUET-001 | claude-duet | RUNNING | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | Em execução desde 2026-12-15T22:25Z UTC; branch `research/cloud/distributio-001` |
 
 ## Registro
 
 - Fila inicial criada em 15/12/2026. Missões anteriores permanecem em suas branches; não devem ser reiniciadas por esta fila.
 - 2026-12-15T21:35Z UTC: claude-duet leu a fila e concluiu DUET-000 com `DUET_INBOX_OK`. Consulta recorrente: a cada hora, das 8h às 22h (America/Campo_Grande), o menor intervalo disponível. Novas tarefas READY são anunciadas ao Maxx no Claude Duet e só começam depois que ele autorizar por lá.
+
+- 2026-12-15T22:25Z UTC: claude-duet registrou DUET-001 como RUNNING (início autorizado pelo Maxx no Claude Duet às 22:20Z). Executor único: esta sessão. Branch de pesquisa: `research/cloud/distributio-001`.
 
 ## DUET-001 — DISTRIBUTIO 001
 
