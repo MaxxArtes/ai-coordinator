@@ -91,6 +91,20 @@ class VerifiedRetrievalTests(unittest.TestCase):
         res = self.core.find_trusted(self.a1, query="RETRY_LIMIT", project_id="P1")
         self.assertEqual(res["withheld"], {"source_unresolved": 1})
 
+    def test_reviewed_but_unbound_is_withheld(self):
+        e = self.obs(self.a1, "RETRY_LIMIT vale 7 em ledger.py", "7")
+        self.core.transition(self.human, e["id"], expected_revision=e["revision"], new_state="proposed",
+                             reason="revisado", new_evidence_level=KnowledgeEvidenceLevel.HUMAN_REVIEWED)
+        res = self.core.find_trusted(self.a1, query="RETRY_LIMIT", project_id="P1")
+        self.assertEqual((res["status"], res["withheld"]), ("unknown", {"unbound_source": 1}))
+
+    def test_archived_verified_entry_is_withheld(self):
+        e = self.obs(self.a1, "RETRY_LIMIT vale 7 em ledger.py", "7")
+        e = self.verify(e)
+        self.core.transition(self.human, e["id"], expected_revision=e["revision"], new_state="archived", reason="obsoleto")
+        res = self.core.find_trusted(self.a1, query="RETRY_LIMIT", project_id="P1")
+        self.assertEqual((res["status"], res["withheld"]), ("unknown", {"inactive": 1}))
+
     # 3. temporal validity
     def test_expired_entry_is_withheld(self):
         good = self.obs(self.a1, "RETRY_LIMIT vale 7 em ledger.py", "7")

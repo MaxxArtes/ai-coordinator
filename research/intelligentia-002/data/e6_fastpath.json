@@ -1,0 +1,398 @@
+{
+ "full_map_bytes": 63893,
+ "full_map_tokens_est": 29677,
+ "seeds": 10,
+ "agg": {
+  "S:A": {
+   "delta_vs_A_median": 0.0,
+   "delta_vs_A_min": 0.0,
+   "delta_vs_A_max": 0.0,
+   "wins_vs_A": 0,
+   "requests_mean": 3,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "S:B": {
+   "delta_vs_A_median": -0.0153,
+   "delta_vs_A_min": -0.0795,
+   "delta_vs_A_max": 0.1691,
+   "wins_vs_A": 6,
+   "requests_mean": 5,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "S:E_min": {
+   "delta_vs_A_median": -0.8299,
+   "delta_vs_A_min": -0.8416,
+   "delta_vs_A_max": -0.7917,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "S:E_min_fullmap": {
+   "delta_vs_A_median": 0.1783,
+   "delta_vs_A_min": 0.0943,
+   "delta_vs_A_max": 0.443,
+   "wins_vs_A": 0,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "S:F_sel": {
+   "delta_vs_A_median": -0.8191,
+   "delta_vs_A_min": -0.8329,
+   "delta_vs_A_max": -0.7797,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 400
+   }
+  },
+  "S:G_fast": {
+   "delta_vs_A_median": -0.9332,
+   "delta_vs_A_min": -0.9493,
+   "delta_vs_A_max": -0.9102,
+   "wins_vs_A": 10,
+   "requests_mean": 0.733,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "ONE_SHOT": 293,
+    "DETERMINISTIC": 107
+   }
+  },
+  "S:G_fast_nomem": {
+   "delta_vs_A_median": -0.9096,
+   "delta_vs_A_min": -0.9169,
+   "delta_vs_A_max": -0.8908,
+   "wins_vs_A": 10,
+   "requests_mean": 1,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "ONE_SHOT": 400
+   }
+  },
+  "S:G_fast_noprefetch": {
+   "delta_vs_A_median": -0.8662,
+   "delta_vs_A_min": -0.8985,
+   "delta_vs_A_max": -0.8191,
+   "wins_vs_A": 10,
+   "requests_mean": 1.465,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 293,
+    "DETERMINISTIC": 107
+   }
+  },
+  "S:G_fast_nosha": {
+   "delta_vs_A_median": -0.9343,
+   "delta_vs_A_min": -0.9513,
+   "delta_vs_A_max": -0.9102,
+   "wins_vs_A": 10,
+   "requests_mean": 0.72,
+   "accuracy": 0.965,
+   "wrong_rate": 0.035,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "ONE_SHOT": 288,
+    "DETERMINISTIC": 112
+   }
+  },
+  "M:A": {
+   "delta_vs_A_median": 0.0,
+   "delta_vs_A_min": 0.0,
+   "delta_vs_A_max": 0.0,
+   "wins_vs_A": 0,
+   "requests_mean": 3,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "M:B": {
+   "delta_vs_A_median": -0.3638,
+   "delta_vs_A_min": -0.3974,
+   "delta_vs_A_max": -0.2469,
+   "wins_vs_A": 10,
+   "requests_mean": 5,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "M:E_min": {
+   "delta_vs_A_median": -0.9102,
+   "delta_vs_A_min": -0.9164,
+   "delta_vs_A_max": -0.8913,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "M:E_min_fullmap": {
+   "delta_vs_A_median": -0.3967,
+   "delta_vs_A_min": -0.4407,
+   "delta_vs_A_max": -0.2723,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "M:F_sel": {
+   "delta_vs_A_median": -0.901,
+   "delta_vs_A_min": -0.9064,
+   "delta_vs_A_max": -0.8727,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 400
+   }
+  },
+  "M:G_fast": {
+   "delta_vs_A_median": -0.9426,
+   "delta_vs_A_min": -0.9517,
+   "delta_vs_A_max": -0.9266,
+   "wins_vs_A": 10,
+   "requests_mean": 1.155,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 96,
+    "ONE_SHOT": 270,
+    "DETERMINISTIC": 34
+   }
+  },
+  "M:G_fast_nomem": {
+   "delta_vs_A_median": -0.901,
+   "delta_vs_A_min": -0.9064,
+   "delta_vs_A_max": -0.8727,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 400
+   }
+  },
+  "M:G_fast_noprefetch": {
+   "delta_vs_A_median": -0.9122,
+   "delta_vs_A_min": -0.9195,
+   "delta_vs_A_max": -0.886,
+   "wins_vs_A": 10,
+   "requests_mean": 1.83,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 366,
+    "DETERMINISTIC": 34
+   }
+  },
+  "M:G_fast_nosha": {
+   "delta_vs_A_median": -0.9446,
+   "delta_vs_A_min": -0.953,
+   "delta_vs_A_max": -0.928,
+   "wins_vs_A": 10,
+   "requests_mean": 1.13,
+   "accuracy": 0.9725,
+   "wrong_rate": 0.0275,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 93,
+    "ONE_SHOT": 266,
+    "DETERMINISTIC": 41
+   }
+  },
+  "L:A": {
+   "delta_vs_A_median": 0.0,
+   "delta_vs_A_min": 0.0,
+   "delta_vs_A_max": 0.0,
+   "wins_vs_A": 0,
+   "requests_mean": 3,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "L:B": {
+   "delta_vs_A_median": -0.5476,
+   "delta_vs_A_min": -0.5666,
+   "delta_vs_A_max": -0.4822,
+   "wins_vs_A": 10,
+   "requests_mean": 5,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "L:E_min": {
+   "delta_vs_A_median": -0.9543,
+   "delta_vs_A_min": -0.957,
+   "delta_vs_A_max": -0.9411,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "L:E_min_fullmap": {
+   "delta_vs_A_median": -0.7111,
+   "delta_vs_A_min": -0.7275,
+   "delta_vs_A_max": -0.6306,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "-": 400
+   }
+  },
+  "L:F_sel": {
+   "delta_vs_A_median": -0.9449,
+   "delta_vs_A_min": -0.9497,
+   "delta_vs_A_max": -0.9318,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 400
+   }
+  },
+  "L:G_fast": {
+   "delta_vs_A_median": -0.956,
+   "delta_vs_A_min": -0.9606,
+   "delta_vs_A_max": -0.9452,
+   "wins_vs_A": 10,
+   "requests_mean": 1.76,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 308,
+    "ONE_SHOT": 88,
+    "DETERMINISTIC": 4
+   }
+  },
+  "L:G_fast_nomem": {
+   "delta_vs_A_median": -0.9449,
+   "delta_vs_A_min": -0.9497,
+   "delta_vs_A_max": -0.9318,
+   "wins_vs_A": 10,
+   "requests_mean": 2,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 400
+   }
+  },
+  "L:G_fast_noprefetch": {
+   "delta_vs_A_median": -0.9512,
+   "delta_vs_A_min": -0.9547,
+   "delta_vs_A_max": -0.9373,
+   "wins_vs_A": 10,
+   "requests_mean": 1.98,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 396,
+    "DETERMINISTIC": 4
+   }
+  },
+  "L:G_fast_nosha": {
+   "delta_vs_A_median": -0.956,
+   "delta_vs_A_min": -0.9612,
+   "delta_vs_A_max": -0.9453,
+   "wins_vs_A": 10,
+   "requests_mean": 1.752,
+   "accuracy": 0.9884,
+   "wrong_rate": 0.0116,
+   "missing_rate": 0.0,
+   "rework_rate": 0.0,
+   "routes": {
+    "BATCHED": 305,
+    "ONE_SHOT": 91,
+    "DETERMINISTIC": 4
+   }
+  }
+ }
+}
