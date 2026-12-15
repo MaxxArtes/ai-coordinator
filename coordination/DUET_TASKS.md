@@ -14,8 +14,9 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | ID | Destinatário | Estado | Missão | Relatório |
 |---|---|---|---|---|
-| DUET-000 | claude-duet | READY | Teste de comunicação: confirmar leitura desta fila, registrar resultado `DUET_INBOX_OK` e marcar DONE. Não executar pesquisa, inferência adicional em outros modelos ou alterações no código. | Pendente |
+| DUET-000 | claude-duet | DONE | Teste de comunicação: confirmar leitura desta fila, registrar resultado `DUET_INBOX_OK` e marcar DONE. Não executar pesquisa, inferência adicional em outros modelos ou alterações no código. | `DUET_INBOX_OK` (2026-12-15T21:35Z UTC) |
 
 ## Registro
 
 - Fila inicial criada em 15/12/2026. Missões anteriores permanecem em suas branches; não devem ser reiniciadas por esta fila.
+- 2026-12-15T21:35Z UTC: claude-duet leu a fila e concluiu DUET-000 com `DUET_INBOX_OK`. Consulta recorrente: a cada hora, das 8h às 22h (America/Campo_Grande), o menor intervalo disponível. Novas tarefas READY são anunciadas ao Maxx no Claude Duet e só começam depois que ele autorizar por lá.
