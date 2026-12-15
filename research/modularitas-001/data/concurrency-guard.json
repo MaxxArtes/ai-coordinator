@@ -1,0 +1,120 @@
+{
+  "python": "3.13.18",
+  "loads": [
+    {
+      "mode": "readonly",
+      "readers": 1,
+      "writes": 10373,
+      "calls": 8447,
+      "errors": 0,
+      "error_kinds": [],
+      "torn": 0,
+      "regressions": 0,
+      "worst_p95": 0.9,
+      "worst_max": 6.9
+    },
+    {
+      "mode": "readonly",
+      "readers": 4,
+      "writes": 5595,
+      "calls": 29245,
+      "errors": 0,
+      "error_kinds": [],
+      "torn": 0,
+      "regressions": 0,
+      "worst_p95": 1.7,
+      "worst_max": 12.8
+    },
+    {
+      "mode": "readonly",
+      "readers": 8,
+      "writes": 4090,
+      "calls": 30880,
+      "errors": 0,
+      "error_kinds": [],
+      "torn": 0,
+      "regressions": 0,
+      "worst_p95": 12.6,
+      "worst_max": 28.7
+    },
+    {
+      "mode": "api",
+      "readers": 4,
+      "writes": 3579,
+      "calls": 8294,
+      "errors": 0,
+      "error_kinds": [],
+      "torn": 0,
+      "regressions": 0,
+      "worst_p95": 5.0,
+      "worst_max": 82.0
+    },
+    {
+      "mode": "api",
+      "readers": 8,
+      "writes": 2726,
+      "calls": 9760,
+      "errors": 0,
+      "error_kinds": [],
+      "torn": 0,
+      "regressions": 0,
+      "worst_p95": 11.4,
+      "worst_max": 156.9
+    }
+  ],
+  "schema_guard": {
+    "initial": {
+      "exists": true,
+      "application_id": 0,
+      "epoch": 0
+    },
+    "after_alpha2_open": {
+      "exists": true,
+      "application_id": 1095320368,
+      "epoch": 2
+    },
+    "after_v051_unguarded": {
+      "exists": true,
+      "application_id": 1095320368,
+      "epoch": 2
+    },
+    "cases": [
+      {
+        "case": "alpha2_guarded_supported_2",
+        "rc": 0,
+        "stderr": "",
+        "db_unchanged": true
+      },
+      {
+        "case": "v051_guarded_supported_1",
+        "rc": 3,
+        "stderr": "RECUSADO: schema epoch 2 é mais novo que o suportado (1); atualize o binário ou restaure o backup",
+        "db_unchanged": true
+      },
+      {
+        "case": "v051_guarded_checkpoint",
+        "rc": 3,
+        "stderr": "RECUSADO: schema epoch 2 é mais novo que o suportado (1); atualize o binário ou restaure o backup",
+        "db_unchanged": true
+      },
+      {
+        "case": "v051_without_guard_control",
+        "rc": 0,
+        "stderr": "",
+        "db_unchanged": true
+      },
+      {
+        "case": "foreign_database",
+        "rc": 3,
+        "stderr": "RECUSADO: banco de outro aplicativo (application_id=0x4d2)",
+        "db_unchanged": true
+      },
+      {
+        "case": "legacy_unstamped_epoch0",
+        "rc": 0,
+        "stderr": "",
+        "db_unchanged": true
+      }
+    ]
+  }
+}

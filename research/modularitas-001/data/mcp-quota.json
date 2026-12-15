@@ -1,0 +1,98 @@
+{
+  "network": "none (unshare -rn)",
+  "rc": 0,
+  "calls": {
+    "tools": [
+      "bootstrap_project",
+      "create_task",
+      "delegate_to_worker",
+      "list_active_tasks",
+      "list_routes",
+      "plan_worker",
+      "resume_task",
+      "save_checkpoint"
+    ],
+    "bootstrap_project": {
+      "error": false,
+      "ms": 64.0
+    },
+    "create_task": {
+      "error": false,
+      "ms": 7.7
+    },
+    "list_active_tasks": {
+      "error": false,
+      "ms": 4.4
+    },
+    "resume_task": {
+      "error": false,
+      "ms": 4.0
+    },
+    "save_checkpoint": {
+      "error": false,
+      "ms": 5.4
+    },
+    "list_routes": {
+      "error": false,
+      "ms": 4.4
+    },
+    "plan_worker": {
+      "error": false,
+      "ms": 5.1
+    }
+  },
+  "classification": {
+    "bootstrap_project": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "list_active_tasks": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "create_task": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "resume_task": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "save_checkpoint": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "list_routes": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "plan_worker": {
+      "quota": "none",
+      "path": "Core direct"
+    },
+    "delegate_to_worker": {
+      "quota": "may_consume",
+      "path": "Core direct"
+    },
+    "bridge_status": {
+      "quota": "none",
+      "path": "bridge ToolBroker"
+    },
+    "workspace_read_lines": {
+      "quota": "none",
+      "path": "bridge ToolBroker"
+    },
+    "workspace_search": {
+      "quota": "none",
+      "path": "bridge ToolBroker"
+    },
+    "workspace_python_symbols": {
+      "quota": "none",
+      "path": "bridge ToolBroker"
+    },
+    "read_batch": {
+      "quota": "none",
+      "path": "bridge ToolBroker"
+    }
+  }
+}
