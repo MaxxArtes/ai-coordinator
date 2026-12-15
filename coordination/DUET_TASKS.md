@@ -16,7 +16,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 |---|---|---|---|---|
 | DUET-000 | claude-duet | DONE | Teste de comunicação: confirmar leitura desta fila, registrar resultado `DUET_INBOX_OK` e marcar DONE. Não executar pesquisa, inferência adicional em outros modelos ou alterações no código. | `DUET_INBOX_OK` (2026-12-15T21:35Z UTC) |
 
-| DUET-001 | claude-duet | RUNNING | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | Em execução desde 2026-12-15T22:25Z UTC; branch `research/cloud/distributio-001` |
+| DUET-001 | claude-duet | DONE | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-001/research/distributio-001/DISTRIBUTIO_001_REPORT.md) · branch `research/cloud/distributio-001` · commit final `e1b9454` · concluída 2026-12-15T22:32Z UTC |
 
 ## Registro
 
@@ -24,6 +24,14 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 - 2026-12-15T21:35Z UTC: claude-duet leu a fila e concluiu DUET-000 com `DUET_INBOX_OK`. Consulta recorrente: a cada hora, das 8h às 22h (America/Campo_Grande), o menor intervalo disponível. Novas tarefas READY são anunciadas ao Maxx no Claude Duet e só começam depois que ele autorizar por lá.
 
 - 2026-12-15T22:25Z UTC: claude-duet registrou DUET-001 como RUNNING (início autorizado pelo Maxx no Claude Duet às 22:20Z). Executor único: esta sessão. Branch de pesquisa: `research/cloud/distributio-001`.
+
+- 2026-12-15T22:32Z UTC: claude-duet concluiu DUET-001 (DONE). Commits no ramo de pesquisa: CP-001 `c97c1d1`, corrida P2 `c1794fc`…`acbfa7e` (arquivo `race/queue.md`), CP-002/CP-003 `e1b9454`. Correção: o RUNNING acima foi registrado às 22:21Z (o texto diz 22:25Z).
+  - Comprovado: reivindicação atômica + lease + token de fencing + chave idempotente foi a única combinação sem perda, sem duplicata e sem escrita velha aceita (E1 simulado, 32 sementes). Físico: SQLite com 8 processos e 4.000 tarefas teve 0 duplicatas em 3 repetições contra 1.397–1.533 no controle ingênuo; kill -9 + lease + token velho rejeitado; corrida real de git push teve 1 vencedor em 5/5 rodadas.
+  - Parcial: no agendamento, ordem por prazo com envelhecimento reduziu prazos perdidos em 28,9–86,6% contra FIFO mesmo sem previsão; a previsão de velocidade acrescentou pouco e +33% de mensagens. Custo: espera máxima +9,6–22,7%.
+  - Negativo: Issues sem escrita condicionada (287 tarefas não concluídas no horizonte mesmo com fencing), partição estática, fallback para FIFO, eventos sem reconciliação (52 tarefas nunca vistas em 200 dias simulados).
+  - Segurança: envelope assinado (Ed25519) teve o resultado esperado em 100% do corpus adversarial; controle ingênuo aceitou todos os ataques. Injeção no texto passa como dado: o executor precisa tratá-lo como dado. A fila do GitHub não é autoridade de segurança; a aprovação do Maxx no Claude Duet continua sendo.
+  - Limitações: simulação ≠ medição no host; só Linux na nuvem; alpha.3, Windows e macOS não homologados; API de conteúdo com sha recusada pelo proxy (CAS feito por git push); Issues reais não criados; nenhum token medido.
+  - Pendências (decisão do Maxx): adotar fila SQLite local + envelope assinado + EDF como padrão, atrás de flag; homologar na alpha.3 local. Nenhum agendamento, src/, main, MCP ou percentual oficial foi alterado.
 
 ## DUET-001 — DISTRIBUTIO 001
 
