@@ -1,0 +1,62 @@
+{
+ "variant": "original",
+ "ai_coordinator_file": "/tmp/cx/src/ai_coordinator/__init__.py",
+ "atomic_quota_sha256": "d0689093eb61c9ca8a52a16a34fab177e19cee81ee4b953da87061bec7af47d3",
+ "python": "3.13.18",
+ "cases": [
+  {
+   "raw_id": "' auth-correctio-001'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'auth-correctio-001 '",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'\\tauth-correctio-001'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'auth-correctio-001\\n'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'\\xa0auth-correctio-001'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'\\u3000auth-correctio-001'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'auth-correctio-001\\u2028'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  },
+  {
+   "raw_id": "'\\u200bauth-correctio-001'",
+   "same_canonical_sha": false,
+   "result": "QuotaSecurityError"
+  },
+  {
+   "raw_id": "'auth-correctio-001\\x85'",
+   "same_canonical_sha": true,
+   "result": "PersistentReplayAttackError"
+  }
+ ],
+ "after_restart": "PersistentReplayAttackError",
+ "concurrency_16": {
+  "PersistentReplayAttackError": 15,
+  "ok": 1
+ },
+ "control_distinct_accepted": true,
+ "budgets_rows": 3,
+ "distinct_canonical_in_budgets": 3,
+ "double_spend": false
+}

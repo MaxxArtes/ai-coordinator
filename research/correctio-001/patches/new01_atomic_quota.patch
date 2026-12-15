@@ -1,0 +1,34 @@
+diff --git a/src/ai_coordinator/openrouter/atomic_quota.py b/src/ai_coordinator/openrouter/atomic_quota.py
+index bf8ac9f..5c41719 100644
+--- a/src/ai_coordinator/openrouter/atomic_quota.py
++++ b/src/ai_coordinator/openrouter/atomic_quota.py
+@@ -285,6 +285,16 @@ class AtomicDispatchQuotaStore:
+ 
+             conn.execute("CREATE INDEX IF NOT EXISTS idx_outbox_unprojected ON outbox_events(projected_at_epoch) WHERE projected_at_epoch IS NULL;")
+             conn.execute("CREATE INDEX IF NOT EXISTS idx_res_budget_state ON dispatch_reservations(budget_id, state);")
++            # CORRECTIO NEW-01: one budget per signed canonical manifest. Refuse to start on a ledger that
++            # already holds a double registration instead of silently creating the index over it.
++            dup = conn.execute(
++                "SELECT canonical_sha256, COUNT(*) FROM global_dispatch_budgets GROUP BY canonical_sha256 HAVING COUNT(*) > 1 LIMIT 1;"
++            ).fetchone()
++            if dup is not None:
++                raise LedgerCorruptionError(
++                    f"Pre-existing duplicate budget registration for canonical manifest {dup[0]} ({dup[1]} rows): quarantine required"
++                )
++            conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS uq_budget_canonical_sha256 ON global_dispatch_budgets(canonical_sha256);")
+         finally:
+             if not self._is_memory:
+                 conn.close()
+@@ -378,6 +388,12 @@ class AtomicDispatchQuotaStore:
+                 raise HumanOperationalAuthorizationError(f"Tier 3 (Human Ops) verification failed: {res.tier3_reason}")
+ 
+         manifest = signed_manifest.manifest
++        # CORRECTIO NEW-01: the replay identity is the signed (canonical) authorization_id, never the raw input.
++        canonical_id = manifest.to_canonical_dict()["authorization_id"]
++        if manifest.authorization_id != canonical_id:
++            raise PersistentReplayAttackError(
++                f"Non-canonical authorization_id rejected: {manifest.authorization_id!r} is not its signed form {canonical_id!r}"
++            )
+         budget_id = f"budget_{manifest.authorization_id}"
+         now_epoch = time.time()
+ 

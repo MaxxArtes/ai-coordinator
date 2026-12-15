@@ -1,0 +1,12 @@
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+2 failed, 1273 passed, 58 skipped, 6 subtests passed in 63.63s (0:01:03)

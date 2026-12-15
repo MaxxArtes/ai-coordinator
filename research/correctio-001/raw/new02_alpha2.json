@@ -1,0 +1,248 @@
+{
+ "ai_coordinator_file": "/home/claude/correctio/src/ai_coordinator/__init__.py",
+ "python": "3.13.18",
+ "engines_versions": {
+  "re2": "google-re2",
+  "regex": "2026.12.10"
+ },
+ "broker_scaling": [
+  {
+   "n": 16,
+   "duration_s": 0.0047,
+   "max_heartbeat_gap_s": 0.0051,
+   "error": null,
+   "declared_ToolDefinition_timeout_seconds": 10.0
+  },
+  {
+   "n": 18,
+   "duration_s": 0.0173,
+   "max_heartbeat_gap_s": 0.0173,
+   "error": null,
+   "declared_ToolDefinition_timeout_seconds": 10.0
+  },
+  {
+   "n": 20,
+   "duration_s": 0.0696,
+   "max_heartbeat_gap_s": 0.0695,
+   "error": null,
+   "declared_ToolDefinition_timeout_seconds": 10.0
+  },
+  {
+   "n": 22,
+   "duration_s": 0.2755,
+   "max_heartbeat_gap_s": 0.2755,
+   "error": null,
+   "declared_ToolDefinition_timeout_seconds": 10.0
+  },
+  {
+   "n": 24,
+   "duration_s": 1.0876,
+   "max_heartbeat_gap_s": 1.0875,
+   "error": null,
+   "declared_ToolDefinition_timeout_seconds": 10.0
+  }
+ ],
+ "engines": [
+  {
+   "pattern": "(a+)+$",
+   "n": 24,
+   "re_child_5s": {
+    "result": false,
+    "s": 1.28
+   },
+   "re2": {
+    "result": false,
+    "s": 0.00017
+   },
+   "regex_timeout_0.25": {
+    "result": false,
+    "s": 0.0005
+   }
+  },
+  {
+   "pattern": "(a|aa)+$",
+   "n": 24,
+   "re_child_5s": {
+    "result": false,
+    "s": 0.205
+   },
+   "re2": {
+    "result": false,
+    "s": 0.000184
+   },
+   "regex_timeout_0.25": {
+    "result": false,
+    "s": 0.0394
+   }
+  },
+  {
+   "pattern": "(a|a?)+$",
+   "n": 24,
+   "re_child_5s": {
+    "result": "TIMEOUT",
+    "s": 5.004
+   },
+   "re2": {
+    "result": true,
+    "s": 0.000197
+   },
+   "regex_timeout_0.25": {
+    "result": true,
+    "s": 0.0011
+   }
+  },
+  {
+   "pattern": "^(\\w+\\s?)*$",
+   "n": 24,
+   "re_child_5s": {
+    "result": false,
+    "s": 1.177
+   },
+   "re2": {
+    "result": false,
+    "s": 0.000137
+   },
+   "regex_timeout_0.25": {
+    "result": false,
+    "s": 0.0003
+   }
+  },
+  {
+   "pattern": "(.*a){12}$",
+   "n": 24,
+   "re_child_5s": {
+    "result": false,
+    "s": 0.646
+   },
+   "re2": {
+    "result": false,
+    "s": 0.000285
+   },
+   "regex_timeout_0.25": {
+    "result": false,
+    "s": 0.0016
+   }
+  }
+ ],
+ "benign_latency": {
+  "re": {
+   "lines": 7364,
+   "patterns": 10,
+   "median_s": 0.0309,
+   "p_max_s": 0.0312,
+   "hits": 2004
+  },
+  "re2": {
+   "lines": 7364,
+   "patterns": 10,
+   "median_s": 0.0861,
+   "p_max_s": 0.0862,
+   "hits": 2004
+  },
+  "regex": {
+   "lines": 7364,
+   "patterns": 10,
+   "median_s": 0.0243,
+   "p_max_s": 0.0257,
+   "hits": 2004
+  }
+ },
+ "compatibility": {
+  "benign_equal": {
+   "def \\w+\\(": {
+    "re2": true,
+    "regex": true
+   },
+   "TODO|FIXME": {
+    "re2": true,
+    "regex": true
+   },
+   "^import (os|sys)$": {
+    "re2": true,
+    "regex": true
+   },
+   "\\bclass\\s+[A-Z]\\w*": {
+    "re2": true,
+    "regex": true
+   },
+   "[0-9a-f]{40}": {
+    "re2": true,
+    "regex": true
+   },
+   "(?i)error": {
+    "re2": true,
+    "regex": true
+   },
+   "foo.*bar": {
+    "re2": true,
+    "regex": true
+   },
+   "^\\s*#": {
+    "re2": true,
+    "regex": true
+   },
+   "\\d{4}-\\d{2}-\\d{2}": {
+    "re2": true,
+    "regex": true
+   },
+   "(?P<k>\\w+)=(?P<v>\\w+)": {
+    "re2": true,
+    "regex": true
+   }
+  },
+  "unsupported_by_re2": [
+   {
+    "pattern": "(\\w)\\1",
+    "error": "Error"
+   },
+   {
+    "pattern": "foo(?=bar)",
+    "error": "Error"
+   },
+   {
+    "pattern": "(?<!x)y",
+    "error": "Error"
+   },
+   {
+    "pattern": "(?>a+)b",
+    "error": "Error"
+   },
+   {
+    "pattern": "a++b",
+    "error": "Error"
+   },
+   {
+    "pattern": "(?(1)a|b)",
+    "error": "Error"
+   }
+  ],
+  "ignore_case_diffs": [
+   {
+    "pattern": "straße",
+    "re_hits": 1,
+    "re2_hits": 0,
+    "regex_hits": 1
+   },
+   {
+    "pattern": "error",
+    "re_hits": 173,
+    "re2_hits": 0,
+    "regex_hits": 173
+   },
+   {
+    "pattern": "istanbul",
+    "re_hits": 1,
+    "re2_hits": 0,
+    "regex_hits": 1
+   },
+   {
+    "pattern": "ﬁ",
+    "re_hits": 1,
+    "re2_hits": 0,
+    "regex_hits": 1
+   }
+  ]
+ },
+ "subprocess_overhead_s": 0.1498,
+ "peak_rss_kb": 41644
+}

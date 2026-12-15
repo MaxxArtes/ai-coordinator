@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+2 failed, 1273 passed, 58 skipped, 6 subtests passed in 64.67s (0:01:04)

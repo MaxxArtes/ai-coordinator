@@ -1,0 +1,65 @@
+diff --git a/src/ai_coordinator/tool_broker.py b/src/ai_coordinator/tool_broker.py
+index 36877b6..7341244 100644
+--- a/src/ai_coordinator/tool_broker.py
++++ b/src/ai_coordinator/tool_broker.py
+@@ -774,6 +774,7 @@ SEARCH_MAX_FILES = 2_000
+ SEARCH_MAX_FILE_BYTES = 1_048_576
+ SEARCH_SCAN_BUDGET = 16 * 1_048_576
+ SEARCH_LINE_CHARS = 240
++SEARCH_REGEX_DEADLINE_SECONDS = 2.0
+ 
+ 
+ def _builtin_workspace_search(ctx: ToolBrokerContext, params: dict) -> dict:
+@@ -798,10 +799,28 @@ def _builtin_workspace_search(ctx: ToolBrokerContext, params: dict) -> dict:
+     if not isinstance(subpath, str):
+         raise ValueError("Parametro 'path' deve ser string")
+     max_matches = max(1, _bounded_size(params, "max_matches", 50, 200))
+-    try:
+-        compiled = re.compile(pattern if use_regex else re.escape(pattern), re.IGNORECASE if ignore_case else 0)
+-    except re.error as err:
+-        raise ValueError(f"Expressao regular invalida: {err}") from err
++    # CORRECTIO NEW-02: user regexes run on a backtracking engine with a hard, cumulative deadline that
++    # releases the GIL (third-party ``regex``); Python ``re`` is kept only for escaped literals, which are linear.
++    deadline = time.monotonic() + SEARCH_REGEX_DEADLINE_SECONDS
++    if use_regex:
++        try:
++            import regex as _bounded_re  # optional dependency, extra "search"
++        except ImportError as err:
++            raise ValueError("Busca com regex=True requer o motor limitado 'regex'; use busca literal") from err
++        try:
++            _compiled = _bounded_re.compile(pattern, _bounded_re.IGNORECASE if ignore_case else 0)
++        except _bounded_re.error as err:
++            raise ValueError(f"Expressao regular invalida: {err}") from err
++
++        class _Bounded:
++            def search(self, line: str):
++                remaining = deadline - time.monotonic()
++                if remaining <= 0:
++                    raise TimeoutError("search deadline")
++                return _compiled.search(line, timeout=remaining)
++        compiled = _Bounded()
++    else:
++        compiled = re.compile(re.escape(pattern), re.IGNORECASE if ignore_case else 0)
+ 
+     base_root = ctx.sandbox_root if ctx.sandbox_root else ctx.project_root
+     try:
+@@ -861,8 +880,18 @@ def _builtin_workspace_search(ctx: ToolBrokerContext, params: dict) -> dict:
+             stats["skipped_binary"] += 1
+             continue
+         relative = file_path.resolve().relative_to(root).as_posix()
++        if time.monotonic() >= deadline:
++            truncated = True
++            stats["deadline_exceeded"] = True
++            break
+         for number, line in enumerate(data.decode("utf-8", errors="replace").splitlines(), 1):
+-            if compiled.search(line):
++            try:
++                hit = compiled.search(line)
++            except TimeoutError:
++                truncated = True
++                stats["deadline_exceeded"] = True
++                break
++            if hit:
+                 matches.append({"path": relative, "line": number, "text": line[:SEARCH_LINE_CHARS]})
+                 if len(matches) >= max_matches:
+                     truncated = True

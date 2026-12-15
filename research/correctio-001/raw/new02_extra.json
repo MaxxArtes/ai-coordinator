@@ -1,0 +1,62 @@
+{
+ "(x+x+)+y|regex_timeout_1s": {
+  "duration_s": 0.0007,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "(x+x+)+y|regex_concurrent_timeout_1s": {
+  "duration_s": 0.0004,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "(x+x+)+y|re2": {
+  "duration_s": 0.0001,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "(\\w|\\w\\w)+!$|regex_timeout_1s": {
+  "duration_s": 0.0003,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "(\\w|\\w\\w)+!$|regex_concurrent_timeout_1s": {
+  "duration_s": 0.0,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "(\\w|\\w\\w)+!$|re2": {
+  "duration_s": 0.0001,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "icase|straße": {
+  "re": 1,
+  "re2(?i)": 1,
+  "regex": 1,
+  "regex_V1_fullcase": 1
+ },
+ "icase|error": {
+  "re": 1,
+  "re2(?i)": 1,
+  "regex": 1,
+  "regex_V1_fullcase": 1
+ },
+ "icase|istanbul": {
+  "re": 1,
+  "re2(?i)": 0,
+  "regex": 1,
+  "regex_V1_fullcase": 1
+ },
+ "icase|ﬁ": {
+  "re": 1,
+  "re2(?i)": 1,
+  "regex": 1,
+  "regex_V1_fullcase": 1
+ },
+ "icase|áéí": {
+  "re": 1,
+  "re2(?i)": 1,
+  "regex": 1,
+  "regex_V1_fullcase": 1
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "(a|aa)+$": {
+  "duration_s": 0.997,
+  "max_heartbeat_gap_s": 0.0053,
+  "error": "TimeoutError"
+ },
+ "(a|a|a)*$": {
+  "duration_s": 1.0025,
+  "max_heartbeat_gap_s": 0.0053,
+  "error": "TimeoutError"
+ },
+ "(.*a){20}$": {
+  "duration_s": 0.027,
+  "max_heartbeat_gap_s": 0.0052,
+  "error": null
+ },
+ "((a+)+)+b": {
+  "duration_s": 0.0018,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "(\\w+)\\s+\\1\\s+(\\w+)\\s+\\2x": {
+  "duration_s": 0.0003,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ },
+ "^(a|ab|b)*c$": {
+  "duration_s": 0.0003,
+  "max_heartbeat_gap_s": 0.0051,
+  "error": null
+ }
+}
