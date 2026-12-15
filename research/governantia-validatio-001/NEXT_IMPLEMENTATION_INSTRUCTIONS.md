@@ -18,3 +18,7 @@ Cada página é autônoma. Conciliar primeiro com o painel oficial e o snapshot 
 ## Atualização CP-004
 
 As 12 páginas possuem addendum CP-004. Executar primeiro os gates de contrato resume/alpha.3, depois lote durável e instrumentação de tokens. Ordenação adaptativa permanece em sombra. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-006
+
+CP-006 refinou as instruções 07, 10, 11 e 12. A sequência base é contrato de operações versionado, verificador de recibos e comportamento de retomada, harness de fila integral e instalação com wheelhouse conferido. [Evidências](CP006_RESULTS.md)

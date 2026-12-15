@@ -26,3 +26,7 @@ A licença declarada no pyproject é PolyForm Noncommercial. Conversão em ofert
 ## Atualização CP-004
 
 Core/CLI/API: PR-03 achou diferença de efeitos em fixture alpha.2. MCP: ligação verificada por fonte, transporte pendente. pip: roda atualização offline com dependências herdadas. npm, SDKs, Desktop, Web e Docker: exigir testes próprios conforme estado confirmado no checkout; nenhuma interface implementada. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-006
+
+PR-04 Core/pip: wheel reproduzido em ambiente fixo, 54 entradas de RECORD conferidas. O controle de clean venv sem fonte de cryptography falhou sem instalação parcial. API/CLI, SDKs, ponte, Desktop, Web e Docker retêm os gates específicos de homologação. [Evidências](CP006_RESULTS.md)

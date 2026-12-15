@@ -40,3 +40,13 @@ Próximo lote útil: rodar campanha de pareamento com formatos de carga distinto
 Para regenerar em uma cópia descartável do diretório de pesquisa, executar python3 -m experiments.cp5_governance_holdout, cp5_supervision, cp5_sqlite_ablation e cp5_memory_receipts (cada nome após experiments.). Os dois ensaios físicos gravam novas medições, portanto copie os dados originais antes de regenerar. O branch mantém os dados publicados e os hashes.
 
 Adicionar ao gate de trabalho futuro p99 terminal, crescimento do WAL com leituras prolongadas, degradação por classe de tarefa e o prazo integral de cada aprovação. Para política de fila, testar opção por prazo/idade com prazos firmados e sem dependência do Predictor. Medir custo real de reabertura de detalhe com participantes consentidos antes de comprometer um requisito de UX. [CP-005](checkpoints/CP-005.md) · [Retestes](CP005_RESULTS.md)
+
+## Continuidade a partir do CP-006
+
+    python3 -m experiments.cp6_reproduce
+    python3 -m unittest discover -s tests -v
+    python3 -m experiments.cp6_package /checkout/public-alpha.2
+
+O comando de empacotamento precisa de um checkout público completo, Python e build tooling compatível, e cria só ambientes temporários; não instala na máquina compartilhada. A verificação de integridade do manifesto integra os quatro checkpoints. O normalizador de tokens pode ser adotado primeiro como verificador offline de recibos anonimizados; instrumentação real deve ser habilitada em campanha autorizada e contabilizar tentativas sem recibo.
+
+Para DI-03, antes de promover uma política, garantir prova remota de encerramento e comparar espera desde o ingresso até a entrega. Para PR-04, rodar instalação offline positiva com wheelhouse versionado e conferido, inclusive rollback. A próxima retomada parte dos protocolos, mantém os seis recortes de evidência e explicita o tempo restante da campanha original. [Resumo consolidado](CONTINUIDADE_CP003_CP006.md)

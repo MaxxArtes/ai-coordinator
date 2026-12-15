@@ -30,3 +30,9 @@ GOV-084: resumo recuperado do relatório periódico 128 confirma hipótese de ca
 O relato local mais novo associa a ativação da 0.7.0a3 a b427e5f, 16/16 estruturais, 16/16 estabilidade, SECURITAS 001 com 18 critérios registrados e 20/21 casos adversariais. A falha resume no Windows e esses totais seguem sem reteste neste laboratório. A branch consolidatio e b427e5f não puderam ser resolvidos no GitHub. Os resultados apenas fazem referência a dados informados, sem acesso à instalação ou às credenciais.
 
 QB002 e EFFICIENCY públicos: recontados na origem pinada em data/cp3. Os 38 registros projetados têm somente estatísticas necessárias. Sem chamadas novas a modelos nem inclusão de prompts ou credenciais.
+
+## Referências de implementação consultadas no reteste
+
+- [SQLite WAL](https://www.sqlite.org/wal.html). O checkpoint respeita snapshots em leitura, e o WAL tem um escritor por vez. Referência para interpretar VA-05/06, sem extrapolar o benchmark local.
+- [Google SRE, falhas em cascata](https://sre.google/sre-book/addressing-cascading-failures/). Relaciona filas, prazos, sobrecarga e retries. Referência para comparar contadores de ingresso e latência integral em DI-03.
+- [Anthropic cache de prompt](https://platform.claude.com/docs/pt-BR/build-with-claude/prompt-caching) e [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/retrieve). Contratos de campos do protótipo TE-02.

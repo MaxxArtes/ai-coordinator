@@ -1,0 +1,18 @@
+{
+  "product": "0.7.0a2",
+  "source": "89f3b4f5108ad03862566e50d536d1db8af4aadc",
+  "wheel_equal": true,
+  "wheel_record_entries": 54,
+  "dependencies": [
+    "cryptography>=41.0.0",
+    "mcp<3,>=2; extra == \"mcp\""
+  ],
+  "wheel_sha256": [
+    "37a7ad4d2a0c8b0b8dcd8e5609d106ab4a2a51be32bbf276c7191a7516681e8c",
+    "37a7ad4d2a0c8b0b8dcd8e5609d106ab4a2a51be32bbf276c7191a7516681e8c"
+  ],
+  "clean_venv": true,
+  "dependency_resolver_exit": 1,
+  "cryptography_unavailable_without_wheelhouse": true,
+  "partial_install": false
+}

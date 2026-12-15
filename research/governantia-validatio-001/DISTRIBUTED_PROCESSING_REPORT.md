@@ -7,3 +7,7 @@ REMOTE LAB 001/002 teve 33 hashes internos verificados. O relatório histórico 
 ## Atualização CP-004
 
 DI-02 sob congestionamento teve 1.755, 1.779, 1.827 ticks com 8, 16 e 32 slots adaptativos, respectivamente. Medir joelho de capacidade antes de ampliar slots. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-006
+
+DI-03 reprovou ganho genérico da escolha por velocidade e o limite adaptativo universal. Em 32 slots, a espera interna caiu de 242 para 19 ticks, enquanto espera desde a chegada ao primeiro envio permaneceu 412,75 na mediana. Reconciliar tentativas antes do retry, medir as duas filas e conservar controles. [Evidências](CP006_RESULTS.md)

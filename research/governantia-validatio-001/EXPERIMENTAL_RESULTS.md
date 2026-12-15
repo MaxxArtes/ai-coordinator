@@ -26,3 +26,7 @@ CP-003/004 adicionam 3.840 rodadas simuladas e 236 ensaios locais, mais um smoke
 ## Atualização CP-005
 
 CP-005 acrescentou 3.456 rodadas sintéticas e 128 ensaios físicos, todos disponíveis com script e protocolo. Duas simulações reproduzidas byte a byte. [Evidências](CP005_RESULTS.md)
+
+## Atualização CP-006
+
+CP-006 acrescenta 1.728 rodadas virtuais distribuídas, seis testes de contabilidade de tokens e um de rastro, e empacotamento público em sandbox. São 20 testes aprovados na suíte combinada. [Evidências](CP006_RESULTS.md)

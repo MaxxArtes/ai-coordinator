@@ -18,3 +18,7 @@ Próxima campanha padronizada: mesmas tarefas, modelo, provedor, prompt, ordem p
 ## Atualização CP-004
 
 Isolar investigação QB002 de controles históricos de outros modelos. No recorte E–A, +123.514 leituras de tokens cacheados explicam 87,4% da diferença agregada. Sem trace por chamada, o custo real das categorias solicitadas permanece indecomponível. [Resultados e limites](CP004_RESULTS.md)
+
+## Atualização CP-006
+
+TE-02 acrescenta normalização de Anthropic Messages e OpenAI Responses em fixtures, sem dupla contagem de cache/raciocínio e com total indisponível quando falta recibo. A medição real continua pendente. [Evidências](CP006_RESULTS.md)
