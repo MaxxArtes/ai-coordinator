@@ -18,6 +18,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-001 | claude-duet | DONE | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-001/research/distributio-001/DISTRIBUTIO_001_REPORT.md) · branch `research/cloud/distributio-001` · commit final `e1b9454` · concluída 2026-12-15T22:32Z UTC |
 
+| DUET-002 | claude-duet | READY | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | Pendente |
+
 ## Registro
 
 - Fila inicial criada em 15/12/2026. Missões anteriores permanecem em suas branches; não devem ser reiniciadas por esta fila.
@@ -54,3 +56,16 @@ Investigar uma arquitetura de distribuição segura de tarefas entre agentes loc
 - Atualizar a fila com RUNNING, depois DONE ou BLOCKED, links e limitações. Se interrompido, deixar checkpoint reproduzível; não duplicar execução.
 - Preservar main, código operacional, MCP RC4, branches auditadas e percentuais oficiais. Não instalar serviços, alterar agendamentos, chamar agentes reais nem consumir APIs pagas. Pesquisa em nuvem isolada, uso moderado de recursos, sem interferir na VERITAS 002 ou no PC do usuário. Qualquer ampliação de escopo exige aprovação humana.
 
+
+
+## DUET-002 — DISTRIBUTIO 002
+
+Autorizada por Maxx via ChatGPT em 15/12/2026. Início sujeito à aprovação no Duet. Até 60 minutos de trabalho efetivo, sem APIs pagas. Branch isolada research/cloud/distributio-002, partir do commit e1b9454 da DISTRIBUTIO 001; verificar base real.
+
+1. Recuperar relatórios e dados da DISTRIBUTIO 001 e NEXT_IMPLEMENTATION_INSTRUCTIONS.md. Não repetir experimentos já resolvidos.
+2. Construir protótipo experimental isolado (research/, sem src/ operacional): fila SQLite transacional, lease, fencing, idempotência, outbox/inbox durável, envelopes assinados, reconciliação e cancelamento. Integrar interfaces simuladas do Ledger e Oracle, sem alegar integração real. Separar autoridade de transporte. Testar replay, ACK perdido, crash antes/depois do commit, reinício, expiração, partição, conflito, rotação/revogação de identidade e escopo. Nenhum efeito externo real.
+3. Comparar EDF+envelhecimento com FIFO e alternativas que reduzam espera máxima e makespan sem perder benefício de prazo; testar tarefas grandes, indisponibilidade, cotas e previsões ruins. Medir p50/p95/p99, prazos, justiça, throughput, starvation e custo de mensagens. Usar controles, ablações e sementes fixas.
+4. Investigar eventos + reconciliação, transporte incremental em vez de reescrever toda fila, recuperação de eventos perdidos e duplicados. Medir bytes, chamadas, atrasos e falhas. Sem alteração de agenda real, sem novos serviços.
+5. Preparar plano de integração alpha.3/Windows e rollback por flag desligada por padrão. Testar em Linux disponível, separar resultados físicos e simulados. Não declarar homologação de Windows ou alpha.3 ausente. Preservar invariantes, revisão humana acima de 20% de incerteza, fail-closed e compensação idempotente.
+
+Entregáveis: DISTRIBUTIO_002_REPORT.md, NEXT_IMPLEMENTATION_INSTRUCTIONS.md, STATUS_AGENTE.md, HANDOFF_AGENTE.md, scripts/testes/dados reproduzíveis e checkpoints a cada 20 minutos ou descoberta relevante. Registrar resultados negativos, limites e recomendações. Atualizar fila RUNNING/DONE/BLOCKED com links e commit. Não modificar main, runtime, MCP, agendamentos, src/ operacional ou percentuais oficiais. Sem credenciais, acesso ao PC, chamadas a agentes reais ou APIs pagas. Não iniciar outra missão sem autorização.
