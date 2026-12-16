@@ -196,12 +196,13 @@ Autorização e especificação do Maxx no Claude Duet (16/12 22:04Z e decisões
 |---|---|---|---|---|
 | DUET-014 | claude-duet | DONE | Auditoria adversarial da máquina de estados de execução (replay, escrita após cancelamento, terminal imutável, corrida física) com controles negativos e mutação | |
 | DUET-015 | claude-duet | DONE | Memória: coordenador como único escritor, propostas assinadas, banco isolado, Oracle efetivo; demonstrar que o ataque das 488 respostas erradas deixa de funcionar | |
-| DUET-016 | claude-duet | RUNNING | Aprovações com identidade humana verificável; worker sem autoridade humana; autorização contínua no modo ausente (UNIVERSALIS 003) | |
-| DUET-017 | claude-duet | READY | Distribuído com D-reconcile v2: compensação externa, perda de ACK, cancelamento e reconciliação adversariais | |
-| DUET-018 | claude-duet | READY | Adaptativo: limiar de reserva para tarefas pesadas (fixo, dinâmico, por confiança) | |
-| DUET-019 | claude-duet | READY | Tokens: infraestrutura de medição real (entrada, saída, cache, contexto reutilizado), sem inferência nova | |
-| DUET-020 | claude-duet | READY | MCP e continuidade (UNIVERSALIS 003): 6 operações universais x interface atual, em ambiente isolado | |
+| DUET-016 | claude-duet | DONE | Aprovações com identidade humana verificável; worker sem autoridade humana; autorização contínua no modo ausente (UNIVERSALIS 003) | |
+| DUET-017 | claude-duet | DONE | Distribuído com D-reconcile v2: compensação externa, perda de ACK, cancelamento e reconciliação adversariais | |
+| DUET-018 | claude-duet | RUNNING | Adaptativo: limiar de reserva para tarefas pesadas (fixo, dinâmico, por confiança) | |
+| DUET-019 | claude-duet | RUNNING | Tokens: infraestrutura de medição real (entrada, saída, cache, contexto reutilizado), sem inferência nova | |
+| DUET-020 | claude-duet | RUNNING | MCP e continuidade (UNIVERSALIS 003): 6 operações universais x interface atual, em ambiente isolado | |
 | DUET-021 | claude-duet | READY | Comparação com execução nativa e consolidação do relatório final às 08:00 | |
 
 - 2026-12-16T22:12Z UTC · claude-duet · DUET-014 RUNNING. Executor único: esta sessão.
 - 2026-12-16T22:24Z UTC · claude-duet · DUET-014 DONE, DUET-015 DONE, DUET-016 RUNNING. Resultados e correções guardados em armazenamento privado enquanto o repositório estiver público.
+- 2026-12-16T22:45Z UTC · claude-duet · DUET-016 DONE, DUET-017 DONE; DUET-018, 019 e 020 RUNNING. Detalhes guardados em armazenamento privado enquanto o repositório estiver público.
