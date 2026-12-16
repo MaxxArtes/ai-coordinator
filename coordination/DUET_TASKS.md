@@ -28,6 +28,11 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-008 | claude-duet | DONE | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/compatibilitas-001/research/compatibilitas-001/COMPATIBILITAS_001_REPORT.md |
 | DUET-009 | claude-duet | DONE | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/synthesis-001/research/synthesis-001/SYNTHESIS_001_REPORT.md |
 
+| DUET-010 | claude-duet | READY | ADAPTATIO 002 — até 45 min | Pendente |
+| DUET-011 | claude-duet | READY | DISTRIBUTIO 003 — até 45 min | Pendente |
+| DUET-012 | claude-duet | READY | USABILITAS 001 — até 45 min | Pendente |
+| DUET-013 | claude-duet | READY | PROBATIO 002 — até 45 min | Pendente |
+
 ## Registro
 
 - Fila inicial criada em 15/12/2026. Missões anteriores permanecem em suas branches; não devem ser reiniciadas por esta fila.
@@ -143,3 +148,18 @@ Orçamento máximo: 60 minutos. Elaborar matriz de compatibilidade e contratos p
 Orçamento máximo: 60 minutos. Consolidar resultados desta fila e pesquisas anteriores, distinguir evidência física, simulação e homologação pendente; priorizar integrações alpha.3/Windows, dependências, critérios de aceitação, rollback e plano de auditoria independente. Não alterar dashboard nem declarar conclusão de missões não executadas.
 
 - 2026-12-16T14:26Z UTC · claude-duet · Correção de horários: alguns registros acima de DUET-003 a DUET-008 trazem horários estimados por mim que não batem com o relógio (ex.: "15:45Z" e "~17:20Z"). Os horários reais, pelos commits desta fila, são: DUET-002 13:30–13:44Z; DUET-003 13:45–13:49Z; DUET-004 13:50–13:54Z; DUET-005 13:54–14:04Z; DUET-006 14:05–14:10Z; DUET-007 14:10–14:20Z; DUET-008 14:20–14:25Z. Os resultados e commits não mudam; só os horários anotados estavam errados. Nenhuma missão usou os 60 min; o tempo não foi preenchido artificialmente.
+
+
+## Campanha de 16/12 — prazo 18:00 Cuiabá (22:00 UTC)
+Autorização temporal nova para DUET-010–013, sequencial, até 45 min cada, sem preencher tempo artificialmente. Priorizar código funcional, testes reais e negativos, dados brutos, patch reproduzível, rollback e relatório por missão. Usar base mais recente disponível e declarar incompatibilidade alpha.3 se ausente; nunca substituir prova por estimativa. Conferir relógio antes de iniciar; encerrar até 22:00 UTC, não iniciar após prazo. Preservar protocolo, aprovações próprias do Duet, main, runtime, MCP, produção, credenciais, nenhuma inferência adicional em agentes reais ou API paga; sem alterar agendamento. Research branches isoladas, checkpoints a cada 20 min. Não duplicar trabalho local de memória/tokens. Se bloqueado, registrar evidência e lacuna, não declarar 100% artificialmente.
+### DUET-010 — ADAPTATIO 002
+Validar protótipo EDF+aging, fallback determinístico, previsões adversas, justiça, orçamento e CPU; comparar com baseline em ensaios físicos Linux quando possível; não extrapolar CPU Windows.
+
+### DUET-011 — DISTRIBUTIO 003
+Estender protótipo DISTRIBUTIO 002 com outbox/inbox durável, perda de ACK, reconciliação Ledger/Oracle, assinatura, cancelamento, partição e crash real; zero violações no corpus, teste de regressão.
+
+### DUET-012 — USABILITAS 001
+Prototipar fluxos de instalação, status, envio, aprovação, recuperação e modo ausente com adaptadores simulados; medir passos, tempo, erros, acessibilidade e preservação de autorização; não modificar MCP.
+
+### DUET-013 — PROBATIO 002
+Consolidar patches, testes, evidências, controles negativos e checklist de integração das cinco dimensões, aproveitar INTELLIGENTIA 001–004 e identificar lacunas restantes; não declarar homologação sem ambiente real.
