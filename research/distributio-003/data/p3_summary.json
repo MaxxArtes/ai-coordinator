@@ -1,0 +1,22 @@
+{
+ "naive": {
+  "ledger_compensated_sink_not": 165,
+  "ledger_applied_sink_missing": 0,
+  "uncertain_but_sink_has_effect": 133,
+  "uncertain_after_reconcile": 221,
+  "resolved": 0,
+  "still_uncertain": 0,
+  "comp_marked": 180,
+  "comp_pending": 0
+ },
+ "adapter": {
+  "ledger_compensated_sink_not": 0,
+  "ledger_applied_sink_missing": 0,
+  "uncertain_but_sink_has_effect": 0,
+  "uncertain_after_reconcile": 221,
+  "resolved": 169,
+  "still_uncertain": 52,
+  "comp_marked": 179,
+  "comp_pending": 1
+ }
+}

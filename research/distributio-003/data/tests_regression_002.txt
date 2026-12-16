@@ -1,0 +1,38 @@
+........../home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d2009a0>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d200b80>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d2013f0>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d202f20>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d203a60>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d203970>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d203880>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d203b50>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d203c40>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917d203e20>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/w11/research/distributio-002/tests/../proto/dq.py:241: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f917c9fc040>
+  c.execute("COMMIT")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....
+----------------------------------------------------------------------
+Ran 15 tests in 0.075s
+
+OK

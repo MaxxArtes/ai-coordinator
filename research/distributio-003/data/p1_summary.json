@@ -1,0 +1,62 @@
+{
+ "fixed": {
+  "sink_kill9": 26,
+  "worker_kill9": 102,
+  "worker_exits": 318,
+  "cancels": 80,
+  "sink_errors_in_reconcile": 64,
+  "requests": 2881,
+  "drop_req": 127,
+  "drop_resp": 215,
+  "dup": 132,
+  "upstream_err": 92,
+  "violations": 0,
+  "stale_rejected": 12,
+  "stale_accepted_after_newer": 0,
+  "would_dup": 351,
+  "consumer_dup": 228,
+  "drain_rounds": [
+   7,
+   6,
+   7,
+   9,
+   7
+  ],
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "runs": 5,
+  "tasks": 2000
+ },
+ "control": {
+  "sink_kill9": 26,
+  "worker_kill9": 107,
+  "worker_exits": 327,
+  "cancels": 80,
+  "sink_errors_in_reconcile": 59,
+  "requests": 2935,
+  "drop_req": 128,
+  "drop_resp": 218,
+  "dup": 133,
+  "upstream_err": 102,
+  "violations": 10,
+  "stale_rejected": 0,
+  "stale_accepted_after_newer": 10,
+  "would_dup": 387,
+  "consumer_dup": 235,
+  "drain_rounds": [
+   6,
+   7,
+   6,
+   10,
+   6
+  ],
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "runs": 5,
+  "tasks": 2000
+ }
+}

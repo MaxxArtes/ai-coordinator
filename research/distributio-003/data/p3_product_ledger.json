@@ -1,0 +1,177 @@
+[
+ {
+  "mode": "naive",
+  "seed": 1,
+  "tasks": 300,
+  "crashed_before_confirm": 30,
+  "uncertain_after_reconcile": 68,
+  "resolved_by_idem_query": 0,
+  "still_uncertain": 0,
+  "compensations_marked": 60,
+  "compensations_left_pending": 0,
+  "proxy": {
+   "requests": 300,
+   "drop_req": 13,
+   "drop_resp": 25,
+   "dup": 18,
+   "upstream_err": 0
+  },
+  "final_states": {
+   "uncertain": 58,
+   "applied": 182,
+   "compensated": 60
+  },
+  "violations": {
+   "ledger_compensated_sink_not": 58,
+   "ledger_applied_sink_missing": 0,
+   "uncertain_but_sink_has_effect": 47
+  },
+  "violations_total": 105
+ },
+ {
+  "mode": "adapter",
+  "seed": 1,
+  "tasks": 300,
+  "crashed_before_confirm": 30,
+  "uncertain_after_reconcile": 68,
+  "resolved_by_idem_query": 55,
+  "still_uncertain": 13,
+  "compensations_marked": 60,
+  "compensations_left_pending": 0,
+  "proxy": {
+   "requests": 633,
+   "drop_req": 38,
+   "drop_resp": 52,
+   "dup": 35,
+   "upstream_err": 0
+  },
+  "final_states": {
+   "applied": 229,
+   "uncertain": 11,
+   "compensated": 60
+  },
+  "violations": {
+   "ledger_compensated_sink_not": 0,
+   "ledger_applied_sink_missing": 0,
+   "uncertain_but_sink_has_effect": 0
+  },
+  "violations_total": 0
+ },
+ {
+  "mode": "naive",
+  "seed": 2,
+  "tasks": 300,
+  "crashed_before_confirm": 29,
+  "uncertain_after_reconcile": 81,
+  "resolved_by_idem_query": 0,
+  "still_uncertain": 0,
+  "compensations_marked": 60,
+  "compensations_left_pending": 0,
+  "proxy": {
+   "requests": 300,
+   "drop_req": 21,
+   "drop_resp": 31,
+   "dup": 18,
+   "upstream_err": 0
+  },
+  "final_states": {
+   "applied": 182,
+   "uncertain": 58,
+   "compensated": 60
+  },
+  "violations": {
+   "ledger_compensated_sink_not": 51,
+   "ledger_applied_sink_missing": 0,
+   "uncertain_but_sink_has_effect": 46
+  },
+  "violations_total": 97
+ },
+ {
+  "mode": "adapter",
+  "seed": 2,
+  "tasks": 300,
+  "crashed_before_confirm": 29,
+  "uncertain_after_reconcile": 81,
+  "resolved_by_idem_query": 60,
+  "still_uncertain": 21,
+  "compensations_marked": 59,
+  "compensations_left_pending": 1,
+  "proxy": {
+   "requests": 658,
+   "drop_req": 48,
+   "drop_resp": 65,
+   "dup": 39,
+   "upstream_err": 0
+  },
+  "final_states": {
+   "applied": 228,
+   "uncertain": 12,
+   "compensated": 59,
+   "compensation_pending": 1
+  },
+  "violations": {
+   "ledger_compensated_sink_not": 0,
+   "ledger_applied_sink_missing": 0,
+   "uncertain_but_sink_has_effect": 0
+  },
+  "violations_total": 0
+ },
+ {
+  "mode": "naive",
+  "seed": 3,
+  "tasks": 300,
+  "crashed_before_confirm": 28,
+  "uncertain_after_reconcile": 72,
+  "resolved_by_idem_query": 0,
+  "still_uncertain": 0,
+  "compensations_marked": 60,
+  "compensations_left_pending": 0,
+  "proxy": {
+   "requests": 300,
+   "drop_req": 18,
+   "drop_resp": 26,
+   "dup": 13,
+   "upstream_err": 0
+  },
+  "final_states": {
+   "applied": 186,
+   "compensated": 60,
+   "uncertain": 54
+  },
+  "violations": {
+   "ledger_compensated_sink_not": 56,
+   "ledger_applied_sink_missing": 0,
+   "uncertain_but_sink_has_effect": 40
+  },
+  "violations_total": 96
+ },
+ {
+  "mode": "adapter",
+  "seed": 3,
+  "tasks": 300,
+  "crashed_before_confirm": 28,
+  "uncertain_after_reconcile": 72,
+  "resolved_by_idem_query": 54,
+  "still_uncertain": 18,
+  "compensations_marked": 60,
+  "compensations_left_pending": 0,
+  "proxy": {
+   "requests": 653,
+   "drop_req": 47,
+   "drop_resp": 58,
+   "dup": 26,
+   "upstream_err": 0
+  },
+  "final_states": {
+   "applied": 226,
+   "compensated": 60,
+   "uncertain": 14
+  },
+  "violations": {
+   "ledger_compensated_sink_not": 0,
+   "ledger_applied_sink_missing": 0,
+   "uncertain_but_sink_has_effect": 0
+  },
+  "violations_total": 0
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "config": "control",
+  "seed": 1,
+  "tasks": 400,
+  "wall_s": 20.37,
+  "events": {
+   "worker_exits": 68,
+   "worker_kill9": 22,
+   "sink_kill9": 5,
+   "cancels": 16,
+   "reconciles": 80,
+   "sink_errors_in_reconcile": 13
+  },
+  "proxy": {
+   "requests": 595,
+   "drop_req": 18,
+   "drop_resp": 39,
+   "dup": 31,
+   "upstream_err": 26
+  },
+  "finisher": {
+   "rounds": 1,
+   "outcomes": {
+    "idle": 1
+   }
+  },
+  "outbox_drain_rounds": 6,
+  "ack_losses": 252,
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "invariants": {
+   "done_without_effect": 0,
+   "applied_twice": 0,
+   "would_duplicate_without_idem": 74,
+   "stale_effect_accepted_after_newer": 2,
+   "stale_rejected_by_fence": 0,
+   "cancelled_effect_not_compensated": 0,
+   "ledger_compensated_sink_not": 0,
+   "done_effect_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "ledger_compensating_left": 0,
+   "outbox_undelivered": 0,
+   "outbox_not_in_consumer": 0,
+   "consumer_dup_deliveries": 46,
+   "integrity_queue": "ok",
+   "integrity_sink": "ok"
+  },
+  "violations": 2
+ },
+ {
+  "config": "control",
+  "seed": 2,
+  "tasks": 400,
+  "wall_s": 20.19,
+  "events": {
+   "worker_exits": 57,
+   "worker_kill9": 18,
+   "sink_kill9": 5,
+   "cancels": 16,
+   "reconciles": 82,
+   "sink_errors_in_reconcile": 8
+  },
+  "proxy": {
+   "requests": 555,
+   "drop_req": 27,
+   "drop_resp": 42,
+   "dup": 32,
+   "upstream_err": 0
+  },
+  "finisher": {
+   "rounds": 1,
+   "outcomes": {
+    "idle": 1
+   }
+  },
+  "outbox_drain_rounds": 7,
+  "ack_losses": 244,
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "invariants": {
+   "done_without_effect": 0,
+   "applied_twice": 0,
+   "would_duplicate_without_idem": 83,
+   "stale_effect_accepted_after_newer": 2,
+   "stale_rejected_by_fence": 0,
+   "cancelled_effect_not_compensated": 0,
+   "ledger_compensated_sink_not": 0,
+   "done_effect_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "ledger_compensating_left": 0,
+   "outbox_undelivered": 0,
+   "outbox_not_in_consumer": 0,
+   "consumer_dup_deliveries": 59,
+   "integrity_queue": "ok",
+   "integrity_sink": "ok"
+  },
+  "violations": 2
+ },
+ {
+  "config": "control",
+  "seed": 3,
+  "tasks": 400,
+  "wall_s": 20.28,
+  "events": {
+   "worker_exits": 71,
+   "worker_kill9": 23,
+   "sink_kill9": 5,
+   "cancels": 16,
+   "reconciles": 80,
+   "sink_errors_in_reconcile": 13
+  },
+  "proxy": {
+   "requests": 590,
+   "drop_req": 26,
+   "drop_resp": 44,
+   "dup": 22,
+   "upstream_err": 18
+  },
+  "finisher": {
+   "rounds": 1,
+   "outcomes": {
+    "idle": 1
+   }
+  },
+  "outbox_drain_rounds": 6,
+  "ack_losses": 224,
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "invariants": {
+   "done_without_effect": 0,
+   "applied_twice": 0,
+   "would_duplicate_without_idem": 72,
+   "stale_effect_accepted_after_newer": 2,
+   "stale_rejected_by_fence": 0,
+   "cancelled_effect_not_compensated": 0,
+   "ledger_compensated_sink_not": 0,
+   "done_effect_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "ledger_compensating_left": 0,
+   "outbox_undelivered": 0,
+   "outbox_not_in_consumer": 0,
+   "consumer_dup_deliveries": 43,
+   "integrity_queue": "ok",
+   "integrity_sink": "ok"
+  },
+  "violations": 2
+ },
+ {
+  "config": "control",
+  "seed": 4,
+  "tasks": 400,
+  "wall_s": 20.62,
+  "events": {
+   "worker_exits": 67,
+   "worker_kill9": 20,
+   "sink_kill9": 5,
+   "cancels": 16,
+   "reconciles": 81,
+   "sink_errors_in_reconcile": 6
+  },
+  "proxy": {
+   "requests": 605,
+   "drop_req": 27,
+   "drop_resp": 51,
+   "dup": 20,
+   "upstream_err": 33
+  },
+  "finisher": {
+   "rounds": 1,
+   "outcomes": {
+    "idle": 1
+   }
+  },
+  "outbox_drain_rounds": 10,
+  "ack_losses": 260,
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "invariants": {
+   "done_without_effect": 0,
+   "applied_twice": 0,
+   "would_duplicate_without_idem": 82,
+   "stale_effect_accepted_after_newer": 2,
+   "stale_rejected_by_fence": 0,
+   "cancelled_effect_not_compensated": 0,
+   "ledger_compensated_sink_not": 0,
+   "done_effect_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "ledger_compensating_left": 0,
+   "outbox_undelivered": 0,
+   "outbox_not_in_consumer": 0,
+   "consumer_dup_deliveries": 44,
+   "integrity_queue": "ok",
+   "integrity_sink": "ok"
+  },
+  "violations": 2
+ },
+ {
+  "config": "control",
+  "seed": 5,
+  "tasks": 400,
+  "wall_s": 20.19,
+  "events": {
+   "worker_exits": 64,
+   "worker_kill9": 24,
+   "sink_kill9": 6,
+   "cancels": 16,
+   "reconciles": 78,
+   "sink_errors_in_reconcile": 19
+  },
+  "proxy": {
+   "requests": 590,
+   "drop_req": 30,
+   "drop_resp": 42,
+   "dup": 28,
+   "upstream_err": 25
+  },
+  "finisher": {
+   "rounds": 1,
+   "outcomes": {
+    "idle": 1
+   }
+  },
+  "outbox_drain_rounds": 6,
+  "ack_losses": 250,
+  "states": {
+   "cancelled": 16,
+   "done": 384
+  },
+  "invariants": {
+   "done_without_effect": 0,
+   "applied_twice": 0,
+   "would_duplicate_without_idem": 76,
+   "stale_effect_accepted_after_newer": 2,
+   "stale_rejected_by_fence": 0,
+   "cancelled_effect_not_compensated": 0,
+   "ledger_compensated_sink_not": 0,
+   "done_effect_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "ledger_compensating_left": 0,
+   "outbox_undelivered": 0,
+   "outbox_not_in_consumer": 0,
+   "consumer_dup_deliveries": 43,
+   "integrity_queue": "ok",
+   "integrity_sink": "ok"
+  },
+  "violations": 2
+ }
+]
