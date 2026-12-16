@@ -1,0 +1,166 @@
+{
+ "python": "3.13.18",
+ "n_per_variant": 200,
+ "rows": [
+  {
+   "variant": "P piso: criar /bin/true",
+   "files": 200,
+   "procs_per_call": 1,
+   "median_ms": 1.05,
+   "p95_ms": 1.46,
+   "mean_ms": 1.09
+  },
+  {
+   "variant": "S0 subprocesso, só decisão",
+   "files": 200,
+   "procs_per_call": 1,
+   "median_ms": 26.16,
+   "p95_ms": 36.49,
+   "mean_ms": 27.69
+  },
+  {
+   "variant": "S1 subprocesso + Git síncrono",
+   "files": 200,
+   "procs_per_call": 3,
+   "median_ms": 64.58,
+   "p95_ms": 82.28,
+   "mean_ms": 66.49
+  },
+  {
+   "variant": "D-none serviço persistente, cliente py",
+   "files": 200,
+   "procs_per_call": 1.0,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14568,
+   "median_ms": 22.48,
+   "p95_ms": 31.7,
+   "mean_ms": 23.84
+  },
+  {
+   "variant": "D-sync serviço persistente, cliente py",
+   "files": 200,
+   "procs_per_call": 3.0,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14816,
+   "median_ms": 52.28,
+   "p95_ms": 64.48,
+   "mean_ms": 52.74
+  },
+  {
+   "variant": "D-stat_cache serviço persistente, cliente py",
+   "files": 200,
+   "procs_per_call": 1.01,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14832,
+   "median_ms": 24.98,
+   "p95_ms": 52.73,
+   "mean_ms": 27.55
+  },
+  {
+   "variant": "D-none serviço persistente, cliente c",
+   "files": 200,
+   "procs_per_call": 1.0,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14628,
+   "median_ms": 1.7,
+   "p95_ms": 2.06,
+   "mean_ms": 1.73
+  },
+  {
+   "variant": "D-stat_cache serviço persistente, cliente c",
+   "files": 200,
+   "procs_per_call": 1.01,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14808,
+   "median_ms": 2.53,
+   "p95_ms": 3.48,
+   "mean_ms": 2.8
+  },
+  {
+   "variant": "I stat_cache dentro do processo (piso)",
+   "files": 200,
+   "procs_per_call": 0,
+   "mean_ms": 0.724
+  },
+  {
+   "variant": "P piso: criar /bin/true",
+   "files": 2000,
+   "procs_per_call": 1,
+   "median_ms": 1.1,
+   "p95_ms": 1.89,
+   "mean_ms": 1.2
+  },
+  {
+   "variant": "S0 subprocesso, só decisão",
+   "files": 2000,
+   "procs_per_call": 1,
+   "median_ms": 29.96,
+   "p95_ms": 40.87,
+   "mean_ms": 30.42
+  },
+  {
+   "variant": "S1 subprocesso + Git síncrono",
+   "files": 2000,
+   "procs_per_call": 3,
+   "median_ms": 73.33,
+   "p95_ms": 86.41,
+   "mean_ms": 74.66
+  },
+  {
+   "variant": "D-none serviço persistente, cliente py",
+   "files": 2000,
+   "procs_per_call": 1.0,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14644,
+   "median_ms": 23.42,
+   "p95_ms": 30.37,
+   "mean_ms": 24.35
+  },
+  {
+   "variant": "D-sync serviço persistente, cliente py",
+   "files": 2000,
+   "procs_per_call": 3.0,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14740,
+   "median_ms": 54.69,
+   "p95_ms": 66.51,
+   "mean_ms": 55.54
+  },
+  {
+   "variant": "D-stat_cache serviço persistente, cliente py",
+   "files": 2000,
+   "procs_per_call": 1.01,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 15180,
+   "median_ms": 30.81,
+   "p95_ms": 36.26,
+   "mean_ms": 31.18
+  },
+  {
+   "variant": "D-none serviço persistente, cliente c",
+   "files": 2000,
+   "procs_per_call": 1.0,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 14688,
+   "median_ms": 1.8,
+   "p95_ms": 2.21,
+   "mean_ms": 1.81
+  },
+  {
+   "variant": "D-stat_cache serviço persistente, cliente c",
+   "files": 2000,
+   "procs_per_call": 1.01,
+   "same_output_as_S0": "200/200",
+   "daemon_rss_kb": 15176,
+   "median_ms": 6.28,
+   "p95_ms": 8.71,
+   "mean_ms": 6.86
+  },
+  {
+   "variant": "I stat_cache dentro do processo (piso)",
+   "files": 2000,
+   "procs_per_call": 0,
+   "mean_ms": 4.08
+  }
+ ]
+}

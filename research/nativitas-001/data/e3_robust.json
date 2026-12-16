@@ -1,0 +1,31 @@
+{
+ "quota_no_failure": {
+  "allowed": 300,
+  "denied": 300,
+  "blocked": 0
+ },
+ "quota_kill": {
+  "calls": 600,
+  "quota": 300,
+  "allowed": 299,
+  "denied_quota": 69,
+  "blocked_fail_closed": 232,
+  "db_used": 300,
+  "epoch_before": 1,
+  "epoch_after": 2
+ },
+ "rss_kb_every_1000": [
+  16092,
+  16100,
+  16100,
+  16100,
+  16100,
+  16100
+ ],
+ "threads_after": 2,
+ "service_down": {
+  "blocked": 50,
+  "allowed": 0,
+  "denied": 0
+ }
+}
