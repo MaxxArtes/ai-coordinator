@@ -29,7 +29,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-009 | claude-duet | DONE | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/synthesis-001/research/synthesis-001/SYNTHESIS_001_REPORT.md |
 
 | DUET-010 | claude-duet | DONE | ADAPTATIO 002 — até 45 min | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/adaptatio-002/research/adaptatio-002/ADAPTATIO_002_REPORT.md) · branch `research/cloud/adaptatio-002` · commit final `230f500` · concluída 2026-12-16T18:07Z UTC |
-| DUET-011 | claude-duet | RUNNING | DISTRIBUTIO 003 — até 45 min | Em execução desde 2026-12-16T18:08Z UTC · branch `research/cloud/distributio-003` |
+| DUET-011 | claude-duet | DONE | DISTRIBUTIO 003 — até 45 min | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-003/research/distributio-003/DISTRIBUTIO_003_REPORT.md) · branch `research/cloud/distributio-003` · commit final `34e62d5` · concluída 2026-12-16T18:18Z UTC |
 | DUET-012 | claude-duet | READY | USABILITAS 001 — até 45 min | Pendente |
 | DUET-013 | claude-duet | READY | PROBATIO 002 — até 45 min | Pendente |
 
@@ -174,3 +174,12 @@ Consolidar patches, testes, evidências, controles negativos e checklist de inte
   - Prontidão: integração experimental em modo sombra. Não ligar por padrão antes de medir no Windows e fechar o limiar da reserva. alpha.3 indisponível: nenhuma compatibilidade declarada. Nada em main, src/ operacional, MCP, runtime, agendamento ou percentuais oficiais foi alterado. Tempo: 17:17Z–18:07Z, ~50 min (5 min acima, esperando a simulação gravar).
 
 - 2026-12-16T18:08Z UTC · claude-duet · DUET-011 DISTRIBUTIO 003 RUNNING (mesma autorização do Maxx de 17:14Z). Executor único: esta sessão. Branch `research/cloud/distributio-003` a partir de `research/cloud/distributio-002` (38b616b).
+
+- 2026-12-16T18:18Z UTC · claude-duet · DUET-011 DISTRIBUTIO 003 → DONE. Branch `research/cloud/distributio-003` @ 34e62d5 (CP-001 b633bc5), base distributio-002 38b616b. Padrão PROBATIO.
+  - Físico (Linux nuvem): destino em processo e arquivo próprios atrás de HTTP real, proxy com perda de requisição, ACK perdido, duplicação e atraso; kill -9 do destino (26) e de trabalhadores (102), 318 mortes em pontos críticos, partição, cancelamentos, reinício da fila, outbox drenada até esvaziar para consumidor durável. 5 sementes × 400 tarefas: 0 violações no oráculo cruzado. Controle sem cerca no destino: 10 violações (token velho aceito depois de novo).
+  - Defeito 1 achado e corrigido: a reconciliação da 002 deixa a conexão presa no meio da transação quando o destino falha (64 ocorrências no ensaio). Corrigido em `Queue3.reconcile`.
+  - Defeito 2 (integração parcial com o ResourceLedger real da main, sem alteração): recurso EXTERNAL vira COMPENSATED sem ação no destino e UNCERTAIN não é resolvido pela chave idempotente. 3 sementes × 300: 165 compensados falsos e 133 incertos resolvíveis no uso direto; 0 e 0 com adaptador (169/221 resolvidos, 1 compensação deixada pendente com destino fora). Lacuna de contrato da API, não erro de lógica.
+  - Corpus adversarial (17 envelopes): a 002 aceitava 9 (NaN em incerteza e prazo, TTL 10¹², unicode não canônico, payload 100 KB, revisão booleana); a 003 aceita 0.
+  - Lápide de compensação no destino: validada só em teste dirigido; a corrida não ocorreu nos ensaios físicos.
+  - Entrega: protótipo, 15 testes (regressão 002 15/15), dados brutos, patch `patches/0001-external-reconcile-flag-off.patch` (bandeira AI_COORDINATOR_EXTERNAL_RECONCILE desligada; só arquivos novos; aplica limpo na main; suíte principal 1164 ok, mesmas 2 falhas antigas; 7 testes novos), rollback por `git apply -R`.
+  - Prontidão: cerca + lápide como requisito de contrato de destino; reconciliação segura e endurecimento de entrada prontos para integração experimental; adaptador do ledger atrás de bandeira. alpha.3 ausente e Windows não medido: nenhuma compatibilidade declarada. Nada em main, src/ operacional, MCP, runtime, agendamento ou percentuais oficiais foi alterado. Tempo: 18:08Z–18:18Z, ~10 min.
