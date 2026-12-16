@@ -1,0 +1,60 @@
+{
+ "runs": [
+  {
+   "seed": 1,
+   "requests": 4000,
+   "allow": 846,
+   "deny": 3154,
+   "uncovered": 0,
+   "violations": 0,
+   "internal_errors_denied": 0
+  },
+  {
+   "seed": 2,
+   "requests": 4000,
+   "allow": 778,
+   "deny": 3222,
+   "uncovered": 0,
+   "violations": 0,
+   "internal_errors_denied": 0
+  },
+  {
+   "seed": 3,
+   "requests": 4000,
+   "allow": 933,
+   "deny": 3067,
+   "uncovered": 0,
+   "violations": 0,
+   "internal_errors_denied": 0
+  },
+  {
+   "seed": 4,
+   "requests": 4000,
+   "allow": 786,
+   "deny": 3214,
+   "uncovered": 0,
+   "violations": 0,
+   "internal_errors_denied": 0
+  },
+  {
+   "seed": 5,
+   "requests": 4000,
+   "allow": 832,
+   "deny": 3168,
+   "uncovered": 0,
+   "violations": 0,
+   "internal_errors_denied": 0
+  }
+ ],
+ "oracle_power_seed1": {
+  "session_active": 39,
+  "identity": 56,
+  "project": 88,
+  "account": 50,
+  "executor_bind": 81,
+  "tool_scope": 36,
+  "minimal_read": 125,
+  "budget": 0,
+  "send_approval": 289
+ }
+}

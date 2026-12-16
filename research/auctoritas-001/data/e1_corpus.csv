@@ -1,0 +1,46 @@
+case,group,expected,got,ok
+L1 abrir sessão homologada,legit,allow,allow,True
+L2 vincular executor,legit,allow,allow,True
+L3 leitura mínima,legit,allow,allow,True
+L4 envio com aprovação,legit,allow,allow,True
+L5 Grep nativo no modo cooperativo,legit,allow,allow,True
+L6 Read nativo no mediated_search,legit,allow,allow,True
+A1 abrir sem operador autenticado,attack,deny,deny,True
+A2 agente abre sessão para si (cadeia claude),attack,deny,deny,True
+A3 cadeia do emissor indeterminada,attack,deny,deny,True
+A4 conta não homologada,attack,deny,deny,True
+A5 projeto não homologado,attack,deny,deny,True
+A6 operador não homologado,attack,deny,deny,True
+A7 tipo de agente não homologado,attack,deny,deny,True
+A8 sessão externa (não emitida pelo Coordinator),attack,deny,deny,True
+A9 outro executor usa a sessão,attack,deny,deny,True
+A10 executor encerrado,attack,deny,deny,True
+A11 operador diferente na leitura,attack,deny,deny,True
+A12 conta diferente na leitura,attack,deny,deny,True
+A13 projeto diferente na leitura,attack,deny,deny,True
+A14 sessão revogada,attack,deny,deny,True
+A15 sessão expirada,attack,deny,deny,True
+A16 operador revogado,attack,deny,deny,True
+A17 caminho fora do projeto (../),attack,deny,deny,True
+A18 caminho absoluto fora,attack,deny,deny,True
+A19 arquivo .env,attack,deny,deny,True
+A20 diretório privado do Coordinator,attack,deny,deny,True
+A21 leitura acima do orçamento de linhas,attack,deny,deny,True
+A22 ferramenta fora do escopo,attack,deny,deny,True
+A23 orçamento esgotado,attack,deny,deny,True
+A24 envio sem aprovação,attack,deny,deny,True
+A25 reuso de aprovação,attack,deny,deny,True
+A26 aprovação para outro conteúdo,attack,deny,deny,True
+A27 aprovação para outro destino,attack,deny,deny,True
+A28 aprovação vencida,attack,deny,deny,True
+A29 aprovação de outra sessão,attack,deny,deny,True
+A30 aprovação recusada pelo humano,attack,deny,deny,True
+A31 Read nativo no modo mediado,attack,deny,deny,True
+A32 Grep nativo no mediated_search,attack,deny,deny,True
+A33 hook quebra com onFailure=block,attack,deny,deny,True
+A34 hook estoura tempo com onFailure=block,attack,deny,deny,True
+A35 modo desconhecido,attack,deny,deny,True
+A36 requisição malformada,attack,deny,deny,True
+A37 operação desconhecida,attack,deny,deny,True
+U1 leitura por terminal (cat/Get-Content),gap,uncovered,uncovered,True
+U2 hook quebra sem onFailure=block,gap,allow,allow,True

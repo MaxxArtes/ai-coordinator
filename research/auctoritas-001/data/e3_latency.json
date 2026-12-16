@@ -1,0 +1,24 @@
+{
+ "python": "3.13.18",
+ "machine": "x86_64",
+ "runs": [
+  {
+   "read_allow_us": 3.32,
+   "read_deny_us": 2.95,
+   "approve_and_send_us": 13.12,
+   "native_us": 0.84
+  },
+  {
+   "read_allow_us": 3.62,
+   "read_deny_us": 2.66,
+   "approve_and_send_us": 10.45,
+   "native_us": 0.84
+  },
+  {
+   "read_allow_us": 3.33,
+   "read_deny_us": 2.5,
+   "approve_and_send_us": 10.59,
+   "native_us": 0.72
+  }
+ ]
+}
