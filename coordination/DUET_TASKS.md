@@ -21,7 +21,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-002 | claude-duet | DONE | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-002/research/distributio-002/DISTRIBUTIO_002_REPORT.md) · branch `research/cloud/distributio-002` · commit final `38b616b` · concluída 2026-12-16T14:12Z UTC |
 
 | DUET-003 | claude-duet | DONE | SESSIONIS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/sessionis-001/research/sessionis-001/SESSIONIS_001_REPORT.md) · `26fb9ef` |
-| DUET-004 | claude-duet | RUNNING | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | Em execução · `research/cloud/auctoritas-001` |
+| DUET-004 | claude-duet | DONE | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/auctoritas-001/research/auctoritas-001/AUCTORITAS_001_REPORT.md) · `03a0595` · lacuna RC4 |
 | DUET-005 | claude-duet | READY | NATIVITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-006 | claude-duet | READY | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-007 | claude-duet | READY | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) | Pendente |
@@ -56,6 +56,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 - 2026-12-16 ~14:40Z · DUET-003 → DONE (claude-duet). Ramo `research/cloud/sessionis-001` @ `26fb9ef`, base `89f3b4f`. Resultado: comprovado no protótipo (O5 opaco + vínculo + prova de posse fechou todos os ataques do corpus, 5 sementes; continuidade independe da perda de contexto); parcial para O4 (reenvio) e O3 (sem revogação); negativo para O2. Recomendação: O5, ocioso 120 min, absoluto 12 h. Lacuna: código MCP RC4/TOTP ausente no repositório; nada testado em alpha.3 ou Windows. Nenhum segredo real criado ou guardado.
 
 - 2026-12-16T14:42Z UTC: claude-duet registrou DUET-004 como RUNNING (mesma autorização do Maxx de 13:29Z, sequência DUET-002 a DUET-009). Executor único: esta sessão. Branch de pesquisa: `research/cloud/auctoritas-001`.
+
+- 2026-12-16 ~15:05Z · DUET-004 → DONE com lacuna declarada (claude-duet). Ramo `research/cloud/auctoritas-001` @ `03a0595`, base `89f3b4f`. Lacuna: código/documentação do MCP RC4 ausentes no repositório; plano de diagnóstico local (só leitura, com o Maxx) no relatório; nada contornado. Comprovado no protótipo: modelo com homologação de identidade, projeto, conta e sessão passou 45/45 casos, cada checagem necessária na ablação, 0 violações em 20.000 requisições de fuzz com oráculo. Achado no código atual: `open_session` não verifica o emissor no servidor (só a variável `worker` e regras do cliente). Leitura por terminal declarada como não coberta.
 
 ## DUET-001 — DISTRIBUTIO 001
 
