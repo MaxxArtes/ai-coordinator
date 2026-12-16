@@ -94,3 +94,8 @@ produção mudou, nenhuma API paga nem agente real foi usado.
 
 Nada foi aplicado na main. Para desfazer o patch depois de aplicado:
 `git apply -R research/usabilitas-001/patches/0001-recover-missing-pid.patch`.
+
+## Errata (PROBATIO 002, 2026-12-16)
+
+O defeito do `recover` com pid nulo existe na main 66b1190, mas já está corrigido na alpha.2 (89f3b4f). O patch
+`0001-recover-missing-pid` só vale para a linha da main e fica redundante se a alpha.2 for integrada.
