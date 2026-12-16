@@ -29,7 +29,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-009 | claude-duet | DONE | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/synthesis-001/research/synthesis-001/SYNTHESIS_001_REPORT.md |
 
 | DUET-010 | claude-duet | DONE | ADAPTATIO 002 — até 45 min | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/adaptatio-002/research/adaptatio-002/ADAPTATIO_002_REPORT.md) · branch `research/cloud/adaptatio-002` · commit final `230f500` · concluída 2026-12-16T18:07Z UTC |
-| DUET-011 | claude-duet | READY | DISTRIBUTIO 003 — até 45 min | Pendente |
+| DUET-011 | claude-duet | RUNNING | DISTRIBUTIO 003 — até 45 min | Em execução desde 2026-12-16T18:08Z UTC · branch `research/cloud/distributio-003` |
 | DUET-012 | claude-duet | READY | USABILITAS 001 — até 45 min | Pendente |
 | DUET-013 | claude-duet | READY | PROBATIO 002 — até 45 min | Pendente |
 
@@ -172,3 +172,5 @@ Consolidar patches, testes, evidências, controles negativos e checklist de inte
   - Simulação (mesmo código, 8.640 rodadas, contenção suposta e medida, adversário adaptativo): gov_rec ganhou do EDF 0,5 em 1.496/1.728 pares; 0 estouros de orçamento.
   - Entrega: protótipo, 15 testes, dados brutos, patch `patches/0001-adaptive-dispatch-flag-off.patch` (bandeira AI_COORDINATOR_SCHEDULER desligada por padrão; aplica limpo na main; suíte principal sem regressão: mesmas 2 falhas antigas, 16 testes novos passam), rollback por bandeira ou `git apply -R`.
   - Prontidão: integração experimental em modo sombra. Não ligar por padrão antes de medir no Windows e fechar o limiar da reserva. alpha.3 indisponível: nenhuma compatibilidade declarada. Nada em main, src/ operacional, MCP, runtime, agendamento ou percentuais oficiais foi alterado. Tempo: 17:17Z–18:07Z, ~50 min (5 min acima, esperando a simulação gravar).
+
+- 2026-12-16T18:08Z UTC · claude-duet · DUET-011 DISTRIBUTIO 003 RUNNING (mesma autorização do Maxx de 17:14Z). Executor único: esta sessão. Branch `research/cloud/distributio-003` a partir de `research/cloud/distributio-002` (38b616b).
