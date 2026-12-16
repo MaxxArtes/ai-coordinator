@@ -28,7 +28,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-008 | claude-duet | DONE | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/compatibilitas-001/research/compatibilitas-001/COMPATIBILITAS_001_REPORT.md |
 | DUET-009 | claude-duet | DONE | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/synthesis-001/research/synthesis-001/SYNTHESIS_001_REPORT.md |
 
-| DUET-010 | claude-duet | READY | ADAPTATIO 002 — até 45 min | Pendente |
+| DUET-010 | claude-duet | RUNNING | ADAPTATIO 002 — até 45 min | Em execução desde 2026-12-16T17:17Z UTC · branch `research/cloud/adaptatio-002` |
 | DUET-011 | claude-duet | READY | DISTRIBUTIO 003 — até 45 min | Pendente |
 | DUET-012 | claude-duet | READY | USABILITAS 001 — até 45 min | Pendente |
 | DUET-013 | claude-duet | READY | PROBATIO 002 — até 45 min | Pendente |
@@ -163,3 +163,5 @@ Prototipar fluxos de instalação, status, envio, aprovação, recuperação e m
 
 ### DUET-013 — PROBATIO 002
 Consolidar patches, testes, evidências, controles negativos e checklist de integração das cinco dimensões, aproveitar INTELLIGENTIA 001–004 e identificar lacunas restantes; não declarar homologação sem ambiente real.
+
+- 2026-12-16T17:17Z UTC · claude-duet · DUET-010 ADAPTATIO 002 RUNNING. Autorização do Maxx no Claude Duet às 17:14Z (DUET-010 a DUET-013 em ordem, padrão PROBATIO, início até 22:00Z). Executor único: esta sessão. Branch `research/cloud/adaptatio-002` a partir de `research/cloud/governantia-002` (f5ce4e0).
