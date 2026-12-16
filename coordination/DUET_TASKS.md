@@ -24,7 +24,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-004 | claude-duet | DONE | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/auctoritas-001/research/auctoritas-001/AUCTORITAS_001_REPORT.md) · `03a0595` · lacuna RC4 |
 | DUET-005 | claude-duet | DONE | NATIVITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/nativitas-001/research/nativitas-001/NATIVITAS_001_REPORT.md) · `f99c130` |
 | DUET-006 | claude-duet | DONE | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/intelligentia-004/research/intelligentia-004/INTELLIGENTIA_004_REPORT.md |
-| DUET-007 | claude-duet | READY | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-007 | claude-duet | RUNNING | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) |  |
 | DUET-008 | claude-duet | READY | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-009 | claude-duet | READY | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | Pendente |
 
@@ -66,6 +66,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 - 2026-12-16T15:45Z UTC: claude-duet registrou DUET-006 como RUNNING (mesma autorização do Maxx de 13:29Z, sequência DUET-002 a DUET-009). Executor único: esta sessão. Branch de pesquisa: `research/cloud/intelligentia-004`, a partir de `research/cloud/intelligentia-003`.
 
 - 2026-12-16 ~16:30Z claude-duet: DUET-006 INTELLIGENTIA 004 DONE. Branch research/cloud/intelligentia-004 @ 4d18544, relatório research/intelligentia-004/INTELLIGENTIA_004_REPORT.md. Simulação offline em código alpha.2 (89f3b4f) com edições reais: faixas exatas sob orçamento + memória verificada presa ao hash da faixa usam 39% a 60% menos bytes que a seletiva da 003, 0 respostas erradas servidas; controles sem invalidação/último escritor 11 a 95 erradas. Tokens só estimados (bytes/4), não medidos. Pendente: homologação com modelo real. Nada validado na alpha.3/Windows/macOS.
+
+- 2026-12-16 ~16:35Z claude-duet: DUET-007 GOVERNANTIA 002 RUNNING. Branch research/cloud/governantia-002 a partir de research/cloud/distributio-002. Simulação com sementes fixas; sem mudanças operacionais.
 
 ## DUET-001 — DISTRIBUTIO 001
 
