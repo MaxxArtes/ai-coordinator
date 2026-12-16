@@ -1,0 +1,1247 @@
+[
+ {
+  "rep": 0,
+  "flows": {
+   "install": {
+    "commands": 3,
+    "ids_to_copy": 0,
+    "required_flags": 4,
+    "wall_s": 0.6273,
+    "rcs": [
+     0,
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 3133,
+      "lines": 166,
+      "max_width": 57,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 183,
+      "lines": 6,
+      "max_width": 125,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": true
+     },
+     {
+      "chars": 129,
+      "lines": 6,
+      "max_width": 52,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator routes",
+     "ai-coordinator availability",
+     "ai-coordinator scope --project ~/proj --init"
+    ],
+    "out_chars": 3445
+   },
+   "send": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 4,
+    "wall_s": 0.3722,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 554,
+      "lines": 24,
+      "max_width": 43,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 137,
+      "lines": 7,
+      "max_width": 32,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator new --project ~/proj --goal 'Revisar contrato'",
+     "ai-coordinator step --task 5354e1e757ef4c67 --action analisar --details inicio"
+    ],
+    "out_chars": 691
+   },
+   "status": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 2,
+    "wall_s": 0.3773,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 277,
+      "lines": 13,
+      "max_width": 47,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 664,
+      "lines": 28,
+      "max_width": 45,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator context --project ~/proj",
+     "ai-coordinator resume --task 5354e1e757ef4c67"
+    ],
+    "out_chars": 941
+   },
+   "approve_setup_agent_side": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 7,
+    "wall_s": 0.2906,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 485,
+      "lines": 23,
+      "max_width": 46,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 953,
+      "lines": 44,
+      "max_width": 46,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator dag-revision --task 5354e1e757ef4c67 --set ~/dag.json --summary inicio",
+     "ai-coordinator dag-proposal --task 5354e1e757ef4c67 --propose ~/prop.json --base-revision 1 --reason teste"
+    ],
+    "out_chars": 1438
+   },
+   "approve": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 4,
+    "wall_s": 0.3161,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 1045,
+      "lines": 46,
+      "max_width": 48,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 978,
+      "lines": 44,
+      "max_width": 47,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator dag-proposal --task 5354e1e757ef4c67 --list",
+     "ai-coordinator dag-proposal --proposal 8835165b64064344 --resolve approved"
+    ],
+    "out_chars": 2023
+   },
+   "recover": {
+    "commands": 2,
+    "ids_to_copy": 3,
+    "required_flags": 3,
+    "wall_s": 0.3409,
+    "rcs": [
+     0,
+     1
+    ],
+    "outputs": [
+     {
+      "chars": 1473,
+      "lines": 53,
+      "max_width": 98,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 616,
+      "lines": 12,
+      "max_width": 78,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": true,
+      "json_only": false,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator resume --task 5354e1e757ef4c67",
+     "ai-coordinator recover --task 5354e1e757ef4c67 --run 76b36f6fbf274c2c"
+    ],
+    "out_chars": 2089
+   },
+   "away": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "wall_s": 0.2056,
+    "rcs": [
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 1947,
+      "lines": 39,
+      "max_width": 76,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": false,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator focus save --help"
+    ],
+    "out_chars": 1947
+   }
+  },
+  "auth": {
+   "approve_as_worker_rc": 0,
+   "approve_as_worker_status": "approved",
+   "approver_identity_recorded": false
+  },
+  "errors": [
+   {
+    "chars": 1130,
+    "lines": 7,
+    "max_width": 488,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": true,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "usage: ai-coordinator [-h] [--version] [--root ROOT]",
+    "label": "typo_command",
+    "rc": 2,
+    "wall_s": 0.1407
+   },
+   {
+    "chars": 121,
+    "lines": 2,
+    "max_width": 74,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "usage: ai-coordinator resume [-h] --task TASK",
+    "label": "missing_task",
+    "rc": 2,
+    "wall_s": 0.2231
+   },
+   {
+    "chars": 682,
+    "lines": 14,
+    "max_width": 77,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Tarefa nao encontrada",
+    "label": "unknown_task",
+    "rc": 1,
+    "wall_s": 0.2289
+   },
+   {
+    "chars": 824,
+    "lines": 14,
+    "max_width": 113,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": true,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "ValueError: Identificador invalido: use letras minusculas, numeros, sublinhado e hifen (8 a 64 chars)",
+    "label": "bad_id_format",
+    "rc": 1,
+    "wall_s": 0.1535
+   },
+   {
+    "chars": 462,
+    "lines": 9,
+    "max_width": 77,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "ValueError: Categoria desconhecida; consulte routes",
+    "label": "unknown_category",
+    "rc": 1,
+    "wall_s": 0.1691
+   },
+   {
+    "chars": 616,
+    "lines": 12,
+    "max_width": 78,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Execucao pendente nao encontrada",
+    "label": "recover_no_run",
+    "rc": 1,
+    "wall_s": 0.1436
+   },
+   {
+    "chars": 604,
+    "lines": 11,
+    "max_width": 98,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Proposta nao encontrada",
+    "label": "approve_unknown",
+    "rc": 1,
+    "wall_s": 0.1645
+   },
+   {
+    "chars": 1424,
+    "lines": 22,
+    "max_width": 87,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/nao/existe.json'",
+    "label": "checkpoint_missing_file",
+    "rc": 1,
+    "wall_s": 0.1708
+   },
+   {
+    "chars": 0,
+    "lines": 1,
+    "max_width": 0,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": false,
+    "actionable": false,
+    "first_line": "",
+    "label": "dag_proposal_no_action",
+    "rc": 0,
+    "wall_s": 0.1423
+   }
+  ]
+ },
+ {
+  "rep": 1,
+  "flows": {
+   "install": {
+    "commands": 3,
+    "ids_to_copy": 0,
+    "required_flags": 4,
+    "wall_s": 0.5529,
+    "rcs": [
+     0,
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 3133,
+      "lines": 166,
+      "max_width": 57,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 183,
+      "lines": 6,
+      "max_width": 125,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": true
+     },
+     {
+      "chars": 129,
+      "lines": 6,
+      "max_width": 52,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator routes",
+     "ai-coordinator availability",
+     "ai-coordinator scope --project ~/proj --init"
+    ],
+    "out_chars": 3445
+   },
+   "send": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 4,
+    "wall_s": 0.4152,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 554,
+      "lines": 24,
+      "max_width": 43,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 137,
+      "lines": 7,
+      "max_width": 32,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator new --project ~/proj --goal 'Revisar contrato'",
+     "ai-coordinator step --task ee2f1ac611a64a5d --action analisar --details inicio"
+    ],
+    "out_chars": 691
+   },
+   "status": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 2,
+    "wall_s": 0.3371,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 277,
+      "lines": 13,
+      "max_width": 47,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 664,
+      "lines": 28,
+      "max_width": 45,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator context --project ~/proj",
+     "ai-coordinator resume --task ee2f1ac611a64a5d"
+    ],
+    "out_chars": 941
+   },
+   "approve_setup_agent_side": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 7,
+    "wall_s": 0.3331,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 485,
+      "lines": 23,
+      "max_width": 46,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 953,
+      "lines": 44,
+      "max_width": 46,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator dag-revision --task ee2f1ac611a64a5d --set ~/dag.json --summary inicio",
+     "ai-coordinator dag-proposal --task ee2f1ac611a64a5d --propose ~/prop.json --base-revision 1 --reason teste"
+    ],
+    "out_chars": 1438
+   },
+   "approve": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 4,
+    "wall_s": 0.335,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 1045,
+      "lines": 46,
+      "max_width": 48,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 978,
+      "lines": 44,
+      "max_width": 47,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator dag-proposal --task ee2f1ac611a64a5d --list",
+     "ai-coordinator dag-proposal --proposal a0e0aacbdf5e4d22 --resolve approved"
+    ],
+    "out_chars": 2023
+   },
+   "recover": {
+    "commands": 2,
+    "ids_to_copy": 3,
+    "required_flags": 3,
+    "wall_s": 0.3076,
+    "rcs": [
+     0,
+     1
+    ],
+    "outputs": [
+     {
+      "chars": 1473,
+      "lines": 53,
+      "max_width": 98,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 616,
+      "lines": 12,
+      "max_width": 78,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": true,
+      "json_only": false,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator resume --task ee2f1ac611a64a5d",
+     "ai-coordinator recover --task ee2f1ac611a64a5d --run 9bc06af03c24455c"
+    ],
+    "out_chars": 2089
+   },
+   "away": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "wall_s": 0.1574,
+    "rcs": [
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 1947,
+      "lines": 39,
+      "max_width": 76,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": false,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator focus save --help"
+    ],
+    "out_chars": 1947
+   }
+  },
+  "auth": {
+   "approve_as_worker_rc": 0,
+   "approve_as_worker_status": "approved",
+   "approver_identity_recorded": false
+  },
+  "errors": [
+   {
+    "chars": 1130,
+    "lines": 7,
+    "max_width": 488,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": true,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "usage: ai-coordinator [-h] [--version] [--root ROOT]",
+    "label": "typo_command",
+    "rc": 2,
+    "wall_s": 0.1656
+   },
+   {
+    "chars": 121,
+    "lines": 2,
+    "max_width": 74,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "usage: ai-coordinator resume [-h] --task TASK",
+    "label": "missing_task",
+    "rc": 2,
+    "wall_s": 0.1421
+   },
+   {
+    "chars": 682,
+    "lines": 14,
+    "max_width": 77,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Tarefa nao encontrada",
+    "label": "unknown_task",
+    "rc": 1,
+    "wall_s": 0.1713
+   },
+   {
+    "chars": 824,
+    "lines": 14,
+    "max_width": 113,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": true,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "ValueError: Identificador invalido: use letras minusculas, numeros, sublinhado e hifen (8 a 64 chars)",
+    "label": "bad_id_format",
+    "rc": 1,
+    "wall_s": 0.1943
+   },
+   {
+    "chars": 462,
+    "lines": 9,
+    "max_width": 77,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "ValueError: Categoria desconhecida; consulte routes",
+    "label": "unknown_category",
+    "rc": 1,
+    "wall_s": 0.1615
+   },
+   {
+    "chars": 616,
+    "lines": 12,
+    "max_width": 78,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Execucao pendente nao encontrada",
+    "label": "recover_no_run",
+    "rc": 1,
+    "wall_s": 0.1517
+   },
+   {
+    "chars": 604,
+    "lines": 11,
+    "max_width": 98,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Proposta nao encontrada",
+    "label": "approve_unknown",
+    "rc": 1,
+    "wall_s": 0.1483
+   },
+   {
+    "chars": 1424,
+    "lines": 22,
+    "max_width": 87,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/nao/existe.json'",
+    "label": "checkpoint_missing_file",
+    "rc": 1,
+    "wall_s": 0.1425
+   },
+   {
+    "chars": 0,
+    "lines": 1,
+    "max_width": 0,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": false,
+    "actionable": false,
+    "first_line": "",
+    "label": "dag_proposal_no_action",
+    "rc": 0,
+    "wall_s": 0.1421
+   }
+  ]
+ },
+ {
+  "rep": 2,
+  "flows": {
+   "install": {
+    "commands": 3,
+    "ids_to_copy": 0,
+    "required_flags": 4,
+    "wall_s": 0.4909,
+    "rcs": [
+     0,
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 3133,
+      "lines": 166,
+      "max_width": 57,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 183,
+      "lines": 6,
+      "max_width": 125,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": true
+     },
+     {
+      "chars": 129,
+      "lines": 6,
+      "max_width": 52,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator routes",
+     "ai-coordinator availability",
+     "ai-coordinator scope --project ~/proj --init"
+    ],
+    "out_chars": 3445
+   },
+   "send": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 4,
+    "wall_s": 0.2992,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 554,
+      "lines": 24,
+      "max_width": 43,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 137,
+      "lines": 7,
+      "max_width": 32,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator new --project ~/proj --goal 'Revisar contrato'",
+     "ai-coordinator step --task 2bb17c351ae84324 --action analisar --details inicio"
+    ],
+    "out_chars": 691
+   },
+   "status": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 2,
+    "wall_s": 0.2917,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 277,
+      "lines": 13,
+      "max_width": 47,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 664,
+      "lines": 28,
+      "max_width": 45,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator context --project ~/proj",
+     "ai-coordinator resume --task 2bb17c351ae84324"
+    ],
+    "out_chars": 941
+   },
+   "approve_setup_agent_side": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 7,
+    "wall_s": 0.2932,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 485,
+      "lines": 23,
+      "max_width": 46,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 953,
+      "lines": 44,
+      "max_width": 46,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator dag-revision --task 2bb17c351ae84324 --set ~/dag.json --summary inicio",
+     "ai-coordinator dag-proposal --task 2bb17c351ae84324 --propose ~/prop.json --base-revision 1 --reason teste"
+    ],
+    "out_chars": 1438
+   },
+   "approve": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 4,
+    "wall_s": 0.3175,
+    "rcs": [
+     0,
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 1045,
+      "lines": 46,
+      "max_width": 48,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 978,
+      "lines": 44,
+      "max_width": 47,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator dag-proposal --task 2bb17c351ae84324 --list",
+     "ai-coordinator dag-proposal --proposal 3ade407f0af64c90 --resolve approved"
+    ],
+    "out_chars": 2023
+   },
+   "recover": {
+    "commands": 2,
+    "ids_to_copy": 3,
+    "required_flags": 3,
+    "wall_s": 0.3313,
+    "rcs": [
+     0,
+     1
+    ],
+    "outputs": [
+     {
+      "chars": 1473,
+      "lines": 53,
+      "max_width": 98,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": true,
+      "wide_over_100": false
+     },
+     {
+      "chars": 616,
+      "lines": 12,
+      "max_width": 78,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": true,
+      "json_only": false,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator resume --task 2bb17c351ae84324",
+     "ai-coordinator recover --task 2bb17c351ae84324 --run cc53a4eebc794482"
+    ],
+    "out_chars": 2089
+   },
+   "away": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "wall_s": 0.2123,
+    "rcs": [
+     0
+    ],
+    "outputs": [
+     {
+      "chars": 1947,
+      "lines": 39,
+      "max_width": 76,
+      "ansi": false,
+      "box_drawing": false,
+      "traceback": false,
+      "json_only": false,
+      "wide_over_100": false
+     }
+    ],
+    "typed": [
+     "ai-coordinator focus save --help"
+    ],
+    "out_chars": 1947
+   }
+  },
+  "auth": {
+   "approve_as_worker_rc": 0,
+   "approve_as_worker_status": "approved",
+   "approver_identity_recorded": false
+  },
+  "errors": [
+   {
+    "chars": 1130,
+    "lines": 7,
+    "max_width": 488,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": true,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "usage: ai-coordinator [-h] [--version] [--root ROOT]",
+    "label": "typo_command",
+    "rc": 2,
+    "wall_s": 0.2639
+   },
+   {
+    "chars": 121,
+    "lines": 2,
+    "max_width": 74,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "usage: ai-coordinator resume [-h] --task TASK",
+    "label": "missing_task",
+    "rc": 2,
+    "wall_s": 0.2127
+   },
+   {
+    "chars": 682,
+    "lines": 14,
+    "max_width": 77,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Tarefa nao encontrada",
+    "label": "unknown_task",
+    "rc": 1,
+    "wall_s": 0.1777
+   },
+   {
+    "chars": 824,
+    "lines": 14,
+    "max_width": 113,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": true,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "ValueError: Identificador invalido: use letras minusculas, numeros, sublinhado e hifen (8 a 64 chars)",
+    "label": "bad_id_format",
+    "rc": 1,
+    "wall_s": 0.1517
+   },
+   {
+    "chars": 462,
+    "lines": 9,
+    "max_width": 77,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": true,
+    "first_line": "ValueError: Categoria desconhecida; consulte routes",
+    "label": "unknown_category",
+    "rc": 1,
+    "wall_s": 0.1585
+   },
+   {
+    "chars": 616,
+    "lines": 12,
+    "max_width": 78,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Execucao pendente nao encontrada",
+    "label": "recover_no_run",
+    "rc": 1,
+    "wall_s": 0.1466
+   },
+   {
+    "chars": 604,
+    "lines": 11,
+    "max_width": 98,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "ValueError: Proposta nao encontrada",
+    "label": "approve_unknown",
+    "rc": 1,
+    "wall_s": 0.2284
+   },
+   {
+    "chars": 1424,
+    "lines": 22,
+    "max_width": 87,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": true,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": true,
+    "actionable": false,
+    "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/nao/existe.json'",
+    "label": "checkpoint_missing_file",
+    "rc": 1,
+    "wall_s": 0.1953
+   },
+   {
+    "chars": 0,
+    "lines": 1,
+    "max_width": 0,
+    "ansi": false,
+    "box_drawing": false,
+    "traceback": false,
+    "json_only": false,
+    "wide_over_100": false,
+    "nonzero_exit": false,
+    "actionable": false,
+    "first_line": "",
+    "label": "dag_proposal_no_action",
+    "rc": 0,
+    "wall_s": 0.1637
+   }
+  ]
+ }
+]

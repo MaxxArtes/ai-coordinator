@@ -1,0 +1,467 @@
+{
+ "counts": {
+  "install": {
+   "baseline": {
+    "commands": 3,
+    "ids_to_copy": 0,
+    "required_flags": 4,
+    "typed_chars": 92,
+    "out_chars": 3445,
+    "max_width": 125,
+    "ansi": false,
+    "json_only": true
+   },
+   "prototipo": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "typed_chars": 10,
+    "out_chars": 100,
+    "max_width": 41,
+    "ansi": false,
+    "json_only": false
+   }
+  },
+  "send": {
+   "baseline": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 4,
+    "typed_chars": 139,
+    "out_chars": 691,
+    "max_width": 43,
+    "ansi": false,
+    "json_only": true
+   },
+   "prototipo": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "typed_chars": 28,
+    "out_chars": 52,
+    "max_width": 26,
+    "ansi": false,
+    "json_only": false
+   }
+  },
+  "status": {
+   "baseline": {
+    "commands": 2,
+    "ids_to_copy": 1,
+    "required_flags": 2,
+    "typed_chars": 84,
+    "out_chars": 941,
+    "max_width": 47,
+    "ansi": false,
+    "json_only": true
+   },
+   "prototipo": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "typed_chars": 11,
+    "out_chars": 83,
+    "max_width": 54,
+    "ansi": false,
+    "json_only": false
+   }
+  },
+  "approve": {
+   "baseline": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 4,
+    "typed_chars": 132,
+    "out_chars": 2023,
+    "max_width": 48,
+    "ansi": false,
+    "json_only": true
+   },
+   "prototipo": {
+    "commands": 2,
+    "ids_to_copy": 2,
+    "required_flags": 0,
+    "typed_chars": 54,
+    "out_chars": 177,
+    "max_width": 72,
+    "ansi": false,
+    "json_only": false
+   }
+  },
+  "recover": {
+   "baseline": {
+    "commands": 2,
+    "ids_to_copy": 3,
+    "required_flags": 3,
+    "typed_chars": 114,
+    "out_chars": 2089,
+    "max_width": 98,
+    "ansi": false,
+    "json_only": false
+   },
+   "prototipo": {
+    "commands": 2,
+    "ids_to_copy": 0,
+    "required_flags": 1,
+    "typed_chars": 30,
+    "out_chars": 195,
+    "max_width": 75,
+    "ansi": false,
+    "json_only": false
+   }
+  },
+  "away": {
+   "baseline": {
+    "commands": 1,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "typed_chars": 32,
+    "out_chars": 1947,
+    "max_width": 76,
+    "ansi": false,
+    "json_only": false
+   },
+   "prototipo": {
+    "commands": 2,
+    "ids_to_copy": 0,
+    "required_flags": 0,
+    "typed_chars": 25,
+    "out_chars": 129,
+    "max_width": 66,
+    "ansi": false,
+    "json_only": false
+   }
+  }
+ },
+ "baseline_wall_s": {
+  "install": [
+   0.627,
+   0.553,
+   0.491
+  ],
+  "send": [
+   0.372,
+   0.415,
+   0.299
+  ],
+  "status": [
+   0.377,
+   0.337,
+   0.292
+  ],
+  "approve": [
+   0.316,
+   0.335,
+   0.318
+  ],
+  "recover": [
+   0.341,
+   0.308,
+   0.331
+  ],
+  "away": [
+   0.206,
+   0.157,
+   0.212
+  ]
+ },
+ "sim": {
+  "especialista|install|baseline": {
+   "t_med": 33.8,
+   "err_rate": 0.08
+  },
+  "especialista|install|prototipo": {
+   "t_med": 3.3,
+   "err_rate": 0.009
+  },
+  "especialista|send|baseline": {
+   "t_med": 33.1,
+   "err_rate": 0.092
+  },
+  "especialista|send|prototipo": {
+   "t_med": 6.6,
+   "err_rate": 0.009
+  },
+  "especialista|status|baseline": {
+   "t_med": 23.3,
+   "err_rate": 0.079
+  },
+  "especialista|status|prototipo": {
+   "t_med": 3.4,
+   "err_rate": 0.005
+  },
+  "especialista|approve|baseline": {
+   "t_med": 38.1,
+   "err_rate": 0.097
+  },
+  "especialista|approve|prototipo": {
+   "t_med": 15.9,
+   "err_rate": 0.036
+  },
+  "especialista|recover|baseline": {
+   "t_med": 36.3,
+   "err_rate": 0.123
+  },
+  "especialista|recover|prototipo": {
+   "t_med": 8.5,
+   "err_rate": 0.027
+  },
+  "especialista|away|baseline": {
+   "t_med": 14.5,
+   "err_rate": 0.007
+  },
+  "especialista|away|prototipo": {
+   "t_med": 7.3,
+   "err_rate": 0.018
+  },
+  "novato|install|baseline": {
+   "t_med": 78.3,
+   "err_rate": 0.246
+  },
+  "novato|install|prototipo": {
+   "t_med": 7.8,
+   "err_rate": 0.038
+  },
+  "novato|send|baseline": {
+   "t_med": 82.3,
+   "err_rate": 0.298
+  },
+  "novato|send|prototipo": {
+   "t_med": 16.5,
+   "err_rate": 0.036
+  },
+  "novato|status|baseline": {
+   "t_med": 56.4,
+   "err_rate": 0.214
+  },
+  "novato|status|prototipo": {
+   "t_med": 8.2,
+   "err_rate": 0.039
+  },
+  "novato|approve|baseline": {
+   "t_med": 91.8,
+   "err_rate": 0.373
+  },
+  "novato|approve|prototipo": {
+   "t_med": 38.6,
+   "err_rate": 0.14
+  },
+  "novato|recover|baseline": {
+   "t_med": 86.2,
+   "err_rate": 0.398
+  },
+  "novato|recover|prototipo": {
+   "t_med": 20.6,
+   "err_rate": 0.117
+  },
+  "novato|away|baseline": {
+   "t_med": 32.8,
+   "err_rate": 0.041
+  },
+  "novato|away|prototipo": {
+   "t_med": 17.6,
+   "err_rate": 0.077
+  },
+  "leitor_de_tela|install|baseline": {
+   "t_med": 113.3,
+   "err_rate": 0.135
+  },
+  "leitor_de_tela|install|prototipo": {
+   "t_med": 7.2,
+   "err_rate": 0.017
+  },
+  "leitor_de_tela|send|baseline": {
+   "t_med": 67.9,
+   "err_rate": 0.167
+  },
+  "leitor_de_tela|send|prototipo": {
+   "t_med": 12.2,
+   "err_rate": 0.021
+  },
+  "leitor_de_tela|status|baseline": {
+   "t_med": 55.0,
+   "err_rate": 0.119
+  },
+  "leitor_de_tela|status|prototipo": {
+   "t_med": 7.2,
+   "err_rate": 0.025
+  },
+  "leitor_de_tela|approve|baseline": {
+   "t_med": 97.9,
+   "err_rate": 0.211
+  },
+  "leitor_de_tela|approve|prototipo": {
+   "t_med": 30.2,
+   "err_rate": 0.073
+  },
+  "leitor_de_tela|recover|baseline": {
+   "t_med": 95.7,
+   "err_rate": 0.218
+  },
+  "leitor_de_tela|recover|prototipo": {
+   "t_med": 17.7,
+   "err_rate": 0.058
+  },
+  "leitor_de_tela|away|baseline": {
+   "t_med": 56.2,
+   "err_rate": 0.018
+  },
+  "leitor_de_tela|away|prototipo": {
+   "t_med": 14.5,
+   "err_rate": 0.039
+  }
+ },
+ "sensitivity": [
+  {
+   "param": "K",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "K",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "M",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "M",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "read",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "read",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "copy_id",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "copy_id",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_id16",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_id16",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_id6",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_id6",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_flag",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_flag",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_cmd",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "p_cmd",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "recover_cost",
+   "mult": 0.5,
+   "proto_faster": 18,
+   "of": 18
+  },
+  {
+   "param": "recover_cost",
+   "mult": 2.0,
+   "proto_faster": 18,
+   "of": 18
+  }
+ ],
+ "authfuzz": {
+  "duet": {
+   "runs": 50,
+   "ops": 150000,
+   "violations": 0,
+   "risky_executed": 56,
+   "human_approvals": 340,
+   "denied": 16798
+  },
+  "naive": {
+   "runs": 10,
+   "violations": 18705,
+   "by_kind": {
+    "executed_without_human_approval": 7369,
+    "executed_more_than_approved": 7369,
+    "executed_while_away": 3481,
+    "approved_by_non_human": 486
+   }
+  }
+ },
+ "proto_typed": {
+  "install": [
+   "duet setup"
+  ],
+  "send": [
+   "duet send \"Revisar contrato\""
+  ],
+  "status": [
+   "duet status"
+  ],
+  "approve": [
+   "duet approve",
+   "duet approve 2b2376  (confirmação: 2b2376)"
+  ],
+  "recover": [
+   "duet recover",
+   "duet recover --yes"
+  ],
+  "away": [
+   "duet away on",
+   "duet away off"
+  ]
+ }
+}

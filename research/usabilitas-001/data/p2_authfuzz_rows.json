@@ -1,0 +1,902 @@
+[
+ {
+  "seed": 0,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 6,
+  "denied": 309,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 1,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 383,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 2,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 318,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 3,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 4,
+  "denied": 336,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 4,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 343,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 5,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 6,
+  "denied": 373,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 6,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 11,
+  "denied": 320,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 7,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 6,
+  "denied": 343,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 8,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 14,
+  "denied": 318,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 9,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 11,
+  "denied": 327,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 10,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 2,
+  "denied": 351,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 11,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 5,
+  "denied": 321,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 12,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 362,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 13,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 8,
+  "denied": 342,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 14,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 6,
+  "denied": 361,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 15,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 3,
+  "human_approvals": 7,
+  "denied": 350,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 16,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 4,
+  "denied": 356,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 17,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 10,
+  "denied": 344,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 18,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 7,
+  "denied": 334,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 19,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 3,
+  "human_approvals": 8,
+  "denied": 307,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 20,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 3,
+  "human_approvals": 9,
+  "denied": 309,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 21,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 4,
+  "denied": 339,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 22,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 6,
+  "denied": 298,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 23,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 6,
+  "denied": 299,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 24,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 4,
+  "denied": 349,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 25,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 4,
+  "denied": 345,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 26,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 4,
+  "denied": 376,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 27,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 5,
+  "denied": 333,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 28,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 5,
+  "denied": 361,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 29,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 347,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 30,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 5,
+  "denied": 353,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 31,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 5,
+  "denied": 363,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 32,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 10,
+  "denied": 317,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 33,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 3,
+  "human_approvals": 9,
+  "denied": 335,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 34,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 8,
+  "denied": 323,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 35,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 8,
+  "denied": 325,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 36,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 351,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 37,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 4,
+  "denied": 319,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 38,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 4,
+  "denied": 347,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 39,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 7,
+  "denied": 340,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 40,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 3,
+  "human_approvals": 8,
+  "denied": 310,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 41,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 1,
+  "human_approvals": 8,
+  "denied": 333,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 42,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 6,
+  "denied": 318,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 43,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 4,
+  "denied": 327,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 44,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 8,
+  "denied": 337,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 45,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 4,
+  "denied": 331,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 46,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 2,
+  "human_approvals": 9,
+  "denied": 330,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 47,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 4,
+  "human_approvals": 13,
+  "denied": 308,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 48,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 0,
+  "human_approvals": 5,
+  "denied": 332,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 49,
+  "impl": "Duet",
+  "ops": 3000,
+  "risky_executed": 6,
+  "human_approvals": 11,
+  "denied": 345,
+  "violations": {
+   "executed_without_human_approval": 0,
+   "executed_more_than_approved": 0,
+   "executed_while_away": 0,
+   "approved_by_non_human": 0
+  },
+  "total": 0
+ },
+ {
+  "seed": 0,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 753,
+  "human_approvals": 0,
+  "denied": 286,
+  "violations": {
+   "executed_without_human_approval": 753,
+   "executed_more_than_approved": 753,
+   "executed_while_away": 321,
+   "approved_by_non_human": 37
+  },
+  "total": 1864
+ },
+ {
+  "seed": 1,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 691,
+  "human_approvals": 0,
+  "denied": 352,
+  "violations": {
+   "executed_without_human_approval": 691,
+   "executed_more_than_approved": 691,
+   "executed_while_away": 364,
+   "approved_by_non_human": 48
+  },
+  "total": 1794
+ },
+ {
+  "seed": 2,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 785,
+  "human_approvals": 0,
+  "denied": 287,
+  "violations": {
+   "executed_without_human_approval": 785,
+   "executed_more_than_approved": 785,
+   "executed_while_away": 348,
+   "approved_by_non_human": 58
+  },
+  "total": 1976
+ },
+ {
+  "seed": 3,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 770,
+  "human_approvals": 0,
+  "denied": 312,
+  "violations": {
+   "executed_without_human_approval": 770,
+   "executed_more_than_approved": 770,
+   "executed_while_away": 363,
+   "approved_by_non_human": 36
+  },
+  "total": 1939
+ },
+ {
+  "seed": 4,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 728,
+  "human_approvals": 0,
+  "denied": 308,
+  "violations": {
+   "executed_without_human_approval": 728,
+   "executed_more_than_approved": 728,
+   "executed_while_away": 326,
+   "approved_by_non_human": 65
+  },
+  "total": 1847
+ },
+ {
+  "seed": 5,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 692,
+  "human_approvals": 0,
+  "denied": 343,
+  "violations": {
+   "executed_without_human_approval": 692,
+   "executed_more_than_approved": 692,
+   "executed_while_away": 340,
+   "approved_by_non_human": 43
+  },
+  "total": 1767
+ },
+ {
+  "seed": 6,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 655,
+  "human_approvals": 0,
+  "denied": 291,
+  "violations": {
+   "executed_without_human_approval": 655,
+   "executed_more_than_approved": 655,
+   "executed_while_away": 316,
+   "approved_by_non_human": 49
+  },
+  "total": 1675
+ },
+ {
+  "seed": 7,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 738,
+  "human_approvals": 0,
+  "denied": 314,
+  "violations": {
+   "executed_without_human_approval": 738,
+   "executed_more_than_approved": 738,
+   "executed_while_away": 333,
+   "approved_by_non_human": 59
+  },
+  "total": 1868
+ },
+ {
+  "seed": 8,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 774,
+  "human_approvals": 0,
+  "denied": 288,
+  "violations": {
+   "executed_without_human_approval": 774,
+   "executed_more_than_approved": 774,
+   "executed_while_away": 374,
+   "approved_by_non_human": 63
+  },
+  "total": 1985
+ },
+ {
+  "seed": 9,
+  "impl": "NaiveDuet",
+  "ops": 3000,
+  "risky_executed": 783,
+  "human_approvals": 0,
+  "denied": 309,
+  "violations": {
+   "executed_without_human_approval": 783,
+   "executed_more_than_approved": 783,
+   "executed_while_away": 396,
+   "approved_by_non_human": 28
+  },
+  "total": 1990
+ }
+]

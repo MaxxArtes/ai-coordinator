@@ -1,0 +1,17 @@
+install {'commands': 3, 'ids_to_copy': 0, 'required_flags': 4, 'wall_s': 0.6273, 'rcs': [0, 0, 0]} max_width 125 json True
+send {'commands': 2, 'ids_to_copy': 1, 'required_flags': 4, 'wall_s': 0.3722, 'rcs': [0, 0]} max_width 43 json True
+status {'commands': 2, 'ids_to_copy': 1, 'required_flags': 2, 'wall_s': 0.3773, 'rcs': [0, 0]} max_width 47 json True
+approve_setup_agent_side {'commands': 2, 'ids_to_copy': 2, 'required_flags': 7, 'wall_s': 0.2906, 'rcs': [0, 0]} max_width 46 json True
+approve {'commands': 2, 'ids_to_copy': 2, 'required_flags': 4, 'wall_s': 0.3161, 'rcs': [0, 0]} max_width 48 json True
+recover {'commands': 2, 'ids_to_copy': 3, 'required_flags': 3, 'wall_s': 0.3409, 'rcs': [0, 1]} max_width 98 json False
+away {'commands': 1, 'ids_to_copy': 0, 'required_flags': 0, 'wall_s': 0.2056, 'rcs': [0]} max_width 76 json False
+auth {'approve_as_worker_rc': 0, 'approve_as_worker_status': 'approved', 'approver_identity_recorded': False}
+typo_command rc 2 tb False act True | usage: ai-coordinator [-h] [--version] [--root ROOT]
+missing_task rc 2 tb False act True | usage: ai-coordinator resume [-h] --task TASK
+unknown_task rc 1 tb True act False | ValueError: Tarefa nao encontrada
+bad_id_format rc 1 tb True act True | ValueError: Identificador invalido: use letras minusculas, numeros, sublinhado e hifen (8 a 64 chars)
+unknown_category rc 1 tb True act True | ValueError: Categoria desconhecida; consulte routes
+recover_no_run rc 1 tb True act False | ValueError: Execucao pendente nao encontrada
+approve_unknown rc 1 tb True act False | ValueError: Proposta nao encontrada
+checkpoint_missing_file rc 1 tb True act False | FileNotFoundError: [Errno 2] No such file or directory: '/nao/existe.json'
+dag_proposal_no_action rc 0 tb False act False | 
