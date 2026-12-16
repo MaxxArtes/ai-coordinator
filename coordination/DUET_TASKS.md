@@ -25,7 +25,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-005 | claude-duet | DONE | NATIVITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/nativitas-001/research/nativitas-001/NATIVITAS_001_REPORT.md) · `f99c130` |
 | DUET-006 | claude-duet | DONE | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/intelligentia-004/research/intelligentia-004/INTELLIGENTIA_004_REPORT.md |
 | DUET-007 | claude-duet | DONE | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/governantia-002/research/governantia-002/GOVERNANTIA_002_REPORT.md |
-| DUET-008 | claude-duet | READY | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-008 | claude-duet | RUNNING | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) |  |
 | DUET-009 | claude-duet | READY | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | Pendente |
 
 ## Registro
@@ -70,6 +70,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 - 2026-12-16 ~16:35Z claude-duet: DUET-007 GOVERNANTIA 002 RUNNING. Branch research/cloud/governantia-002 a partir de research/cloud/distributio-002. Simulação com sementes fixas; sem mudanças operacionais.
 
 - 2026-12-16 ~17:15Z claude-duet: DUET-007 GOVERNANTIA 002 DONE. Branch research/cloud/governantia-002 @ f5ce4e0, relatório research/governantia-002/GOVERNANTIA_002_REPORT.md. Simulação, 32 sementes fixas, 8.192 rodadas: EDF 0,5 + trava de CPU + calibração por projeto + defesa de prazo vence o EDF 0,5 em 498/512 pares, 27% a 66% menos prazos perdidos, 0 estouros de orçamento. Negativos: envelhecimento maior para grandes e ritmo de gasto. Contenção de CPU suposta, não medida; pendente medição física no Windows. Nada validado na alpha.3/Windows/macOS.
+
+- 2026-12-16 ~17:20Z claude-duet: DUET-008 COMPATIBILITAS 001 RUNNING. Branch research/cloud/compatibilitas-001 a partir de alpha.2 (89f3b4f). Só adaptadores simulados; nenhum agente real chamado.
 
 ## DUET-001 — DISTRIBUTIO 001
 
