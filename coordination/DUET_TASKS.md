@@ -28,7 +28,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-008 | claude-duet | DONE | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/compatibilitas-001/research/compatibilitas-001/COMPATIBILITAS_001_REPORT.md |
 | DUET-009 | claude-duet | DONE | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/synthesis-001/research/synthesis-001/SYNTHESIS_001_REPORT.md |
 
-| DUET-010 | claude-duet | RUNNING | ADAPTATIO 002 — até 45 min | Em execução desde 2026-12-16T17:17Z UTC · branch `research/cloud/adaptatio-002` |
+| DUET-010 | claude-duet | DONE | ADAPTATIO 002 — até 45 min | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/adaptatio-002/research/adaptatio-002/ADAPTATIO_002_REPORT.md) · branch `research/cloud/adaptatio-002` · commit final `b13e7fd` · concluída 2026-12-16T18:13Z UTC |
 | DUET-011 | claude-duet | READY | DISTRIBUTIO 003 — até 45 min | Pendente |
 | DUET-012 | claude-duet | READY | USABILITAS 001 — até 45 min | Pendente |
 | DUET-013 | claude-duet | READY | PROBATIO 002 — até 45 min | Pendente |
@@ -165,3 +165,10 @@ Prototipar fluxos de instalação, status, envio, aprovação, recuperação e m
 Consolidar patches, testes, evidências, controles negativos e checklist de integração das cinco dimensões, aproveitar INTELLIGENTIA 001–004 e identificar lacunas restantes; não declarar homologação sem ambiente real.
 
 - 2026-12-16T17:17Z UTC · claude-duet · DUET-010 ADAPTATIO 002 RUNNING. Autorização do Maxx no Claude Duet às 17:14Z (DUET-010 a DUET-013 em ordem, padrão PROBATIO, início até 22:00Z). Executor único: esta sessão. Branch `research/cloud/adaptatio-002` a partir de `research/cloud/governantia-002` (f5ce4e0).
+
+- 2026-12-16T18:13Z UTC · claude-duet · DUET-010 ADAPTATIO 002 → DONE. Branch `research/cloud/adaptatio-002` @ b13e7fd (CP-001 60c4e8f), base governantia-002 f5ce4e0. Padrão PROBATIO.
+  - Físico (Linux nuvem, 4 vCPUs): contenção real começa antes do modelo suposto (capacidade efetiva ~3,4 de 4; erro do modelo +6% a +23%). Despachante gov_rec com processos reais: menos prazos perdidos que o EDF 0,5 em 17/21 pares (base boa 0 vs 6; CPU apertada 21–22 vs 36–38); custo: espera máxima e makespan maiores (até +22%). 84 rodadas físicas, 0 perdas, 0 duplicatas. Fallback com previsões NaN e preditor fora do ar: nada parou, comportamento igual ao rollback.
+  - Defeito achado: a trava de CPU permite espera infinita de tarefa pesada sob fluxo contínuo de leves. Corrigido com reserva da cabeça da fila. Limiar 250 piorou prazos (físico e simulação); 1000 teve custo zero em 1.728 pares simulados, mas o reteste físico ficou inconclusivo (3 sementes, variação alta).
+  - Simulação (mesmo código, 8.640 rodadas, contenção suposta e medida, adversário adaptativo): gov_rec ganhou do EDF 0,5 em 1.496/1.728 pares; 0 estouros de orçamento.
+  - Entrega: protótipo, 15 testes, dados brutos, patch `patches/0001-adaptive-dispatch-flag-off.patch` (bandeira AI_COORDINATOR_SCHEDULER desligada por padrão; aplica limpo na main; suíte principal sem regressão: mesmas 2 falhas antigas, 16 testes novos passam), rollback por bandeira ou `git apply -R`.
+  - Prontidão: integração experimental em modo sombra. Não ligar por padrão antes de medir no Windows e fechar o limiar da reserva. alpha.3 indisponível: nenhuma compatibilidade declarada. Nada em main, src/ operacional, MCP, runtime, agendamento ou percentuais oficiais foi alterado. Tempo: ~55 min (10 min acima, esperando a simulação gravar).
