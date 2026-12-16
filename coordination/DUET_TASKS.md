@@ -199,10 +199,14 @@ Autorização e especificação do Maxx no Claude Duet (16/12 22:04Z e decisões
 | DUET-016 | claude-duet | DONE | Aprovações com identidade humana verificável; worker sem autoridade humana; autorização contínua no modo ausente (UNIVERSALIS 003) | |
 | DUET-017 | claude-duet | DONE | Distribuído com D-reconcile v2: compensação externa, perda de ACK, cancelamento e reconciliação adversariais | |
 | DUET-018 | claude-duet | RUNNING | Adaptativo: limiar de reserva para tarefas pesadas (fixo, dinâmico, por confiança) | |
-| DUET-019 | claude-duet | RUNNING | Tokens: infraestrutura de medição real (entrada, saída, cache, contexto reutilizado), sem inferência nova | |
-| DUET-020 | claude-duet | RUNNING | MCP e continuidade (UNIVERSALIS 003): 6 operações universais x interface atual, em ambiente isolado | |
-| DUET-021 | claude-duet | READY | Comparação com execução nativa e consolidação do relatório final às 08:00 | |
+| DUET-019 | claude-duet | DONE | Tokens: infraestrutura de medição real (entrada, saída, cache, contexto reutilizado), sem inferência nova | |
+| DUET-020 | claude-duet | DONE | MCP e continuidade (UNIVERSALIS 003): 6 operações universais x interface atual, em ambiente isolado | |
+| DUET-021 | claude-duet | DONE | Comparação com execução nativa (fluxo de CLI, sem agentes reais) | |
+| DUET-022 | claude-duet | DONE | Eficiência: custo de inicialização do CLI | |
+| DUET-023 | claude-duet | DONE | Validação integrada das correções experimentais em árvore isolada da alpha.2 | |
+| DUET-024 | claude-duet | READY | Consolidação do relatório final às 08:00 | |
 
 - 2026-12-16T22:12Z UTC · claude-duet · DUET-014 RUNNING. Executor único: esta sessão.
 - 2026-12-16T22:24Z UTC · claude-duet · DUET-014 DONE, DUET-015 DONE, DUET-016 RUNNING. Resultados e correções guardados em armazenamento privado enquanto o repositório estiver público.
 - 2026-12-16T22:45Z UTC · claude-duet · DUET-016 DONE, DUET-017 DONE; DUET-018, 019 e 020 RUNNING. Detalhes guardados em armazenamento privado enquanto o repositório estiver público.
+- 2026-12-16T23:04Z UTC · claude-duet · DUET-019 a 023 DONE; DUET-018 RUNNING; DUET-024 READY. Detalhes em armazenamento privado.
