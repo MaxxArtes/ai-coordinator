@@ -1,0 +1,381 @@
+From 0313ae22c3988b317a08bc7f42604f330b12258f Mon Sep 17 00:00:00 2001
+From: claude-duet <claude-duet@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 17:22:38 +0000
+Subject: [PATCH] feat(scheduler): isolated governed EDF dispatcher behind
+ AI_COORDINATOR_SCHEDULER flag (off by default) [ADAPTATIO 002, research
+ patch]
+
+---
+ src/ai_coordinator/adaptive_dispatch.py | 189 ++++++++++++++++++++++++
+ tests/test_adaptive_dispatch.py         | 163 ++++++++++++++++++++
+ 2 files changed, 352 insertions(+)
+ create mode 100644 src/ai_coordinator/adaptive_dispatch.py
+ create mode 100644 tests/test_adaptive_dispatch.py
+
+diff --git a/src/ai_coordinator/adaptive_dispatch.py b/src/ai_coordinator/adaptive_dispatch.py
+new file mode 100644
+index 0000000..4801fea
+--- /dev/null
++++ b/src/ai_coordinator/adaptive_dispatch.py
+@@ -0,0 +1,189 @@
++"""ADAPTATIO 002 - governed EDF dispatcher (prototype, research only, dependency-free).
++
++Implements the GOVERNANTIA 002 recommendation (EDF + aging 0.5, local CPU guard,
++per-project calibration, implausible-deadline defence, fair-share penalty) as a small
++library, plus what the simulation did not have:
++
++  * deterministic fallback: an estimate that is missing, NaN, infinite, <= 0, absurdly
++    large, or a predictor that raises, never reaches the ordering. The task is ordered by
++    plain EDF + aging on its raw deadline (the DISTRIBUTIO 001 behaviour), and the event is
++    recorded. Same inputs -> same order (ties broken by task id, never by dict/hash order).
++  * calibration is clamped (ratio in [0.25, 4]) so one lying project cannot poison its own
++    or anyone's ordering without bound; drift above 20% emits a ``needs_review`` event.
++  * starvation guard for the CPU lock: if nothing local is running, the head task is always
++    dispatched, whatever its weight. ADAPTATIO 002 found that this alone is NOT enough: a
++    steady stream of light tasks keeps the CPU from ever being empty, and a heavy task then
++    waits forever (test_starvation_*). Fix: head-of-line reservation - once the first task
++    in EDF order is blocked by the guard and has waited ``reserve_after``, nothing behind it
++    starts locally until the load drains.
++  * hard budget invariant: ``fits_budget`` never admits a task whose believed cost passes
++    the remaining budget; the caller must still preempt on overrun (see tests).
++
++Nothing here is wired into src/. The integration patch adds this file as an isolated
++module behind a flag that is off by default.
++"""
++from __future__ import annotations
++
++import math
++from dataclasses import dataclass, field
++from typing import Callable, Iterable, Optional
++
++FULL = frozenset({"cpu", "calib", "share"})
++MAX_EST = 1e7          # estimates above this are treated as invalid (overflow / garbage)
++RATIO_MIN, RATIO_MAX = 0.25, 4.0
++
++
++@dataclass
++class Task:
++    id: int
++    project: str
++    arrival: float
++    deadline: float
++    est: Optional[float] = None       # declared / predicted work, same unit as time
++    meta: dict = field(default_factory=dict)
++
++
++def _valid(x) -> bool:
++    try:
++        return x is not None and isinstance(x, (int, float)) and math.isfinite(x) and 0 < x <= MAX_EST
++    except Exception:
++        return False
++
++
++class Dispatcher:
++    def __init__(self, cpu_capacity: float = 4, aging: Optional[float] = 0.5, components: Iterable[str] = FULL,
++                 big_threshold: float = 40, ewma: float = 0.3, slack_mult: float = 2.0,
++                 slack_add: float = 60, share_penalty: float = 400,
++                 predictor: Optional[Callable[[Task], float]] = None, fallback_est: float = 10.0,
++                 reserve_after: Optional[float] = 250):
++        self.cap = cpu_capacity
++        self.aging = aging
++        self.comps = frozenset(components)
++        self.big = big_threshold
++        self.ewma = ewma
++        self.slack_mult, self.slack_add, self.share_penalty = slack_mult, slack_add, share_penalty
++        self.predictor = predictor
++        self.fallback_est = fallback_est
++        self.reserve_after = reserve_after  # head-of-line reservation for CPU-blocked heavy tasks
++        self.ratio: dict[str, float] = {}
++        self.usage: dict[str, float] = {}
++        self.projects: set[str] = set()
++        self.events: list[tuple] = []
++
++    # ---------- estimates ----------
++    def raw_estimate(self, t: Task) -> tuple[float, bool]:
++        """(estimate, fallback_used). Never raises."""
++        est = t.est
++        if self.predictor is not None:
++            try:
++                est = self.predictor(t)
++            except Exception as e:  # predictor failure must not stop dispatch
++                self._event("predictor_error", t.id, type(e).__name__)
++                est = None
++        if _valid(est):
++            return float(est), False
++        self._event("fallback", t.id, repr(est))
++        return self.fallback_est, True
++
++    def calibrated(self, t: Task) -> tuple[float, bool]:
++        est, fb = self.raw_estimate(t)
++        if fb or "calib" not in self.comps:
++            return est, fb
++        return est * self.ratio.get(t.project, 1.0), False
++
++    def weight(self, t: Task) -> int:
++        est, _ = self.calibrated(t)
++        return 2 if est >= self.big else 1
++
++    # ---------- ordering ----------
++    def key(self, t: Task, now: float) -> tuple:
++        self.projects.add(t.project)
++        if self.aging is None:  # FIFO
++            return (t.arrival, t.id)
++        est, fb = self.calibrated(t)
++        dl = t.deadline
++        if "share" in self.comps and not fb:
++            floor = t.arrival + self.slack_mult * est + self.slack_add
++            if dl < floor:
++                dl = floor  # an implausibly tight deadline is not believed
++            tot = sum(self.usage.values()) or 1.0
++            over = self.usage.get(t.project, 0.0) / tot - 2.0 / max(1, len(self.projects))
++            dl += self.share_penalty * max(0.0, over)
++        return (dl - self.aging * (now - t.arrival), t.arrival, t.id)
++
++    def order(self, queue: list[Task], now: float) -> list[Task]:
++        return sorted(queue, key=lambda t: self.key(t, now))
++
++    def pick_local(self, queue: list[Task], now: float, local_load: float) -> Optional[Task]:
++        """Next task for a free local slot, honouring the CPU guard. local_load = sum of
++        weights of local tasks running now."""
++        for t in self.order(queue, now):
++            if "cpu" in self.comps and local_load > 0 and local_load + self.weight(t) > self.cap:
++                if self.reserve_after is not None and now - t.arrival >= self.reserve_after:
++                    # A task that is first in line, blocked only by the CPU guard and old enough,
++                    # reserves the CPU: nothing behind it starts locally until load drains.
++                    self._event("reserve", t.id, round(now - t.arrival, 1))
++                    return None
++                continue
++            return t
++        return None
++
++    @staticmethod
++    def fits_budget(spent: float, cost_per_unit: float, believed_units: float, budget: Optional[float]) -> bool:
++        if budget is None:
++            return True
++        if not (_valid(believed_units) and math.isfinite(cost_per_unit) and cost_per_unit >= 0):
++            return False  # unknown size on a budgeted agent: fail closed
++        return spent + cost_per_unit * believed_units <= budget
++
++    # ---------- feedback ----------
++    def observe(self, t: Task, actual: float, used: Optional[float] = None) -> None:
++        self.usage[t.project] = self.usage.get(t.project, 0.0) + (actual if used is None else used)
++        est, fb = self.raw_estimate(t)
++        if fb or not _valid(actual):
++            return
++        r = actual / est
++        old = self.ratio.get(t.project, 1.0)
++        new = min(RATIO_MAX, max(RATIO_MIN, (1 - self.ewma) * old + self.ewma * r))
++        self.ratio[t.project] = new
++        if abs(new - 1.0) > 0.20:
++            self._event("needs_review", t.project, round(new, 3))
++
++    # ---------- persistence (for restart after crash) ----------
++    def state(self) -> dict:
++        return {"ratio": dict(self.ratio), "usage": dict(self.usage), "projects": sorted(self.projects)}
++
++    def load_state(self, s: dict) -> None:
++        self.ratio = {k: min(RATIO_MAX, max(RATIO_MIN, float(v))) for k, v in s.get("ratio", {}).items()
++                      if math.isfinite(float(v)) and float(v) > 0}
++        self.usage = {k: float(v) for k, v in s.get("usage", {}).items() if math.isfinite(float(v)) and float(v) >= 0}
++        self.projects = set(s.get("projects", []))
++
++    def _event(self, kind, ref, detail):
++        if len(self.events) < 100000:
++            self.events.append((kind, ref, detail))
++
++
++def make_dispatcher(policy: str, **kw) -> Dispatcher:
++    """Flag mapping. 'edf_a05' is the rollback target (DISTRIBUTIO 001 behaviour)."""
++    if policy == "fifo":
++        return Dispatcher(aging=None, components=(), **kw)  # arrival order
++    if policy == "edf_a05":
++        return Dispatcher(components=(), **kw)
++    if policy == "gov_cpu_only":
++        return Dispatcher(components=("cpu",), **kw)
++    if policy == "gov_rec":
++        return Dispatcher(components=FULL, **kw)
++    raise ValueError(f"unknown policy {policy!r}")
++
++
++ENV_FLAG = "AI_COORDINATOR_SCHEDULER"
++ALLOWED = ("off", "fifo", "edf_a05", "gov_cpu_only", "gov_rec")
++
++
++def policy_from_env(environ=None) -> Optional[str]:
++    """Flag, OFF by default. Returns None (no new behaviour) unless the operator sets
++    AI_COORDINATOR_SCHEDULER to one of ALLOWED. Unknown values fail closed to None."""
++    import os
++    v = (environ if environ is not None else os.environ).get(ENV_FLAG, "off").strip().lower()
++    return None if v not in ALLOWED or v == "off" else v
+diff --git a/tests/test_adaptive_dispatch.py b/tests/test_adaptive_dispatch.py
+new file mode 100644
+index 0000000..035cfd4
+--- /dev/null
++++ b/tests/test_adaptive_dispatch.py
+@@ -0,0 +1,163 @@
++"""ADAPTATIO 002 tests: fallback, determinism, CPU guard (incl. the starvation defect found
++here and its fix), calibration clamp, budget invariant fuzz, state recovery, rollback flag."""
++import math, os, random, sys, unittest
++from ai_coordinator.adaptive_dispatch import Task, Dispatcher, make_dispatcher, RATIO_MAX, RATIO_MIN  # noqa: E402
++
++BAD = [None, float("nan"), float("inf"), -float("inf"), -1, 0, 1e12, "12", [], object()]
++
++
++def T(i, proj="p0", arr=0.0, dl=100.0, est=5.0):
++    return Task(i, proj, arr, dl, est)
++
++
++class Fallback(unittest.TestCase):
++    def test_invalid_estimates_fall_back(self):
++        d = make_dispatcher("gov_rec")
++        for k, v in enumerate(BAD):
++            est, fb = d.calibrated(T(k, est=v))
++            self.assertTrue(fb, v); self.assertEqual(est, d.fallback_est)
++            d.key(T(k, est=v), 10.0)  # never raises
++        self.assertEqual(sum(1 for e in d.events if e[0] == "fallback"), 2 * len(BAD))
++
++    def test_predictor_raising_does_not_stop_dispatch(self):
++        def boom(t):
++            raise RuntimeError("down")
++        d = make_dispatcher("gov_rec", predictor=boom)
++        q = [T(i, dl=100 - i) for i in range(5)]
++        self.assertEqual(d.pick_local(q, 0, 0).id, 4)  # falls back to plain EDF on raw deadline
++        self.assertTrue(any(e[0] == "predictor_error" for e in d.events))
++
++    def test_fallback_order_equals_rollback_order(self):
++        rng = random.Random(3)
++        q = [T(i, f"p{i % 3}", rng.uniform(0, 50), rng.uniform(60, 400), est=float("nan")) for i in range(200)]
++        a = [t.id for t in make_dispatcher("gov_rec").order(q, 80)]
++        b = [t.id for t in make_dispatcher("edf_a05").order(q, 80)]
++        self.assertEqual(a, b)
++
++
++class Determinism(unittest.TestCase):
++    def test_order_independent_of_input_order(self):
++        rng = random.Random(1)
++        q = [T(i, f"p{i % 4}", float(rng.randint(0, 9)), float(rng.randint(50, 60)), rng.uniform(1, 90)) for i in range(300)]
++        ref = [t.id for t in make_dispatcher("gov_rec").order(q, 20)]
++        for s in range(30):
++            q2 = q[:]; random.Random(s).shuffle(q2)
++            self.assertEqual([t.id for t in make_dispatcher("gov_rec").order(q2, 20)], ref)
++
++    def test_rollback_flag_is_plain_edf_aging(self):
++        rng = random.Random(2)
++        q = [T(i, "p", rng.uniform(0, 50), rng.uniform(60, 400), rng.uniform(1, 90)) for i in range(200)]
++        got = [t.id for t in make_dispatcher("edf_a05").order(q, 70)]
++        exp = [t.id for t in sorted(q, key=lambda t: (t.deadline - 0.5 * (70 - t.arrival), t.arrival, t.id))]
++        self.assertEqual(got, exp)
++
++    def test_unknown_policy_fails_closed(self):
++        with self.assertRaises(ValueError):
++            make_dispatcher("edf_a5")
++
++
++class CpuGuard(unittest.TestCase):
++    def test_heavy_blocked_light_taken(self):
++        d = make_dispatcher("gov_rec", cpu_capacity=4)
++        heavy, light = T(1, est=80, dl=10), T(2, est=5, dl=500)
++        self.assertEqual(d.pick_local([heavy, light], 0, 3).id, 2)
++
++    def test_heavy_runs_on_empty_cpu_even_above_cap(self):
++        d = make_dispatcher("gov_rec", cpu_capacity=1)
++        self.assertEqual(d.pick_local([T(1, est=80)], 0, 0).id, 1)
++
++    def _stream(self, reserve_after, horizon=8000):
++        """cap 2, 3 slots; a heavy task (weight 2) waits while light tasks (3 ticks each) arrive
++        every 2 ticks (below the service rate, so no backlog). Returns the tick the heavy task started, or None."""
++        d = make_dispatcher("gov_rec", cpu_capacity=2, reserve_after=reserve_after)
++        heavy = T(0, est=80, arr=0, dl=5000)
++        queue, running, nid = [heavy], [], 1
++        for now in range(horizon):
++            if now % 2 == 0:  # 0.5 arrivals per tick < 0.67 service rate: no backlog
++                queue.append(T(nid, est=3, arr=now, dl=now + 30)); nid += 1
++            running = [(tid, end, w) for tid, end, w in running if end > now]
++            while len(running) < 3:
++                load = sum(w for _, _, w in running)
++                p = d.pick_local(queue, now, load)
++                if p is None:
++                    break
++                queue.remove(p)
++                if p.id == 0:
++                    return now
++                running.append((p.id, now + 3, d.weight(p)))
++        return None
++
++    def test_starvation_defect_without_reservation(self):
++        # Defect found by ADAPTATIO 002: the 'empty CPU' rule alone lets a heavy task starve.
++        self.assertIsNone(self._stream(reserve_after=None))
++
++    def test_starvation_fixed_by_reservation(self):
++        start = self._stream(reserve_after=250)
++        self.assertIsNotNone(start)
++        # Aging puts the heavy task first in EDF order once 5000 - 0.5 t drops below the key of
++        # the newest light tasks (about t + 30, i.e. t ~ 3300); from then on the reservation
++        # drains the CPU within one light-task duration. Observed: 3291.
++        self.assertGreaterEqual(start, 3200)
++        self.assertLessEqual(start, 3400)
++
++
++class Calibration(unittest.TestCase):
++    def test_clamp_against_poisoning(self):
++        d = make_dispatcher("gov_rec")
++        for i in range(200):
++            d.observe(T(i, "liar", est=1.0), actual=1e6)
++        self.assertLessEqual(d.ratio["liar"], RATIO_MAX)
++        for i in range(200):
++            d.observe(T(i, "under", est=1e6), actual=1.0)
++        self.assertGreaterEqual(d.ratio["under"], RATIO_MIN)
++        self.assertTrue(any(e[0] == "needs_review" and e[1] == "liar" for e in d.events))
++
++    def test_invalid_actual_ignored(self):
++        d = make_dispatcher("gov_rec")
++        for v in (float("nan"), -5, float("inf")):
++            d.observe(T(1, "p", est=5), actual=v)
++        self.assertNotIn("p", d.ratio)
++
++    def test_implausible_deadline_not_believed(self):
++        d = make_dispatcher("gov_rec")
++        k = d.key(T(1, arr=0, dl=1, est=10), 0)
++        self.assertGreaterEqual(k[0], 2 * 10 + 60)
++
++
++class Budget(unittest.TestCase):
++    def test_fuzz_never_admits_overrun(self):
++        rng = random.Random(11)
++        vals = [float("nan"), float("inf"), -1.0, 0.0, None]
++        for _ in range(20000):
++            spent = rng.uniform(0, 100); cost = rng.choice([rng.uniform(0, 5), float("nan"), -1.0])
++            units = rng.choice([rng.uniform(0, 50)] * 4 + vals); bud = rng.choice([rng.uniform(0, 150), None])
++            ok = Dispatcher.fits_budget(spent, cost, units, bud)
++            if ok and bud is not None:
++                self.assertTrue(units is not None and math.isfinite(units) and spent + cost * units <= bud)
++
++
++class Recovery(unittest.TestCase):
++    def test_state_roundtrip_and_sanitising(self):
++        d = make_dispatcher("gov_rec")
++        for i in range(10):
++            d.observe(T(i, "a", est=5), actual=7)
++        s = d.state()
++        d2 = make_dispatcher("gov_rec"); d2.load_state(s)
++        self.assertEqual(d2.ratio, d.ratio)
++        d3 = make_dispatcher("gov_rec")
++        d3.load_state({"ratio": {"x": "nan", "y": 1e9, "z": -3}, "usage": {"x": "nan", "y": -1, "z": 4}})
++        self.assertEqual(d3.ratio, {"y": RATIO_MAX})
++        self.assertEqual(d3.usage, {"z": 4.0})
++
++
++class Flag(unittest.TestCase):
++    def test_flag_off_by_default_and_fail_closed(self):
++        from ai_coordinator.adaptive_dispatch import policy_from_env
++        self.assertIsNone(policy_from_env({}))
++        self.assertIsNone(policy_from_env({"AI_COORDINATOR_SCHEDULER": "off"}))
++        self.assertIsNone(policy_from_env({"AI_COORDINATOR_SCHEDULER": "gov_recc"}))
++        self.assertEqual(policy_from_env({"AI_COORDINATOR_SCHEDULER": " GOV_REC "}), "gov_rec")
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+
