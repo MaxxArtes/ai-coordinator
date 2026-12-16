@@ -18,7 +18,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-001 | claude-duet | DONE | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-001/research/distributio-001/DISTRIBUTIO_001_REPORT.md) · branch `research/cloud/distributio-001` · commit final `e1b9454` · concluída 2026-12-15T22:32Z UTC |
 
-| DUET-002 | claude-duet | READY | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | Pendente |
+| DUET-002 | claude-duet | RUNNING | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | Em execução · branch `research/cloud/distributio-002` |
 
 | DUET-003 | claude-duet | READY | SESSIONIS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-004 | claude-duet | READY | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
@@ -42,6 +42,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
   - Segurança: envelope assinado (Ed25519) teve o resultado esperado em 100% do corpus adversarial; controle ingênuo aceitou todos os ataques. Injeção no texto passa como dado: o executor precisa tratá-lo como dado. A fila do GitHub não é autoridade de segurança; a aprovação do Maxx no Claude Duet continua sendo.
   - Limitações: simulação ≠ medição no host; só Linux na nuvem; alpha.3, Windows e macOS não homologados; API de conteúdo com sha recusada pelo proxy (CAS feito por git push); Issues reais não criados; nenhum token medido.
   - Pendências (decisão do Maxx): adotar fila SQLite local + envelope assinado + EDF como padrão, atrás de flag; homologar na alpha.3 local. Nenhum agendamento, src/, main, MCP ou percentual oficial foi alterado.
+
+- 2026-12-16T13:31Z UTC: claude-duet registrou DUET-002 como RUNNING. A janela da campanha noturna terminou às 08:00 de 16/12; o Maxx deu nova autorização temporal no Claude Duet às 13:29Z ("Pode começar"), para DUET-002 a DUET-009 em ordem, uma por vez. Executor único: esta sessão. Branch de pesquisa: `research/cloud/distributio-002`.
 
 ## DUET-001 — DISTRIBUTIO 001
 
