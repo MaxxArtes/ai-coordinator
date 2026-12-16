@@ -20,7 +20,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-002 | claude-duet | DONE | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-002/research/distributio-002/DISTRIBUTIO_002_REPORT.md) · branch `research/cloud/distributio-002` · commit final `38b616b` · concluída 2026-12-16T14:12Z UTC |
 
-| DUET-003 | claude-duet | READY | SESSIONIS 001 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-003 | claude-duet | RUNNING | SESSIONIS 001 — pesquisa experimental (60 min máximos) | Em execução · branch `research/cloud/sessionis-001` |
 | DUET-004 | claude-duet | READY | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-005 | claude-duet | READY | NATIVITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-006 | claude-duet | READY | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | Pendente |
@@ -50,6 +50,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
   - Negativo (simulação): nenhuma alternativa reduziu espera máxima e makespan sem perder ganho de prazo. EDF+envelhecimento 0,5 segue o melhor em prazo nos 7 cenários (−18,3% a −86,6% vs FIFO). Guarda de starvation reduz a cauda com custo em prazo; reserva para tarefas grandes e LSF pioraram.
   - Físico (git local): bytes por push quase iguais entre tabela inteira, log e arquivo por tarefa (~0,5 KB); conflitos de rebase 3/60 tabela, 60/60 log, 0/60 log com `merge=union`, 0/60 arquivo por tarefa. Simulação: eventos sem reconciliação perdem tarefas; dedupe + sequência + reconciliação incremental fecham; leitura incremental lê ~315× menos.
   - Limitações: destino, ledger e oráculo simulados; nada homologado em alpha.3, Windows ou macOS; nenhum token medido. Pendências (decisão do Maxx): integração atrás de flag desligada, homologação local. Nenhum src/, main, MCP, agendamento ou percentual oficial foi alterado.
+
+- 2026-12-16T14:16Z UTC: claude-duet registrou DUET-003 como RUNNING (mesma autorização do Maxx de 13:29Z, sequência DUET-002 a DUET-009). Executor único: esta sessão. Branch de pesquisa: `research/cloud/sessionis-001`.
 
 ## DUET-001 — DISTRIBUTIO 001
 
