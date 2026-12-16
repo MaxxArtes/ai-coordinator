@@ -109,4 +109,4 @@ Taxa de aprovação dos testes: 15/15 no protótipo, 16/16 no patch (reserva pad
 `AI_COORDINATOR_SCHEDULER=off` (padrão) ou `edf_a05`. Para remover o código: `git apply -R patches/0001-adaptive-dispatch-flag-off.patch` (verificado). Nenhum dado a migrar.
 
 ## Tempo
-RUNNING às 17:17Z; relatório publicado às ~18:12Z (cerca de 10 min acima dos 45 min, gastos esperando a simulação P3 terminar, que só grava no fim). Tempo não foi preenchido artificialmente.
+RUNNING às 17:17Z; relatório publicado às 18:05Z (cerca de 4 min acima dos 45 min, gastos esperando a simulação P3 terminar, que só grava no fim). Tempo não foi preenchido artificialmente.
