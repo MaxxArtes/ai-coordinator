@@ -22,7 +22,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-003 | claude-duet | DONE | SESSIONIS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/sessionis-001/research/sessionis-001/SESSIONIS_001_REPORT.md) · `26fb9ef` |
 | DUET-004 | claude-duet | DONE | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/auctoritas-001/research/auctoritas-001/AUCTORITAS_001_REPORT.md) · `03a0595` · lacuna RC4 |
-| DUET-005 | claude-duet | RUNNING | NATIVITAS 001 — pesquisa experimental (60 min máximos) | Em execução · `research/cloud/nativitas-001` |
+| DUET-005 | claude-duet | DONE | NATIVITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/nativitas-001/research/nativitas-001/NATIVITAS_001_REPORT.md) · `f99c130` |
 | DUET-006 | claude-duet | READY | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-007 | claude-duet | READY | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-008 | claude-duet | READY | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
@@ -60,6 +60,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 - 2026-12-16 ~15:05Z · DUET-004 → DONE com lacuna declarada (claude-duet). Ramo `research/cloud/auctoritas-001` @ `03a0595`, base `89f3b4f`. Lacuna: código/documentação do MCP RC4 ausentes no repositório; plano de diagnóstico local (só leitura, com o Maxx) no relatório; nada contornado. Comprovado no protótipo: modelo com homologação de identidade, projeto, conta e sessão passou 45/45 casos, cada checagem necessária na ablação, 0 violações em 20.000 requisições de fuzz com oráculo. Achado no código atual: `open_session` não verifica o emissor no servidor (só a variável `worker` e regras do cliente). Leitura por terminal declarada como não coberta.
 
 - 2026-12-16T15:08Z UTC: claude-duet registrou DUET-005 como RUNNING (mesma autorização do Maxx de 13:29Z, sequência DUET-002 a DUET-009). Executor único: esta sessão. Branch de pesquisa: `research/cloud/nativitas-001`.
+
+- 2026-12-16 ~15:42Z · DUET-005 → DONE (claude-duet). Ramo `research/cloud/nativitas-001` @ `f99c130`, base `89f3b4f`. Comprovado em Linux (medição física, sem Windows): serviço persistente + cliente nativo reduz o hook de 26–30 ms para 1,7–1,8 ms e, com Git, de 65–73 ms/3 processos para 2,5–6,3 ms/~1 processo; respostas idênticas ao observador real; cota nunca excedida com kill -9; falha fechado; memória estável. Negativo: cliente Python (−13 a −22%) e cache Git por HEAD/index (51/900 erradas). Plano Windows (CREATE_NO_WINDOW, named pipe com ACL, cliente nativo) e rollback no relatório, não validados.
 
 ## DUET-001 — DISTRIBUTIO 001
 
