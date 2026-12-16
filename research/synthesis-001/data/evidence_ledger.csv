@@ -1,0 +1,33 @@
+id,missao,branch,commit,afirmacao,tipo,plataforma,estado
+E01,DISTRIBUTIO 001 (DUET-001),research/cloud/distributio-001,e1b9454,"Reivindicação atômica + lease + fencing + chave idempotente: 0 duplicatas em SQLite com 8 processos e 4.000 tarefas (controle ingênuo 1.397–1.533)",fisico,Linux nuvem,comprovado
+E02,DISTRIBUTIO 001 (DUET-001),research/cloud/distributio-001,e1b9454,"Corrida real de git push na fila: 1 vencedor em 5/5 rodadas",fisico,GitHub,comprovado
+E03,DISTRIBUTIO 001 (DUET-001),research/cloud/distributio-001,e1b9454,"Issues sem escrita condicionada: 287 tarefas não concluídas mesmo com fencing",simulacao,-,negativo
+E04,DISTRIBUTIO 002 (DUET-002),research/cloud/distributio-002,38b616b,"Protótipo integrado (fila SQLite + lease + fencing + inbox/outbox + ledger + envelope Ed25519) sem violação em 3 × 600 tarefas com crash real, kill -9, partição e transporte com falhas",fisico,Linux nuvem,comprovado
+E05,DISTRIBUTIO 002 (DUET-002),research/cloud/distributio-002,38b616b,"EDF + envelhecimento 0,5 é o melhor em prazo nos 7 cenários (−18,3% a −86,6% vs FIFO); nenhuma alternativa reduz espera máxima sem perder prazo",simulacao,-,parcial
+E06,SESSIONIS 001 (DUET-003),research/cloud/sessionis-001,26fb9ef,"Sessão opaca com vínculo e prova de posse (O5) fecha todos os ataques do corpus; ocioso 120 min, absoluto 12 h",simulacao,-,comprovado
+E07,SESSIONIS 001 (DUET-003),research/cloud/sessionis-001,26fb9ef,"Código MCP RC4/TOTP ausente no repositório",documental,-,bloqueado
+E08,AUCTORITAS 001 (DUET-004),research/cloud/auctoritas-001,03a0595,"Modelo de autoridade (identidade, projeto, conta, sessão): 45/45 casos, 0 violações em 20.000 requisições de fuzz",simulacao,-,comprovado
+E09,AUCTORITAS 001 (DUET-004),research/cloud/auctoritas-001,03a0595,"open_session não verifica o emissor no servidor (leitura do código alpha.2)",documental,código alpha.2,comprovado
+E10,NATIVITAS 001 (DUET-005),research/cloud/nativitas-001,f99c130,"Serviço persistente + cliente C: hook de 26–30 ms para 1,7–1,8 ms; com Git 65–73 ms para 2,5–6,3 ms; respostas idênticas ao observador real",fisico,Linux nuvem,comprovado
+E11,NATIVITAS 001 (DUET-005),research/cloud/nativitas-001,f99c130,"Cache Git por HEAD/index: 51/900 respostas erradas",fisico,Linux nuvem,negativo
+E12,NATIVITAS 001 (DUET-005),research/cloud/nativitas-001,f99c130,"Plano Windows (named pipe com ACL, CREATE_NO_WINDOW, cliente nativo)",pendente_homologacao,Windows,pendente
+E13,INTELLIGENTIA 004 (DUET-006),research/cloud/intelligentia-004,4d18544,"Contexto sob orçamento + memória presa ao hash da faixa: 39–60% menos bytes que a seletiva da 003, 0 respostas erradas (controles 11–95)",simulacao,código alpha.2,comprovado
+E14,INTELLIGENTIA 004 (DUET-006),research/cloud/intelligentia-004,4d18544,"Tokens reais com modelo",pendente_homologacao,-,pendente
+E15,GOVERNANTIA 002 (DUET-007),research/cloud/governantia-002,f5ce4e0,"EDF 0,5 + trava de CPU + calibração + defesa de prazo vence EDF 0,5 em 498/512 pares, 27–66% menos prazos perdidos, 0 estouros de orçamento",simulacao,-,comprovado
+E16,GOVERNANTIA 002 (DUET-007),research/cloud/governantia-002,f5ce4e0,"Contenção de CPU no Windows",pendente_homologacao,Windows,pendente
+E17,COMPATIBILITAS 001 (DUET-008),research/cloud/compatibilitas-001,8c59480,"Contrato fail-closed: 0 violações em 10.000 tarefas com falhas injetadas; controle que confia no declarado 12.507 usos não verificados",simulacao,-,comprovado
+E18,COMPATIBILITAS 001 (DUET-008),research/cloud/compatibilitas-001,8c59480,"Cancel, streaming, resultado estruturado e consulta de estado sem evidência nos quatro agentes",documental,docs alpha.2,negativo
+E19,CORRECTIO 001,research/cloud/correctio-001,1e5cdd3,"NEW-01 replay no ledger: 8/9 variantes aceitas na alpha.2, 0 com patch",fisico,Linux nuvem,comprovado
+E20,CORRECTIO 001,research/cloud/correctio-001,1e5cdd3,"DEF-16/17 conexão SQLite compartilhada: queda do interpretador 6/6 → 0 com patch",fisico,Linux nuvem,comprovado
+E21,CORRECTIO 001,research/cloud/correctio-001,1e5cdd3,"Corrida na inicialização do MCP",fisico,Linux nuvem,comprovado
+E22,CORRECTIO 001,research/cloud/correctio-001,1e5cdd3,"p99 < 250 ms sob concorrência",fisico,Linux nuvem,negativo
+E23,CORRECTIO 001,research/cloud/correctio-001,1e5cdd3,"NEW-04, NEW-05 e integrações na alpha.3",pendente_homologacao,alpha.3,pendente
+E24,INTELLIGENTIA 003,research/cloud/intelligentia-003,222f8fd,"Migração para memória verificada (patches 0001+0002): 0 regressões na candidata pós-CORRECTIO; rollback para legacy",fisico,Linux nuvem,comprovado
+E25,INTELLIGENTIA 002,research/cloud/intelligentia-002,a60af86,"Mapa completo de símbolos sempre carregado piora tarefas pequenas",simulacao,código alpha.2,negativo
+E26,MODULARITAS 001,research/cloud/modularitas-001,d6fd841,"Suíte completa (1.333 testes) igual no original e no patch mínimo; instalação offline com hashes em 3.11, 3.13 e 3.14",fisico,Linux nuvem,comprovado
+E27,MODULARITAS 001,research/cloud/modularitas-001,d6fd841,"Wheels conferidos para Windows e macOS (sem execução nesses sistemas)",documental,Windows/macOS,parcial
+E28,EFFICIENCY 002,research/cloud/efficiency-002,5a2cbc3,"Ciclo de rejeição de ferramentas (+59%/+105% tokens) eliminado com alwaysLoad (+11%/+6%), 52 execuções reais",fisico_agente_real,Linux nuvem,comprovado
+E29,INTEGRATIO 001,research/cloud/integratio-001,794f319,"Ponte MCP → ToolBroker: mediana 13,15 → 5,02 ms, 144 recibos preservados; sem agentes reais",fisico,Linux nuvem,comprovado
+E30,EXPLORATIO 001,research/cloud/exploratio-001,bf7ad98,"alpha.2 reconcilia perda de ACK sem repetir a operação",fisico,Linux nuvem,comprovado
+E31,CONTINUUM 001,research/cloud/continuum-001,ed73a51,"Homologação nativa de PowerShell MSIX, processos órfãos e acúmulo de ACEs no Windows",pendente_homologacao,Windows,pendente
+E32,GOVERNANTIA-VALIDATIO 001,research/cloud/governantia-validatio-001,4cbedc2,"FIFO venceu ordenação por previsão quando as previsões são ruins",simulacao,-,negativo

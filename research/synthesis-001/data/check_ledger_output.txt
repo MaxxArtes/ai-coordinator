@@ -1,0 +1,2 @@
+32 linhas {'fisico': 13, 'simulacao': 9, 'documental': 4, 'pendente_homologacao': 5, 'fisico_agente_real': 1}
+sem erros
