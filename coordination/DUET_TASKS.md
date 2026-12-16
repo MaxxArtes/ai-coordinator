@@ -20,7 +20,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-002 | claude-duet | DONE | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-002/research/distributio-002/DISTRIBUTIO_002_REPORT.md) · branch `research/cloud/distributio-002` · commit final `38b616b` · concluída 2026-12-16T14:12Z UTC |
 
-| DUET-003 | claude-duet | RUNNING | SESSIONIS 001 — pesquisa experimental (60 min máximos) | Em execução · branch `research/cloud/sessionis-001` |
+| DUET-003 | claude-duet | DONE | SESSIONIS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/sessionis-001/research/sessionis-001/SESSIONIS_001_REPORT.md) · `26fb9ef` |
 | DUET-004 | claude-duet | READY | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-005 | claude-duet | READY | NATIVITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-006 | claude-duet | READY | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | Pendente |
@@ -52,6 +52,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
   - Limitações: destino, ledger e oráculo simulados; nada homologado em alpha.3, Windows ou macOS; nenhum token medido. Pendências (decisão do Maxx): integração atrás de flag desligada, homologação local. Nenhum src/, main, MCP, agendamento ou percentual oficial foi alterado.
 
 - 2026-12-16T14:16Z UTC: claude-duet registrou DUET-003 como RUNNING (mesma autorização do Maxx de 13:29Z, sequência DUET-002 a DUET-009). Executor único: esta sessão. Branch de pesquisa: `research/cloud/sessionis-001`.
+
+- 2026-12-16 ~14:40Z · DUET-003 → DONE (claude-duet). Ramo `research/cloud/sessionis-001` @ `26fb9ef`, base `89f3b4f`. Resultado: comprovado no protótipo (O5 opaco + vínculo + prova de posse fechou todos os ataques do corpus, 5 sementes; continuidade independe da perda de contexto); parcial para O4 (reenvio) e O3 (sem revogação); negativo para O2. Recomendação: O5, ocioso 120 min, absoluto 12 h. Lacuna: código MCP RC4/TOTP ausente no repositório; nada testado em alpha.3 ou Windows. Nenhum segredo real criado ou guardado.
 
 ## DUET-001 — DISTRIBUTIO 001
 
