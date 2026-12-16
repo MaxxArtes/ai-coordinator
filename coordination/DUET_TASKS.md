@@ -20,6 +20,14 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-002 | claude-duet | READY | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | Pendente |
 
+| DUET-003 | claude-duet | READY | SESSIONIS 001 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-004 | claude-duet | READY | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-005 | claude-duet | READY | NATIVITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-006 | claude-duet | READY | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-007 | claude-duet | READY | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-008 | claude-duet | READY | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
+| DUET-009 | claude-duet | READY | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | Pendente |
+
 ## Registro
 
 - Fila inicial criada em 15/12/2026. Missões anteriores permanecem em suas branches; não devem ser reiniciadas por esta fila.
@@ -69,3 +77,32 @@ Autorizada por Maxx via ChatGPT em 15/12/2026. Início sujeito à aprovação no
 5. Preparar plano de integração alpha.3/Windows e rollback por flag desligada por padrão. Testar em Linux disponível, separar resultados físicos e simulados. Não declarar homologação de Windows ou alpha.3 ausente. Preservar invariantes, revisão humana acima de 20% de incerteza, fail-closed e compensação idempotente.
 
 Entregáveis: DISTRIBUTIO_002_REPORT.md, NEXT_IMPLEMENTATION_INSTRUCTIONS.md, STATUS_AGENTE.md, HANDOFF_AGENTE.md, scripts/testes/dados reproduzíveis e checkpoints a cada 20 minutos ou descoberta relevante. Registrar resultados negativos, limites e recomendações. Atualizar fila RUNNING/DONE/BLOCKED com links e commit. Não modificar main, runtime, MCP, agendamentos, src/ operacional ou percentuais oficiais. Sem credenciais, acesso ao PC, chamadas a agentes reais ou APIs pagas. Não iniciar outra missão sem autorização.
+
+
+## Campanha noturna — autorização de Maxx via ChatGPT
+
+Janela máxima: até 2026-12-16 08:00 America/Cuiaba (12:00 UTC). DUET-002 já publicada (60 min); DUET-003 a DUET-009 acrescentam 420 min máximos, total 480 min. Executar sequencialmente por ID, somente após aprovação exigida pelo Duet; autorização do usuário para a campanha não elimina controles próprios do Duet. Não alterar agendamento nem tentar contornar janela 08–22h. Se houver sessão ativa autorizada, prosseguir dentro dos limites reais; se não houver, registrar pendência. Antes de cada missão conferir relógio e tempo restante, reduzir escopo conforme necessário e não iniciar trabalho após prazo. Encerrar com checkpoint até 08:00; tarefas não iniciadas permanecem pendentes e exigem nova autorização temporal. Não prometer duração real nem preencher tempo artificialmente.
+
+Para cada missão: branch isolada research/cloud/<nome-minusculo>, base e dependências verificadas; somente research/, sem alterações main, src/ operacional, MCP, runtime, agendamento, PC, agentes reais, credenciais ou APIs pagas. Preservar Resource Ledger, Invariant Oracle, fencing, idempotência, fail-closed e revisão humana quando incerteza >20%. Relatório, dados/scripts/testes reproduzíveis, STATUS_AGENTE, HANDOFF_AGENTE, próximos passos; checkpoint a cada 20 min de trabalho efetivo ou descoberta relevante. Distinguir simulação, medição física e homologação. Registrar RUNNING/DONE/BLOCKED via protocolo da fila; não duplicar executor. Se dependência indisponível, documentar e trabalhar somente em escopo independente autorizado.
+
+### DUET-003 — SESSIONIS 001
+Orçamento máximo: 60 minutos. Pesquisar continuidade de autenticação MCP entre mensagens: sessão opaca vinculada ao operador/cliente, TTL absoluto e ocioso, revogação, replay, rotação, escopo e aprovação de execução/liberação. Simular perda de contexto do cliente; não guardar TOTP ou tokens em GitHub, memória textual ou logs. Comparar opções e testar protótipo isolado.
+
+### DUET-004 — AUCTORITAS 001
+Orçamento máximo: 60 minutos. Investigar bloqueio de autoridade de sessões externas e leitura nativa no MCP RC4 a partir das evidências disponíveis. Projetar homologação de identidade, projeto, conta e sessão, leitura mínima autorizada e envio com aprovação. Se código RC4 ausente, explicitar lacuna e produzir plano de diagnóstico local; nunca contornar bloqueios. Testar modelo de permissões e controles negativos.
+
+### DUET-005 — NATIVITAS 001
+Orçamento máximo: 60 minutos. Pesquisar redução de processos temporários e custo de hooks com serviço persistente, comparação com subprocessos, preservação síncrona de controles Git, memória e cotas. Prototipar em Linux isolado; elaborar plano Windows CREATE_NO_WINDOW e rollback, sem afirmar validação Windows.
+
+### DUET-006 — INTELLIGENTIA 004
+Orçamento máximo: 60 minutos. Continuar INTELLIGENTIA 003: reduzir overhead da memória verificada e mapas de símbolos sob orçamento de contexto; avaliar recuperação seletiva, invalidação, conflitos e fallback. Medir bytes, latência e qualidade com controles; tokens estimados explicitamente separados de reais; nenhum modelo pago.
+
+### DUET-007 — GOVERNANTIA 002
+Orçamento máximo: 60 minutos. Aprofundar EDF com envelhecimento, justiça para tarefas grandes, adaptação com previsões ruins, limites de CPU e orçamento por agente. Comparar com FIFO e DISTRIBUTIO 001/002 com sementes fixas, ablações e cenários adversos; medir espera, prazo, throughput, starvation.
+
+### DUET-008 — COMPATIBILITAS 001
+Orçamento máximo: 60 minutos. Elaborar matriz de compatibilidade e contratos para Codex, Claude Code, AGY e OpenCode, versões/protocolos, cancelamento, streaming, reconciliação, capacidade desconhecida e fallback fail-closed. Criar testes com adaptadores simulados; não chamar agentes reais nem presumir suporte não verificado.
+
+### DUET-009 — SYNTHESIS 001
+Orçamento máximo: 60 minutos. Consolidar resultados desta fila e pesquisas anteriores, distinguir evidência física, simulação e homologação pendente; priorizar integrações alpha.3/Windows, dependências, critérios de aceitação, rollback e plano de auditoria independente. Não alterar dashboard nem declarar conclusão de missões não executadas.
+
