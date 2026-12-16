@@ -46,7 +46,7 @@ Medianas de prazos perdidos (trabalho honesto), previsão boa / ruim:
 | combinado | 176,5 | 167 | 164,5 | **136 / 138** |
 
 - **Pareado contra o EDF 0,5:** gov_rec perdeu menos prazos em 498 rodadas, mais em 12, empatou em 2.
-- **Starvation e espera:** base 11 → 5 tarefas com espera > 400, espera máxima 873 → 616, throughput 13,2 → 15,6 por 100 ticks. Diferente da DISTRIBUTIO 002, aqui a espera máxima também fica abaixo da FIFO em 6 de 8 cenários (base 705,5 → 616); a exceção é a mentira de tamanho (2.004 → 2.147,5) e o 50% grandes com previsão ruim. Isso só vale neste modelo com contenção de CPU, que a DISTRIBUTIO 002 não tinha.
+- **Starvation e espera:** base 11 → 5 tarefas com espera > 400, espera máxima 873 → 616, throughput 13,2 → 15,6 por 100 ticks. Diferente da DISTRIBUTIO 002, aqui a espera máxima também fica abaixo da FIFO em 7 de 8 cenários (base 705,5 → 616); a exceção é a mentira de tamanho (2.004 → 2.147,5). Isso só vale neste modelo com contenção de CPU, que a DISTRIBUTIO 002 não tinha.
 - **Justiça:** Jain fica em 0,97 a 0,996 em 6 cenários, mas cai para 0,84 a 0,91 na mentira de tamanho e no combinado, porque a regra de parte justa também atrasa as tarefas honestas do projeto que mente. É uma troca a revisar.
 - **Orçamento:** 0 estouros em todas as 8.192 rodadas das duas experiências.
 - **Só a trava de CPU** (`gov_cpu_only`) já iguala o gov_rec em 4 cenários; calibração e defesa de prazo fazem a diferença no viés, na mentira de tamanho e no combinado.
