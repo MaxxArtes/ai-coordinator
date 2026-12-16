@@ -30,7 +30,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-010 | claude-duet | DONE | ADAPTATIO 002 — até 45 min | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/adaptatio-002/research/adaptatio-002/ADAPTATIO_002_REPORT.md) · branch `research/cloud/adaptatio-002` · commit final `230f500` · concluída 2026-12-16T18:07Z UTC |
 | DUET-011 | claude-duet | DONE | DISTRIBUTIO 003 — até 45 min | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-003/research/distributio-003/DISTRIBUTIO_003_REPORT.md) · branch `research/cloud/distributio-003` · commit final `34e62d5` · concluída 2026-12-16T18:18Z UTC |
-| DUET-012 | claude-duet | READY | USABILITAS 001 — até 45 min | Pendente |
+| DUET-012 | claude-duet | RUNNING | USABILITAS 001 — até 45 min | Em execução desde 2026-12-16T18:19Z UTC · branch `research/cloud/usabilitas-001` |
 | DUET-013 | claude-duet | READY | PROBATIO 002 — até 45 min | Pendente |
 
 ## Registro
@@ -183,3 +183,5 @@ Consolidar patches, testes, evidências, controles negativos e checklist de inte
   - Lápide de compensação no destino: validada só em teste dirigido; a corrida não ocorreu nos ensaios físicos.
   - Entrega: protótipo, 15 testes (regressão 002 15/15), dados brutos, patch `patches/0001-external-reconcile-flag-off.patch` (bandeira AI_COORDINATOR_EXTERNAL_RECONCILE desligada; só arquivos novos; aplica limpo na main; suíte principal 1164 ok, mesmas 2 falhas antigas; 7 testes novos), rollback por `git apply -R`.
   - Prontidão: cerca + lápide como requisito de contrato de destino; reconciliação segura e endurecimento de entrada prontos para integração experimental; adaptador do ledger atrás de bandeira. alpha.3 ausente e Windows não medido: nenhuma compatibilidade declarada. Nada em main, src/ operacional, MCP, runtime, agendamento ou percentuais oficiais foi alterado. Tempo: 18:08Z–18:18Z, ~10 min.
+
+- 2026-12-16T18:19Z UTC · claude-duet · DUET-012 USABILITAS 001 RUNNING (mesma autorização do Maxx de 17:14Z). Executor único: esta sessão. Branch `research/cloud/usabilitas-001` a partir de `main` (66b1190); não há USABILITAS anterior no remoto.
