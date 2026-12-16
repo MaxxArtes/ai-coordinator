@@ -121,3 +121,9 @@ Incerteza NaN aceita é o pior caso: `NaN > 0.20` é falso, então o envelope pa
 - `external_reconcile`: **integração experimental atrás de bandeira desligada**. Ligar exige validação com o Store completo, no Windows e na alpha.3 quando existir.
 - Endurecimento de entrada (`verify3`): **pronto para integração experimental**.
 - Nada homologado.
+
+## Errata (PROBATIO 002, 2026-12-16)
+
+O teste do patch `0001-external-reconcile-flag-off` não pegava o mutante que grava COMPENSATED sem confirmação do
+destino (o único teste do caso usava destino fora do ar). Use `research/probatio-002/patches/D-reconcile-v2.patch`
+(branch `research/cloud/probatio-002`), que acrescenta o teste "destino silencioso"; com ele o mutante morre.
