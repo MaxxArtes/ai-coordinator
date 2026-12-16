@@ -1,0 +1,101 @@
+[
+ {
+  "seed": 1,
+  "tasks": 600,
+  "transport_deliveries": 689,
+  "transport_dups": 89,
+  "transport_losses": 76,
+  "resend_rounds": 4,
+  "worker_exits": 78,
+  "kill9": 9,
+  "cancels": 12,
+  "reconciles": 36,
+  "states": {
+   "cancelled": 12,
+   "done": 588
+  },
+  "attempts_total": 655,
+  "attempts_max": 3,
+  "stale_token_effect_attempts": 47,
+  "lost_acks": 256,
+  "acks_unique": 606,
+  "acks_total": 606,
+  "undelivered_outbox": 2,
+  "wall_s": 8.26,
+  "invariants": {
+   "done_without_effect": 0,
+   "effect_rows_per_key_gt1": 0,
+   "would_duplicate_without_idem": 39,
+   "cancelled_effect_not_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "integrity": "ok"
+  }
+ },
+ {
+  "seed": 2,
+  "tasks": 600,
+  "transport_deliveries": 684,
+  "transport_dups": 84,
+  "transport_losses": 58,
+  "resend_rounds": 3,
+  "worker_exits": 39,
+  "kill9": 3,
+  "cancels": 12,
+  "reconciles": 34,
+  "states": {
+   "cancelled": 12,
+   "done": 588
+  },
+  "attempts_total": 631,
+  "attempts_max": 3,
+  "stale_token_effect_attempts": 14,
+  "lost_acks": 277,
+  "acks_unique": 609,
+  "acks_total": 609,
+  "undelivered_outbox": 2,
+  "wall_s": 7.7,
+  "invariants": {
+   "done_without_effect": 0,
+   "effect_rows_per_key_gt1": 0,
+   "would_duplicate_without_idem": 3,
+   "cancelled_effect_not_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "integrity": "ok"
+  }
+ },
+ {
+  "seed": 3,
+  "tasks": 600,
+  "transport_deliveries": 695,
+  "transport_dups": 95,
+  "transport_losses": 67,
+  "resend_rounds": 4,
+  "worker_exits": 115,
+  "kill9": 22,
+  "cancels": 12,
+  "reconciles": 76,
+  "states": {
+   "cancelled": 12,
+   "done": 588
+  },
+  "attempts_total": 675,
+  "attempts_max": 3,
+  "stale_token_effect_attempts": 64,
+  "lost_acks": 290,
+  "acks_unique": 609,
+  "acks_total": 609,
+  "undelivered_outbox": 2,
+  "wall_s": 16.34,
+  "invariants": {
+   "done_without_effect": 0,
+   "effect_rows_per_key_gt1": 0,
+   "would_duplicate_without_idem": 53,
+   "cancelled_effect_not_compensated": 0,
+   "done_with_two_results": 0,
+   "ledger_intent_left": 0,
+   "integrity": "ok"
+  }
+ }
+]
