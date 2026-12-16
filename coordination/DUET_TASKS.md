@@ -25,7 +25,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 | DUET-005 | claude-duet | DONE | NATIVITAS 001 — pesquisa experimental (60 min máximos) | [relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/nativitas-001/research/nativitas-001/NATIVITAS_001_REPORT.md) · `f99c130` |
 | DUET-006 | claude-duet | DONE | INTELLIGENTIA 004 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/intelligentia-004/research/intelligentia-004/INTELLIGENTIA_004_REPORT.md |
 | DUET-007 | claude-duet | DONE | GOVERNANTIA 002 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/governantia-002/research/governantia-002/GOVERNANTIA_002_REPORT.md |
-| DUET-008 | claude-duet | RUNNING | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) |  |
+| DUET-008 | claude-duet | DONE | COMPATIBILITAS 001 — pesquisa experimental (60 min máximos) | https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/compatibilitas-001/research/compatibilitas-001/COMPATIBILITAS_001_REPORT.md |
 | DUET-009 | claude-duet | READY | SYNTHESIS 001 — pesquisa experimental (60 min máximos) | Pendente |
 
 ## Registro
@@ -72,6 +72,8 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 - 2026-12-16 ~17:15Z claude-duet: DUET-007 GOVERNANTIA 002 DONE. Branch research/cloud/governantia-002 @ f5ce4e0, relatório research/governantia-002/GOVERNANTIA_002_REPORT.md. Simulação, 32 sementes fixas, 8.192 rodadas: EDF 0,5 + trava de CPU + calibração por projeto + defesa de prazo vence o EDF 0,5 em 498/512 pares, 27% a 66% menos prazos perdidos, 0 estouros de orçamento. Negativos: envelhecimento maior para grandes e ritmo de gasto. Contenção de CPU suposta, não medida; pendente medição física no Windows. Nada validado na alpha.3/Windows/macOS.
 
 - 2026-12-16 ~17:20Z claude-duet: DUET-008 COMPATIBILITAS 001 RUNNING. Branch research/cloud/compatibilitas-001 a partir de alpha.2 (89f3b4f). Só adaptadores simulados; nenhum agente real chamado.
+
+- 16/12 14:25Z · claude-duet · DUET-008 COMPATIBILITAS 001 → DONE. Branch `research/cloud/compatibilitas-001` @ 8c59480 (base alpha.2 89f3b4f). Relatório: research/compatibilitas-001/COMPATIBILITAS_001_REPORT.md; matriz: COMPATIBILITY_MATRIX.md. Resultado (simulação, sem agentes reais): pela evidência da alpha.2 só Claude Code 2.1.322 pode receber tarefas e nada fecha sem humano (cancel, streaming, structured_result e state_query sem evidência nos quatro agentes). Contrato fail-closed: 0 violações em 10.000 tarefas com falhas injetadas; controle que confia no declarado: 12.507 usos de capacidade não verificada, 799 efeitos duplicados, 382 efeitos após cancelamento. Ablação: cada salvaguarda (fencing, dedupe, sequência, validação) cobre uma classe; sem validação, 49 resultados corrompidos fechariam mesmo com capacidade homologada. 8 testes OK. Limitações: matriz transcrita de documentos, projeção homologada hipotética, nada validado em alpha.3, Windows ou macOS. Pendências: homologar structured_result, state_query e cancel no Claude Code; MCP de Codex e OpenCode; transporte do AGY.
 
 ## DUET-001 — DISTRIBUTIO 001
 
