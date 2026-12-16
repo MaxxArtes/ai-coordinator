@@ -1,0 +1,5 @@
+full {'effect_after_cancel': 0, 'duplicate_effect': 0, 'garbled_trusted': 0, 'done_with_gap_or_missing': 0, 'unverified_cap_used': 0}
+-fence {'effect_after_cancel': 123, 'duplicate_effect': 0, 'garbled_trusted': 0, 'done_with_gap_or_missing': 0, 'unverified_cap_used': 0}
+-dedupe {'effect_after_cancel': 0, 'duplicate_effect': 265, 'garbled_trusted': 0, 'done_with_gap_or_missing': 0, 'unverified_cap_used': 0}
+-seqcheck {'effect_after_cancel': 0, 'duplicate_effect': 0, 'garbled_trusted': 0, 'done_with_gap_or_missing': 279, 'unverified_cap_used': 0}
+-validate {'effect_after_cancel': 0, 'duplicate_effect': 0, 'garbled_trusted': 49, 'done_with_gap_or_missing': 0, 'unverified_cap_used': 0}

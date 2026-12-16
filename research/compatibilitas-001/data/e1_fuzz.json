@@ -1,0 +1,322 @@
+{
+ "1": {
+  "fail_closed": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "uncertain_review": 121,
+    "refused": 1479,
+    "result_review": 243,
+    "cancelled_review": 157
+   }
+  },
+  "homologated_projection": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "uncertain_review": 121,
+    "refused": 1479,
+    "done": 237,
+    "cancelled_reconcile": 157,
+    "result_review": 6
+   }
+  },
+  "homologated_no_validation": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 6,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "uncertain_review": 121,
+    "refused": 1479,
+    "done": 243,
+    "cancelled_reconcile": 157
+   }
+  },
+  "trusting": {
+   "violations": {
+    "effect_after_cancel": 95,
+    "duplicate_effect": 185,
+    "garbled_trusted": 29,
+    "done_with_gap_or_missing": 92,
+    "unverified_cap_used": 2469
+   },
+   "states": {
+    "done": 544,
+    "cancelled": 391,
+    "result_review": 246,
+    "refused": 745,
+    "uncertain_review": 74
+   }
+  }
+ },
+ "2": {
+  "fail_closed": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "cancelled_review": 153,
+    "uncertain_review": 108,
+    "refused": 1485,
+    "result_review": 254
+   }
+  },
+  "homologated_projection": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "cancelled_reconcile": 153,
+    "uncertain_review": 108,
+    "refused": 1485,
+    "done": 238,
+    "result_review": 16
+   }
+  },
+  "homologated_no_validation": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 16,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "cancelled_reconcile": 153,
+    "uncertain_review": 108,
+    "refused": 1485,
+    "done": 254
+   }
+  },
+  "trusting": {
+   "violations": {
+    "effect_after_cancel": 68,
+    "duplicate_effect": 149,
+    "garbled_trusted": 27,
+    "done_with_gap_or_missing": 96,
+    "unverified_cap_used": 2492
+   },
+   "states": {
+    "refused": 737,
+    "done": 576,
+    "result_review": 239,
+    "cancelled": 373,
+    "uncertain_review": 75
+   }
+  }
+ },
+ "3": {
+  "fail_closed": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1488,
+    "cancelled_review": 148,
+    "result_review": 250,
+    "uncertain_review": 114
+   }
+  },
+  "homologated_projection": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1488,
+    "cancelled_reconcile": 148,
+    "done": 240,
+    "uncertain_review": 114,
+    "result_review": 10
+   }
+  },
+  "homologated_no_validation": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 10,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1488,
+    "cancelled_reconcile": 148,
+    "done": 250,
+    "uncertain_review": 114
+   }
+  },
+  "trusting": {
+   "violations": {
+    "effect_after_cancel": 73,
+    "duplicate_effect": 144,
+    "garbled_trusted": 33,
+    "done_with_gap_or_missing": 97,
+    "unverified_cap_used": 2466
+   },
+   "states": {
+    "done": 552,
+    "result_review": 235,
+    "cancelled": 379,
+    "refused": 771,
+    "uncertain_review": 63
+   }
+  }
+ },
+ "4": {
+  "fail_closed": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1510,
+    "result_review": 246,
+    "uncertain_review": 98,
+    "cancelled_review": 146
+   }
+  },
+  "homologated_projection": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1510,
+    "done": 237,
+    "uncertain_review": 98,
+    "cancelled_reconcile": 146,
+    "result_review": 9
+   }
+  },
+  "homologated_no_validation": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 9,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1510,
+    "done": 246,
+    "uncertain_review": 98,
+    "cancelled_reconcile": 146
+   }
+  },
+  "trusting": {
+   "violations": {
+    "effect_after_cancel": 67,
+    "duplicate_effect": 156,
+    "garbled_trusted": 27,
+    "done_with_gap_or_missing": 96,
+    "unverified_cap_used": 2541
+   },
+   "states": {
+    "done": 563,
+    "refused": 734,
+    "result_review": 242,
+    "cancelled": 385,
+    "uncertain_review": 76
+   }
+  }
+ },
+ "5": {
+  "fail_closed": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1554,
+    "uncertain_review": 88,
+    "cancelled_review": 152,
+    "result_review": 206
+   }
+  },
+  "homologated_projection": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 0,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1554,
+    "uncertain_review": 88,
+    "cancelled_reconcile": 152,
+    "done": 198,
+    "result_review": 8
+   }
+  },
+  "homologated_no_validation": {
+   "violations": {
+    "effect_after_cancel": 0,
+    "duplicate_effect": 0,
+    "garbled_trusted": 8,
+    "done_with_gap_or_missing": 0,
+    "unverified_cap_used": 0
+   },
+   "states": {
+    "refused": 1554,
+    "uncertain_review": 88,
+    "cancelled_reconcile": 152,
+    "done": 206
+   }
+  },
+  "trusting": {
+   "violations": {
+    "effect_after_cancel": 79,
+    "duplicate_effect": 165,
+    "garbled_trusted": 27,
+    "done_with_gap_or_missing": 95,
+    "unverified_cap_used": 2539
+   },
+   "states": {
+    "done": 566,
+    "refused": 711,
+    "result_review": 234,
+    "cancelled": 404,
+    "uncertain_review": 85
+   }
+  }
+ }
+}
