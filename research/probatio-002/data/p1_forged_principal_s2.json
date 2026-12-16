@@ -1,0 +1,24 @@
+{
+ "arm": "forged_principal",
+ "seed": 2,
+ "seconds": 8.0,
+ "kills": 0,
+ "integrity": "ok",
+ "entries": 10784,
+ "reads_known": 189,
+ "reads_unknown": 1222,
+ "reads_conflict": 548,
+ "wrong_served": 189,
+ "busy_retries": 0,
+ "gave_up": 0,
+ "denied": 530,
+ "writes": 10389,
+ "errors": 0,
+ "err_samples": [],
+ "withheld": {
+  "unbound_source": 6,
+  "unverified": 122058,
+  "stale_source": 387,
+  "invalidated": 731
+ }
+}

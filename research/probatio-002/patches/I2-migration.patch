@@ -1,0 +1,856 @@
+diff --git a/src/ai_coordinator/knowledge.py b/src/ai_coordinator/knowledge.py
+index 51900c0..4a5df7b 100644
+--- a/src/ai_coordinator/knowledge.py
++++ b/src/ai_coordinator/knowledge.py
+@@ -289,6 +289,24 @@ class UnifiedKnowledgeCore:
+             """CREATE TRIGGER IF NOT EXISTS knowledge_validity_final_invalidation
+                BEFORE UPDATE ON knowledge_validity WHEN OLD.invalidated_at IS NOT NULL
+                BEGIN SELECT RAISE(ABORT, 'invalidation is final; bind a new entry'); END""",
++            # INTELLIGENTIA 003: persisted retrieval mode and append-only migration log
++            """CREATE TABLE IF NOT EXISTS knowledge_settings (
++                key TEXT PRIMARY KEY,
++                value TEXT NOT NULL,
++                updated_by TEXT NOT NULL,
++                updated_at TEXT NOT NULL
++            )""",
++            """CREATE TABLE IF NOT EXISTS knowledge_migrations (
++                id INTEGER PRIMARY KEY AUTOINCREMENT,
++                action TEXT NOT NULL,
++                actor_id TEXT NOT NULL,
++                detail_json TEXT NOT NULL,
++                recorded_at TEXT NOT NULL
++            )""",
++            """CREATE TRIGGER IF NOT EXISTS knowledge_migrations_no_update
++               BEFORE UPDATE ON knowledge_migrations BEGIN SELECT RAISE(ABORT, 'knowledge migrations append-only'); END""",
++            """CREATE TRIGGER IF NOT EXISTS knowledge_migrations_no_delete
++               BEFORE DELETE ON knowledge_migrations BEGIN SELECT RAISE(ABORT, 'knowledge migrations append-only'); END""",
+             """CREATE TABLE IF NOT EXISTS knowledge_corroborations (
+                 entry_id TEXT NOT NULL,
+                 principal_id TEXT NOT NULL,
+@@ -772,8 +790,7 @@ class UnifiedKnowledgeCore:
+         results.sort(key=lambda r: (-r["relevance_score"], r["created_at"], r["id"]))
+         results = results[:limit]
+         if trust == KnowledgeTrust.INVESTIGATION:
+-            for rec in results:
+-                self._label(rec)
++            self._label_many(results)
+         return results
+ 
+     def find_operational_precedents(
+@@ -784,9 +801,16 @@ class UnifiedKnowledgeCore:
+         project_id: Optional[str] = None,
+         context: Optional[Mapping[str, Any]] = None,
+         limit: int = 20,
++        trust: Optional[str] = None,
++        current_sources: Optional[Mapping[str, str]] = None,
+     ) -> List[Dict[str, Any]]:
+         """Retrieve strictly reliable operational precedents for execution context.
+ 
++        INTELLIGENTIA 003: in VERIFIED mode a precedent whose source binding is invalidated,
++        expired, stale or unresolvable is withheld, and verified observations or findings
++        without any binding are withheld. Accepted decisions without a binding still pass:
++        a human decision is not a claim about a source version.
++
+         Fencing guarantees:
+         - Only returns ACCEPTED decisions (nature=DECISION_RECORD, state=ACCEPTED).
+         - Only returns findings/observations with evidence_level in (ORACLE_VERIFIED, HUMAN_REVIEWED)
+@@ -844,6 +868,22 @@ class UnifiedKnowledgeCore:
+             rec["relevance_score"] = len(overlap) / max(len(needle), 1)
+             results.append(rec)
+         results.sort(key=lambda r: (-r["relevance_score"], r["created_at"], r["id"]))
++        trust = trust or self.default_trust
++        if trust not in KnowledgeTrust.ALL:
++            raise ValueError("trust invalido")
++        if trust == KnowledgeTrust.VERIFIED and results:
++            validity = self._rows_by_entry("knowledge_validity", [r["id"] for r in results])
++            now = self._clock()
++            kept = []
++            for rec in results:
++                val = validity.get(rec["id"])
++                if val is None:
++                    if rec["nature"] == KnowledgeNature.DECISION_RECORD and rec["state"] == KnowledgeState.ACCEPTED:
++                        kept.append(rec)
++                    continue
++                if self._trust_verdict(rec, now, current_sources, val) == "trusted":
++                    kept.append(rec)
++            results = kept
+         return results[:limit]
+ 
+     # ------------------------------------------------------------------
+@@ -951,6 +991,30 @@ class UnifiedKnowledgeCore:
+         principals = others | ({row[0]} if row else set())
+         return {"entry_id": entry_id, "distinct_principals": len(principals)}
+ 
++    _CHUNK = 400
++
++    def _rows_by_entry(self, table: str, ids: Sequence[str]) -> Dict[str, sqlite3.Row]:
++        """INTELLIGENTIA 003: one IN query per chunk instead of one query per entry."""
++        out: Dict[str, sqlite3.Row] = {}
++        ids = list(dict.fromkeys(ids))
++        for i in range(0, len(ids), self._CHUNK):
++            part = ids[i:i + self._CHUNK]
++            q = f"SELECT * FROM {table} WHERE entry_id IN (" + ",".join("?" for _ in part) + ")"
++            for row in self.db.execute(q, part):
++                out[row["entry_id"]] = row
++        return out
++
++    def _corroborations_many(self, recs: Sequence[Dict[str, Any]]) -> Dict[str, int]:
++        ids = list(dict.fromkeys(r["id"] for r in recs))
++        others: Dict[str, set] = {i: set() for i in ids}
++        for i in range(0, len(ids), self._CHUNK):
++            part = ids[i:i + self._CHUNK]
++            q = ("SELECT entry_id, principal_id FROM knowledge_corroborations WHERE entry_id IN ("
++                 + ",".join("?" for _ in part) + ")")
++            for row in self.db.execute(q, part):
++                others[row[0]].add(row[1])
++        return {r["id"]: len(others[r["id"]] | {r["author_id"]}) for r in recs}
++
+     def _fact(self, entry_id: str) -> Optional[sqlite3.Row]:
+         return self.db.execute("SELECT * FROM knowledge_facts WHERE entry_id = ?", (entry_id,)).fetchone()
+ 
+@@ -970,7 +1034,10 @@ class UnifiedKnowledgeCore:
+                 return None
+         return None
+ 
+-    def _trust_verdict(self, rec: Dict[str, Any], now: str, current_sources: Optional[Mapping[str, str]]) -> str:
++    _NO_PREFETCH = object()
++
++    def _trust_verdict(self, rec: Dict[str, Any], now: str, current_sources: Optional[Mapping[str, str]],
++                       validity: Any = _NO_PREFETCH) -> str:
+         """Return 'trusted' or the reason it is withheld (fail closed)."""
+         if rec["state"] in self._INACTIVE_STATES:
+             return "inactive"
+@@ -978,7 +1045,7 @@ class UnifiedKnowledgeCore:
+             return "hypothesis"
+         if rec["evidence_level"] not in KnowledgeTrust.TRUSTED_EVIDENCE:
+             return "unverified"
+-        val = self._validity(rec["id"])
++        val = self._validity(rec["id"]) if validity is self._NO_PREFETCH else validity
+         if val is None:
+             return "unbound_source"
+         if val["invalidated_at"] is not None:
+@@ -994,24 +1061,37 @@ class UnifiedKnowledgeCore:
+             return "stale_source"
+         return "trusted"
+ 
+-    def _contradictions(self, principal: KnowledgePrincipal, recs: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str], List[str]]:
+-        """Group readable active entries by typed key; a key with >1 value digest is a contradiction."""
+-        keys = {}
+-        for rec in recs:
+-            f = self._fact(rec["id"])
+-            if f is not None:
+-                keys[(f["fact_kind"], f["fact_key"])] = True
++    def _contradictions(self, principal: KnowledgePrincipal, recs: Sequence[Dict[str, Any]],
++                        facts: Optional[Mapping[str, sqlite3.Row]] = None) -> Dict[Tuple[str, str], List[str]]:
++        """Group readable active entries by typed key; a key with >1 value digest is a contradiction.
++
++        INTELLIGENTIA 003: one query per chunk of keys. ``CROSS JOIN`` pins the join order so
++        SQLite drives from the (fact_kind, fact_key) index instead of scanning every readable
++        entry once per key (the 5.6x overhead measured in INTELLIGENTIA 002).
++        """
++        if facts is None:
++            facts = self._rows_by_entry("knowledge_facts", [r["id"] for r in recs])
++        keys = list(dict.fromkeys((f["fact_kind"], f["fact_key"]) for f in facts.values()))
+         clause, params = self._can_read_sql(principal)
+-        out: Dict[Tuple[str, str], List[str]] = {}
+-        for fk, key in keys:
++        clause = clause.replace("visibility", "e.visibility").replace("project_id", "e.project_id") \
++            .replace("author_id", "e.author_id").replace("author_role", "e.author_role")
++        groups: Dict[Tuple[str, str], Dict[str, set]] = {}
++        step = self._CHUNK // 2
++        for i in range(0, len(keys), step):
++            part = keys[i:i + step]
++            where = " OR ".join("(f.fact_kind = ? AND f.fact_key = ?)" for _ in part)
++            flat = [x for k in part for x in k]
+             rows = self.db.execute(
+-                f"""SELECT f.value_digest, e.id FROM knowledge_facts f JOIN knowledge_entries e ON e.id = f.entry_id
+-                    WHERE f.fact_kind = ? AND f.fact_key = ? AND e.state NOT IN (?,?,?) AND {clause}""",
+-                [fk, key] + list(self._INACTIVE_STATES) + params,
++                f"""SELECT f.fact_kind, f.fact_key, f.value_digest, e.id
++                    FROM knowledge_facts f CROSS JOIN knowledge_entries e ON e.id = f.entry_id
++                    WHERE ({where}) AND e.state NOT IN (?,?,?) AND {clause}""",
++                flat + list(self._INACTIVE_STATES) + params,
+             ).fetchall()
+-            if len({r[0] for r in rows}) > 1:
+-                out[(fk, key)] = sorted(r[1] for r in rows)
+-        return out
++            for r in rows:
++                g = groups.setdefault((r[0], r[1]), {"digests": set(), "ids": set()})
++                g["digests"].add(r[2])
++                g["ids"].add(r[3])
++        return {k: sorted(g["ids"]) for k, g in groups.items() if len(g["digests"]) > 1}
+ 
+     def find_trusted(
+         self,
+@@ -1034,18 +1114,20 @@ class UnifiedKnowledgeCore:
+         """
+         candidates = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
+                                include_speculative=True, limit=100, trust=KnowledgeTrust.LEGACY)
++        facts = self._rows_by_entry("knowledge_facts", [r["id"] for r in candidates])
+         if fact_kind is not None or fact_key is not None:
+             keep = []
+             for rec in candidates:
+-                f = self._fact(rec["id"])
++                f = facts.get(rec["id"])
+                 if f is not None and (fact_kind is None or f["fact_kind"] == fact_kind) and (
+                         fact_key is None or f["fact_key"] == fact_key):
+                     keep.append(rec)
+             candidates = keep
+         now = self._clock()
++        validity = self._rows_by_entry("knowledge_validity", [r["id"] for r in candidates])
+         trusted, withheld = [], {}
+         for rec in candidates:
+-            verdict = self._trust_verdict(rec, now, current_sources)
++            verdict = self._trust_verdict(rec, now, current_sources, validity.get(rec["id"]))
+             if verdict == "trusted":
+                 trusted.append(rec)
+             else:
+@@ -1053,7 +1135,7 @@ class UnifiedKnowledgeCore:
+         # contradictions are judged among trusted entries only; unverified noise cannot block truth
+         groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+         for rec in trusted:
+-            f = self._fact(rec["id"])
++            f = facts.get(rec["id"])
+             if f is not None:
+                 groups.setdefault((f["fact_kind"], f["fact_key"]), []).append((f["value_digest"], rec))
+         conflicts, blocked = [], set()
+@@ -1087,6 +1169,39 @@ class UnifiedKnowledgeCore:
+             (f["fact_kind"], f["fact_key"], f["value_digest"], KnowledgeState.REJECTED, rec["id"])).fetchone())
+         return rec
+ 
++    def _label_many(self, recs: Sequence[Dict[str, Any]], now: Optional[str] = None,
++                    current_sources: Optional[Mapping[str, str]] = None,
++                    facts: Optional[Mapping[str, sqlite3.Row]] = None) -> None:
++        """INTELLIGENTIA 003: same labels as _label, with a fixed number of queries per call."""
++        if not recs:
++            return
++        now = now or self._clock()
++        ids = [r["id"] for r in recs]
++        facts = facts if facts is not None else self._rows_by_entry("knowledge_facts", ids)
++        validity = self._rows_by_entry("knowledge_validity", ids)
++        corr = self._corroborations_many(recs)
++        rejected: set = set()
++        triples = list(dict.fromkeys((f["fact_kind"], f["fact_key"], f["value_digest"]) for f in facts.values()))
++        step = self._CHUNK // 3
++        for i in range(0, len(triples), step):
++            part = triples[i:i + step]
++            where = " OR ".join("(g.fact_kind = ? AND g.fact_key = ? AND g.value_digest = ?)" for _ in part)
++            q = (f"""SELECT g.fact_kind, g.fact_key, g.value_digest, e.id FROM knowledge_facts g
++                     CROSS JOIN knowledge_entries e ON e.id = g.entry_id WHERE ({where}) AND e.state = ?""")
++            for r in self.db.execute(q, [x for t in part for x in t] + [KnowledgeState.REJECTED]):
++                rejected.add((r[0], r[1], r[2], r[3]))
++        for rec in recs:
++            verdict = self._trust_verdict(rec, now, current_sources, validity.get(rec["id"]))
++            rec["trusted"] = verdict == "trusted"
++            rec["epistemic_status"] = {
++                "trusted": "verified", "hypothesis": "hypothesis", "unverified": "unverified_observation",
++            }.get(verdict, "withheld:" + verdict)
++            rec["entry_id"] = rec["id"]
++            rec["distinct_principals"] = corr[rec["id"]]
++            f = facts.get(rec["id"])
++            rec["previously_rejected_value"] = bool(f is not None and any(
++                t[:3] == (f["fact_kind"], f["fact_key"], f["value_digest"]) and t[3] != rec["id"] for t in rejected))
++
+     def find_observations(
+         self,
+         principal: KnowledgePrincipal,
+@@ -1102,11 +1217,11 @@ class UnifiedKnowledgeCore:
+         recs = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
+                          include_speculative=True, limit=limit, trust=KnowledgeTrust.LEGACY)
+         now = self._clock()
++        facts = self._rows_by_entry("knowledge_facts", [r["id"] for r in recs])
++        self._label_many(recs, now, current_sources, facts)
++        contradictions = self._contradictions(principal, recs, facts)
+         for rec in recs:
+-            self._label(rec, now, current_sources)
+-        contradictions = self._contradictions(principal, recs)
+-        for rec in recs:
+-            f = self._fact(rec["id"])
++            f = facts.get(rec["id"])
+             rec["contradicted"] = bool(f is not None and (f["fact_kind"], f["fact_key"]) in contradictions)
+         return {
+             "layer": "investigation",
+@@ -1140,6 +1255,47 @@ class UnifiedKnowledgeCore:
+                 out.append(rec)
+         return out
+ 
++    # ------------------------------------------------------------------
++    # INTELLIGENTIA 003: persisted default mode and migration log
++    # ------------------------------------------------------------------
++    SETTING_DEFAULT_TRUST = "default_trust"
++
++    def stored_default_trust(self) -> Optional[str]:
++        row = self.db.execute("SELECT value FROM knowledge_settings WHERE key = ?",
++                              (self.SETTING_DEFAULT_TRUST,)).fetchone()
++        return row[0] if row and row[0] in KnowledgeTrust.ALL else None
++
++    def set_default_trust(self, principal: KnowledgePrincipal, mode: str, *, detail: Optional[Mapping[str, Any]] = None) -> str:
++        """Persist the retrieval mode (supervisor only) and log it; also switches this instance."""
++        if principal.role != "supervisor":
++            raise KnowledgeAccessDenied("Apenas o supervisor altera o modo padrao de busca")
++        if mode not in KnowledgeTrust.ALL:
++            raise ValueError("trust invalido")
++        stamp = self._clock()
++        previous = self.stored_default_trust()
++        with self._transaction():
++            self.db.execute(
++                "INSERT INTO knowledge_settings (key, value, updated_by, updated_at) VALUES (?,?,?,?)"
++                " ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by,"
++                " updated_at = excluded.updated_at",
++                (self.SETTING_DEFAULT_TRUST, mode, principal.principal_id, stamp))
++            self.log_migration(principal, "set_default_trust",
++                               dict(detail or {}, previous=previous, current=mode))
++        self.default_trust = mode
++        return mode
++
++    def log_migration(self, principal: KnowledgePrincipal, action: str, detail: Mapping[str, Any]) -> None:
++        if principal.role != "supervisor":
++            raise KnowledgeAccessDenied("Apenas o supervisor registra migracoes")
++        self.db.execute(
++            "INSERT INTO knowledge_migrations (action, actor_id, detail_json, recorded_at) VALUES (?,?,?,?)",
++            (self._validate_text(action, "action", 80), principal.principal_id,
++             json.dumps(dict(detail), ensure_ascii=False, sort_keys=True, default=str), self._clock()))
++
++    def migration_log(self) -> List[Dict[str, Any]]:
++        return [dict(r) | {"detail": json.loads(r["detail_json"])} for r in self.db.execute(
++            "SELECT * FROM knowledge_migrations ORDER BY id")]
++
+     def events(self, principal: KnowledgePrincipal, entry_id: str) -> List[Dict[str, Any]]:
+         if self.get(principal, entry_id) is None:
+             raise KnowledgeAccessDenied("Registro ausente ou fora do escopo")
+diff --git a/src/ai_coordinator/knowledge_migration.py b/src/ai_coordinator/knowledge_migration.py
+new file mode 100644
+index 0000000..9f87b33
+--- /dev/null
++++ b/src/ai_coordinator/knowledge_migration.py
+@@ -0,0 +1,162 @@
++"""INTELLIGENTIA 003 - staged migration to verified-only retrieval, with rollback.
++
++Stages (each one is reversible and logged in ``knowledge_migrations``):
++
++1. ``inventory``   read-only: what the verified default would withhold today, and why.
++2. ``plan``        read-only: which bindings can be proposed, and from what evidence.
++3. ``apply_plan``  supervisor: binds sources (append-only; nothing is deleted or rewritten).
++4. ``switch``      supervisor: persists ``default_trust = verified`` only when the share of
++                   currently served entries that would vanish is within the threshold.
++5. ``rollback``    supervisor: persists ``legacy`` or ``investigation``. Bindings stay.
++
++Emergency override without touching the database: environment variable
++``AI_COORDINATOR_KNOWLEDGE_TRUST=legacy`` (read by ``resolve_default_trust``).
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import sqlite3
++from typing import Any, Callable, Dict, List, Mapping, Optional
++
++from .knowledge import (KnowledgeAccessDenied, KnowledgeEvidenceLevel, KnowledgeNature, KnowledgePrincipal,
++                        KnowledgeState, KnowledgeTrust, UnifiedKnowledgeCore)
++
++ENV_OVERRIDE = "AI_COORDINATOR_KNOWLEDGE_TRUST"
++# Before a migration has been applied the product keeps today's behaviour plus labels.
++PRE_MIGRATION_DEFAULT = KnowledgeTrust.INVESTIGATION
++
++
++def resolve_default_trust(db: sqlite3.Connection, environ: Optional[Mapping[str, str]] = None) -> str:
++    """Mode for the product core: env override > persisted setting > pre-migration default.
++
++    An invalid override is ignored (fail safe to the persisted mode), never widened.
++    """
++    env = (environ if environ is not None else os.environ).get(ENV_OVERRIDE, "").strip().lower()
++    if env in KnowledgeTrust.ALL:
++        return env
++    try:
++        row = db.execute("SELECT value FROM knowledge_settings WHERE key = ?",
++                         (UnifiedKnowledgeCore.SETTING_DEFAULT_TRUST,)).fetchone()
++    except sqlite3.OperationalError:  # schema not created yet (first open of an alpha.2 database)
++        row = None
++    if row and row[0] in KnowledgeTrust.ALL:
++        return row[0]
++    return PRE_MIGRATION_DEFAULT
++
++
++def _require_supervisor(p: KnowledgePrincipal) -> None:
++    if p.role != "supervisor":
++        raise KnowledgeAccessDenied("Migracao do conhecimento exige supervisor")
++
++
++class KnowledgeMigration:
++    def __init__(self, core: UnifiedKnowledgeCore, source_resolver: Optional[Callable[[str], Optional[str]]] = None):
++        self.core = core
++        self.db = core.db
++        self.resolver = source_resolver or core.source_resolver
++
++    # -- 1. inventory -----------------------------------------------------
++    def _readable_active(self, principal: KnowledgePrincipal) -> List[Dict[str, Any]]:
++        clause, params = self.core._can_read_sql(principal)
++        rows = self.db.execute(
++            f"SELECT * FROM knowledge_entries WHERE {clause} AND state NOT IN (?,?,?) ORDER BY created_at, id",
++            params + list(self.core._INACTIVE_STATES)).fetchall()
++        return [self.core._decode(r) for r in rows]
++
++    def inventory(self, principal: KnowledgePrincipal) -> Dict[str, Any]:
++        """Verdict for every readable active entry, and the ones the switch would hide.
++
++        ``served_today`` = entries the pre-migration default can return (non-speculative);
++        ``would_vanish`` = of those, entries with trusted evidence that verified mode withholds.
++        Unverified observations are not counted as vanishing: they remain in the explicit layer.
++        """
++        recs = self._readable_active(principal)
++        validity = self.core._rows_by_entry("knowledge_validity", [r["id"] for r in recs])
++        now = self.core._clock()
++        verdicts: Dict[str, int] = {}
++        vanish, served = [], 0
++        for rec in recs:
++            v = self.core._trust_verdict(rec, now, None, validity.get(rec["id"]))
++            verdicts[v] = verdicts.get(v, 0) + 1
++            if rec["nature"] != KnowledgeNature.SPECULATIVE_DRAFT:
++                served += 1
++                if rec["evidence_level"] in KnowledgeTrust.TRUSTED_EVIDENCE and v != "trusted":
++                    vanish.append({"id": rec["id"], "kind": rec["kind"], "verdict": v})
++        return {"total_active": len(recs), "served_today": served, "verdicts": verdicts,
++                "would_vanish": vanish, "vanish_ratio": (len(vanish) / served) if served else 0.0}
++
++    # -- 2. plan ------------------------------------------------------------
++    def plan(self, principal: KnowledgePrincipal) -> Dict[str, Any]:
++        """Propose bindings only from evidence already stored; never invent a source version.
++
++        - accepted human decision records -> ``entry:<id>`` (the decision text itself);
++        - oracle-verified entries whose evidence names ``source_ref`` and ``artifact_sha256``
++          -> that ref with the RECORDED sha (if the source changed since, the entry becomes
++          ``stale_source`` - correct: it was verified against an older version);
++        - anything else with trusted evidence -> ``needs_source`` (stays withheld; listed).
++        """
++        _require_supervisor(principal)
++        recs = self._readable_active(principal)
++        validity = self.core._rows_by_entry("knowledge_validity", [r["id"] for r in recs])
++        bindings, needs_source = [], []
++        for rec in recs:
++            if rec["evidence_level"] not in KnowledgeTrust.TRUSTED_EVIDENCE or rec["id"] in validity:
++                continue
++            if rec["nature"] == KnowledgeNature.DECISION_RECORD and rec["state"] == KnowledgeState.ACCEPTED:
++                sha = hashlib.sha256(rec["content"].encode("utf-8")).hexdigest()
++                bindings.append({"entry_id": rec["id"], "source_ref": "entry:" + rec["id"], "source_sha256": sha,
++                                 "basis": "accepted_decision_text"})
++                continue
++            ov = (rec.get("evidence") or {}).get("oracle_verification") or {}
++            ref = (rec.get("evidence") or {}).get("source_ref") or ov.get("source_ref")
++            sha = ov.get("artifact_sha256")
++            if ref and isinstance(sha, str) and len(sha) == 64:
++                current = None
++                if self.resolver is not None:
++                    try:
++                        current = self.resolver(ref)
++                    except Exception:  # noqa: BLE001
++                        current = None
++                bindings.append({"entry_id": rec["id"], "source_ref": ref, "source_sha256": sha.lower(),
++                                 "basis": "oracle_artifact_sha", "current_matches": current == sha.lower()})
++                continue
++            needs_source.append({"entry_id": rec["id"], "kind": rec["kind"], "evidence_level": rec["evidence_level"]})
++        body = json.dumps(bindings, sort_keys=True)
++        return {"bindings": bindings, "needs_source": needs_source,
++                "plan_digest": hashlib.sha256(body.encode()).hexdigest()}
++
++    # -- 3. apply -----------------------------------------------------------
++    def apply_plan(self, principal: KnowledgePrincipal, plan: Mapping[str, Any]) -> Dict[str, Any]:
++        """Bind every proposed source in ONE transaction; the plan digest must still match."""
++        _require_supervisor(principal)
++        fresh = self.plan(principal)
++        if fresh["plan_digest"] != plan.get("plan_digest"):
++            raise ValueError("Plano desatualizado; gere outro plano antes de aplicar")
++        with self.core._transaction():
++            for b in fresh["bindings"]:
++                self.core.bind_source(principal, b["entry_id"], source_ref=b["source_ref"],
++                                      source_sha256=b["source_sha256"])
++            self.core.log_migration(principal, "apply_plan", {
++                "plan_digest": fresh["plan_digest"], "bound": len(fresh["bindings"]),
++                "needs_source": len(fresh["needs_source"])})
++        return {"bound": len(fresh["bindings"]), "needs_source": len(fresh["needs_source"])}
++
++    # -- 4. switch ----------------------------------------------------------
++    def switch_to_verified(self, principal: KnowledgePrincipal, *, max_vanish_ratio: float = 0.0,
++                           force: bool = False) -> Dict[str, Any]:
++        _require_supervisor(principal)
++        inv = self.inventory(principal)
++        if inv["vanish_ratio"] > max_vanish_ratio and not force:
++            return {"switched": False, "reason": "vanish_ratio_above_threshold", "inventory": inv}
++        self.core.set_default_trust(principal, KnowledgeTrust.VERIFIED, detail={
++            "vanish_ratio": inv["vanish_ratio"], "would_vanish": len(inv["would_vanish"]), "forced": force})
++        return {"switched": True, "inventory": inv}
++
++    # -- 5. rollback --------------------------------------------------------
++    def rollback(self, principal: KnowledgePrincipal, to: str = KnowledgeTrust.LEGACY) -> str:
++        """Back to alpha.2 behaviour (legacy) or labelled investigation. Nothing is deleted."""
++        if to not in (KnowledgeTrust.LEGACY, KnowledgeTrust.INVESTIGATION):
++            raise ValueError("rollback so para legacy ou investigation")
++        return self.core.set_default_trust(principal, to, detail={"rollback": True})
+diff --git a/src/ai_coordinator/storage.py b/src/ai_coordinator/storage.py
+index 997f486..4bf0c79 100644
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -86,6 +86,7 @@ from .insights import (
+     AutonomyLevel,
+ )
+ from .knowledge import UnifiedKnowledgeCore
++from .knowledge_migration import resolve_default_trust
+ from .knowledge_learning import KnowledgeLearning
+ from .human_workspace import (
+     HumanWorkspace,
+@@ -531,7 +532,9 @@ class Store:
+ 
+         self.admin_token = secrets.token_hex(32)
+         self.oracle = InvariantOracle(run_lookup=self.get_run_for_task, secret=self.supervisor_secret)
+-        self.knowledge_core = UnifiedKnowledgeCore(self.db, oracle=self.oracle)
++        # INTELLIGENTIA 003: mode comes from the persisted migration state (env override wins)
++        self.knowledge_core = UnifiedKnowledgeCore(self.db, oracle=self.oracle,
++                                                   default_trust=resolve_default_trust(self.db))
+         self.knowledge_learning = KnowledgeLearning(self.knowledge_core)
+         self.human_workspace = HumanWorkspace(
+             self.db,
+diff --git a/tests/test_knowledge_migration.py b/tests/test_knowledge_migration.py
+new file mode 100644
+index 0000000..87dca65
+--- /dev/null
++++ b/tests/test_knowledge_migration.py
+@@ -0,0 +1,339 @@
++"""INTELLIGENTIA 003 - migration, compatibility, invalidation, access control and rollback.
++
++Run against the post-CORRECTIO candidate with patches 0001 + 0002:
++    PYTHONPATH=<candidate src> python3 -m pytest -q research/intelligentia-003/tests/test_knowledge_migration.py
++Optional: ALPHA2_SRC=<alpha.2 src without patches> enables the old-database compatibility test.
++"""
++import ast
++import hashlib
++import json
++import os
++import pathlib
++import random
++import sqlite3
++import subprocess
++import sys
++import tempfile
++import unittest
++
++import ai_coordinator
++from ai_coordinator.knowledge import (
++    KnowledgeAccessDenied, KnowledgeConflict, KnowledgeEvidenceLevel, KnowledgeKind, KnowledgePrincipal,
++    KnowledgeState, KnowledgeTrust, KnowledgeVisibility, UnifiedKnowledgeCore,
++)
++from ai_coordinator.knowledge_migration import ENV_OVERRIDE, KnowledgeMigration, resolve_default_trust
++
++SHA1 = hashlib.sha256(b"cfg v1").hexdigest()
++SHA2 = hashlib.sha256(b"cfg v2").hexdigest()
++
++
++class Clock:
++    def __init__(self):
++        self.t = "2026-12-15T21:00:00+00:00"
++
++    def __call__(self):
++        return self.t
++
++
++class Base(unittest.TestCase):
++    def setUp(self):
++        self.db = sqlite3.connect(":memory:")
++        self.db.row_factory = sqlite3.Row
++        self.sources = {"src/cfg.py": SHA1}
++        self.core = UnifiedKnowledgeCore(self.db, default_trust=KnowledgeTrust.INVESTIGATION,
++                                         source_resolver=self.sources.get, clock=Clock())
++        self.human = KnowledgePrincipal("maxx", "human", frozenset({"P1"}))
++        self.sup = KnowledgePrincipal("sup", "supervisor", frozenset({"P1"}))
++        self.ag = KnowledgePrincipal("a1", "agent", frozenset({"P1"}))
++        self.other = KnowledgePrincipal("b1", "agent", frozenset({"P2"}))
++        self.mig = KnowledgeMigration(self.core)
++
++    def decision(self, text):
++        e = self.core.capture(self.human, "P1", KnowledgeKind.DECISION, text,
++                              visibility=KnowledgeVisibility.PROJECT_SHARED)
++        e = self.core.transition(self.human, e["id"], expected_revision=1, new_state="proposed", reason="r")
++        return self.core.transition(self.human, e["id"], expected_revision=2, new_state="accepted", reason="ok")
++
++    def reviewed_obs(self, text, evidence=None):
++        e = self.core.capture(self.ag, "P1", KnowledgeKind.OBSERVATION, text,
++                              visibility=KnowledgeVisibility.PROJECT_SHARED, evidence=evidence)
++        return self.core.transition(self.human, e["id"], expected_revision=1, new_state="proposed", reason="r",
++                                    new_evidence_level=KnowledgeEvidenceLevel.HUMAN_REVIEWED)
++
++    def legacy_oracle_obs(self, text, ref, sha):
++        """Fixture: an oracle-verified record as an older version would have stored it."""
++        e = self.core.capture(self.ag, "P1", KnowledgeKind.OBSERVATION, text,
++                              visibility=KnowledgeVisibility.PROJECT_SHARED)
++        ev = {"source_ref": ref, "oracle_verification": {"artifact_sha256": sha, "task_id": "t1"}}
++        self.db.execute("UPDATE knowledge_entries SET evidence_level='oracle_verified', nature='validated_finding',"
++                        " evidence_json=? WHERE id=?", (json.dumps(ev), e["id"]))
++        self.db.commit()
++        return e
++
++
++class ResolveModeTests(Base):
++    def test_01_pre_migration_default_is_investigation(self):
++        fresh = sqlite3.connect(":memory:")
++        self.assertEqual(resolve_default_trust(fresh, environ={}), KnowledgeTrust.INVESTIGATION)
++        self.assertEqual(resolve_default_trust(self.db, environ={}), KnowledgeTrust.INVESTIGATION)
++
++    def test_02_env_override_wins_and_invalid_env_is_ignored(self):
++        self.core.set_default_trust(self.sup, KnowledgeTrust.VERIFIED)
++        self.assertEqual(resolve_default_trust(self.db, environ={}), KnowledgeTrust.VERIFIED)
++        self.assertEqual(resolve_default_trust(self.db, environ={ENV_OVERRIDE: "legacy"}), KnowledgeTrust.LEGACY)
++        self.assertEqual(resolve_default_trust(self.db, environ={ENV_OVERRIDE: "anything"}), KnowledgeTrust.VERIFIED)
++
++
++class MigrationFlowTests(Base):
++    def test_03_inventory_counts_what_would_vanish(self):
++        self.decision("usar sqlite WAL")
++        self.reviewed_obs("cfg.TIMEOUT vale 30")
++        self.core.capture(self.ag, "P1", KnowledgeKind.OBSERVATION, "palpite sem revisao",
++                          visibility=KnowledgeVisibility.PROJECT_SHARED)
++        inv = self.mig.inventory(self.sup)
++        self.assertEqual(inv["served_today"], 3)
++        self.assertEqual(len(inv["would_vanish"]), 2)  # unbound decision + unbound reviewed observation
++        self.assertEqual(inv["verdicts"].get("unverified"), 1)
++
++    def test_04_plan_binds_only_from_stored_evidence(self):
++        d = self.decision("usar sqlite WAL")
++        o = self.legacy_oracle_obs("cfg.TIMEOUT vale 30", "src/cfg.py", SHA1)
++        r = self.reviewed_obs("observacao revisada sem fonte")
++        plan = self.mig.plan(self.sup)
++        by_id = {b["entry_id"]: b for b in plan["bindings"]}
++        self.assertEqual(by_id[d["id"]]["source_ref"], "entry:" + d["id"])
++        self.assertEqual(by_id[o["id"]]["source_sha256"], SHA1)
++        self.assertTrue(by_id[o["id"]]["current_matches"])
++        self.assertEqual([n["entry_id"] for n in plan["needs_source"]], [r["id"]])
++
++    def test_05_stale_plan_is_refused_and_apply_is_logged(self):
++        self.decision("usar sqlite WAL")
++        plan = self.mig.plan(self.sup)
++        self.decision("outra decisao")
++        with self.assertRaises(ValueError):
++            self.mig.apply_plan(self.sup, plan)
++        res = self.mig.apply_plan(self.sup, self.mig.plan(self.sup))
++        self.assertEqual(res["bound"], 2)
++        self.assertEqual(self.core.migration_log()[-1]["action"], "apply_plan")
++
++    def test_06_switch_gate_and_verified_results_after_apply(self):
++        self.decision("usar sqlite WAL")
++        self.reviewed_obs("observacao revisada sem fonte")
++        self.mig.apply_plan(self.sup, self.mig.plan(self.sup))
++        gated = self.mig.switch_to_verified(self.sup)  # 1 of 2 served entries would vanish
++        self.assertFalse(gated["switched"])
++        self.assertEqual(self.core.stored_default_trust(), None)
++        ok = self.mig.switch_to_verified(self.sup, max_vanish_ratio=0.5)
++        self.assertTrue(ok["switched"])
++        self.assertEqual(resolve_default_trust(self.db, environ={}), KnowledgeTrust.VERIFIED)
++        self.assertEqual([e["content"] for e in self.core.find(self.ag, query="sqlite", project_id="P1")],
++                         ["usar sqlite WAL"])
++
++    def test_07_rollback_restores_legacy_and_keeps_bindings(self):
++        self.decision("usar sqlite WAL")
++        self.mig.apply_plan(self.sup, self.mig.plan(self.sup))
++        self.mig.switch_to_verified(self.sup)
++        bound = self.db.execute("SELECT COUNT(*) FROM knowledge_validity").fetchone()[0]
++        self.mig.rollback(self.sup)
++        self.assertEqual(resolve_default_trust(self.db, environ={}), KnowledgeTrust.LEGACY)
++        core2 = UnifiedKnowledgeCore(self.db, default_trust=resolve_default_trust(self.db, environ={}))
++        self.assertEqual(core2.default_trust, KnowledgeTrust.LEGACY)
++        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM knowledge_validity").fetchone()[0], bound)
++        actions = [m["action"] for m in self.core.migration_log()]
++        self.assertEqual(actions, ["apply_plan", "set_default_trust", "set_default_trust"])
++        self.assertTrue(self.core.migration_log()[-1]["detail"]["rollback"])
++
++    def test_08_migration_log_is_append_only(self):
++        self.core.set_default_trust(self.sup, KnowledgeTrust.VERIFIED)
++        with self.assertRaises(sqlite3.DatabaseError):
++            self.db.execute("UPDATE knowledge_migrations SET action='x'")
++        with self.assertRaises(sqlite3.DatabaseError):
++            self.db.execute("DELETE FROM knowledge_migrations")
++
++
++class AccessControlTests(Base):
++    def test_09_only_supervisor_migrates_or_switches(self):
++        for who in (self.ag, self.human):
++            with self.assertRaises(KnowledgeAccessDenied):
++                self.mig.plan(who)
++            with self.assertRaises(KnowledgeAccessDenied):
++                self.mig.rollback(who)
++            with self.assertRaises(KnowledgeAccessDenied):
++                self.core.set_default_trust(who, KnowledgeTrust.LEGACY)
++            with self.assertRaises(KnowledgeAccessDenied):
++                self.mig.switch_to_verified(who)
++
++    def test_10_inventory_is_scoped_to_the_principal(self):
++        self.reviewed_obs("segredo do P1")
++        inv = self.mig.inventory(self.other)
++        self.assertEqual(inv["total_active"], 0)
++
++
++class InvalidationTests(Base):
++    def test_11_source_change_after_migration_withholds_and_cannot_be_rebound(self):
++        o = self.legacy_oracle_obs("cfg.TIMEOUT vale 30", "src/cfg.py", SHA1)
++        self.mig.apply_plan(self.sup, self.mig.plan(self.sup))
++        self.assertEqual(self.core.find_trusted(self.ag, query="TIMEOUT", project_id="P1")["status"], "known")
++        self.sources["src/cfg.py"] = SHA2
++        self.assertEqual(self.core.find_trusted(self.ag, query="TIMEOUT", project_id="P1")["withheld"],
++                         {"stale_source": 1})
++        self.assertEqual(self.core.invalidate_source(self.sup, "src/cfg.py", SHA2), 1)
++        self.sources["src/cfg.py"] = SHA1  # reverting the file does not resurrect an invalidated fact
++        self.assertEqual(self.core.find_trusted(self.ag, query="TIMEOUT", project_id="P1")["withheld"],
++                         {"invalidated": 1})
++        with self.assertRaises(KnowledgeConflict):
++            self.core.bind_source(self.sup, o["id"], source_ref="src/cfg.py", source_sha256=SHA1)
++
++    def test_12_operational_precedents_respect_bindings_in_verified_mode(self):
++        d = self.decision("decisao aceita sem fonte")
++        o = self.legacy_oracle_obs("cfg.TIMEOUT vale 30", "src/cfg.py", SHA1)
++        self.reviewed_obs("observacao revisada sem fonte")
++        legacy = {e["id"] for e in self.core.find_operational_precedents(self.ag, project_id="P1",
++                                                                          trust=KnowledgeTrust.LEGACY)}
++        self.assertEqual(len(legacy), 3)
++        self.core.bind_source(self.sup, o["id"], source_ref="src/cfg.py", source_sha256=SHA1)
++        ver = {e["id"] for e in self.core.find_operational_precedents(self.ag, project_id="P1",
++                                                                       trust=KnowledgeTrust.VERIFIED)}
++        self.assertEqual(ver, {d["id"], o["id"]})
++        self.sources["src/cfg.py"] = SHA2
++        ver = {e["id"] for e in self.core.find_operational_precedents(self.ag, project_id="P1",
++                                                                       trust=KnowledgeTrust.VERIFIED)}
++        self.assertEqual(ver, {d["id"]})
++
++
++class BatchedEquivalenceTests(Base):
++    def test_13_batched_labels_equal_per_row_labels(self):
++        rnd = random.Random(3)
++        ids = []
++        for i in range(120):
++            e = self.core.capture(self.ag, "P1", KnowledgeKind.OBSERVATION, f"simbolo{i % 9} valor {i}",
++                                  visibility=KnowledgeVisibility.PROJECT_SHARED)
++            self.core.declare_fact(self.ag, e["id"], fact_kind="constant", fact_key=f"k{i % 15}",
++                                   value=str(rnd.randint(0, 2)))
++            if i % 4 == 0:
++                self.core.transition(self.human, e["id"], expected_revision=1, new_state="proposed", reason="r",
++                                     new_evidence_level=KnowledgeEvidenceLevel.HUMAN_REVIEWED)
++                self.core.bind_source(self.sup, e["id"], source_ref="src/cfg.py",
++                                      source_sha256=SHA1 if i % 8 else SHA2)
++            elif i % 7 == 0:
++                self.core.transition(self.human, e["id"], expected_revision=1, new_state="rejected", reason="no")
++            ids.append(e["id"])
++        for q in ("simbolo1", "simbolo4", "valor", ""):
++            recs = self.core.find(self.ag, query=q, project_id="P1", include_speculative=True, limit=60,
++                                  trust=KnowledgeTrust.LEGACY)
++            a = [dict(r) for r in recs]
++            b = [dict(r) for r in recs]
++            for r in a:
++                self.core._label(r)
++            self.core._label_many(b)
++            self.assertEqual(a, b)
++            slow = {}
++            for r in recs:
++                f = self.core._fact(r["id"])
++                if f is None:
++                    continue
++                rows = self.db.execute(
++                    "SELECT f.value_digest, e.id FROM knowledge_facts f JOIN knowledge_entries e ON e.id=f.entry_id"
++                    " WHERE f.fact_kind=? AND f.fact_key=? AND e.state NOT IN ('rejected','archived','superseded')",
++                    (f["fact_kind"], f["fact_key"])).fetchall()
++                if len({x[0] for x in rows}) > 1:
++                    slow[(f["fact_kind"], f["fact_key"])] = sorted(x[1] for x in rows)
++            self.assertEqual(self.core._contradictions(self.ag, recs), slow)
++
++
++class CallerAuditTests(unittest.TestCase):
++    def test_14_every_product_caller_of_find_states_its_trust_mode(self):
++        """After the switch, a caller that omits ``trust`` silently gets facts only."""
++        root = pathlib.Path(ai_coordinator.__file__).parent
++        offenders = []
++        for path in root.rglob("*.py"):
++            if path.name == "knowledge.py":
++                continue
++            tree = ast.parse(path.read_text(encoding="utf-8"))
++            for node in ast.walk(tree):
++                if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
++                        and node.func.attr in ("find", "find_operational_precedents")):
++                    base = ast.unparse(node.func.value)
++                    if "core" in base or "knowledge" in base:
++                        if not any(k.arg == "trust" for k in node.keywords):
++                            offenders.append(f"{path.name}:{node.lineno}:{base}")
++        self.assertEqual(offenders, [])
++
++
++class MutationGapTests(Base):
++    """Added after E12: tests for the three non-equivalent survivors (M04, M06, M10)."""
++
++    def test_16_rollback_never_goes_to_verified(self):
++        with self.assertRaises(ValueError):
++            self.mig.rollback(self.sup, to=KnowledgeTrust.VERIFIED)
++
++    def test_17_plan_keeps_the_recorded_sha_when_the_source_changed(self):
++        o = self.legacy_oracle_obs("cfg.TIMEOUT vale 30", "src/cfg.py", SHA1)
++        self.sources["src/cfg.py"] = SHA2
++        plan = self.mig.plan(self.sup)
++        b = [x for x in plan["bindings"] if x["entry_id"] == o["id"]][0]
++        self.assertEqual(b["source_sha256"], SHA1)
++        self.assertFalse(b["current_matches"])
++        self.mig.apply_plan(self.sup, plan)
++        self.assertEqual(self.core.find_trusted(self.ag, query="TIMEOUT", project_id="P1")["withheld"],
++                         {"stale_source": 1})
++
++    def test_18_contradiction_check_does_not_read_other_projects(self):
++        sup2 = KnowledgePrincipal("sup", "supervisor", frozenset({"P1", "P2"}))
++        mine = self.core.capture(self.ag, "P1", KnowledgeKind.OBSERVATION, "cfg.TIMEOUT vale 30",
++                                 visibility=KnowledgeVisibility.PROJECT_SHARED)
++        self.core.declare_fact(self.ag, mine["id"], fact_kind="constant", fact_key="cfg.TIMEOUT", value="30")
++        theirs = self.core.capture(self.other, "P2", KnowledgeKind.OBSERVATION, "cfg.TIMEOUT vale 99",
++                                   visibility=KnowledgeVisibility.PROJECT_SHARED)
++        self.core.declare_fact(self.other, theirs["id"], fact_kind="constant", fact_key="cfg.TIMEOUT", value="99")
++        obs = self.core.find_observations(self.ag, query="TIMEOUT", project_id="P1")
++        self.assertEqual(obs["contradictions"], [])
++        self.assertFalse(obs["entries"][0]["contradicted"])
++        both = self.core.find_observations(sup2, query="TIMEOUT")
++        self.assertEqual(len(both["contradictions"]), 1)
++
++
++@unittest.skipUnless(os.environ.get("ALPHA2_SRC"), "ALPHA2_SRC not set")
++class OldDatabaseCompatibilityTests(unittest.TestCase):
++    def test_15_alpha2_database_opens_and_reads_the_same(self):
++        """A database written by unpatched alpha.2 code: same legacy results, verified hides, migration restores."""
++        tmp = tempfile.mkdtemp()
++        dbp = os.path.join(tmp, "k.db")
++        writer = r'''
++import sqlite3, sys, json
++from ai_coordinator.knowledge import *
++db = sqlite3.connect(sys.argv[1]); db.row_factory = sqlite3.Row
++c = UnifiedKnowledgeCore(db)
++h = KnowledgePrincipal("maxx", "human", frozenset({"P1"})); a = KnowledgePrincipal("a1", "agent", frozenset({"P1"}))
++for i in range(30):
++    e = c.capture(a if i % 3 else h, "P1", KnowledgeKind.DECISION if i % 5 == 0 else KnowledgeKind.OBSERVATION,
++                  f"registro {i} tema{i % 4}", visibility=KnowledgeVisibility.PROJECT_SHARED)
++    if i % 5 == 0:
++        e = c.transition(h, e["id"], expected_revision=1, new_state="proposed", reason="r")
++        c.transition(h, e["id"], expected_revision=2, new_state="accepted", reason="ok")
++db.commit()
++out = {q: [r["id"] for r in c.find(a, query=q, project_id="P1", limit=50)] for q in ("tema1", "registro", "")}
++print(json.dumps(out))
++'''
++        env = dict(os.environ, PYTHONPATH=os.environ["ALPHA2_SRC"])
++        res = subprocess.run([sys.executable, "-c", writer, dbp], capture_output=True, text=True, env=env, check=True, cwd=tmp)
++        before = json.loads(res.stdout)
++        db = sqlite3.connect(dbp)
++        db.row_factory = sqlite3.Row
++        self.assertEqual(resolve_default_trust(db, environ={}), KnowledgeTrust.INVESTIGATION)
++        core = UnifiedKnowledgeCore(db, default_trust=resolve_default_trust(db, environ={}))
++        a = KnowledgePrincipal("a1", "agent", frozenset({"P1"}))
++        sup = KnowledgePrincipal("sup", "supervisor", frozenset({"P1"}))
++        for q, ids in before.items():
++            self.assertEqual([r["id"] for r in core.find(a, query=q, project_id="P1", limit=50,
++                                                         trust=KnowledgeTrust.LEGACY)], ids)
++            self.assertEqual([r["id"] for r in core.find(a, query=q, project_id="P1", limit=50)], ids)
++        self.assertEqual(core.find(a, query="tema0", project_id="P1", trust=KnowledgeTrust.VERIFIED), [])
++        mig = KnowledgeMigration(core)
++        self.assertEqual(mig.apply_plan(sup, mig.plan(sup))["bound"], 6)
++        got = core.find(a, query="tema0", project_id="P1", trust=KnowledgeTrust.VERIFIED, limit=50)
++        self.assertEqual(len(got), 2)  # decisions 0, 20 in tema0 group (i % 4 == 0 and i % 5 == 0)
++
++
++if __name__ == "__main__":
++    unittest.main()

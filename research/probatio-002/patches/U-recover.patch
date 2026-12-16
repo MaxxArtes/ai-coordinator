@@ -1,0 +1,94 @@
+From b4c7f66299fd3a1b10b7e2338330a986d559bc07 Mon Sep 17 00:00:00 2001
+From: claude-duet <claude-duet@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 18:24:08 +0000
+Subject: [PATCH] scratch: safe_process_alive aceita pid None (recover)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/ai_coordinator/process.py     |  9 ++++--
+ tests/test_recover_missing_pid.py | 53 +++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+), 3 deletions(-)
+ create mode 100644 tests/test_recover_missing_pid.py
+
+diff --git a/src/ai_coordinator/process.py b/src/ai_coordinator/process.py
+index 7281937..24c15b9 100644
+--- a/src/ai_coordinator/process.py
++++ b/src/ai_coordinator/process.py
+@@ -1039,9 +1039,12 @@ class NativeWin32Process:
+ # High-Level Safe Utilities
+ # ---------------------------------------------------------------------------
+ 
+-def safe_process_alive(pid: int, expected_create_time_ns: Optional[int] = None) -> bool:
+-    """Verify if a process is alive and matches the expected OS creation time without reaping."""
+-    if pid <= 0:
++def safe_process_alive(pid: Optional[int], expected_create_time_ns: Optional[int] = None) -> bool:
++    """Verify if a process is alive and matches the expected OS creation time without reaping.
++
++    A missing pid (None) means no process was ever attached, so it is not alive.
++    """
++    if pid is None or pid <= 0:
+         return False
+     if os.name == "nt":
+         return WindowsProcessController.is_running(pid, expected_create_time_ns=expected_create_time_ns)
+diff --git a/tests/test_recover_missing_pid.py b/tests/test_recover_missing_pid.py
+new file mode 100644
+index 0000000..711068c
+--- /dev/null
++++ b/tests/test_recover_missing_pid.py
+@@ -0,0 +1,53 @@
++"""Regressao: `recover` numa execucao reservada cujo processo dono morreu e que nunca
++recebeu pid de worker (pid NULL) deve concluir, e nao quebrar com TypeError em
++safe_process_alive(None)."""
++import json
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++from ai_coordinator.process import safe_process_alive
++from ai_coordinator.storage import Store
++
++SRC = str(Path(__file__).resolve().parents[1] / "src")
++
++
++class RecoverMissingPidTest(unittest.TestCase):
++    def test_safe_process_alive_none_is_false(self):
++        self.assertFalse(safe_process_alive(None))
++        self.assertFalse(safe_process_alive(None, 123))
++        self.assertFalse(safe_process_alive(0))
++        self.assertFalse(safe_process_alive(-1))
++        self.assertTrue(safe_process_alive(os.getpid()))
++
++    def test_recover_reserved_run_with_dead_owner_and_no_pid(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            env = dict(os.environ, PYTHONPATH=SRC)
++            env.pop("AI_COORDINATOR_ROLE", None)
++
++            def cli(*args):
++                return subprocess.run([sys.executable, "-m", "ai_coordinator", "--root", tmp, *args],
++                                      capture_output=True, text=True, env=env, timeout=60)
++
++            proj = Path(tmp) / "demo"; proj.mkdir()
++            r = cli("new", "--project", str(proj), "--goal", "Testar recuperacao")
++            self.assertEqual(r.returncode, 0, r.stderr)
++            task_id = json.loads(r.stdout)["id"]
++            # Reserva feita por um processo filho que termina: o dono fica morto e pid fica NULL.
++            code = ("import sys, pathlib; from ai_coordinator.storage import Store;"
++                    "s=Store(pathlib.Path(sys.argv[1])); print(s.reserve(sys.argv[2],'triage','x',1)[0])")
++            r = subprocess.run([sys.executable, "-c", code, tmp, task_id], capture_output=True, text=True, env=env, timeout=60)
++            self.assertEqual(r.returncode, 0, r.stderr)
++            run_id = r.stdout.strip()
++            r = cli("recover", "--task", task_id, "--run", run_id)
++            self.assertEqual(r.returncode, 0, r.stderr)
++            self.assertNotIn("Traceback", r.stderr)
++            row = Store(Path(tmp)).get_run_for_task(task_id, run_id)
++            self.assertEqual(str(row["status"]).lower().split(".")[-1], "interrupted")
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+

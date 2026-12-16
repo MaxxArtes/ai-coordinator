@@ -1,0 +1,19 @@
+{
+ "arm": "legacy_reader",
+ "seed": 2,
+ "seconds": 8.0,
+ "kills": 0,
+ "integrity": "ok",
+ "entries": 9988,
+ "reads_known": 1585,
+ "reads_unknown": 91,
+ "reads_conflict": 0,
+ "wrong_served": 604,
+ "busy_retries": 0,
+ "gave_up": 0,
+ "denied": 1050,
+ "writes": 9463,
+ "errors": 0,
+ "err_samples": [],
+ "withheld": {}
+}

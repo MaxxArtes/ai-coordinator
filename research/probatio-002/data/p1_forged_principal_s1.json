@@ -1,0 +1,26 @@
+{
+ "arm": "forged_principal",
+ "seed": 1,
+ "seconds": 8.0,
+ "kills": 0,
+ "integrity": "ok",
+ "entries": 9680,
+ "reads_known": 134,
+ "reads_unknown": 1444,
+ "reads_conflict": 456,
+ "wrong_served": 133,
+ "busy_retries": 0,
+ "gave_up": 0,
+ "denied": 1056,
+ "writes": 9019,
+ "errors": 1,
+ "err_samples": [
+  "writer:KnowledgeConflict:Chave tipada ja declarada para esta entrada"
+ ],
+ "withheld": {
+  "unbound_source": 18,
+  "invalidated": 606,
+  "unverified": 131485,
+  "stale_source": 163
+ }
+}

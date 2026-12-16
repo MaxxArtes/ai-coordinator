@@ -1,0 +1,206 @@
+From 99776e9804ed340abc3bbdbb7340db91a70c451c Mon Sep 17 00:00:00 2001
+From: claude-duet <claude-duet@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 18:35:33 +0000
+Subject: [PATCH] scratch: external_reconcile flag-off v2 (teste de destino
+ silencioso)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/ai_coordinator/external_reconcile.py |  75 +++++++++++++++++
+ tests/test_external_reconcile.py         | 102 +++++++++++++++++++++++
+ 2 files changed, 177 insertions(+)
+ create mode 100644 src/ai_coordinator/external_reconcile.py
+ create mode 100644 tests/test_external_reconcile.py
+
+diff --git a/src/ai_coordinator/external_reconcile.py b/src/ai_coordinator/external_reconcile.py
+new file mode 100644
+index 0000000..23f951c
+--- /dev/null
++++ b/src/ai_coordinator/external_reconcile.py
+@@ -0,0 +1,75 @@
++"""Reconciliação de recursos EXTERNAL do ResourceLedger com consulta ao destino (DISTRIBUTIO 003).
++
++Experimental e DESLIGADO por padrão (AI_COORDINATOR_EXTERNAL_RECONCILE=1 liga). Não altera o
++ResourceLedger: usa só a API pública dele. Regras:
++  * UNCERTAIN só vira APPLIED quando o destino confirma, pela chave idempotente, que tem o efeito.
++    Destino mudo ou ausente: o registro continua UNCERTAIN (nada é inventado).
++  * COMPENSATED só é gravado depois que a compensação no destino foi feita E confirmada.
++    Falha: o registro continua COMPENSATION_PENDING.
++"""
++from __future__ import annotations
++
++import os
++from typing import Callable, Dict, Iterable, Optional
++
++from .resource_ledger import ResourceLedger, ResourceState, ResourceType
++
++ENV_FLAG = "AI_COORDINATOR_EXTERNAL_RECONCILE"
++
++
++def enabled(env: Optional[Dict[str, str]] = None) -> bool:
++    return (env if env is not None else os.environ).get(ENV_FLAG, "0") == "1"
++
++
++def resolve_uncertain_external(
++    ledger: ResourceLedger,
++    task_id: str,
++    has_effect: Callable[[str], bool],
++) -> Dict[str, int]:
++    """has_effect(idempotency_key) -> bool; qualquer exceção conta como destino indisponível."""
++    stats = dict(confirmed=0, absent=0, unreachable=0, skipped_not_external=0)
++    for rec in ledger.list_resources(task_id, status=ResourceState.UNCERTAIN):
++        if rec.resource_type != ResourceType.EXTERNAL:
++            stats["skipped_not_external"] += 1
++            continue
++        try:
++            present = bool(has_effect(rec.idempotency_key))
++        except Exception:
++            stats["unreachable"] += 1
++            continue
++        if present:
++            ledger.confirm_applied(rec.id)
++            stats["confirmed"] += 1
++        else:
++            stats["absent"] += 1
++    return stats
++
++
++def compensate_external(
++    ledger: ResourceLedger,
++    resource_id: str,
++    compensate: Callable[[str], None],
++    is_compensated: Callable[[str], bool],
++    authorized: bool = False,
++) -> str:
++    """Retorna o estado final. Nunca grava COMPENSATED sem confirmação do destino."""
++    rec = ledger.prepare_compensation(resource_id, authorized=authorized)
++    if rec.status == ResourceState.COMPENSATED:
++        return rec.status
++    if rec.resource_type != ResourceType.EXTERNAL:
++        raise ValueError("compensate_external aceita apenas recursos EXTERNAL")
++    try:
++        compensate(rec.idempotency_key)
++        ok = bool(is_compensated(rec.idempotency_key))
++    except Exception:
++        ok = False
++    if not ok:
++        return ResourceState.COMPENSATION_PENDING
++    return ledger.apply_compensation_step(resource_id, authorized=authorized).status
++
++
++def summarize(records: Iterable) -> Dict[str, int]:
++    out: Dict[str, int] = {}
++    for r in records:
++        out[r.status] = out.get(r.status, 0) + 1
++    return out
+diff --git a/tests/test_external_reconcile.py b/tests/test_external_reconcile.py
+new file mode 100644
+index 0000000..79bb145
+--- /dev/null
++++ b/tests/test_external_reconcile.py
+@@ -0,0 +1,102 @@
++"""Testes do adaptador experimental external_reconcile (DISTRIBUTIO 003). Destino simulado em memória."""
++from __future__ import annotations
++
++import tempfile
++import unittest
++from pathlib import Path
++
++from ai_coordinator import Store
++from ai_coordinator.external_reconcile import ENV_FLAG, compensate_external, enabled, resolve_uncertain_external
++from ai_coordinator.resource_ledger import ResourceAction, ResourceState, ResourceType
++
++
++class FakeSink:
++    def __init__(self):
++        self.effects, self.comp, self.down = set(), set(), False
++
++    def has(self, k):
++        if self.down: raise ConnectionError("down")
++        return k in self.effects
++
++    def compensate(self, k):
++        if self.down: raise ConnectionError("down")
++        self.comp.add(k)
++
++    def is_comp(self, k):
++        if self.down: raise ConnectionError("down")
++        return k in self.comp
++
++
++class ExternalReconcileTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        proj = Path(self.tmp.name) / "proj"; proj.mkdir()
++        self.store = Store(Path(self.tmp.name) / "data")
++        self.store.new(proj, "Missao recursos externos")
++        self.tid = "task-ext-0001"
++        self.store.db.execute("UPDATE tasks SET id=? WHERE project=?", (self.tid, str(proj.resolve())))
++        self.store.db.commit()
++        self.led = self.store.resource_ledger
++        self.sink = FakeSink()
++
++    def tearDown(self):
++        self.store.db.close(); self.tmp.cleanup()
++
++    def _intent(self, k):
++        return self.led.record_intent(self.tid, 1, ResourceType.EXTERNAL, f"sink://{k}", ResourceAction.CALL, k)
++
++    def test_flag_off_by_default(self):
++        self.assertFalse(enabled({})); self.assertTrue(enabled({ENV_FLAG: "1"})); self.assertFalse(enabled({ENV_FLAG: "yes"}))
++
++    def test_uncertain_resolved_only_when_sink_confirms(self):
++        a, b = self._intent("k-a"), self._intent("k-b")
++        self.sink.effects.add("k-a")
++        self.led.reconcile_resources(self.tid)
++        st = resolve_uncertain_external(self.led, self.tid, self.sink.has)
++        self.assertEqual((st["confirmed"], st["absent"]), (1, 1))
++        got = {r.idempotency_key: r.status for r in self.led.list_resources(self.tid)}
++        self.assertEqual(got, {"k-a": ResourceState.APPLIED, "k-b": ResourceState.UNCERTAIN})
++
++    def test_unreachable_sink_changes_nothing(self):
++        self._intent("k-a"); self.led.reconcile_resources(self.tid); self.sink.down = True
++        st = resolve_uncertain_external(self.led, self.tid, self.sink.has)
++        self.assertEqual(st["unreachable"], 1)
++        self.assertEqual(self.led.list_resources(self.tid)[0].status, ResourceState.UNCERTAIN)
++
++    def test_compensated_only_after_sink_confirms(self):
++        r = self._intent("k-a"); self.led.confirm_applied(r.id); self.sink.effects.add("k-a")
++        self.sink.down = True
++        self.assertEqual(compensate_external(self.led, r.id, self.sink.compensate, self.sink.is_comp),
++                         ResourceState.COMPENSATION_PENDING)
++        self.sink.down = False
++        self.assertEqual(compensate_external(self.led, r.id, self.sink.compensate, self.sink.is_comp),
++                         ResourceState.COMPENSATED)
++        self.assertIn("k-a", self.sink.comp)
++
++    def test_silent_sink_does_not_mark_compensated(self):
++        # destino aceita a chamada sem erro, mas não registra a compensação: não pode virar COMPENSATED
++        r = self._intent("k-s"); self.led.confirm_applied(r.id); self.sink.effects.add("k-s")
++        st = compensate_external(self.led, r.id, lambda k: None, self.sink.is_comp)
++        self.assertEqual(st, ResourceState.COMPENSATION_PENDING)
++        self.assertNotEqual(self.led.list_resources(self.tid)[0].status, ResourceState.COMPENSATED)
++
++    def test_compensation_idempotent(self):
++        r = self._intent("k-a"); self.led.confirm_applied(r.id)
++        compensate_external(self.led, r.id, self.sink.compensate, self.sink.is_comp)
++        self.assertEqual(compensate_external(self.led, r.id, self.sink.compensate, self.sink.is_comp), ResourceState.COMPENSATED)
++
++    def test_non_compensable_still_requires_authorization(self):
++        from ai_coordinator.resource_ledger import AuthorizationRequiredError
++        r = self.led.record_intent(self.tid, 1, ResourceType.EXTERNAL, "sink://x", ResourceAction.CALL, "k-x", compensable=False)
++        with self.assertRaises(AuthorizationRequiredError):
++            compensate_external(self.led, r.id, self.sink.compensate, self.sink.is_comp)
++
++    def test_non_external_rejected(self):
++        p = Path(self.tmp.name) / "f.txt"
++        r = self.led.record_intent(self.tid, 1, ResourceType.FILE, str(p), ResourceAction.CREATE, "k-f")
++        with self.assertRaises(ValueError):
++            compensate_external(self.led, r.id, self.sink.compensate, self.sink.is_comp)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+

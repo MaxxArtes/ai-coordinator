@@ -1,0 +1,23 @@
+{
+ "arm": "kill9",
+ "seed": 2,
+ "seconds": 8.0,
+ "kills": 13,
+ "integrity": "ok",
+ "entries": 8397,
+ "reads_known": 221,
+ "reads_unknown": 1739,
+ "reads_conflict": 0,
+ "wrong_served": 0,
+ "busy_retries": 0,
+ "gave_up": 0,
+ "denied": 1130,
+ "writes": 997,
+ "errors": 0,
+ "err_samples": [],
+ "withheld": {
+  "invalidated": 29,
+  "stale_source": 152,
+  "unverified": 127335
+ }
+}

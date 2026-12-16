@@ -1,0 +1,62 @@
+{
+ "api_only": {
+  "runs": 3,
+  "kills": 0,
+  "known": 545,
+  "wrong": 0,
+  "conflict": 0,
+  "denied": 2918,
+  "busy": 0,
+  "gave_up": 0,
+  "errors": 0,
+  "integrity": [
+   "ok"
+  ],
+  "writes": 33435
+ },
+ "forged_principal": {
+  "runs": 3,
+  "kills": 0,
+  "known": 489,
+  "wrong": 488,
+  "conflict": 1591,
+  "denied": 2719,
+  "busy": 0,
+  "gave_up": 0,
+  "errors": 3,
+  "integrity": [
+   "ok"
+  ],
+  "writes": 30824
+ },
+ "kill9": {
+  "runs": 3,
+  "kills": 39,
+  "known": 1268,
+  "wrong": 0,
+  "conflict": 0,
+  "denied": 2928,
+  "busy": 0,
+  "gave_up": 0,
+  "errors": 0,
+  "integrity": [
+   "ok"
+  ],
+  "writes": 4661
+ },
+ "legacy_reader": {
+  "runs": 3,
+  "kills": 0,
+  "known": 5385,
+  "wrong": 2358,
+  "conflict": 0,
+  "denied": 3148,
+  "busy": 0,
+  "gave_up": 0,
+  "errors": 0,
+  "integrity": [
+   "ok"
+  ],
+  "writes": 25844
+ }
+}

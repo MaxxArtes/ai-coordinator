@@ -1,0 +1,513 @@
+diff --git a/src/ai_coordinator/human_workspace.py b/src/ai_coordinator/human_workspace.py
+index c0cf107..8b3e17e 100644
+--- a/src/ai_coordinator/human_workspace.py
++++ b/src/ai_coordinator/human_workspace.py
+@@ -1131,6 +1131,7 @@ class HumanWorkspace:
+                     project_id=clean_proj,
+                     include_speculative=True,
+                     limit=5,
++                    trust="investigation",  # human view: labelled, not served as fact
+                 )
+                 for entry in raw_entries:
+                     precedents.append({
+diff --git a/src/ai_coordinator/knowledge.py b/src/ai_coordinator/knowledge.py
+index b5b9198..51900c0 100644
+--- a/src/ai_coordinator/knowledge.py
++++ b/src/ai_coordinator/knowledge.py
+@@ -9,11 +9,12 @@ from __future__ import annotations
+ from contextlib import contextmanager
+ from dataclasses import dataclass, field
+ from datetime import datetime, timezone
++import hashlib
+ import json
+ import re
+ import sqlite3
+ import uuid
+-from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
++from typing import Any, Callable, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
+ 
+ from .invariants import (
+     InvariantDefinition,
+@@ -113,6 +114,27 @@ class KnowledgeVisibility:
+     ALL = frozenset((PRIVATE_HUMAN, PROJECT_SHARED, GLOBAL_AUTHORIZED))
+ 
+ 
++class KnowledgeTrust:
++    """INTELLIGENTIA 002: retrieval trust modes.
++
++    VERIFIED (default): only verified entries bound to the current version of their
++    source, inside their validity window, with no open contradiction.
++    INVESTIGATION: explicit access to observations and hypotheses, always labelled
++    as not proven. LEGACY: alpha.2 behaviour, kept only for migration and rollback.
++    """
++    VERIFIED = "verified"
++    INVESTIGATION = "investigation"
++    LEGACY = "legacy"
++    ALL = frozenset((VERIFIED, INVESTIGATION, LEGACY))
++    TRUSTED_EVIDENCE = (KnowledgeEvidenceLevel.ORACLE_VERIFIED, KnowledgeEvidenceLevel.HUMAN_REVIEWED)
++    FACT_KIND_RE = re.compile(r"^[a-z][a-z0-9_]{1,39}$")
++
++
++def _digest(value: str) -> str:
++    norm = " ".join(str(value).split())
++    return hashlib.sha256(norm.encode("utf-8")).hexdigest()
++
++
+ @dataclass(frozen=True)
+ class KnowledgePrincipal:
+     """Permission snapshot issued by a *trusted* coordinator boundary, not a worker.
+@@ -141,9 +163,22 @@ class UnifiedKnowledgeCore:
+     MAX_CONTENT = 10000
+     MAX_TAGS = 30
+ 
+-    def __init__(self, connection: sqlite3.Connection, oracle: Optional[InvariantOracle] = None):
++    def __init__(
++        self,
++        connection: sqlite3.Connection,
++        oracle: Optional[InvariantOracle] = None,
++        *,
++        default_trust: str = KnowledgeTrust.VERIFIED,
++        source_resolver: Optional[Callable[[str], Optional[str]]] = None,
++        clock: Optional[Callable[[], str]] = None,
++    ):
++        if default_trust not in KnowledgeTrust.ALL:
++            raise ValueError("default_trust invalido")
+         self.db = connection
+         self.oracle = oracle
++        self.default_trust = default_trust
++        self.source_resolver = source_resolver
++        self._clock = clock or _now
+         self._init_schema()
+ 
+     def _init_schema(self) -> None:
+@@ -225,6 +260,42 @@ class UnifiedKnowledgeCore:
+                BEFORE UPDATE ON knowledge_events BEGIN SELECT RAISE(ABORT, 'knowledge events append-only'); END""",
+             """CREATE TRIGGER IF NOT EXISTS knowledge_events_no_delete
+                BEFORE DELETE ON knowledge_events BEGIN SELECT RAISE(ABORT, 'knowledge events append-only'); END""",
++            # INTELLIGENTIA 002: typed fact keys, source binding, validity and corroboration
++            """CREATE TABLE IF NOT EXISTS knowledge_facts (
++                entry_id TEXT PRIMARY KEY,
++                fact_kind TEXT NOT NULL,
++                fact_key TEXT NOT NULL,
++                value_digest TEXT NOT NULL,
++                declared_by TEXT NOT NULL,
++                declared_at TEXT NOT NULL,
++                FOREIGN KEY (entry_id) REFERENCES knowledge_entries(id)
++            )""",
++            "CREATE INDEX IF NOT EXISTS idx_knowledge_facts_key ON knowledge_facts(fact_kind, fact_key)",
++            """CREATE TABLE IF NOT EXISTS knowledge_validity (
++                entry_id TEXT PRIMARY KEY,
++                source_ref TEXT NOT NULL,
++                source_sha256 TEXT NOT NULL,
++                valid_from TEXT NOT NULL,
++                valid_until TEXT,
++                invalidated_at TEXT,
++                invalidation_reason TEXT,
++                bound_by TEXT NOT NULL,
++                bound_at TEXT NOT NULL,
++                FOREIGN KEY (entry_id) REFERENCES knowledge_entries(id)
++            )""",
++            "CREATE INDEX IF NOT EXISTS idx_knowledge_validity_source ON knowledge_validity(source_ref)",
++            """CREATE TRIGGER IF NOT EXISTS knowledge_validity_no_delete
++               BEFORE DELETE ON knowledge_validity BEGIN SELECT RAISE(ABORT, 'knowledge validity append-only'); END""",
++            """CREATE TRIGGER IF NOT EXISTS knowledge_validity_final_invalidation
++               BEFORE UPDATE ON knowledge_validity WHEN OLD.invalidated_at IS NOT NULL
++               BEGIN SELECT RAISE(ABORT, 'invalidation is final; bind a new entry'); END""",
++            """CREATE TABLE IF NOT EXISTS knowledge_corroborations (
++                entry_id TEXT NOT NULL,
++                principal_id TEXT NOT NULL,
++                recorded_at TEXT NOT NULL,
++                PRIMARY KEY (entry_id, principal_id),
++                FOREIGN KEY (entry_id) REFERENCES knowledge_entries(id)
++            )""",
+         )
+         for stmt in aux_statements:
+             self.db.execute(stmt)
+@@ -628,9 +699,15 @@ class UnifiedKnowledgeCore:
+         context: Optional[Mapping[str, Any]] = None,
+         include_speculative: bool = False,
+         limit: int = 20,
++        trust: Optional[str] = None,
+     ) -> List[Dict[str, Any]]:
+         """Filter access in SQL before lexical scoring and context compatibility.
+ 
++        INTELLIGENTIA 002: ``trust`` defaults to the core's ``default_trust``
++        (VERIFIED). In VERIFIED mode only trusted, source-current, non-contradicted
++        entries are returned and an empty list means "unknown" (see find_trusted for
++        the explicit result). INVESTIGATION returns everything readable, labelled.
++
+         Context mismatches are excluded, not treated as reusable precedents.
+         Missing context does not imply compatibility; returned records are marked
+         'context_unconfirmed' when not all caller constraints were covered.
+@@ -646,6 +723,13 @@ class UnifiedKnowledgeCore:
+             raise ValueError("nature invalida")
+         if any(e not in KnowledgeEvidenceLevel.ALL for e in evidence_levels):
+             raise ValueError("evidence_level invalido")
++        trust = trust or self.default_trust
++        if trust not in KnowledgeTrust.ALL:
++            raise ValueError("trust invalido")
++        if trust == KnowledgeTrust.VERIFIED:
++            res = self.find_trusted(principal, query=query, project_id=project_id, kinds=kinds,
++                                    context=context, limit=limit)
++            return res["entries"]
+         clause, params = self._can_read_sql(principal)
+         clauses = [clause]
+         if project_id is not None:
+@@ -686,7 +770,11 @@ class UnifiedKnowledgeCore:
+                 rec["relevance_score"] *= 0.25
+             results.append(rec)
+         results.sort(key=lambda r: (-r["relevance_score"], r["created_at"], r["id"]))
+-        return results[:limit]
++        results = results[:limit]
++        if trust == KnowledgeTrust.INVESTIGATION:
++            for rec in results:
++                self._label(rec)
++        return results
+ 
+     def find_operational_precedents(
+         self,
+@@ -758,6 +846,300 @@ class UnifiedKnowledgeCore:
+         results.sort(key=lambda r: (-r["relevance_score"], r["created_at"], r["id"]))
+         return results[:limit]
+ 
++    # ------------------------------------------------------------------
++    # INTELLIGENTIA 002: verified collective memory
++    # ------------------------------------------------------------------
++    _INACTIVE_STATES = (KnowledgeState.REJECTED, KnowledgeState.ARCHIVED, KnowledgeState.SUPERSEDED)
++
++    def declare_fact(
++        self, principal: KnowledgePrincipal, entry_id: str, *, fact_kind: str, fact_key: str, value: str,
++    ) -> Dict[str, Any]:
++        """Attach a typed key (fact_kind, fact_key) and the digest of the claimed value.
++
++        Typed keys stop facts of different kinds from colliding (E_collide in
++        INTELLIGENTIA 001). Only the author or a supervisor may declare; once declared
++        the key is immutable, so a contaminating agent cannot re-key someone else's entry.
++        """
++        if not isinstance(fact_kind, str) or not KnowledgeTrust.FACT_KIND_RE.match(fact_kind):
++            raise ValueError("fact_kind invalido")
++        fact_key = self._validate_text(fact_key, "fact_key", 500)
++        value = self._validate_text(value, "value", self.MAX_CONTENT)
++        with self._transaction():
++            row = self.get(principal, entry_id)
++            if row is None:
++                raise KnowledgeAccessDenied("Registro ausente ou fora do escopo")
++            if principal.role != "supervisor" and row["author_id"] != principal.principal_id:
++                raise KnowledgeAccessDenied("Apenas o autor ou o supervisor declara a chave tipada")
++            try:
++                self.db.execute(
++                    "INSERT INTO knowledge_facts (entry_id, fact_kind, fact_key, value_digest, declared_by, declared_at)"
++                    " VALUES (?,?,?,?,?,?)",
++                    (entry_id, fact_kind, fact_key, _digest(value), principal.principal_id, self._clock()),
++                )
++            except sqlite3.IntegrityError as exc:
++                raise KnowledgeConflict("Chave tipada ja declarada para esta entrada") from exc
++            self._event(entry_id, row["revision"], "declare_fact", principal.principal_id, row["state"], row["state"],
++                        f"{fact_kind}:{fact_key}")
++        return {"entry_id": entry_id, "fact_kind": fact_kind, "fact_key": fact_key, "value_digest": _digest(value)}
++
++    def bind_source(
++        self, principal: KnowledgePrincipal, entry_id: str, *, source_ref: str, source_sha256: str,
++        valid_from: Optional[str] = None, valid_until: Optional[str] = None,
++    ) -> Dict[str, Any]:
++        """Bind an entry to the exact source version it was verified against (supervisor only)."""
++        if principal.role != "supervisor":
++            raise KnowledgeAccessDenied("Apenas o supervisor vincula a fonte verificada")
++        source_ref = self._validate_text(source_ref, "source_ref", 500)
++        if not isinstance(source_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", source_sha256):
++            raise ValueError("source_sha256 deve ser sha256 hexadecimal")
++        stamp = self._clock()
++        with self._transaction():
++            row = self.get(principal, entry_id)
++            if row is None:
++                raise KnowledgeAccessDenied("Registro ausente ou fora do escopo")
++            try:
++                self.db.execute(
++                    "INSERT INTO knowledge_validity (entry_id, source_ref, source_sha256, valid_from, valid_until,"
++                    " bound_by, bound_at) VALUES (?,?,?,?,?,?,?)",
++                    (entry_id, source_ref, source_sha256, valid_from or stamp, valid_until, principal.principal_id, stamp),
++                )
++            except sqlite3.IntegrityError as exc:
++                raise KnowledgeConflict("Entrada ja vinculada; capture uma nova entrada para outra versao") from exc
++            self._event(entry_id, row["revision"], "bind_source", principal.principal_id, row["state"], row["state"],
++                        f"{source_ref}@{source_sha256[:12]}")
++        return {"entry_id": entry_id, "source_ref": source_ref, "source_sha256": source_sha256}
++
++    def invalidate_source(
++        self, principal: KnowledgePrincipal, source_ref: str, current_sha256: str, *, reason: str = "fonte alterada",
++    ) -> int:
++        """Invalidate every binding to ``source_ref`` whose sha differs from the current one."""
++        if principal.role != "supervisor":
++            raise KnowledgeAccessDenied("Apenas o supervisor invalida conhecimento")
++        clause, params = self._can_read_sql(principal)
++        with self._transaction():
++            cur = self.db.execute(
++                f"""UPDATE knowledge_validity SET invalidated_at = ?, invalidation_reason = ?
++                    WHERE source_ref = ? AND source_sha256 != ? AND invalidated_at IS NULL
++                    AND entry_id IN (SELECT id FROM knowledge_entries WHERE {clause})""",
++                [self._clock(), self._validate_text(reason, "reason", 500), source_ref, current_sha256] + params,
++            )
++        return cur.rowcount
++
++    def corroborate(self, principal: KnowledgePrincipal, entry_id: str) -> Dict[str, Any]:
++        """Record that a *distinct* principal independently observed the same entry.
++
++        Repeated claims by one principal count once; the author never counts as its own
++        corroborator beyond authorship. Corroboration never makes an entry trusted: it
++        only marks it as a candidate for oracle or human verification.
++        """
++        with self._transaction():
++            row = self.get(principal, entry_id)
++            if row is None:
++                raise KnowledgeAccessDenied("Registro ausente ou fora do escopo")
++            if row["author_id"] == principal.principal_id:
++                return self._corroboration(entry_id)
++            self.db.execute(
++                "INSERT OR IGNORE INTO knowledge_corroborations (entry_id, principal_id, recorded_at) VALUES (?,?,?)",
++                (entry_id, principal.principal_id, self._clock()),
++            )
++        return self._corroboration(entry_id)
++
++    def _corroboration(self, entry_id: str) -> Dict[str, Any]:
++        row = self.db.execute("SELECT author_id FROM knowledge_entries WHERE id = ?", (entry_id,)).fetchone()
++        others = {r[0] for r in self.db.execute(
++            "SELECT principal_id FROM knowledge_corroborations WHERE entry_id = ?", (entry_id,))}
++        principals = others | ({row[0]} if row else set())
++        return {"entry_id": entry_id, "distinct_principals": len(principals)}
++
++    def _fact(self, entry_id: str) -> Optional[sqlite3.Row]:
++        return self.db.execute("SELECT * FROM knowledge_facts WHERE entry_id = ?", (entry_id,)).fetchone()
++
++    def _validity(self, entry_id: str) -> Optional[sqlite3.Row]:
++        return self.db.execute("SELECT * FROM knowledge_validity WHERE entry_id = ?", (entry_id,)).fetchone()
++
++    def _current_sha(self, source_ref: str, current_sources: Optional[Mapping[str, str]]) -> Optional[str]:
++        if current_sources is not None and source_ref in current_sources:
++            return current_sources[source_ref]
++        if source_ref.startswith("entry:"):
++            row = self.db.execute("SELECT content FROM knowledge_entries WHERE id = ?", (source_ref[6:],)).fetchone()
++            return hashlib.sha256(row[0].encode("utf-8")).hexdigest() if row else None
++        if self.source_resolver is not None:
++            try:
++                return self.source_resolver(source_ref)
++            except Exception:  # noqa: BLE001 - an unreadable source is simply not current
++                return None
++        return None
++
++    def _trust_verdict(self, rec: Dict[str, Any], now: str, current_sources: Optional[Mapping[str, str]]) -> str:
++        """Return 'trusted' or the reason it is withheld (fail closed)."""
++        if rec["state"] in self._INACTIVE_STATES:
++            return "inactive"
++        if rec["nature"] == KnowledgeNature.SPECULATIVE_DRAFT:
++            return "hypothesis"
++        if rec["evidence_level"] not in KnowledgeTrust.TRUSTED_EVIDENCE:
++            return "unverified"
++        val = self._validity(rec["id"])
++        if val is None:
++            return "unbound_source"
++        if val["invalidated_at"] is not None:
++            return "invalidated"
++        if val["valid_from"] > now:
++            return "not_yet_valid"
++        if val["valid_until"] is not None and val["valid_until"] <= now:
++            return "expired"
++        current = self._current_sha(val["source_ref"], current_sources)
++        if current is None:
++            return "source_unresolved"
++        if current != val["source_sha256"]:
++            return "stale_source"
++        return "trusted"
++
++    def _contradictions(self, principal: KnowledgePrincipal, recs: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str], List[str]]:
++        """Group readable active entries by typed key; a key with >1 value digest is a contradiction."""
++        keys = {}
++        for rec in recs:
++            f = self._fact(rec["id"])
++            if f is not None:
++                keys[(f["fact_kind"], f["fact_key"])] = True
++        clause, params = self._can_read_sql(principal)
++        out: Dict[Tuple[str, str], List[str]] = {}
++        for fk, key in keys:
++            rows = self.db.execute(
++                f"""SELECT f.value_digest, e.id FROM knowledge_facts f JOIN knowledge_entries e ON e.id = f.entry_id
++                    WHERE f.fact_kind = ? AND f.fact_key = ? AND e.state NOT IN (?,?,?) AND {clause}""",
++                [fk, key] + list(self._INACTIVE_STATES) + params,
++            ).fetchall()
++            if len({r[0] for r in rows}) > 1:
++                out[(fk, key)] = sorted(r[1] for r in rows)
++        return out
++
++    def find_trusted(
++        self,
++        principal: KnowledgePrincipal,
++        *,
++        query: str = "",
++        project_id: Optional[str] = None,
++        kinds: Sequence[str] = (),
++        fact_kind: Optional[str] = None,
++        fact_key: Optional[str] = None,
++        context: Optional[Mapping[str, Any]] = None,
++        current_sources: Optional[Mapping[str, str]] = None,
++        limit: int = 20,
++    ) -> Dict[str, Any]:
++        """Operational retrieval: verified, source-current, valid and uncontradicted only.
++
++        Returns {"status": "known"|"unknown"|"conflict", "entries", "conflicts", "withheld"}.
++        "unknown" is explicit: nothing trusted matched, whatever unverified data exists.
++        A contradiction among *trusted* entries withholds both values ("conflict").
++        """
++        candidates = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
++                               include_speculative=True, limit=100, trust=KnowledgeTrust.LEGACY)
++        if fact_kind is not None or fact_key is not None:
++            keep = []
++            for rec in candidates:
++                f = self._fact(rec["id"])
++                if f is not None and (fact_kind is None or f["fact_kind"] == fact_kind) and (
++                        fact_key is None or f["fact_key"] == fact_key):
++                    keep.append(rec)
++            candidates = keep
++        now = self._clock()
++        trusted, withheld = [], {}
++        for rec in candidates:
++            verdict = self._trust_verdict(rec, now, current_sources)
++            if verdict == "trusted":
++                trusted.append(rec)
++            else:
++                withheld[verdict] = withheld.get(verdict, 0) + 1
++        # contradictions are judged among trusted entries only; unverified noise cannot block truth
++        groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
++        for rec in trusted:
++            f = self._fact(rec["id"])
++            if f is not None:
++                groups.setdefault((f["fact_kind"], f["fact_key"]), []).append((f["value_digest"], rec))
++        conflicts, blocked = [], set()
++        for (fk, key), items in groups.items():
++            if len({d for d, _ in items}) > 1:
++                conflicts.append({"fact_kind": fk, "fact_key": key, "entry_ids": sorted(r["id"] for _, r in items)})
++                blocked.update(r["id"] for _, r in items)
++        entries = []
++        for rec in trusted:
++            if rec["id"] in blocked:
++                continue
++            rec["epistemic_status"] = "verified"
++            rec["trusted"] = True
++            entries.append(rec)
++        entries = entries[:limit]
++        status = "known" if entries else ("conflict" if conflicts else "unknown")
++        return {"status": status, "entries": entries, "conflicts": conflicts, "withheld": withheld}
++
++    def _label(self, rec: Dict[str, Any], now: Optional[str] = None,
++               current_sources: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
++        verdict = self._trust_verdict(rec, now or self._clock(), current_sources)
++        rec["trusted"] = verdict == "trusted"
++        rec["epistemic_status"] = {
++            "trusted": "verified", "hypothesis": "hypothesis", "unverified": "unverified_observation",
++        }.get(verdict, "withheld:" + verdict)
++        rec.update(self._corroboration(rec["id"]))
++        f = self._fact(rec["id"])
++        rec["previously_rejected_value"] = bool(f is not None and self.db.execute(
++            """SELECT 1 FROM knowledge_facts g JOIN knowledge_entries e ON e.id = g.entry_id
++               WHERE g.fact_kind = ? AND g.fact_key = ? AND g.value_digest = ? AND e.state = ? AND e.id != ?""",
++            (f["fact_kind"], f["fact_key"], f["value_digest"], KnowledgeState.REJECTED, rec["id"])).fetchone())
++        return rec
++
++    def find_observations(
++        self,
++        principal: KnowledgePrincipal,
++        *,
++        query: str = "",
++        project_id: Optional[str] = None,
++        kinds: Sequence[str] = (),
++        context: Optional[Mapping[str, Any]] = None,
++        current_sources: Optional[Mapping[str, str]] = None,
++        limit: int = 20,
++    ) -> Dict[str, Any]:
++        """Explicit investigation layer: unverified observations and hypotheses, never presented as facts."""
++        recs = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
++                         include_speculative=True, limit=limit, trust=KnowledgeTrust.LEGACY)
++        now = self._clock()
++        for rec in recs:
++            self._label(rec, now, current_sources)
++        contradictions = self._contradictions(principal, recs)
++        for rec in recs:
++            f = self._fact(rec["id"])
++            rec["contradicted"] = bool(f is not None and (f["fact_kind"], f["fact_key"]) in contradictions)
++        return {
++            "layer": "investigation",
++            "notice": "Observacoes e hipoteses nao comprovadas; nao usar como fato.",
++            "entries": [r for r in recs if not r["trusted"]],
++            "contradictions": [{"fact_kind": k[0], "fact_key": k[1], "entry_ids": v} for k, v in contradictions.items()],
++        }
++
++    def quorum_candidates(self, principal: KnowledgePrincipal, *, project_id: str, quorum: int = 2) -> List[Dict[str, Any]]:
++        """Unverified entries corroborated by >= quorum DISTINCT principals and not contradicted.
++
++        Candidates go to verify_with_oracle or human review; nothing is promoted here.
++        """
++        if principal.role not in ("supervisor", "human"):
++            raise KnowledgeAccessDenied("Apenas supervisor ou humano consulta candidatos a verificacao")
++        if not isinstance(quorum, int) or quorum < 2:
++            raise ValueError("quorum deve ser >= 2 principais distintos")
++        recs = self.find(principal, project_id=project_id, include_speculative=False, limit=100,
++                         trust=KnowledgeTrust.LEGACY)
++        recs = [r for r in recs if r["evidence_level"] == KnowledgeEvidenceLevel.UNVERIFIED
++                and r["state"] not in self._INACTIVE_STATES]
++        contradictions = self._contradictions(principal, recs)
++        out = []
++        for rec in recs:
++            f = self._fact(rec["id"])
++            if f is not None and (f["fact_kind"], f["fact_key"]) in contradictions:
++                continue
++            c = self._corroboration(rec["id"])
++            if c["distinct_principals"] >= quorum:
++                rec.update(c)
++                out.append(rec)
++        return out
++
+     def events(self, principal: KnowledgePrincipal, entry_id: str) -> List[Dict[str, Any]]:
+         if self.get(principal, entry_id) is None:
+             raise KnowledgeAccessDenied("Registro ausente ou fora do escopo")
+diff --git a/src/ai_coordinator/knowledge_learning.py b/src/ai_coordinator/knowledge_learning.py
+index 73c5337..617fe23 100644
+--- a/src/ai_coordinator/knowledge_learning.py
++++ b/src/ai_coordinator/knowledge_learning.py
+@@ -239,6 +239,7 @@ class KnowledgeLearning:
+         candidate_entries = self.core.find(
+             principal, query=query, kinds=(KnowledgeKind.HYPOTHESIS,),
+             include_speculative=True, context=context, limit=100,
++            trust="investigation",  # candidates only; human review gate below
+         )
+         results: List[Dict[str, Any]] = []
+         for entry in candidate_entries:
+diff --git a/tests/test_phase4a_unified_knowledge_core.py b/tests/test_phase4a_unified_knowledge_core.py
+index 0b23f30..a1d3950 100644
+--- a/tests/test_phase4a_unified_knowledge_core.py
++++ b/tests/test_phase4a_unified_knowledge_core.py
+@@ -34,7 +34,8 @@ class UnifiedKnowledgeCoreTests(unittest.TestCase):
+             run_lookup=lambda task, run: self.runs.get((task, run)),
+             secret="supervisor_test_secret_32_bytes_long!",
+         )
+-        self.core = UnifiedKnowledgeCore(self.db, oracle=self.oracle)
++        # INTELLIGENTIA 002: these tests cover the investigation layer (alpha.2 semantics)
++        self.core = UnifiedKnowledgeCore(self.db, oracle=self.oracle, default_trust="investigation")
+         self.alice = KnowledgePrincipal("alice", "human", frozenset(("project-a", "project-b")), True, True)
+         self.bob = KnowledgePrincipal("bob", "human", frozenset(("project-a",)))
+         self.agent_a = KnowledgePrincipal("agent-a", "agent", frozenset(("project-a",)))
+@@ -356,7 +357,7 @@ class UnifiedKnowledgeCoreTests(unittest.TestCase):
+             )
+ 
+         # 8. Core without configured oracle fails closed
+-        unconfigured_core = UnifiedKnowledgeCore(self.db, oracle=None)
++        unconfigured_core = UnifiedKnowledgeCore(self.db, oracle=None, default_trust="investigation")
+         with self.assertRaises(KnowledgeAccessDenied):
+             unconfigured_core.verify_with_oracle(
+                 self.supervisor, rec["id"], expected_revision=1,
+@@ -501,7 +502,7 @@ class UnifiedKnowledgeCoreTests(unittest.TestCase):
+         conn.commit()
+ 
+         # Instantiate core; should migrate schema and add missing columns with retrocompatible classification
+-        core = UnifiedKnowledgeCore(conn)
++        core = UnifiedKnowledgeCore(conn, default_trust="investigation")
+ 
+         thought_row = core.get(self.alice, "legacy-thought")
+         self.assertIsNotNone(thought_row)

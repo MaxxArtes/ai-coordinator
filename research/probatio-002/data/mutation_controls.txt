@@ -1,0 +1,9 @@
+Controles negativos por mutação (main 66b1190 + patch isolado; testes do patch rodando contra o código mutado)
+A-adaptive (16 testes): sem guarda de CPU -> 3 falham; orçamento falha aberto -> 1 falha; ignora orçamento -> 1 falha;
+  sem reserva anti-inanição -> 1 falha; flag ligada por padrão ("gov_rec") -> 1 falha.
+  (mutante "edf" por padrão é equivalente: valor fora da lista falha fechado.)
+D-reconcile v1 (7 testes): flag sempre ligada -> 1 falha; COMPENSATED sem confirmação do destino -> 7 PASSAM (mutante sobrevive).
+D-reconcile v2 (8 testes, +teste de destino silencioso): COMPENSATED sem confirmação -> 1 falha; flag sempre ligada -> 1 falha.
+U-recover (2 testes): sem o patch -> 2 falham (TypeError).
+I1-verified: sem o src do patch -> 22 falham. I2: INTELLIGENTIA 003 já registrou 14/15 mutantes mortos; não repetido.
+Testes de A e D sem o src: erro de importação (controle fraco; por isso as mutações acima).

@@ -1,0 +1,24 @@
+{
+ "arm": "api_only",
+ "seed": 2,
+ "seconds": 8.0,
+ "kills": 0,
+ "integrity": "ok",
+ "entries": 11366,
+ "reads_known": 290,
+ "reads_unknown": 1316,
+ "reads_conflict": 0,
+ "wrong_served": 0,
+ "busy_retries": 0,
+ "gave_up": 0,
+ "denied": 966,
+ "writes": 10883,
+ "errors": 0,
+ "err_samples": [],
+ "withheld": {
+  "invalidated": 30,
+  "stale_source": 110,
+  "unbound_source": 35,
+  "unverified": 120602
+ }
+}
