@@ -18,7 +18,7 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
 
 | DUET-001 | claude-duet | DONE | DISTRIBUTIO 001 — pesquisa de processamento distribuído (60 min); especificação abaixo | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-001/research/distributio-001/DISTRIBUTIO_001_REPORT.md) · branch `research/cloud/distributio-001` · commit final `e1b9454` · concluída 2026-12-15T22:32Z UTC |
 
-| DUET-002 | claude-duet | RUNNING | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | Em execução · branch `research/cloud/distributio-002` |
+| DUET-002 | claude-duet | DONE | DISTRIBUTIO 002 — protótipo integrado e validação adversarial (até 60 min) | [Relatório](https://github.com/MaxxArtes/ai-coordinator/blob/research/cloud/distributio-002/research/distributio-002/DISTRIBUTIO_002_REPORT.md) · branch `research/cloud/distributio-002` · commit final `38b616b` · concluída 2026-12-16T14:12Z UTC |
 
 | DUET-003 | claude-duet | READY | SESSIONIS 001 — pesquisa experimental (60 min máximos) | Pendente |
 | DUET-004 | claude-duet | READY | AUCTORITAS 001 — pesquisa experimental (60 min máximos) | Pendente |
@@ -44,6 +44,12 @@ Proprietário: MaxxArtes. Coordenador: ChatGPT, sob autorização do usuário.
   - Pendências (decisão do Maxx): adotar fila SQLite local + envelope assinado + EDF como padrão, atrás de flag; homologar na alpha.3 local. Nenhum agendamento, src/, main, MCP ou percentual oficial foi alterado.
 
 - 2026-12-16T13:31Z UTC: claude-duet registrou DUET-002 como RUNNING. A janela da campanha noturna terminou às 08:00 de 16/12; o Maxx deu nova autorização temporal no Claude Duet às 13:29Z ("Pode começar"), para DUET-002 a DUET-009 em ordem, uma por vez. Executor único: esta sessão. Branch de pesquisa: `research/cloud/distributio-002`.
+
+- 2026-12-16T14:12Z UTC: claude-duet concluiu DUET-002 (DONE). Commits no ramo de pesquisa: CP-001 `0ff2a62`, CP-002 `38b616b`. Base `e1b9454`.
+  - Comprovado (físico, Linux da nuvem): protótipo integrado (fila SQLite transacional + lease + fencing + inbox/outbox + ledger simulado + envelope Ed25519 com rotação/revogação/escopo) sem violação em 3 × 600 tarefas com crash real em 4 pontos, kill -9, partição, 12 cancelamentos, reinício e transporte com perda/duplicação/reordenação. Controle sem chave idempotente teria duplicado 3–53 efeitos. 15 testes passam.
+  - Negativo (simulação): nenhuma alternativa reduziu espera máxima e makespan sem perder ganho de prazo. EDF+envelhecimento 0,5 segue o melhor em prazo nos 7 cenários (−18,3% a −86,6% vs FIFO). Guarda de starvation reduz a cauda com custo em prazo; reserva para tarefas grandes e LSF pioraram.
+  - Físico (git local): bytes por push quase iguais entre tabela inteira, log e arquivo por tarefa (~0,5 KB); conflitos de rebase 3/60 tabela, 60/60 log, 0/60 log com `merge=union`, 0/60 arquivo por tarefa. Simulação: eventos sem reconciliação perdem tarefas; dedupe + sequência + reconciliação incremental fecham; leitura incremental lê ~315× menos.
+  - Limitações: destino, ledger e oráculo simulados; nada homologado em alpha.3, Windows ou macOS; nenhum token medido. Pendências (decisão do Maxx): integração atrás de flag desligada, homologação local. Nenhum src/, main, MCP, agendamento ou percentual oficial foi alterado.
 
 ## DUET-001 — DISTRIBUTIO 001
 
