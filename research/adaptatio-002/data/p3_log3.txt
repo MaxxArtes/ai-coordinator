@@ -1,0 +1,8 @@
+seed 24 270
+seed 25 540
+seed 26 810
+seed 27 1080
+seed 28 1350
+seed 29 1620
+seed 30 1890
+seed 31 2160

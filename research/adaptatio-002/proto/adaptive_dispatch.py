@@ -55,7 +55,7 @@ class Dispatcher:
                  big_threshold: float = 40, ewma: float = 0.3, slack_mult: float = 2.0,
                  slack_add: float = 60, share_penalty: float = 400,
                  predictor: Optional[Callable[[Task], float]] = None, fallback_est: float = 10.0,
-                 reserve_after: Optional[float] = 250):
+                 reserve_after: Optional[float] = 1000):
         self.cap = cpu_capacity
         self.aging = aging
         self.comps = frozenset(components)

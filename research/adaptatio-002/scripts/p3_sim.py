@@ -6,7 +6,7 @@ the GOVERNANTIA 002 world (3 local + 3 cloud agents, budgets, adversaries), exte
   * scenario adv_adaptive: project 2 is honest for its first 40% of tasks, then sends big work
     declared small (games the calibration EWMA),
   * policies: fifo, edf_a05 (rollback), gov_norsv (GOVERNANTIA 002 recommendation, no
-    reservation), gov_rec (with head-of-line reservation found necessary here).
+    reservation), gov_rsv250 / gov_rsv1000 (head-of-line reservation after 250 / 1000 ticks).
 """
 import json, math, os, random, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,9 +53,13 @@ def run(seed, scen, pol, pred, contention):
 
     cpu_cap = 2 if scen in ("cpu_tight", "combined") else 4
     eff = cpu_cap * (0.85 if contention == "measured" else 1.0)
-    real_pol = "gov_rec" if pol == "gov_norsv" else pol
-    d = make_dispatcher(real_pol, cpu_capacity=cpu_cap, predictor=predictor,
-                        **({"reserve_after": None} if pol == "gov_norsv" else {}))
+    kw = {}
+    if pol == "gov_norsv":
+        kw["reserve_after"] = None
+    elif pol.startswith("gov_rsv"):
+        kw["reserve_after"] = float(pol[7:])
+    d = make_dispatcher("gov_rec" if pol.startswith("gov_") else pol, cpu_capacity=cpu_cap,
+                        predictor=predictor, **kw)
     by = {t["id"]: t for t in tasks}
     obj = {t["id"]: Task(t["id"], t["proj"], t["arr"], t["dl"]) for t in tasks}
     queue, busy = [], [None] * 6
@@ -115,10 +119,10 @@ def run(seed, scen, pol, pred, contention):
     return m
 
 
-def main(out, nseeds):
+def main(out, seeds):
     rows = []
-    pols = ("fifo", "edf_a05", "gov_norsv", "gov_rec")
-    for s in range(nseeds):
+    pols = ("fifo", "edf_a05", "gov_norsv", "gov_rsv250", "gov_rsv1000")
+    for s in seeds:
         for sc in SCEN:
             for pr in ("good", "bad", "broken"):
                 for c in ("assumed", "measured"):
@@ -129,4 +133,5 @@ def main(out, nseeds):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    a, b = map(int, sys.argv[2].split(":"))
+    main(sys.argv[1], range(a, b))

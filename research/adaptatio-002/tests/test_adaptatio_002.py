@@ -93,7 +93,7 @@ class CpuGuard(unittest.TestCase):
         self.assertIsNone(self._stream(reserve_after=None))
 
     def test_starvation_fixed_by_reservation(self):
-        start = self._stream(reserve_after=250)
+        start = self._stream(reserve_after=1000)
         self.assertIsNotNone(start)
         # Aging puts the heavy task first in EDF order once 5000 - 0.5 t drops below the key of
         # the newest light tasks (about t + 30, i.e. t ~ 3300); from then on the reservation

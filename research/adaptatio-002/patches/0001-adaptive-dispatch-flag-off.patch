@@ -1,6 +1,6 @@
-From 0313ae22c3988b317a08bc7f42604f330b12258f Mon Sep 17 00:00:00 2001
+From 3dc7812e5c682d8ab280ff502edf99a28dc83be8 Mon Sep 17 00:00:00 2001
 From: claude-duet <claude-duet@users.noreply.github.com>
-Date: Wed, 16 Dec 2026 17:22:38 +0000
+Date: Wed, 16 Dec 2026 18:05:53 +0000
 Subject: [PATCH] feat(scheduler): isolated governed EDF dispatcher behind
  AI_COORDINATOR_SCHEDULER flag (off by default) [ADAPTATIO 002, research
  patch]
@@ -14,7 +14,7 @@ Subject: [PATCH] feat(scheduler): isolated governed EDF dispatcher behind
 
 diff --git a/src/ai_coordinator/adaptive_dispatch.py b/src/ai_coordinator/adaptive_dispatch.py
 new file mode 100644
-index 0000000..4801fea
+index 0000000..e513bb9
 --- /dev/null
 +++ b/src/ai_coordinator/adaptive_dispatch.py
 @@ -0,0 +1,189 @@
@@ -75,7 +75,7 @@ index 0000000..4801fea
 +                 big_threshold: float = 40, ewma: float = 0.3, slack_mult: float = 2.0,
 +                 slack_add: float = 60, share_penalty: float = 400,
 +                 predictor: Optional[Callable[[Task], float]] = None, fallback_est: float = 10.0,
-+                 reserve_after: Optional[float] = 250):
++                 reserve_after: Optional[float] = 1000):
 +        self.cap = cpu_capacity
 +        self.aging = aging
 +        self.comps = frozenset(components)
@@ -209,7 +209,7 @@ index 0000000..4801fea
 +    return None if v not in ALLOWED or v == "off" else v
 diff --git a/tests/test_adaptive_dispatch.py b/tests/test_adaptive_dispatch.py
 new file mode 100644
-index 0000000..035cfd4
+index 0000000..67ac174
 --- /dev/null
 +++ b/tests/test_adaptive_dispatch.py
 @@ -0,0 +1,163 @@
@@ -307,7 +307,7 @@ index 0000000..035cfd4
 +        self.assertIsNone(self._stream(reserve_after=None))
 +
 +    def test_starvation_fixed_by_reservation(self):
-+        start = self._stream(reserve_after=250)
++        start = self._stream(reserve_after=1000)
 +        self.assertIsNotNone(start)
 +        # Aging puts the heavy task first in EDF order once 5000 - 0.5 t drops below the key of
 +        # the newest light tasks (about t + 30, i.e. t ~ 3300); from then on the reservation
