@@ -1,0 +1,12 @@
+M1 aceita NaN: MORTA (6 failed, 15 passed in 0.36s)
+M2 aceita negativo: MORTA (4 failed, 17 passed in 0.33s)
+M3 aceita infinito: MORTA (2 failed, 19 passed in 0.37s)
+M4 custo inválido mantém proveniência: MORTA (8 failed, 13 passed in 0.34s)
+M5 custo inválido mantém total: MORTA (1 failed, 20 passed in 0.34s)
+M6 ignora componente de entrada: MORTA (3 failed, 18 passed in 0.37s)
+M7 duração inválida segue medida: MORTA (3 failed, 18 passed in 0.36s)
+M8 durações parciais voltam ao max(0): MORTA (1 failed, 20 passed in 0.31s)
+M9 total de tokens declarado prevalece: MORTA (2 failed, 19 passed in 0.30s)
+M10 run_task sem normalizar a saída: MORTA (3 failed, 18 passed in 0.37s)
+M11 baseline sem default=str: MORTA (1 failed, 20 passed in 0.36s)
+total: 11/11 mortas

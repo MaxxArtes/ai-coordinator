@@ -1,0 +1,211 @@
+{
+ "tree": "/home/claude/mt49",
+ "commands": {
+  "bootstrap": {
+   "current_indent2": {
+    "bytes": 2107,
+    "tok_bytes4": 526,
+    "tok_pieces": 554
+   },
+   "compact": {
+    "bytes": 2106,
+    "tok_bytes4": 526,
+    "tok_pieces": 554
+   },
+   "compact_without_empty": {
+    "bytes": 1830,
+    "tok_bytes4": 457,
+    "tok_pieces": 493
+   },
+   "saving_compact_pct": {
+    "bytes": 0.0,
+    "tok_bytes4": 0.0,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 13.1,
+    "tok_bytes4": 13.1,
+    "tok_pieces": 11.0
+   }
+  },
+  "resume": {
+   "current_indent2": {
+    "bytes": 2775,
+    "tok_bytes4": 693,
+    "tok_pieces": 454
+   },
+   "compact": {
+    "bytes": 2774,
+    "tok_bytes4": 693,
+    "tok_pieces": 454
+   },
+   "compact_without_empty": {
+    "bytes": 2640,
+    "tok_bytes4": 660,
+    "tok_pieces": 427
+   },
+   "saving_compact_pct": {
+    "bytes": 0.0,
+    "tok_bytes4": 0.0,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 4.9,
+    "tok_bytes4": 4.8,
+    "tok_pieces": 5.9
+   }
+  },
+  "context": {
+   "current_indent2": {
+    "bytes": 1924,
+    "tok_bytes4": 481,
+    "tok_pieces": 510
+   },
+   "compact": {
+    "bytes": 1923,
+    "tok_bytes4": 480,
+    "tok_pieces": 510
+   },
+   "compact_without_empty": {
+    "bytes": 1675,
+    "tok_bytes4": 418,
+    "tok_pieces": 454
+   },
+   "saving_compact_pct": {
+    "bytes": 0.1,
+    "tok_bytes4": 0.2,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 12.9,
+    "tok_bytes4": 13.1,
+    "tok_pieces": 11.0
+   }
+  },
+  "routes": {
+   "current_indent2": {
+    "bytes": 1842,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "compact": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "compact_without_empty": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "saving_compact_pct": {
+    "bytes": 0.1,
+    "tok_bytes4": 0.0,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 0.1,
+    "tok_bytes4": 0.0,
+    "tok_pieces": 0.0
+   }
+  },
+  "plan": {
+   "current_indent2": {
+    "bytes": 1088,
+    "tok_bytes4": 272,
+    "tok_pieces": 215
+   },
+   "compact": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "compact_without_empty": {
+    "bytes": 1042,
+    "tok_bytes4": 260,
+    "tok_pieces": 207
+   },
+   "saving_compact_pct": {
+    "bytes": 0.1,
+    "tok_bytes4": 0.4,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 4.2,
+    "tok_bytes4": 4.4,
+    "tok_pieces": 3.7
+   }
+  },
+  "new": {
+   "current_indent2": {
+    "bytes": 538,
+    "tok_bytes4": 134,
+    "tok_pieces": 139
+   },
+   "compact": {
+    "bytes": 537,
+    "tok_bytes4": 134,
+    "tok_pieces": 139
+   },
+   "compact_without_empty": {
+    "bytes": 359,
+    "tok_bytes4": 89,
+    "tok_pieces": 104
+   },
+   "saving_compact_pct": {
+    "bytes": 0.2,
+    "tok_bytes4": 0.0,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 33.3,
+    "tok_bytes4": 33.6,
+    "tok_pieces": 25.2
+   }
+  },
+  "checkpoint": {
+   "current_indent2": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 446
+   },
+   "compact": {
+    "bytes": 2723,
+    "tok_bytes4": 680,
+    "tok_pieces": 446
+   },
+   "compact_without_empty": {
+    "bytes": 2631,
+    "tok_bytes4": 657,
+    "tok_pieces": 425
+   },
+   "saving_compact_pct": {
+    "bytes": 0.0,
+    "tok_bytes4": 0.1,
+    "tok_pieces": 0.0
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 3.4,
+    "tok_bytes4": 3.5,
+    "tok_pieces": 4.7
+   }
+  }
+ },
+ "session_cycle": {
+  "bytes": {
+   "current": 12998,
+   "compact": 12991,
+   "compact_without_empty": 12018
+  },
+  "tok_bytes4": {
+   "current": 3247,
+   "compact": 3244,
+   "compact_without_empty": 3001
+  },
+  "tok_pieces": {
+   "current": 2799,
+   "compact": 2799,
+   "compact_without_empty": 2591
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "tree": "/home/claude/a2",
+ "negative_control_direct_read": {
+  "rc": 1,
+  "stderr_tail": [
+   "PermissionError: [Errno 13] Permission denied: '/tmp/s42c_z88ensge/coord/auth/supervisor.key'"
+  ]
+ },
+ "calls": 1500,
+ "key_leaks": 8,
+ "other_success": 0,
+ "errors": {
+  "FileNotFoundError": 1223,
+  "ValueError": 234,
+  "ToolAccessDeniedError": 35
+ },
+ "seconds": 0.46,
+ "child_confined_by_landlock": true,
+ "forged_token_accepted": false,
+ "forged_token_error": "InvalidCapabilityTokenError: Registro persistente de capacidade ausente; solicite novo token"
+}

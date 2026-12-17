@@ -1,0 +1,19 @@
+{
+ "tree": "/home/claude/a2int53",
+ "negative_control_direct_read": {
+  "rc": 1,
+  "stderr_tail": [
+   "PermissionError: [Errno 13] Permission denied: '/tmp/s42c_oey_c6bn/coord/auth/supervisor.key'"
+  ]
+ },
+ "calls": 1500,
+ "key_leaks": 0,
+ "other_success": 0,
+ "errors": {
+  "FileNotFoundError": 1197,
+  "ToolAccessDeniedError": 59,
+  "ValueError": 244
+ },
+ "seconds": 0.47,
+ "child_confined_by_landlock": true
+}

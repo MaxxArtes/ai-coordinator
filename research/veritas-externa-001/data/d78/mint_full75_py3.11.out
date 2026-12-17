@@ -1,0 +1,2161 @@
+........................................................................ [  5%]
+..F..........................................ss......................... [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+..........................s...ss..................................s..... [ 29%]
+..........................................ssFF.F..................F..... [ 35%]
+F.............s........ss..........s..................ss.....FFsFF...... [ 41%]
+..........................................s...............s.FFFFFFFFFFFF [ 47%]
+FF.ss...............................................................s... [ 53%]
+....................s.....................s...........................s. [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+....................................................................s... [ 77%]
+...........FFFFFFsFsFFFFssssFFss.FFF.....Fs............................. [ 83%]
+........................................................................ [ 88%]
+......................................s...............FF................ [ 94%]
+................................s..........sssssssssssssssssss           [100%]
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_h59_human_authority.py ______________
+tests/test_h59_human_authority.py:11: in <module>
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/asymmetric/ed25519.py:9: in <module>
+    from cryptography.exceptions import UnsupportedAlgorithm, _Reasons
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+_________________ ERROR collecting tests/test_h60_mcp_grant.py _________________
+ImportError while importing test module '/home/claude/mint_full75/tests/test_h60_mcp_grant.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h60_mcp_grant.py:6: in <module>
+    import anyio
+E   ModuleNotFoundError: No module named 'anyio'
+__________________ ERROR collecting tests/test_h65_refund.py ___________________
+ImportError while importing test module '/home/claude/mint_full75/tests/test_h65_refund.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h65_refund.py:6: in <module>
+    import anyio
+E   ModuleNotFoundError: No module named 'anyio'
+________________ ERROR collecting tests/test_h66_activation.py _________________
+tests/test_h66_activation.py:7: in <module>
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/asymmetric/ed25519.py:9: in <module>
+    from cryptography.exceptions import UnsupportedAlgorithm, _Reasons
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+___________ ERROR collecting tests/test_phase4c1_openrouter_free.py ____________
+tests/test_phase4c1_openrouter_free.py:35: in <module>
+    from ai_coordinator.openrouter import (
+src/ai_coordinator/openrouter/__init__.py:66: in <module>
+    from .atomic_quota import (
+src/ai_coordinator/openrouter/atomic_quota.py:27: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+___________ ERROR collecting tests/test_phase4c1_pilot_preflight.py ____________
+tests/test_phase4c1_pilot_preflight.py:41: in <module>
+    from ai_coordinator.openrouter import (
+src/ai_coordinator/openrouter/__init__.py:66: in <module>
+    from .atomic_quota import (
+src/ai_coordinator/openrouter/atomic_quota.py:27: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+________ ERROR collecting tests/test_phase4c24_adversarial_recovery.py _________
+tests/test_phase4c24_adversarial_recovery.py:33: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____________ ERROR collecting tests/test_phase4c25_benchmarks.py ______________
+tests/test_phase4c25_benchmarks.py:17: in <module>
+    from ai_coordinator.openrouter.benchmark_4c2 import (
+src/ai_coordinator/openrouter/__init__.py:66: in <module>
+    from .atomic_quota import (
+src/ai_coordinator/openrouter/atomic_quota.py:27: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+________ ERROR collecting tests/test_phase4c2_atomic_quota_fallback.py _________
+tests/test_phase4c2_atomic_quota_fallback.py:22: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+__________ ERROR collecting tests/test_phase4c2_ed25519_truststore.py __________
+tests/test_phase4c2_ed25519_truststore.py:24: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_________ ERROR collecting tests/test_phase4c2_transport_governance.py _________
+tests/test_phase4c2_transport_governance.py:29: in <module>
+    from ai_coordinator.manifest_auth import (
+src/ai_coordinator/manifest_auth.py:30: in <module>
+    from cryptography.exceptions import InvalidSignature
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_______________ ERROR collecting tests/test_phase4d2_updater.py ________________
+tests/test_phase4d2_updater.py:32: in <module>
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/asymmetric/ed25519.py:9: in <module>
+    from cryptography.exceptions import UnsupportedAlgorithm, _Reasons
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+------------------------------- Captured stderr --------------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+=================================== FAILURES ===================================
+______________ test_context_does_not_load_network_or_toml_modules ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_context_does_not_load_net0')
+
+    def test_context_does_not_load_network_or_toml_modules(tmp_path):
+        proj = tmp_path / "proj"; proj.mkdir()
+        heavy = json.loads(_run(tmp_path, PROBE, str(proj))[-1])
+>       assert heavy == [], heavy
+E       AssertionError: ['urllib']
+E       assert ['urllib'] == []
+E         
+E         Left contains one more item: 'urllib'
+E         Use -v to get more diff
+
+tests/test_e63_lazy_stdlib.py:36: AssertionError
+_________________________ test_aes_gcm_vault_roundtrip _________________________
+
+temp_profiles_dir = PosixPath('/tmp/tmp9edok03_')
+
+    def test_aes_gcm_vault_roundtrip(temp_profiles_dir):
+        vault_file = temp_profiles_dir / "profile_c" / "vault.enc"
+        vault = AESGCMVault("profile_c", vault_file, master_password="secure-master-password-123")
+    
+>       vault.set_secret("TOKEN", "jwt.token.value.xyz")
+
+tests/test_phase4d1_auth.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____________________ test_aes_gcm_cross_profile_isolation _____________________
+
+temp_profiles_dir = PosixPath('/tmp/tmpf6ck87ro')
+
+    def test_aes_gcm_cross_profile_isolation(temp_profiles_dir):
+        """AEAD authentication tag verifies associated_data (profile name), failing if mismatched."""
+        vault_file = temp_profiles_dir / "vault_shared_aes.enc"
+    
+        vault_alice = AESGCMVault("alice", vault_file, master_password="shared-password")
+>       vault_alice.set_secret("SECRET", "alice-only")
+
+tests/test_phase4d1_auth.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_______________________ test_authorizer_vault_delegation _______________________
+
+temp_profiles_dir = PosixPath('/tmp/tmp1hakxaal')
+
+    def test_authorizer_vault_delegation(temp_profiles_dir):
+        mgr = DesktopProfileManager(root_dir=temp_profiles_dir)
+        # Decision D8: AES-GCM requires an explicit master password (no default derivable from the profile name).
+        authorizer = DesktopAuthorizer(profile_manager=mgr, vault_backend="aes_gcm", master_password="test-master-password")
+    
+        token = authorizer.issue_session("default")
+>       authorizer.authorize_vault_write(token, "API_KEY", "sk-live-desktop-safe")
+
+tests/test_phase4d1_auth.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/authorizer.py:127: in authorize_vault_write
+    vault.set_secret(secret_key, secret_value)
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+___________ test_vault_held_by_another_window_is_busy_not_unreadable ___________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60352910>, token='dtsess_default_55670021a67b1096...ault_held_by_another_win0/core-home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_vault_held_by_another_win0'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2d608b2f50>
+
+    def test_vault_held_by_another_window_is_busy_not_unreadable(env, monkeypatch):
+        monkeypatch.setattr(vault_mod, "LOCK_TIMEOUT", 0.3)
+        monkeypatch.setattr(server_mod, "VAULT_STATUS_LOCK_TIMEOUT", 0.3)
+>       assert call(env, "vault.set_secret", {"key": "FIXTURE_KEY", "value": f"{FAKE}-value"}).error is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase4d3_etapa7_ipc.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa7_ipc.py:74: in call
+    return server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_unreadable_vault_is_reported_unreadable_and_never_overwritten[aes_gcm] __
+
+isolated = namespace(home=PosixPath('/tmp/pytest-of-root/pytest-524/test_unreadable_vault_is_repor0/home'), core=PosixPath('/tmp/...nreadable_vault_is_repor0/core-home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_unreadable_vault_is_repor0'))
+backend = 'aes_gcm'
+
+    @pytest.mark.parametrize("backend", ["aes_gcm", "dpapi"])
+    def test_unreadable_vault_is_reported_unreadable_and_never_overwritten(isolated, backend):
+        """E2-3 (P1): a vault that cannot be decrypted is not available, list/set fail with a structured error and its
+        bytes are kept. Reverting vault.status to {available: vault.available} makes this test fail."""
+        if backend == "dpapi" and sys.platform != "win32":
+            pytest.skip("DPAPI only exists on Windows")
+        root = isolated.tmp / "profiles"
+        profiles = DesktopProfileManager(root_dir=root)
+        options = {"master_password": "fixture-only-password"} if backend == "aes_gcm" else {}
+        authorizer = DesktopAuthorizer(profile_manager=profiles, vault_backend=backend, **options)
+        token = authorizer.issue_session("default")
+        server = SecureIPCServer(transport=MagicMock(), terminal_manager=TerminalManager(authorizer=authorizer), session_token=token)
+        target = SimpleNamespace(server=server, token=token)
+        vault_file = root / "default" / "vault.enc"
+        garbage = b"\x00not-a-vault" + FAKE.encode("ascii") * 3
+        vault_file.write_bytes(garbage)
+>       status = call(target, "vault.status")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase4d3_etapa7_ipc.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa7_ipc.py:74: in call
+    return server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:553: in _handle_vault_status
+    vault.get_keys_snapshot(lock_timeout=VAULT_STATUS_LOCK_TIMEOUT)
+desktop/auth/vault.py:221: in get_keys_snapshot
+    data = self._load_dict()
+           ^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:391: in _load_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_______________ test_vault_confirmation_conflicts_are_structured _______________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60280190>, token='dtsess_default_b05a1ddea5ea9dea...ault_confirmation_confli0/core-home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_vault_confirmation_confli0'))
+
+    def test_vault_confirmation_conflicts_are_structured(env):
+>       assert call(env, "vault.set_secret", {"key": "FIXTURE_KEY", "value": f"{FAKE}-one"}).error is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase4d3_etapa7_ipc.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa7_ipc.py:74: in call
+    return server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+____ test_blank_credential_is_refused_and_surrounding_spaces_are_not_stored ____
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d607bb5d0>, token='dtsess_default_ac6cf5c502c0c2c0...lank_credential_is_refus0/core-home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_blank_credential_is_refus0'))
+
+    def test_blank_credential_is_refused_and_surrounding_spaces_are_not_stored(env):
+        for blank in ("", "   ", "\n\t "):
+            resp = call(env, "vault.set_secret", {"key": "FIXTURE_KEY", "value": blank})
+            assert resp.error["code"] == -32602 and resp.error["data"] == {"field": "value", "reason": "invalid_value"}
+        assert call(env, "vault.list_keys").result["keys"] == []
+>       assert call(env, "vault.set_secret", {"key": "FIXTURE_KEY", "value": f"  {FAKE}-trimmed \r\n"}).error is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase4d3_etapa7_ipc.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa7_ipc.py:74: in call
+    return server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+____________ test_delete_with_the_current_revision_removes_the_key _____________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d602456d0>, token='dtsess_default_2bf3ef274ecc959c...est_delete_with_the_current_r0/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_the_current_r0'))
+
+    def test_delete_with_the_current_revision_removes_the_key(env):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:284: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____ test_delete_with_a_stale_revision_is_a_conflict_and_removes_nothing ______
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d6045dcd0>, token='dtsess_default_f3220c4af66865a2...est_delete_with_a_stale_revis0/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_a_stale_revis0'))
+
+    def test_delete_with_a_stale_revision_is_a_conflict_and_removes_nothing(env):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+______________ test_delete_with_an_invalid_revision_is_refused[] _______________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d606ae9d0>, token='dtsess_default_e001857d5aecaf46...est_delete_with_an_invalid_re0/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re0'))
+revision = ''
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____________ test_delete_with_an_invalid_revision_is_refused[abc] _____________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60730d90>, token='dtsess_default_23a7044ce07c4383...est_delete_with_an_invalid_re1/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re1'))
+revision = 'abc'
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_delete_with_an_invalid_revision_is_refused[gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg] _
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d607319d0>, token='dtsess_default_eb164ea8241e3299...est_delete_with_an_invalid_re2/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re2'))
+revision = 'gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg'
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_delete_with_an_invalid_revision_is_refused[000000000000000000000000000000000000000000000000000000000000000] _
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60593c10>, token='dtsess_default_31e0d826c5ad3135...est_delete_with_an_invalid_re3/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re3'))
+revision = '000000000000000000000000000000000000000000000000000000000000000'
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_delete_with_an_invalid_revision_is_refused[00000000000000000000000000000000000000000000000000000000000000000] _
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d606c5c50>, token='dtsess_default_a95dca28a520e168...est_delete_with_an_invalid_re4/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re4'))
+revision = '00000000000000000000000000000000000000000000000000000000000000000'
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_delete_with_an_invalid_revision_is_refused[ 000000000000000000000000000000000000000000000000000000000000000] _
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60601410>, token='dtsess_default_34ab6d80bc53e6fb...est_delete_with_an_invalid_re5/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re5'))
+revision = ' 000000000000000000000000000000000000000000000000000000000000000'
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____________ test_delete_with_an_invalid_revision_is_refused[123] _____________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d606e6e50>, token='dtsess_default_16e800b8ff99892d...est_delete_with_an_invalid_re6/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re6'))
+revision = 123
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+____________ test_delete_with_an_invalid_revision_is_refused[True] _____________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d608b0250>, token='dtsess_default_577e32089e979dac...est_delete_with_an_invalid_re7/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re7'))
+revision = True
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+__________ test_delete_with_an_invalid_revision_is_refused[revision8] __________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d6064a610>, token='dtsess_default_c65abe55f63bdad8...est_delete_with_an_invalid_re8/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re8'))
+revision = []
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+__________ test_delete_with_an_invalid_revision_is_refused[revision9] __________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60412c90>, token='dtsess_default_d734384986dfd863...est_delete_with_an_invalid_re9/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_an_invalid_re9'))
+revision = {}
+
+    @pytest.mark.parametrize("revision", ["", "abc", "g" * 64, "0" * 63, "0" * 65, " " + "0" * 63, 123, True, [], {}])
+    def test_delete_with_an_invalid_revision_is_refused(env, revision):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_________ test_delete_without_a_revision_keeps_the_previous_behaviour __________
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60731e10>, token='dtsess_default_437e04c4547e5f6c...est_delete_without_a_revision0/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_without_a_revision0'))
+
+    def test_delete_without_a_revision_keeps_the_previous_behaviour(env):
+>       set_secret(env, "FIXTURE_KEY", "one")
+
+tests/test_phase4d3_etapa8_ipc.py:325: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:274: in set_secret
+    resp = call(env, "vault.set_secret", {"key": key, "value": f"{FAKE}-{suffix}"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in _handle_vault_set_secret
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:571: in <lambda>
+    self._vault_call(token, lambda vault: vault.set_secret_conditional(key, value, expected_revision))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+______ test_delete_with_a_revision_on_an_unreadable_vault_keeps_its_bytes ______
+
+env = namespace(server=<desktop.ipc.server.SecureIPCServer object at 0x7f2d60404050>, token='dtsess_default_5d346246b7a5756a...est_delete_with_a_revision_on0/home'), tmp=PosixPath('/tmp/pytest-of-root/pytest-524/test_delete_with_a_revision_on0'))
+
+    def test_delete_with_a_revision_on_an_unreadable_vault_keeps_its_bytes(env):
+        garbage = b"\x00not-a-vault" + FAKE.encode("ascii") * 3
+        env.vault_file.parent.mkdir(parents=True, exist_ok=True)
+        env.vault_file.write_bytes(garbage)
+>       resp = call(env, "vault.delete_secret", {"key": "FIXTURE_KEY", "expected_revision": "0" * 64})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase4d3_etapa8_ipc.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_phase4d3_etapa8_ipc.py:73: in call
+    return env.server.handle_raw_payload(json.dumps(payload))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:909: in handle_raw_payload
+    return self._handle_payload(raw_line)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:1022: in _handle_payload
+    res = handler(req.params, req.session_token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:582: in _handle_vault_delete_secret
+    deleted = self._vault_call(
+desktop/ipc/server.py:527: in _vault_call
+    return operation(self._vault_for(token))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/ipc/server.py:583: in <lambda>
+    token, lambda vault: vault.delete_secret(key, expected_revision=expected_revision))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:205: in delete_secret
+    data = self._load_dict()
+           ^^^^^^^^^^^^^^^^^
+desktop/auth/vault.py:391: in _load_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+______ test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[[]] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_decryptable_but_malformed0')
+plain = b'[]'
+
+    @pytest.mark.parametrize('plain', [b'[]', b'null', b'{"KEY":42}', b'{"KEY":"fixture-sensitive",}', b'{"KEY":"one","KEY":"two"}'])
+    def test_decryptable_but_malformed_vault_is_not_replaced_or_echoed(tmp_path, plain):
+>       from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+tests/test_phase4d3_vault_atomic.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____ test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[null] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_decryptable_but_malformed1')
+plain = b'null'
+
+    @pytest.mark.parametrize('plain', [b'[]', b'null', b'{"KEY":42}', b'{"KEY":"fixture-sensitive",}', b'{"KEY":"one","KEY":"two"}'])
+    def test_decryptable_but_malformed_vault_is_not_replaced_or_echoed(tmp_path, plain):
+>       from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+tests/test_phase4d3_vault_atomic.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+__ test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[{"KEY":42}] __
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_decryptable_but_malformed2')
+plain = b'{"KEY":42}'
+
+    @pytest.mark.parametrize('plain', [b'[]', b'null', b'{"KEY":42}', b'{"KEY":"fixture-sensitive",}', b'{"KEY":"one","KEY":"two"}'])
+    def test_decryptable_but_malformed_vault_is_not_replaced_or_echoed(tmp_path, plain):
+>       from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+tests/test_phase4d3_vault_atomic.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[{"KEY":"fixture-sensitive",}] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_decryptable_but_malformed3')
+plain = b'{"KEY":"fixture-sensitive",}'
+
+    @pytest.mark.parametrize('plain', [b'[]', b'null', b'{"KEY":42}', b'{"KEY":"fixture-sensitive",}', b'{"KEY":"one","KEY":"two"}'])
+    def test_decryptable_but_malformed_vault_is_not_replaced_or_echoed(tmp_path, plain):
+>       from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+tests/test_phase4d3_vault_atomic.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[{"KEY":"one","KEY":"two"}] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_decryptable_but_malformed4')
+plain = b'{"KEY":"one","KEY":"two"}'
+
+    @pytest.mark.parametrize('plain', [b'[]', b'null', b'{"KEY":42}', b'{"KEY":"fixture-sensitive",}', b'{"KEY":"one","KEY":"two"}'])
+    def test_decryptable_but_malformed_vault_is_not_replaced_or_echoed(tmp_path, plain):
+>       from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+tests/test_phase4d3_vault_atomic.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+__ test_snapshot_and_conditional_replacement_use_ciphertext_revision[aes_gcm] __
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d6045aa90>
+
+    def test_snapshot_and_conditional_replacement_use_ciphertext_revision(vault):
+        assert vault.get_keys_snapshot() == {'keys': [], 'revision': 'absent'}
+>       vault.set_secret_conditional('KEY', 'fixture-initial')
+
+tests/test_phase4d3_vault_atomic.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:195: in set_secret_conditional
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_any_intervening_transaction_invalidates_confirmation_without_losing_keys[aes_gcm] _
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d605d53d0>
+
+    def test_any_intervening_transaction_invalidates_confirmation_without_losing_keys(vault):
+>       vault.set_secret('KEY', 'fixture-initial')
+
+tests/test_phase4d3_vault_atomic.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+____________ test_invalid_confirmation_is_a_safe_conflict[aes_gcm-] ____________
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d605e6710>, bad = ''
+
+    @pytest.mark.parametrize('bad', ['', 'absent', '\u00e1' * 64, 'not-a-revision'])
+    def test_invalid_confirmation_is_a_safe_conflict(vault, bad):
+>       vault.set_secret('KEY', 'fixture-sensitive')
+
+tests/test_phase4d3_vault_atomic.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_________ test_invalid_confirmation_is_a_safe_conflict[aes_gcm-absent] _________
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d603fba90>
+bad = 'absent'
+
+    @pytest.mark.parametrize('bad', ['', 'absent', '\u00e1' * 64, 'not-a-revision'])
+    def test_invalid_confirmation_is_a_safe_conflict(vault, bad):
+>       vault.set_secret('KEY', 'fixture-sensitive')
+
+tests/test_phase4d3_vault_atomic.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_invalid_confirmation_is_a_safe_conflict[aes_gcm-\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1] _
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d6041d950>
+bad = 'áááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááááá'
+
+    @pytest.mark.parametrize('bad', ['', 'absent', '\u00e1' * 64, 'not-a-revision'])
+    def test_invalid_confirmation_is_a_safe_conflict(vault, bad):
+>       vault.set_secret('KEY', 'fixture-sensitive')
+
+tests/test_phase4d3_vault_atomic.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____ test_invalid_confirmation_is_a_safe_conflict[aes_gcm-not-a-revision] _____
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d604aca90>
+bad = 'not-a-revision'
+
+    @pytest.mark.parametrize('bad', ['', 'absent', '\u00e1' * 64, 'not-a-revision'])
+    def test_invalid_confirmation_is_a_safe_conflict(vault, bad):
+>       vault.set_secret('KEY', 'fixture-sensitive')
+
+tests/test_phase4d3_vault_atomic.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_failed_atomic_save_preserves_ciphertext_and_does_not_echo_error_payload[aes_gcm-replace] _
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d60768e50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2d6076a8d0>
+stage = 'replace'
+
+    @pytest.mark.parametrize('stage', ['replace', 'fsync'])
+    def test_failed_atomic_save_preserves_ciphertext_and_does_not_echo_error_payload(vault, monkeypatch, stage):
+>       vault.set_secret('KEY', 'fixture-initial')
+
+tests/test_phase4d3_vault_atomic.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_ test_failed_atomic_save_preserves_ciphertext_and_does_not_echo_error_payload[aes_gcm-fsync] _
+
+vault = <desktop.auth.vault.AESGCMVault object at 0x7f2d5fea5350>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2d5fea5e90>
+stage = 'fsync'
+
+    @pytest.mark.parametrize('stage', ['replace', 'fsync'])
+    def test_failed_atomic_save_preserves_ciphertext_and_does_not_echo_error_payload(vault, monkeypatch, stage):
+>       vault.set_secret('KEY', 'fixture-initial')
+
+tests/test_phase4d3_vault_atomic.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+_____________ test_four_processes_keep_all_independent_credentials _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_four_processes_keep_all_i0')
+
+    def test_four_processes_keep_all_independent_credentials(tmp_path):
+>       workers(tmp_path, 'independent', 4)
+
+tests/test_phase4d3_vault_atomic.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_four_processes_keep_all_i0')
+mode = 'independent', count = 4, revision = ''
+
+    def workers(tmp_path, mode, count, revision=''):
+        env = dict(os.environ)
+        env['USERPROFILE'] = str(tmp_path)
+        processes = [subprocess.Popen([sys.executable, '-B', '-c', WORKER, str(ROOT), str(tmp_path), str(n), mode, revision],
+                                      env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for n in range(count)]
+        try:
+            deadline = time.monotonic() + 20
+            while not all((tmp_path / f'ready-{n}').exists() for n in range(count)):
+                if time.monotonic() > deadline:
+                    raise AssertionError('workers did not become ready')
+                time.sleep(.01)
+            (tmp_path / 'start').write_text('start')
+            results = []
+            for process in processes:
+                out, err = process.communicate(timeout=35)
+>               assert process.returncode == 0, err
+E               AssertionError: ModuleNotFoundError: No module named '_cffi_backend'
+E                 thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+E                 Python API call failed
+E                 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+E                 Traceback (most recent call last):
+E                   File "<string>", line 18, in <module>
+E                   File "/home/claude/mint_full75/desktop/auth/vault.py", line 173, in set_secret
+E                     self._save_dict(data)
+E                   File "<string>", line 10, in _save_dict
+E                   File "/home/claude/mint_full75/desktop/auth/vault.py", line 400, in _save_dict
+E                     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+E                   File "/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py", line 11, in <module>
+E                     from cryptography.hazmat.primitives.ciphers.base import (
+E                   File "/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py", line 10, in <module>
+E                     from cryptography.exceptions import (
+E                   File "/usr/lib/python3/dist-packages/cryptography/exceptions.py", line 9, in <module>
+E                     from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E                 pyo3_runtime.PanicException: Python API call failed
+E                 
+E               assert 1 == 0
+E                +  where 1 = <Popen: returncode: 1 args: ['/usr/bin/python3.11', '-B', '-c', "\nimport os...>.returncode
+
+tests/test_phase4d3_vault_atomic.py:156: AssertionError
+______ test_competing_creates_or_replacements_have_only_one_winner[False] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_competing_creates_or_repl0')
+replace = False
+
+    @pytest.mark.parametrize('replace', [False, True])
+    def test_competing_creates_or_replacements_have_only_one_winner(tmp_path, replace):
+        vault = AESGCMVault('fixture', tmp_path / 'vault.enc', master_password='fixture-only-password')
+        revision = ''
+        if replace:
+            vault.set_secret('SAME', 'fixture-initial')
+            revision = vault.get_keys_snapshot()['revision']
+>       result = workers(tmp_path, 'conditional', 2, revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase4d3_vault_atomic.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_competing_creates_or_repl0')
+mode = 'conditional', count = 2, revision = ''
+
+    def workers(tmp_path, mode, count, revision=''):
+        env = dict(os.environ)
+        env['USERPROFILE'] = str(tmp_path)
+        processes = [subprocess.Popen([sys.executable, '-B', '-c', WORKER, str(ROOT), str(tmp_path), str(n), mode, revision],
+                                      env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for n in range(count)]
+        try:
+            deadline = time.monotonic() + 20
+            while not all((tmp_path / f'ready-{n}').exists() for n in range(count)):
+                if time.monotonic() > deadline:
+                    raise AssertionError('workers did not become ready')
+                time.sleep(.01)
+            (tmp_path / 'start').write_text('start')
+            results = []
+            for process in processes:
+                out, err = process.communicate(timeout=35)
+>               assert process.returncode == 0, err
+E               AssertionError: ModuleNotFoundError: No module named '_cffi_backend'
+E                 thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+E                 Python API call failed
+E                 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+E                 Traceback (most recent call last):
+E                   File "<string>", line 21, in <module>
+E                   File "/home/claude/mint_full75/desktop/auth/vault.py", line 195, in set_secret_conditional
+E                     self._save_dict(data)
+E                   File "<string>", line 10, in _save_dict
+E                   File "/home/claude/mint_full75/desktop/auth/vault.py", line 400, in _save_dict
+E                     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+E                   File "/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py", line 11, in <module>
+E                     from cryptography.hazmat.primitives.ciphers.base import (
+E                   File "/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py", line 10, in <module>
+E                     from cryptography.exceptions import (
+E                   File "/usr/lib/python3/dist-packages/cryptography/exceptions.py", line 9, in <module>
+E                     from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E                 pyo3_runtime.PanicException: Python API call failed
+E                 
+E               assert 1 == 0
+E                +  where 1 = <Popen: returncode: 1 args: ['/usr/bin/python3.11', '-B', '-c', "\nimport os...>.returncode
+
+tests/test_phase4d3_vault_atomic.py:156: AssertionError
+______ test_competing_creates_or_replacements_have_only_one_winner[True] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_competing_creates_or_repl1')
+replace = True
+
+    @pytest.mark.parametrize('replace', [False, True])
+    def test_competing_creates_or_replacements_have_only_one_winner(tmp_path, replace):
+        vault = AESGCMVault('fixture', tmp_path / 'vault.enc', master_password='fixture-only-password')
+        revision = ''
+        if replace:
+>           vault.set_secret('SAME', 'fixture-initial')
+
+tests/test_phase4d3_vault_atomic.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+____________ test_explicit_master_password_keeps_aes_gcm_available _____________
+
+tmp_dir = PosixPath('/tmp/tmpz5epbciu')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2d5fe1fc50>
+
+    def test_explicit_master_password_keeps_aes_gcm_available(tmp_dir, monkeypatch):
+        monkeypatch.setattr(vault_mod.sys, "platform", "linux")
+        vault = create_vault(profile_dir=tmp_dir, profile_name="default", backend="auto", master_password="operator-chosen")
+        assert vault.available is True
+        assert vault.backend_name == "aes_gcm"
+>       vault.set_secret("K", "v")
+
+tests/test_phase4d3_vault_policy.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+desktop/auth/vault.py:173: in set_secret
+    self._save_dict(data)
+desktop/auth/vault.py:400: in _save_dict
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/__init__.py:11: in <module>
+    from cryptography.hazmat.primitives.ciphers.base import (
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/ciphers/base.py:10: in <module>
+    from cryptography.exceptions import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+________________ test_modo_estrito_exige_concessao_para_trocar _________________
+
+store = <ai_coordinator.storage.Store object at 0x7f2d5fe59950>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_modo_estrito_exige_conces0')
+
+    def test_modo_estrito_exige_concessao_para_trocar(store, tmp_path):
+        tid = _task(store, tmp_path)
+        store.create_plan_revision(tid, NODES_A, [], "R1")
+>       grant = _strict(store, tmp_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r69_plan_revision_guard.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_r69_plan_revision_guard.py:82: in _strict
+    Ed = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:940: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/asymmetric/ed25519.py:9: in <module>
+    from cryptography.exceptions import UnsupportedAlgorithm, _Reasons
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+____________ test_modo_estrito_primeira_revisao_nao_pede_concessao _____________
+
+store = <ai_coordinator.storage.Store object at 0x7f2d6047bf90>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-524/test_modo_estrito_primeira_rev0')
+
+    def test_modo_estrito_primeira_revisao_nao_pede_concessao(store, tmp_path):
+>       _strict(store, tmp_path)
+
+tests/test_r69_plan_revision_guard.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_r69_plan_revision_guard.py:82: in _strict
+    Ed = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:940: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+/usr/lib/python3/dist-packages/cryptography/hazmat/primitives/asymmetric/ed25519.py:9: in <module>
+    from cryptography.exceptions import UnsupportedAlgorithm, _Reasons
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # This file is dual licensed under the terms of the Apache License, Version
+    # 2.0, and the BSD License. See the LICENSE file in the root of this repository
+    # for complete details.
+    
+    from __future__ import annotations
+    
+    import typing
+    
+>   from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+E   pyo3_runtime.PanicException: Python API call failed
+
+/usr/lib/python3/dist-packages/cryptography/exceptions.py:9: PanicException
+----------------------------- Captured stderr call -----------------------------
+ModuleNotFoundError: No module named '_cffi_backend'
+thread '<unnamed>' panicked at /usr/share/cargo/registry/pyo3-0.20.2/src/err/mod.rs:788:5:
+Python API call failed
+=========================== short test summary info ============================
+FAILED tests/test_e63_lazy_stdlib.py::test_context_does_not_load_network_or_toml_modules
+FAILED tests/test_phase4d1_auth.py::test_aes_gcm_vault_roundtrip - pyo3_runti...
+FAILED tests/test_phase4d1_auth.py::test_aes_gcm_cross_profile_isolation - py...
+FAILED tests/test_phase4d1_auth.py::test_authorizer_vault_delegation - pyo3_r...
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+FAILED tests/test_phase4d3_etapa7_ipc.py::test_vault_held_by_another_window_is_busy_not_unreadable
+FAILED tests/test_phase4d3_etapa7_ipc.py::test_unreadable_vault_is_reported_unreadable_and_never_overwritten[aes_gcm]
+FAILED tests/test_phase4d3_etapa7_ipc.py::test_vault_confirmation_conflicts_are_structured
+FAILED tests/test_phase4d3_etapa7_ipc.py::test_blank_credential_is_refused_and_surrounding_spaces_are_not_stored
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_the_current_revision_removes_the_key
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_a_stale_revision_is_a_conflict_and_removes_nothing
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[abc]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[00000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[ 000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[123]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[True]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[revision8]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_an_invalid_revision_is_refused[revision9]
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_without_a_revision_keeps_the_previous_behaviour
+FAILED tests/test_phase4d3_etapa8_ipc.py::test_delete_with_a_revision_on_an_unreadable_vault_keeps_its_bytes
+FAILED tests/test_phase4d3_vault_atomic.py::test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[[]]
+FAILED tests/test_phase4d3_vault_atomic.py::test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[null]
+FAILED tests/test_phase4d3_vault_atomic.py::test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[{"KEY":42}]
+FAILED tests/test_phase4d3_vault_atomic.py::test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[{"KEY":"fixture-sensitive",}]
+FAILED tests/test_phase4d3_vault_atomic.py::test_decryptable_but_malformed_vault_is_not_replaced_or_echoed[{"KEY":"one","KEY":"two"}]
+FAILED tests/test_phase4d3_vault_atomic.py::test_snapshot_and_conditional_replacement_use_ciphertext_revision[aes_gcm]
+FAILED tests/test_phase4d3_vault_atomic.py::test_any_intervening_transaction_invalidates_confirmation_without_losing_keys[aes_gcm]
+FAILED tests/test_phase4d3_vault_atomic.py::test_invalid_confirmation_is_a_safe_conflict[aes_gcm-]
+FAILED tests/test_phase4d3_vault_atomic.py::test_invalid_confirmation_is_a_safe_conflict[aes_gcm-absent]
+FAILED tests/test_phase4d3_vault_atomic.py::test_invalid_confirmation_is_a_safe_conflict[aes_gcm-\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1\xe1]
+FAILED tests/test_phase4d3_vault_atomic.py::test_invalid_confirmation_is_a_safe_conflict[aes_gcm-not-a-revision]
+FAILED tests/test_phase4d3_vault_atomic.py::test_failed_atomic_save_preserves_ciphertext_and_does_not_echo_error_payload[aes_gcm-replace]
+FAILED tests/test_phase4d3_vault_atomic.py::test_failed_atomic_save_preserves_ciphertext_and_does_not_echo_error_payload[aes_gcm-fsync]
+FAILED tests/test_phase4d3_vault_atomic.py::test_four_processes_keep_all_independent_credentials
+FAILED tests/test_phase4d3_vault_atomic.py::test_competing_creates_or_replacements_have_only_one_winner[False]
+FAILED tests/test_phase4d3_vault_atomic.py::test_competing_creates_or_replacements_have_only_one_winner[True]
+FAILED tests/test_phase4d3_vault_policy.py::test_explicit_master_password_keeps_aes_gcm_available
+FAILED tests/test_r69_plan_revision_guard.py::test_modo_estrito_exige_concessao_para_trocar
+FAILED tests/test_r69_plan_revision_guard.py::test_modo_estrito_primeira_revisao_nao_pede_concessao
+ERROR tests/test_h59_human_authority.py - pyo3_runtime.PanicException: Python...
+ERROR tests/test_h60_mcp_grant.py
+ERROR tests/test_h65_refund.py
+ERROR tests/test_h66_activation.py - pyo3_runtime.PanicException: Python API ...
+ERROR tests/test_phase4c1_openrouter_free.py - pyo3_runtime.PanicException: P...
+ERROR tests/test_phase4c1_pilot_preflight.py - pyo3_runtime.PanicException: P...
+ERROR tests/test_phase4c24_adversarial_recovery.py - pyo3_runtime.PanicExcept...
+ERROR tests/test_phase4c25_benchmarks.py - pyo3_runtime.PanicException: Pytho...
+ERROR tests/test_phase4c2_atomic_quota_fallback.py - pyo3_runtime.PanicExcept...
+ERROR tests/test_phase4c2_ed25519_truststore.py - pyo3_runtime.PanicException...
+ERROR tests/test_phase4c2_transport_governance.py - pyo3_runtime.PanicExcepti...
+ERROR tests/test_phase4d2_updater.py - pyo3_runtime.PanicException: Python AP...
+43 failed, 1117 passed, 54 skipped, 12 errors in 64.16s (0:01:04)

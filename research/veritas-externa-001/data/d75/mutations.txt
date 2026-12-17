@@ -1,0 +1,27 @@
+{
+ "T1_import_ansioso": {
+  "pego": true,
+  "saida": "1 failed in 0.22s"
+ },
+ "T2_nome_faltando": {
+  "pego": true,
+  "saida": "1 failed, 1 passed in 0.34s"
+ },
+ "T3_atributo_inexistente_vira_None": {
+  "pego": true,
+  "saida": "1 failed, 2 passed in 0.40s"
+ },
+ "T4_sem_import_no_registro": {
+  "pego": true,
+  "saida": "1 failed, 3 passed in 0.50s"
+ },
+ "T5_sem_import_na_consulta": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 2.54s"
+ },
+ "T6_sem_import_no_agregado": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 2.51s"
+ }
+}
+pegas: 6 de 6

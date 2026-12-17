@@ -1,0 +1,5 @@
+import 37.1 ms  first 24.8 ms  reopen 3.1 ms
+import 37.1 ms  first 22.5 ms  reopen 3.4 ms
+import 36.5 ms  first 21.2 ms  reopen 3.1 ms
+import 34.6 ms  first 23.0 ms  reopen 2.9 ms
+import 37.9 ms  first 24.5 ms  reopen 3.3 ms

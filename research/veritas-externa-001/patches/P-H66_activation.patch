@@ -1,0 +1,34 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 04:28:44.177489444 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 04:43:31.532815586 +0000
+@@ -2506,8 +2506,20 @@
+         caller_role: Optional[str] = None,
+         admin_override_reason: Optional[str] = None,
+         admin_token: Optional[str] = None,
++        human_grant: Optional[Any] = None,
+     ) -> PlanRevision:
+         """Safely activate a trajectory proposal, enforcing approval, optimistic fencing, worker isolation, clean resources, and invariant verification."""
++        # P-H66 (D66-1): ativar muda o plano ativo da tarefa; vale a mesma regra de quem aprova.
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode ativar proposta de trajetoria")
++        pending = self.get_trajectory_proposal(proposal_id)
++        if pending:
++            task_row = self.db.execute("SELECT project FROM tasks WHERE id=?", (pending.task_id,)).fetchone()
++            self._require_human_grant(
++                _human_authority.OP_DAG_APPROVE,
++                project=(task_row["project"] if task_row else None),
++                grant=human_grant,
++            )
+         with self.transaction():
+             # Administrative override check: disabling safety fencing requires authentic supervisor admin token
+             if not require_approval or not enforce_invariants or not enforce_clean_resources:
+--- a/src/ai_coordinator/cli.py	2026-12-17 04:28:44.181835696 +0000
++++ b/src/ai_coordinator/cli.py	2026-12-17 04:43:31.533154233 +0000
+@@ -1085,7 +1085,7 @@
+                 prop = store.resolve_trajectory_proposal(args.proposal, args.resolve, human_grant=getattr(args, "human_grant", None))
+                 emit(prop.to_dict())
+             elif getattr(args, "activate", False):
+-                new_rev = store.activate_trajectory_proposal(args.proposal, expected_base_revision=args.expected_base_revision)
++                new_rev = store.activate_trajectory_proposal(args.proposal, expected_base_revision=args.expected_base_revision, human_grant=getattr(args, "human_grant", None))
+                 emit(new_rev.to_dict())
+             elif getattr(args, "proposal", None):
+                 prop = store.get_trajectory_proposal(args.proposal)

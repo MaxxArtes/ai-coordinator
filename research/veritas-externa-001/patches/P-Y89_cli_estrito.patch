@@ -1,0 +1,17 @@
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -1190,6 +1190,14 @@
+                 except Exception:
+                     return str(p)
+             proj = _resolve_proj(args.project)
++            # P-Y89: no modo estrito, papel humano no motor de insights exige concessao memory_human
++            if args.caller_role == "human" and hasattr(store, "_require_human_grant"):
++                alvos = {proj}
++                if getattr(args, "connect", None):
++                    alvos = {_resolve_proj(args.from_project) if getattr(args, "from_project", None) else proj,
++                             _resolve_proj(args.to_project) if getattr(args, "to_project", None) else proj}
++                for alvo in sorted(alvos):
++                    store._require_human_grant("memory_human", project=alvo)
+             if getattr(args, "autonomy_level", None):
+                 store.set_insight_autonomy_level(args.autonomy_level)
+ 

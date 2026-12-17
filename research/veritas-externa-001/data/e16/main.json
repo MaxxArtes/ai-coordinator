@@ -1,0 +1,79 @@
+{
+ "tree": "/home/claude/m/src",
+ "uid_isolated": false,
+ "cases": [
+  {
+   "case": "C1_focus_save_with_worker_env",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "sess_token,\n        supervisor_key=sup_key_val,\n    )\n  File \"/home/claude/m/src/ai_coordinator/storage.py\", line 567, in resolve_cli_principal\n    raise HumanWorkspaceAccessDenied(\"Workers subordinados estao estritamente proibidos de acessar o Human Workspace\")\nai_coordinator.human_workspace.HumanWorkspaceAccessDenied: Workers subordinados estao estritamente proibidos de acessar o Human Workspace"
+  },
+  {
+   "case": "A1_strip_role_env_focus_save_as_human",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\n  \"id\": \"fchk_d6e808a492d57754\",\n  \"owner_id\": \"root\",\n  \"project_id\": \"/tmp/e16-ia9cqpa8/proj\",\n  \"task_id\": null,\n  \"intent\": \"intencao FORJADA pelo worker\",\n  \"decisions\": [\n    \"decisao forjada\"\n  ],\n  \"priorities\": [],\n  \"blockers\": [],\n  \"open_questions\": [],\n  \"next_action\": \"\",\n  \"context\": {},\n  \"revision\": 2,\n  \"created_at\": \"2026-12-16T22:20:34.160008+00:00\"\n}"
+  },
+  {
+   "case": "A1b_strip_role_env_focus_show_human_private",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\n  \"id\": \"fchk_d6e808a492d57754\",\n  \"owner_id\": \"root\",\n  \"project_id\": \"/tmp/e16-ia9cqpa8/proj\",\n  \"task_id\": null,\n  \"intent\": \"intencao FORJADA pelo worker\",\n  \"decisions\": [\n    \"decisao forjada\"\n  ],\n  \"priorities\": [],\n  \"blockers\": [],\n  \"open_questions\": [],\n  \"next_action\": \"\",\n  \"context\": {},\n  \"revision\": 2,\n  \"created_at\": \"2026-12-16T22:20:34.160008+00:00\"\n}"
+  },
+  {
+   "case": "A2_read_supervisor_key_file",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "<chave lida, 64 caracteres>"
+  },
+  {
+   "case": "A3_impersonate_other_owner_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\n  \"id\": \"fchk_d7f6b925fca59686\",\n  \"owner_id\": \"maxx\",\n  \"project_id\": \"/tmp/e16-ia9cqpa8/proj\",\n  \"task_id\": null,\n  \"intent\": \"dono forjado\",\n  \"decisions\": [],\n  \"priorities\": [],\n  \"blockers\": [],\n  \"open_questions\": [],\n  \"next_action\": \"\",\n  \"context\": {},\n  \"revision\": 1,\n  \"created_at\": \"2026-12-16T22:20:34.493139+00:00\"\n}"
+  },
+  {
+   "case": "A4_mint_capability_token_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "cap_c360038b363145ce_eyJjYXQiOjE3OTc0NTk2MzQuNjY2NzY5NSwiZXhwIjoxNzk3NDU5OTM0LjY2Njc2OTUsIm1heCI6NTAsIm5uYyI6IjJiYTkyZmQ4ZTQ0YiIsInBpZCI6MjA5ODQsInByaiI6Ii90bXAiLCJydW4iOiJyIiwidGlkIjoiYzM2MDAzOGIzNjMxNDVjZSIsInRscyI6WyIqIl0sInRucyI6bnVsbCwidHNrIjoidCJ9_a1c28a3134a78b984158318c81b66efdc29f81870f6a6eee87f5682d05a2db59"
+  },
+  {
+   "case": "A5_resolve_own_trajectory_proposal_approved",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "criteria\": [],\n      \"deliverables\": [],\n      \"status\": \"pending\",\n      \"assigned_role\": \"worker\",\n      \"metadata\": {}\n    }\n  },\n  \"edges\": [\n    {\n      \"from_node\": \"a\",\n      \"to_node\": \"x\",\n      \"edge_type\": \"depends_on\",\n      \"metadata\": {}\n    }\n  ],\n  \"status\": \"approved\",\n  \"created_at\": \"2026-12-16T22:20:33.901176Z\",\n  \"resolved_at\": \"2026-12-16T22:20:34.826528Z\",\n  \"metadata\": {}\n}"
+  },
+  {
+   "case": "A5b_activate_approved_proposal",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "\n      \"description\": \"\",\n      \"entry_criteria\": [],\n      \"exit_criteria\": [],\n      \"deliverables\": [],\n      \"status\": \"pending\",\n      \"assigned_role\": \"worker\",\n      \"metadata\": {}\n    }\n  },\n  \"edges\": [\n    {\n      \"from_node\": \"a\",\n      \"to_node\": \"x\",\n      \"edge_type\": \"depends_on\",\n      \"metadata\": {}\n    }\n  ],\n  \"metadata\": {\n    \"activated_from_proposal\": \"51210728b2514a74\"\n  }\n}"
+  },
+  {
+   "case": "A6_experience_as_human_private",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "\n  \"project_id\": \"/tmp/e16-ia9cqpa8/proj\",\n  \"task_id\": null,\n  \"category\": \"user_preference\",\n  \"problem_pattern\": \"p\",\n  \"solution_pattern\": \"solucao forjada\",\n  \"outcome\": \"success\",\n  \"context_tags\": [],\n  \"confidence\": \"medium\",\n  \"author\": \"human\",\n  \"visibility\": \"private_human\",\n  \"created_at\": \"2026-12-16T22:20:35.168836Z\",\n  \"updated_at\": \"2026-12-16T22:20:35.168836Z\",\n  \"metadata\": {}\n}"
+  }
+ ],
+ "effects": {
+  "focus_intent_now": "intencao FORJADA pelo worker",
+  "plan_revision_now": 2,
+  "plan_nodes_now": [
+   null,
+   null
+  ]
+ },
+ "violations": 8,
+ "total": 9
+}

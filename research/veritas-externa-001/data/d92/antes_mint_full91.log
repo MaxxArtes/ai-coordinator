@@ -1,0 +1,13 @@
+V0 0 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [OK] AUTÊNTICA (Comprovada por Chave Pública Oficial)']
+V1 1 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [FALHA] INVÁLIDA OU ADULTERADA']
+V2 0 ['[3a/4] Assinatura Digital Pública:     [IGNORADO - Modo sem assinatura digital]', '[4/4] Verificação Profunda Completa:   [OK] APROVADA', '>>> SUCESSO: Integridade estrutural confirmada (SHA-256).']
+V2x 0 ['[3a/4] Assinatura Digital Pública:     [IGNORADO - Modo sem assinatura digital]', '[4/4] Verificação Profunda Completa:   [OK] APROVADA', '[CROSS-CHECK] Validador Interno:       [OK] CONCORDANTE']
+V2r 2 []
+V3 0 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [OK] AUTÊNTICA (Comprovada por Chave Pública Oficial)']
+V3b 1 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [FALHA] INVÁLIDA OU ADULTERADA']
+V4 0 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [OK] AUTÊNTICA (Comprovada por Chave Pública Oficial)']
+V5 0 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [OK] AUTÊNTICA (Comprovada por Chave Pública Oficial)']
+V5b 0 ['Autoridade:       AI Coordinator Benchmark Authority (Key ID: ai-coordinator-baseline-v0.5.1-authority)', 'Fingerprint:      f0f3d377306e0009...', '[3a/4] Assinatura Digital Pública:     [OK] AUTÊNTICA (Comprovada por Chave Pública Oficial)']
+V5r 2 []
+V0r 2 []
+V6 False

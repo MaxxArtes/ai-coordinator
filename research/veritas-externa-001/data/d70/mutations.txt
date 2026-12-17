@@ -1,0 +1,35 @@
+{
+ "Z1_sem_bloqueio_worker_plano": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.26s"
+ },
+ "Z2_sem_checagem_remover_verificacao": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.29s"
+ },
+ "Z3_sem_checagem_caminhos": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.24s"
+ },
+ "Z4_sem_checagem_passos": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.28s"
+ },
+ "Z5_qualquer_token": {
+  "pego": true,
+  "saida": "4 failed, 5 passed in 0.30s"
+ },
+ "Z6_worker_aprova_pouso": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.25s"
+ },
+ "Z7_worker_conclui": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.27s"
+ },
+ "Z8_sem_checagem_chamadas": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.29s"
+ }
+}
+pegas: 8 de 8

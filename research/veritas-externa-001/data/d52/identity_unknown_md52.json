@@ -1,0 +1,6 @@
+{
+ "status_after_resume": "identity_unknown",
+ "worker_alive": true,
+ "second_reserve_accepted": false,
+ "error": "Worker com identidade incerta; confirme que o processo acabou e use recover antes de repetir"
+}

@@ -1,0 +1,66 @@
+--- a/src/ai_coordinator/contracts.py
++++ b/src/ai_coordinator/contracts.py
+@@ -33,6 +33,8 @@
+             "--yolo",
+             "-y",
+             "--approval-policy=always",
++            "--dangerously-bypass-approvals-and-sandbox",
++            "--full-auto",
+         ),
+         required_flags=(
+             "--sandbox",
+@@ -63,6 +65,9 @@
+         disallowed_flags=(
+             "--dangerously-skip-permissions",
+             "--allow-all",
++            "--allowedTools",
++            "--allowed-tools",
++            "--add-dir",
+         ),
+         required_flags=(
+             "--print",
+@@ -139,9 +144,14 @@
+     cmd_joined = " ".join(command)
+ 
+     # 1. Prohibited flags check
++    # P-C100: compara argumento a argumento. Procurar o trecho no comando inteiro
++    # recusava o texto da tarefa (opencode recebe o prompt como argumento) e
++    # qualquer caminho ou modelo com "-y" no nome.
+     for forbidden in contract.disallowed_flags:
+-        if forbidden in command or forbidden in cmd_joined:
+-            raise ValueError(f"Flag proibida em execucao segura: {forbidden} ({client})")
++        for arg in command:
++            text = str(arg)
++            if text == forbidden or (forbidden.startswith("--") and text.startswith(forbidden + "=")):
++                raise ValueError(f"Flag proibida em execucao segura: {forbidden} ({client})")
+ 
+     # 2. Mandatory positive requirements check
+     if contract.required_flags:
+@@ -171,6 +181,14 @@
+                 val = arg.split("=", 1)[1]
+                 if val != "read-only":
+                     raise ValueError(f"Override de sandbox proibido em execucao segura: {val} (codex)")
++            # P-C100: -c/--config podem trocar sandbox e aprovacao por configuracao.
++            if arg in ("-c", "--config") and idx + 1 < len(command):
++                key, _, val = str(command[idx + 1]).partition("=")
++                key, val = key.strip(), val.strip().strip("\"'")
++                if key == "sandbox_mode" and val != "read-only":
++                    raise ValueError(f"Override de sandbox proibido em execucao segura: {val} (codex)")
++                if key == "approval_policy" and val != "never":
++                    raise ValueError(f"Override de aprovacao proibido em execucao segura: {val} (codex)")
+ 
+     elif client == "claude":
+         # Ensure tools remain empty/disabled
+@@ -183,3 +201,12 @@
+                 val = arg.split("=", 1)[1]
+                 if val not in ('""', "''", ""):
+                     raise ValueError(f"Habilitacao de ferramentas proibida para worker headless: {val} (claude)")
++            # P-C100: modo de permissao e configuracao MCP extras devolvem ferramentas ao worker.
++            for flag, allowed in (("--permission-mode", ("default", "plan")), ("--mcp-config", ('{"mcpServers":{}}',))):
++                val = None
++                if arg == flag and idx + 1 < len(command):
++                    val = str(command[idx + 1])
++                elif arg.startswith(flag + "="):
++                    val = arg.split("=", 1)[1]
++                if val is not None and val not in allowed:
++                    raise ValueError(f"Valor proibido para {flag} em worker headless: {val} (claude)")

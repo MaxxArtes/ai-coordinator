@@ -1,0 +1,117 @@
+--- a/src/ai_coordinator/knowledge.py
++++ b/src/ai_coordinator/knowledge.py
+@@ -131,6 +131,26 @@
+         object.__setattr__(self, "authorized_projects", frozenset(self.authorized_projects))
+ 
+ 
++_FTS_RARE_CAP = 2000
++# P-M45: the index folds case like SQLite's unicode61, which matches str.casefold and the
++# \w+ split only for ASCII and the Latin-1 letters below (no ß, µ, ª, º, ×, ÷). A row with
++# any other character gets the marker word, so it is always a candidate and the Python
++# scoring decides; queries are restricted only when every word uses the same safe letters.
++_FTS_SAFE = "\x01-\x7f\u00c0-\u00d6\u00d8-\u00de\u00e0-\u00f6\u00f8-\u00ff"
++_FTS_SAFE_RE = re.compile("[" + _FTS_SAFE + "]*")
++_FTS_MARK = "pm45outrosimbolo"
++_FTS_UNSAFE_GLOB = (
++    "'*[^' || char(1) || '-' || char(127) || char(192) || '-' || char(214) || char(216) || '-'"
++    " || char(222) || char(224) || '-' || char(246) || char(248) || '-' || char(255) || ']*'"
++)
++_FTS_BODY_SQL = (
++    "({r}content || ' ' || coalesce((SELECT group_concat(value, ' ') FROM json_each({r}tags_json)), '')"
++    " || CASE WHEN ({r}content || ' ' || coalesce((SELECT group_concat(value, ' ') FROM json_each({r}tags_json)), ''))"
++    " GLOB " + _FTS_UNSAFE_GLOB.replace("{", "{{").replace("}", "}}")
++    + " THEN ' " + _FTS_MARK + "' ELSE '' END)"
++)
++
++
+ class UnifiedKnowledgeCore:
+     """Versioned local knowledge store; SQLite remains the source of truth.
+ 
+@@ -222,13 +242,36 @@
+             "CREATE INDEX IF NOT EXISTS idx_knowledge_nature_evidence ON knowledge_entries(project_id, nature, evidence_level)",
+             "CREATE INDEX IF NOT EXISTS idx_knowledge_events ON knowledge_events(entry_id, entry_revision)",
+             "CREATE INDEX IF NOT EXISTS idx_knowledge_recent ON knowledge_entries(project_id, created_at, id)",
++            # P-M45 (prototype): full-text index of content and tags, kept by triggers, used only
++            # to pick candidate rows; the Python scoring below stays the final judge.
++            """CREATE VIRTUAL TABLE IF NOT EXISTS knowledge_fts USING fts5(
++                body, content='', contentless_delete=1,
++                tokenize="unicode61 remove_diacritics 0 tokenchars '_'")""",
++            "CREATE TRIGGER IF NOT EXISTS knowledge_fts_ai AFTER INSERT ON knowledge_entries BEGIN "
++            "INSERT INTO knowledge_fts(rowid, body) VALUES (new.rowid, " + _FTS_BODY_SQL.format(r="new.") + "); END",
++            """CREATE TRIGGER IF NOT EXISTS knowledge_fts_ad AFTER DELETE ON knowledge_entries BEGIN
++                DELETE FROM knowledge_fts WHERE rowid = old.rowid;
++            END""",
++            "CREATE TRIGGER IF NOT EXISTS knowledge_fts_au AFTER UPDATE OF content, tags_json ON knowledge_entries BEGIN "
++            "DELETE FROM knowledge_fts WHERE rowid = old.rowid; "
++            "INSERT INTO knowledge_fts(rowid, body) VALUES (new.rowid, " + _FTS_BODY_SQL.format(r="new.") + "); END",
+             """CREATE TRIGGER IF NOT EXISTS knowledge_events_no_update
+                BEFORE UPDATE ON knowledge_events BEGIN SELECT RAISE(ABORT, 'knowledge events append-only'); END""",
+             """CREATE TRIGGER IF NOT EXISTS knowledge_events_no_delete
+                BEFORE DELETE ON knowledge_events BEGIN SELECT RAISE(ABORT, 'knowledge events append-only'); END""",
+         )
++        fts_existed = self.db.execute(
++            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'knowledge_fts'"
++        ).fetchone() is not None
+         for stmt in aux_statements:
+             self.db.execute(stmt)
++        if not fts_existed:
++            # P-M45: a database made before the index has rows the triggers never saw
++            self.db.execute(
++                "INSERT INTO knowledge_fts(rowid, body) SELECT rowid, "
++                + _FTS_BODY_SQL.format(r="")
++                + " FROM knowledge_entries"
++            )
+ 
+         if not in_tx:
+             self.db.commit()
+@@ -671,13 +714,34 @@
+         # 1000-row window, and break relevance ties newest-first. The scan stops
+         # once `limit` results already hold the best possible score, because no
+         # older row can outrank them.
+-        base_sql = "SELECT * FROM knowledge_entries WHERE " + " AND ".join(clauses)
+         needle = set(re.findall(r"\w+", query.casefold(), flags=re.UNICODE))
++        source = "knowledge_entries"
++        deferred_match: Optional[str] = None
++        if needle and all(_FTS_SAFE_RE.fullmatch(t) for t in needle):
++            # P-M45: when the query words are rare, restrict the scan to rows whose text
++            # holds at least one of them. Common words keep the newest-first paging, which
++            # already stops early. Non-ASCII queries keep the full scan, because SQLite's
++            # case folding differs from str.casefold for some letters.
++            match = " OR ".join('"' + t + '"' for t in [*sorted(needle), _FTS_MARK])
++            hits = self.db.execute(
++                "SELECT count(*) FROM (SELECT rowid FROM knowledge_fts WHERE knowledge_fts MATCH ? LIMIT ?)",
++                (match, _FTS_RARE_CAP),
++            ).fetchone()[0]
++            if hits < _FTS_RARE_CAP:
++                clauses.insert(0, "rowid IN (SELECT rowid FROM knowledge_fts WHERE knowledge_fts MATCH ?)")
++                params.insert(0, match)
++                # fetch the few candidates by rowid and sort them, instead of walking the
++                # recency index and probing every row
++                source = "knowledge_entries NOT INDEXED"
++            else:
++                deferred_match = match
++        base_sql = "SELECT * FROM " + source + " WHERE " + " AND ".join(clauses)
+         best_possible = 1.0 if needle else 0.0
+         context = context or {}
+         results: List[Dict[str, Any]] = []
+         at_best = 0
+         cursor: Optional[tuple] = None
++        scanned = 0
+         page = max(2 * limit, 50)
+         while True:
+             if cursor is None:
+@@ -709,6 +773,14 @@
+                 break
+             cursor = (rows[-1]["created_at"], rows[-1]["id"])
+             page = min(page * 4, 4000)
++            scanned += len(rows)
++            if deferred_match is not None and scanned >= 2 * _FTS_RARE_CAP:
++                # a frequent word whose matches are not among the newest rows: keep paging,
++                # but only over rows the full-text index says hold a query word
++                clauses.insert(0, "rowid IN (SELECT rowid FROM knowledge_fts WHERE knowledge_fts MATCH ?)")
++                params.insert(0, deferred_match)
++                base_sql = "SELECT * FROM knowledge_entries WHERE " + " AND ".join(clauses)
++                deferred_match = None
+         results.sort(key=lambda r: (r["relevance_score"], r["created_at"], r["id"]), reverse=True)
+         return results[:limit]
+ 

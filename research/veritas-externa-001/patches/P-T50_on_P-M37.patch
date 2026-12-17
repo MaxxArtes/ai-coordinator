@@ -1,0 +1,127 @@
+--- a/src/ai_coordinator/mcp_server.py
++++ b/src/ai_coordinator/mcp_server.py
+@@ -2,8 +2,25 @@
+ from __future__ import annotations
+ 
+ import functools
++import json
+ import sys
+-from typing import Any
++from typing import Annotated, Any
++
++try:  # dependencia opcional; sem ela create_server avisa como antes
++    from mcp.types import CallToolResult, TextContent
++except ImportError:  # pragma: no cover
++    CallToolResult = TextContent = None  # type: ignore[assignment,misc]
++
++
++def _compact_result(value: Any, wrap: bool = False) -> Any:
++    """Mesmo dado de sempre, com o texto em JSON compacto em vez do JSON indentado do SDK.
++    structuredContent continua igual ao que o SDK gerava."""
++    data = json.loads(json.dumps(value, ensure_ascii=False, default=str))
++    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
++    return CallToolResult(
++        content=[TextContent(type="text", text=text)],
++        structured_content={"result": data} if wrap else data,
++    )
+ 
+ from . import __version__
+ from .api import Coordinator
+@@ -43,17 +60,17 @@
+ 
+     @server.tool()
+     @anticipated
+-    def bootstrap_project(project_path: str) -> dict[str, Any]:
++    def bootstrap_project(project_path: str) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Return shared protocol and active task summaries for a project directory."""
+         with Coordinator() as coordinator:
+-            return coordinator.bootstrap(project_path)
++            return _compact_result(coordinator.bootstrap(project_path))
+ 
+     @server.tool()
+     @anticipated
+-    def list_active_tasks(project_path: str) -> list[dict[str, Any]]:
++    def list_active_tasks(project_path: str) -> Annotated[CallToolResult, list[dict[str, Any]]]:
+         """List active coordinator tasks for a project directory."""
+         with Coordinator() as coordinator:
+-            return coordinator.active_tasks(project_path)
++            return _compact_result(coordinator.active_tasks(project_path), wrap=True)
+ 
+     @server.tool()
+     @anticipated
+@@ -61,17 +78,17 @@
+         project_path: str,
+         goal: str,
+         ai_memory_workstream_id: str | None = None,
+-    ) -> dict[str, Any]:
++    ) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Create a task and optionally link its ai-memory workstream UUID."""
+         with Coordinator() as coordinator:
+-            return coordinator.new_task(project_path, goal, ai_memory_workstream_id)
++            return _compact_result(coordinator.new_task(project_path, goal, ai_memory_workstream_id))
+ 
+     @server.tool()
+     @anticipated
+-    def resume_task(task_id: str) -> dict[str, Any]:
++    def resume_task(task_id: str) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Read one task checkpoint and its recent worker runs."""
+         with Coordinator() as coordinator:
+-            return coordinator.resume(task_id)
++            return _compact_result(coordinator.resume(task_id))
+ 
+     @server.tool()
+     @anticipated
+@@ -80,26 +97,26 @@
+         revision: int,
+         patch: dict[str, Any],
+         status: str | None = None,
+-    ) -> dict[str, Any]:
++    ) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Save a bounded checkpoint; revision must match the latest read."""
+         if status is not None and status not in {"active", "complete", "blocked"}:
+             raise ValueError("Status deve ser active, complete ou blocked")
+         with Coordinator() as coordinator:
+-            return coordinator.checkpoint(task_id, revision, patch, status)
++            return _compact_result(coordinator.checkpoint(task_id, revision, patch, status))
+ 
+     @server.tool()
+     @anticipated
+-    def list_routes() -> dict[str, Any]:
++    def list_routes() -> Annotated[CallToolResult, dict[str, Any]]:
+         """List configured worker routes without calling external models."""
+         with Coordinator() as coordinator:
+-            return coordinator.routes()
++            return _compact_result(coordinator.routes())
+ 
+     @server.tool()
+     @anticipated
+-    def plan_worker(category: str, refresh: bool = False) -> dict[str, Any]:
++    def plan_worker(category: str, refresh: bool = False) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Inspect one worker route. Refresh checks local client catalogs only."""
+         with Coordinator() as coordinator:
+-            return coordinator.plan(category, refresh)
++            return _compact_result(coordinator.plan(category, refresh))
+ 
+     @server.tool()
+     @anticipated
+@@ -110,17 +127,17 @@
+         max_attempts: int = 1,
+         response_format: str | None = None,
+         exclude_clients: list[str] | None = None,
+-    ) -> dict[str, Any]:
++    ) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Call configured external model workers; this may consume quota or balance."""
+         if max_attempts not in {1, 2}:
+             raise ValueError("max_attempts deve ser 1 ou 2")
+         if response_format is not None and response_format not in {"text", "json", "python", "code"}:
+             raise ValueError("Formato deve ser text, json, python ou code")
+         with Coordinator() as coordinator:
+-            return coordinator.delegate(
++            return _compact_result(coordinator.delegate(
+                 task_id, category, input_text, max_attempts=max_attempts,
+                 response_format=response_format, exclude_clients=exclude_clients,
+-            )
++            ))
+ 
+     return server
+ 

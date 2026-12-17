@@ -1,0 +1,26 @@
+{
+ "tree": "/home/claude/miintf54",
+ "pages": 131,
+ "cases": {
+  "intacto": {
+   "open": "ok",
+   "tasks_ok": 40,
+   "tasks_bad": 0,
+   "errors": [],
+   "new_task": "ok",
+   "quick_check": "ok"
+  },
+  "cabeçalho zerado (100 bytes)": {
+   "open": "DatabaseError: file is not a database"
+  },
+  "arquivo truncado pela metade": {
+   "open": "DatabaseError: database disk image is malformed"
+  },
+  "8 páginas com bytes aleatórios": {
+   "crash": "Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n    res[\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.DatabaseError: database disk image is malformed\n"
+  },
+  "1 byte trocado por página em 20 páginas": {
+   "open": "DatabaseError: database disk image is malformed"
+  }
+ }
+}

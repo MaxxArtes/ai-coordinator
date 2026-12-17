@@ -1,0 +1,17 @@
+test_pa1_run_state: 10 passed in 0.20s
+test_pc29_bootstrap: 6 passed in 0.35s
+test_pc291_unique_cut: 5 passed in 0.33s
+test_ps37_storage_scrub: 13 passed in 0.34s
+test_pm37_mcp_errors: 6 passed in 0.86s
+test_pm37_bridge_errors: 4 passed in 3.87s
+test_pm39_find_window: 9 passed in 0.41s
+test_pm45_fts_find: 13 passed in 0.41s
+test_ps42_contained_open: 14 passed in 0.09s
+test_pa46_approvals_mailbox: 10 passed in 0.52s
+test_pe48_credentials: 13 passed in 0.16s
+test_pt49_output_format: 4 passed in 1.22s
+test_pt50_mcp_compact: 8 passed in 1.56s
+test_pu34_cli_errors: 6 passed in 0.87s
+test_pu47_checkpoint_guidance: 6 passed in 0.14s
+test_pd52_foreign_runs: 9 passed in 0.66s
+test_po51_lazy_init: 9 passed in 0.94s

@@ -1,0 +1,119 @@
+--- a/src/ai_coordinator/knowledge_learning.py
++++ b/src/ai_coordinator/knowledge_learning.py
+@@ -12,6 +12,7 @@
+ import sqlite3
+ from typing import Any, Dict, List, Mapping, Optional, Sequence
+ 
++from . import secret_scrub as _secret_scrub_x86  # P-X86 (requer P-U85)
+ from .experience import ExperienceCategory, ExperienceRecord, ExperienceVisibility
+ from .knowledge import (
+     KnowledgeAccessDenied,
+@@ -20,6 +21,7 @@
+     KnowledgeKind,
+     KnowledgeNature,
+     KnowledgePrincipal,
++    KnowledgeState,
+     KnowledgeVisibility,
+     UnifiedKnowledgeCore,
+     _now,
+@@ -33,6 +35,9 @@
+     ).hexdigest()
+ 
+ 
++_WORDS_X86 = re.compile(r"\w+", re.UNICODE)  # P-X86
++
++
+ class KnowledgeLearning:
+     """One knowledge source of truth with append-only experiment observations.
+ 
+@@ -154,8 +159,8 @@
+         self._entry(principal, entry_id)
+         if outcome not in ("success", "failed", "inconclusive"):
+             raise ValueError("outcome invalido")
+-        summary = self._valid_text(summary, "summary")
+-        refs = self._evidence_refs(evidence_refs)
++        summary = _secret_scrub_x86.scrub_text(self._valid_text(summary, "summary"))
++        refs = sorted({_secret_scrub_x86.scrub_text(r) for r in self._evidence_refs(evidence_refs)})  # P-X86
+         if artifact_sha256 is not None and not re.fullmatch(r"[a-fA-F0-9]{64}", artifact_sha256):
+             raise ValueError("artifact_sha256 deve conter 64 digitos hexadecimais")
+         with self.core._transaction():
+@@ -187,7 +192,7 @@
+             raise KnowledgeAccessDenied("Apenas revisao humana pode qualificar resultados")
+         if decision not in ("accepted", "rejected"):
+             raise ValueError("decision invalida")
+-        reason = self._valid_text(reason, "reason", 2000)
++        reason = _secret_scrub_x86.scrub_text(self._valid_text(reason, "reason", 2000))  # P-X86
+         with self.core._transaction():
+             observation = self.db.execute(
+                 """SELECT id FROM knowledge_experiment_events
+@@ -232,19 +237,50 @@
+     ) -> List[Dict[str, Any]]:
+         """Only return observations with an explicit accepted human review.
+ 
+-        Context compatibility is inherited from KnowledgeCore.find; when constraints
+-        are absent in history the match remains 'unconfirmed' and must not be used
+-        for unattended execution.
++        P-X86: candidates are the experiments that HAVE an accepted review, selected in SQL
++        with the same access filter as the knowledge core, then scored by text and context.
++        Unreviewed experiments written by any agent no longer occupy the candidate window.
++        An experiment the human rejected (human-only transition) is no longer served.
++        When constraints are absent in history the match remains 'unconfirmed' and must not
++        be used for unattended execution.
+         """
+-        candidate_entries = self.core.find(
+-            principal, query=query, kinds=(KnowledgeKind.HYPOTHESIS,),
+-            include_speculative=True, context=context, limit=100,
+-            trust="investigation",  # candidates only; human review gate below
+-        )
+-        results: List[Dict[str, Any]] = []
+-        for entry in candidate_entries:
+-            if entry["source_kind"] != "experiment":
++        if not isinstance(limit, int) or not 1 <= limit <= 100:
++            raise ValueError("limit deve estar entre 1 e 100")
++        access, params = self.core._can_read_sql(principal)
++        rows_e = self.db.execute(
++            "SELECT id, content, tags_json, context_json, nature, created_at"
++            " FROM knowledge_entries WHERE " + access
++            + """ AND kind = ? AND source_kind = 'experiment' AND state != ?
++                  AND id IN (
++                    SELECT obs.entry_id FROM knowledge_experiment_events AS obs
++                    JOIN knowledge_experiment_events AS review
++                      ON review.observation_id = obs.id
++                     AND review.event_type = 'review' AND review.decision = 'accepted'
++                    WHERE obs.event_type = 'observation')""",
++            [*params, KnowledgeKind.HYPOTHESIS, KnowledgeState.REJECTED],
++        ).fetchall()
++        needle = set(_WORDS_X86.findall(query.casefold()))
++        context = dict(context or {})
++        candidates: List[Dict[str, Any]] = []
++        for raw in rows_e:
++            tags = json.loads(raw["tags_json"])
++            haystack = set(_WORDS_X86.findall((raw["content"] + " " + " ".join(tags)).casefold()))
++            overlap = needle & haystack
++            if needle and not overlap:
++                continue
++            saved_ctx = json.loads(raw["context_json"])
++            if any(k in saved_ctx and saved_ctx[k] != v for k, v in context.items()):
+                 continue
++            entry = {"id": raw["id"], "content": raw["content"], "nature": raw["nature"],
++                     "created_at": raw["created_at"]}
++            entry["context_match"] = (
++                "confirmed" if context and all(k in saved_ctx for k in context) else "unconfirmed"
++            )
++            entry["relevance_score"] = len(overlap) / max(len(needle), 1)
++            candidates.append(entry)
++        candidates.sort(key=lambda r: (r["relevance_score"], r["created_at"], r["id"]), reverse=True)
++        results: List[Dict[str, Any]] = []
++        for entry in candidates:
+             rows = self.db.execute(
+                 """SELECT obs.*, review.actor_id AS reviewed_by, review.summary AS review_reason
+                    FROM knowledge_experiment_events AS obs
+@@ -271,6 +307,8 @@
+                     "evidence_level": KnowledgeEvidenceLevel.HUMAN_REVIEWED,
+                     "nature": entry.get("nature", KnowledgeNature.SPECULATIVE_DRAFT),
+                 })
++            if len(results) >= limit:
++                break
+         results.sort(key=lambda r: (-r["relevance_score"], r["knowledge_id"]))
+         return results[:limit]
+ 

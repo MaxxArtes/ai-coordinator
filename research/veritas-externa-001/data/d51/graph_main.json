@@ -1,0 +1,598 @@
+{
+ "tree": "/home/claude/m",
+ "n_modules": 43,
+ "loc": {
+  "ai_coordinator": 592,
+  "ai_coordinator.__main__": 4,
+  "ai_coordinator.ai_memory_adapter": 512,
+  "ai_coordinator.api": 114,
+  "ai_coordinator.availability": 525,
+  "ai_coordinator.baseline_runner": 895,
+  "ai_coordinator.cli": 1269,
+  "ai_coordinator.contracts": 185,
+  "ai_coordinator.crypto_signatures": 109,
+  "ai_coordinator.dag": 418,
+  "ai_coordinator.data": 34,
+  "ai_coordinator.experience": 440,
+  "ai_coordinator.fs_sandbox": 869,
+  "ai_coordinator.human_workspace": 1206,
+  "ai_coordinator.insights": 865,
+  "ai_coordinator.invariants": 542,
+  "ai_coordinator.knowledge": 801,
+  "ai_coordinator.knowledge_learning": 342,
+  "ai_coordinator.manifest_auth": 1273,
+  "ai_coordinator.mcp_server": 114,
+  "ai_coordinator.mission": 583,
+  "ai_coordinator.openrouter": 154,
+  "ai_coordinator.openrouter.adapters": 669,
+  "ai_coordinator.openrouter.atomic_quota": 1630,
+  "ai_coordinator.openrouter.availability": 209,
+  "ai_coordinator.openrouter.benchmark_4c2": 1279,
+  "ai_coordinator.openrouter.cost_guard": 192,
+  "ai_coordinator.openrouter.mp_workers": 93,
+  "ai_coordinator.openrouter.registry": 718,
+  "ai_coordinator.openrouter.resilience": 391,
+  "ai_coordinator.openrouter.runner": 430,
+  "ai_coordinator.openrouter.transport": 942,
+  "ai_coordinator.process": 1651,
+  "ai_coordinator.reconstruction": 393,
+  "ai_coordinator.resource_ledger": 647,
+  "ai_coordinator.runtime": 311,
+  "ai_coordinator.storage": 3059,
+  "ai_coordinator.streaming": 315,
+  "ai_coordinator.synthetic_benchmark": 1225,
+  "ai_coordinator.telemetry": 1067,
+  "ai_coordinator.tool_broker": 1541,
+  "ai_coordinator.trajectory": 648,
+  "ai_coordinator.worker_audit": 785
+ },
+ "edges": {
+  "ai_coordinator": {
+   "top": [
+    "ai_coordinator.api",
+    "ai_coordinator.baseline_runner",
+    "ai_coordinator.contracts",
+    "ai_coordinator.crypto_signatures",
+    "ai_coordinator.dag",
+    "ai_coordinator.experience",
+    "ai_coordinator.fs_sandbox",
+    "ai_coordinator.human_workspace",
+    "ai_coordinator.insights",
+    "ai_coordinator.invariants",
+    "ai_coordinator.knowledge",
+    "ai_coordinator.knowledge_learning",
+    "ai_coordinator.manifest_auth",
+    "ai_coordinator.mission",
+    "ai_coordinator.openrouter",
+    "ai_coordinator.process",
+    "ai_coordinator.reconstruction",
+    "ai_coordinator.resource_ledger",
+    "ai_coordinator.storage",
+    "ai_coordinator.streaming",
+    "ai_coordinator.synthetic_benchmark",
+    "ai_coordinator.telemetry",
+    "ai_coordinator.tool_broker",
+    "ai_coordinator.trajectory",
+    "ai_coordinator.worker_audit"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.__main__": {
+   "top": [
+    "ai_coordinator.cli"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.ai_memory_adapter": {
+   "top": [
+    "ai_coordinator.human_workspace"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.api": {
+   "top": [
+    "ai_coordinator.cli",
+    "ai_coordinator.data",
+    "ai_coordinator.runtime"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.availability": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.baseline_runner": {
+   "top": [
+    "ai_coordinator.synthetic_benchmark",
+    "ai_coordinator.telemetry"
+   ],
+   "lazy": [
+    "ai_coordinator.crypto_signatures"
+   ]
+  },
+  "ai_coordinator.cli": {
+   "top": [
+    "ai_coordinator.availability",
+    "ai_coordinator.data",
+    "ai_coordinator.process",
+    "ai_coordinator.runtime",
+    "ai_coordinator.storage"
+   ],
+   "lazy": [
+    "ai_coordinator",
+    "ai_coordinator.contracts",
+    "ai_coordinator.fs_sandbox",
+    "ai_coordinator.invariants",
+    "ai_coordinator.streaming",
+    "ai_coordinator.trajectory"
+   ]
+  },
+  "ai_coordinator.contracts": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.crypto_signatures": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.dag": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.data": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.experience": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.fs_sandbox": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.human_workspace": {
+   "top": [],
+   "lazy": [
+    "ai_coordinator.knowledge"
+   ]
+  },
+  "ai_coordinator.insights": {
+   "top": [
+    "ai_coordinator.dag",
+    "ai_coordinator.experience"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.invariants": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.knowledge": {
+   "top": [
+    "ai_coordinator.invariants"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.knowledge_learning": {
+   "top": [
+    "ai_coordinator.experience",
+    "ai_coordinator.knowledge"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.manifest_auth": {
+   "top": [
+    "ai_coordinator.human_workspace"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.mcp_server": {
+   "top": [
+    "ai_coordinator",
+    "ai_coordinator.api"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.mission": {
+   "top": [],
+   "lazy": [
+    "ai_coordinator.trajectory"
+   ]
+  },
+  "ai_coordinator.openrouter": {
+   "top": [
+    "ai_coordinator.openrouter.adapters",
+    "ai_coordinator.openrouter.atomic_quota",
+    "ai_coordinator.openrouter.availability",
+    "ai_coordinator.openrouter.cost_guard",
+    "ai_coordinator.openrouter.registry",
+    "ai_coordinator.openrouter.resilience",
+    "ai_coordinator.openrouter.runner",
+    "ai_coordinator.openrouter.transport"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.adapters": {
+   "top": [
+    "ai_coordinator.openrouter.cost_guard",
+    "ai_coordinator.openrouter.registry",
+    "ai_coordinator.openrouter.transport"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.atomic_quota": {
+   "top": [
+    "ai_coordinator.human_workspace",
+    "ai_coordinator.manifest_auth",
+    "ai_coordinator.openrouter.cost_guard",
+    "ai_coordinator.openrouter.registry",
+    "ai_coordinator.process"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.availability": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.benchmark_4c2": {
+   "top": [
+    "ai_coordinator.manifest_auth",
+    "ai_coordinator.openrouter.atomic_quota",
+    "ai_coordinator.openrouter.cost_guard",
+    "ai_coordinator.openrouter.registry"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.cost_guard": {
+   "top": [
+    "ai_coordinator.openrouter.registry"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.mp_workers": {
+   "top": [
+    "ai_coordinator.openrouter.atomic_quota"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.registry": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.resilience": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.runner": {
+   "top": [
+    "ai_coordinator.openrouter.adapters",
+    "ai_coordinator.openrouter.availability",
+    "ai_coordinator.openrouter.cost_guard",
+    "ai_coordinator.openrouter.registry",
+    "ai_coordinator.openrouter.resilience",
+    "ai_coordinator.openrouter.transport"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.openrouter.transport": {
+   "top": [
+    "ai_coordinator.openrouter.availability",
+    "ai_coordinator.openrouter.cost_guard",
+    "ai_coordinator.openrouter.resilience"
+   ],
+   "lazy": [
+    "ai_coordinator.openrouter.adapters",
+    "ai_coordinator.openrouter.atomic_quota",
+    "ai_coordinator.openrouter.registry"
+   ]
+  },
+  "ai_coordinator.process": {
+   "top": [],
+   "lazy": [
+    "ai_coordinator.fs_sandbox",
+    "ai_coordinator.human_workspace"
+   ]
+  },
+  "ai_coordinator.reconstruction": {
+   "top": [
+    "ai_coordinator.dag",
+    "ai_coordinator.experience",
+    "ai_coordinator.invariants",
+    "ai_coordinator.resource_ledger"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.resource_ledger": {
+   "top": [
+    "ai_coordinator.invariants"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.runtime": {
+   "top": [
+    "ai_coordinator.availability",
+    "ai_coordinator.contracts",
+    "ai_coordinator.process"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.storage": {
+   "top": [
+    "ai_coordinator.dag",
+    "ai_coordinator.experience",
+    "ai_coordinator.human_workspace",
+    "ai_coordinator.insights",
+    "ai_coordinator.invariants",
+    "ai_coordinator.knowledge",
+    "ai_coordinator.knowledge_learning",
+    "ai_coordinator.mission",
+    "ai_coordinator.process",
+    "ai_coordinator.reconstruction",
+    "ai_coordinator.resource_ledger",
+    "ai_coordinator.telemetry"
+   ],
+   "lazy": [
+    "ai_coordinator.ai_memory_adapter",
+    "ai_coordinator.tool_broker",
+    "ai_coordinator.worker_audit"
+   ]
+  },
+  "ai_coordinator.streaming": {
+   "top": [],
+   "lazy": [
+    "ai_coordinator.process"
+   ]
+  },
+  "ai_coordinator.synthetic_benchmark": {
+   "top": [
+    "ai_coordinator.telemetry"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.telemetry": {
+   "top": [],
+   "lazy": []
+  },
+  "ai_coordinator.tool_broker": {
+   "top": [
+    "ai_coordinator.fs_sandbox",
+    "ai_coordinator.process"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.trajectory": {
+   "top": [
+    "ai_coordinator.dag",
+    "ai_coordinator.mission"
+   ],
+   "lazy": []
+  },
+  "ai_coordinator.worker_audit": {
+   "top": [],
+   "lazy": []
+  }
+ },
+ "external": {
+  "ai_coordinator": [],
+  "ai_coordinator.__main__": [],
+  "ai_coordinator.ai_memory_adapter": [],
+  "ai_coordinator.api": [],
+  "ai_coordinator.availability": [],
+  "ai_coordinator.baseline_runner": [],
+  "ai_coordinator.cli": [],
+  "ai_coordinator.contracts": [],
+  "ai_coordinator.crypto_signatures": [],
+  "ai_coordinator.dag": [],
+  "ai_coordinator.data": [],
+  "ai_coordinator.experience": [],
+  "ai_coordinator.fs_sandbox": [],
+  "ai_coordinator.human_workspace": [],
+  "ai_coordinator.insights": [],
+  "ai_coordinator.invariants": [],
+  "ai_coordinator.knowledge": [],
+  "ai_coordinator.knowledge_learning": [],
+  "ai_coordinator.manifest_auth": [
+   "cryptography"
+  ],
+  "ai_coordinator.mcp_server": [
+   "mcp"
+  ],
+  "ai_coordinator.mission": [],
+  "ai_coordinator.openrouter": [],
+  "ai_coordinator.openrouter.adapters": [],
+  "ai_coordinator.openrouter.atomic_quota": [],
+  "ai_coordinator.openrouter.availability": [],
+  "ai_coordinator.openrouter.benchmark_4c2": [],
+  "ai_coordinator.openrouter.cost_guard": [],
+  "ai_coordinator.openrouter.mp_workers": [],
+  "ai_coordinator.openrouter.registry": [],
+  "ai_coordinator.openrouter.resilience": [],
+  "ai_coordinator.openrouter.runner": [],
+  "ai_coordinator.openrouter.transport": [],
+  "ai_coordinator.process": [],
+  "ai_coordinator.reconstruction": [],
+  "ai_coordinator.resource_ledger": [],
+  "ai_coordinator.runtime": [],
+  "ai_coordinator.storage": [],
+  "ai_coordinator.streaming": [],
+  "ai_coordinator.synthetic_benchmark": [],
+  "ai_coordinator.telemetry": [],
+  "ai_coordinator.tool_broker": [],
+  "ai_coordinator.trajectory": [],
+  "ai_coordinator.worker_audit": []
+ },
+ "cycles_top": [],
+ "cycles_all": [
+  [
+   "ai_coordinator.mission",
+   "ai_coordinator.trajectory"
+  ],
+  [
+   "ai_coordinator.openrouter.adapters",
+   "ai_coordinator.openrouter.transport"
+  ],
+  [
+   "ai_coordinator",
+   "ai_coordinator.api",
+   "ai_coordinator.cli"
+  ]
+ ],
+ "eager_from_cli": [
+  "ai_coordinator.availability",
+  "ai_coordinator.cli",
+  "ai_coordinator.contracts",
+  "ai_coordinator.dag",
+  "ai_coordinator.data",
+  "ai_coordinator.experience",
+  "ai_coordinator.human_workspace",
+  "ai_coordinator.insights",
+  "ai_coordinator.invariants",
+  "ai_coordinator.knowledge",
+  "ai_coordinator.knowledge_learning",
+  "ai_coordinator.mission",
+  "ai_coordinator.process",
+  "ai_coordinator.reconstruction",
+  "ai_coordinator.resource_ledger",
+  "ai_coordinator.runtime",
+  "ai_coordinator.storage",
+  "ai_coordinator.telemetry"
+ ],
+ "reachable_any_entry": [
+  "ai_coordinator",
+  "ai_coordinator.__main__",
+  "ai_coordinator.ai_memory_adapter",
+  "ai_coordinator.api",
+  "ai_coordinator.availability",
+  "ai_coordinator.baseline_runner",
+  "ai_coordinator.cli",
+  "ai_coordinator.contracts",
+  "ai_coordinator.crypto_signatures",
+  "ai_coordinator.dag",
+  "ai_coordinator.data",
+  "ai_coordinator.experience",
+  "ai_coordinator.fs_sandbox",
+  "ai_coordinator.human_workspace",
+  "ai_coordinator.insights",
+  "ai_coordinator.invariants",
+  "ai_coordinator.knowledge",
+  "ai_coordinator.knowledge_learning",
+  "ai_coordinator.manifest_auth",
+  "ai_coordinator.mcp_server",
+  "ai_coordinator.mission",
+  "ai_coordinator.openrouter",
+  "ai_coordinator.openrouter.adapters",
+  "ai_coordinator.openrouter.atomic_quota",
+  "ai_coordinator.openrouter.availability",
+  "ai_coordinator.openrouter.cost_guard",
+  "ai_coordinator.openrouter.registry",
+  "ai_coordinator.openrouter.resilience",
+  "ai_coordinator.openrouter.runner",
+  "ai_coordinator.openrouter.transport",
+  "ai_coordinator.process",
+  "ai_coordinator.reconstruction",
+  "ai_coordinator.resource_ledger",
+  "ai_coordinator.runtime",
+  "ai_coordinator.storage",
+  "ai_coordinator.streaming",
+  "ai_coordinator.synthetic_benchmark",
+  "ai_coordinator.telemetry",
+  "ai_coordinator.tool_broker",
+  "ai_coordinator.trajectory",
+  "ai_coordinator.worker_audit"
+ ],
+ "unreachable_from_entries": [
+  "ai_coordinator.openrouter.benchmark_4c2",
+  "ai_coordinator.openrouter.mp_workers"
+ ],
+ "fan_in": {
+  "ai_coordinator.openrouter.registry": 7,
+  "ai_coordinator.process": 7,
+  "ai_coordinator.human_workspace": 6,
+  "ai_coordinator.invariants": 6,
+  "ai_coordinator.openrouter.cost_guard": 6,
+  "ai_coordinator.dag": 5,
+  "ai_coordinator.experience": 5,
+  "ai_coordinator.fs_sandbox": 4,
+  "ai_coordinator.knowledge": 4,
+  "ai_coordinator.openrouter.atomic_quota": 4,
+  "ai_coordinator.telemetry": 4,
+  "ai_coordinator.contracts": 3,
+  "ai_coordinator.manifest_auth": 3,
+  "ai_coordinator.mission": 3,
+  "ai_coordinator.openrouter.adapters": 3,
+  "ai_coordinator.openrouter.availability": 3,
+  "ai_coordinator.openrouter.resilience": 3,
+  "ai_coordinator.openrouter.transport": 3,
+  "ai_coordinator.resource_ledger": 3,
+  "ai_coordinator.trajectory": 3,
+  "ai_coordinator": 2,
+  "ai_coordinator.api": 2,
+  "ai_coordinator.availability": 2,
+  "ai_coordinator.cli": 2,
+  "ai_coordinator.crypto_signatures": 2,
+  "ai_coordinator.data": 2,
+  "ai_coordinator.insights": 2,
+  "ai_coordinator.knowledge_learning": 2,
+  "ai_coordinator.reconstruction": 2,
+  "ai_coordinator.runtime": 2,
+  "ai_coordinator.storage": 2,
+  "ai_coordinator.streaming": 2,
+  "ai_coordinator.synthetic_benchmark": 2,
+  "ai_coordinator.tool_broker": 2,
+  "ai_coordinator.worker_audit": 2,
+  "ai_coordinator.ai_memory_adapter": 1,
+  "ai_coordinator.baseline_runner": 1,
+  "ai_coordinator.openrouter": 1,
+  "ai_coordinator.openrouter.runner": 1,
+  "ai_coordinator.__main__": 0,
+  "ai_coordinator.mcp_server": 0,
+  "ai_coordinator.openrouter.benchmark_4c2": 0,
+  "ai_coordinator.openrouter.mp_workers": 0
+ },
+ "fan_out": {
+  "ai_coordinator": 25,
+  "ai_coordinator.__main__": 1,
+  "ai_coordinator.ai_memory_adapter": 1,
+  "ai_coordinator.api": 3,
+  "ai_coordinator.availability": 0,
+  "ai_coordinator.baseline_runner": 3,
+  "ai_coordinator.cli": 11,
+  "ai_coordinator.contracts": 0,
+  "ai_coordinator.crypto_signatures": 0,
+  "ai_coordinator.dag": 0,
+  "ai_coordinator.data": 0,
+  "ai_coordinator.experience": 0,
+  "ai_coordinator.fs_sandbox": 0,
+  "ai_coordinator.human_workspace": 1,
+  "ai_coordinator.insights": 2,
+  "ai_coordinator.invariants": 0,
+  "ai_coordinator.knowledge": 1,
+  "ai_coordinator.knowledge_learning": 2,
+  "ai_coordinator.manifest_auth": 1,
+  "ai_coordinator.mcp_server": 2,
+  "ai_coordinator.mission": 1,
+  "ai_coordinator.openrouter": 8,
+  "ai_coordinator.openrouter.adapters": 3,
+  "ai_coordinator.openrouter.atomic_quota": 5,
+  "ai_coordinator.openrouter.availability": 0,
+  "ai_coordinator.openrouter.benchmark_4c2": 4,
+  "ai_coordinator.openrouter.cost_guard": 1,
+  "ai_coordinator.openrouter.mp_workers": 1,
+  "ai_coordinator.openrouter.registry": 0,
+  "ai_coordinator.openrouter.resilience": 0,
+  "ai_coordinator.openrouter.runner": 6,
+  "ai_coordinator.openrouter.transport": 6,
+  "ai_coordinator.process": 2,
+  "ai_coordinator.reconstruction": 4,
+  "ai_coordinator.resource_ledger": 1,
+  "ai_coordinator.runtime": 3,
+  "ai_coordinator.storage": 15,
+  "ai_coordinator.streaming": 1,
+  "ai_coordinator.synthetic_benchmark": 1,
+  "ai_coordinator.telemetry": 0,
+  "ai_coordinator.tool_broker": 2,
+  "ai_coordinator.trajectory": 2,
+  "ai_coordinator.worker_audit": 0
+ }
+}

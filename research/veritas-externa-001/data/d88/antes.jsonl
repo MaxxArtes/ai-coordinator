@@ -1,0 +1,1008 @@
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "m", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "m", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "m", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "m", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "m", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "m", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "m", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "m", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "m", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "m", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "m", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "m", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "m", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "m", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "m", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "m", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "m", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "m", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "m", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "m", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.056, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.062, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.055, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.069, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.055, "resposta": "perdida", "previa": 69498, "disco": 72109, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 69501, "segundos": 0.119, "resposta": "cortada", "previa": 69502, "disco": 70000, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.17, "resposta": "perdida", "previa": 69498, "disco": 205933, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 69501, "segundos": 0.11, "resposta": "cortada", "previa": 69502, "disco": 200000, "truncado": false}
+{"arvore": "m", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.098, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "m", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 69501, "segundos": 1.378, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "m", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 4.885, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "m", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 69501, "segundos": 4.975, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "a2", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "a2", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "a2", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "a2", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "a2", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "a2", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "a2", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "a2", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "a2", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "a2", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "a2", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "a2", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "a2", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "a2", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "a2", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "a2", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "a2", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "a2", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "a2", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "a2", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.054, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "a2", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.065, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "a2", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.123, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "a2", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.11, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "a2", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.102, "resposta": "perdida", "previa": 65536, "disco": 72109, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 65535, "segundos": 0.058, "resposta": "cortada", "previa": 65536, "disco": 70000, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.158, "resposta": "perdida", "previa": 65536, "disco": 205933, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 65535, "segundos": 0.122, "resposta": "cortada", "previa": 65536, "disco": 200000, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.232, "resposta": "perdida", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 65535, "segundos": 1.234, "resposta": "cortada", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.845, "resposta": "perdida", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 65535, "segundos": 4.894, "resposta": "cortada", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "mi", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "mi", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "mi", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "mi", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "mi", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "mi", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "mi", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "mi", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "mi", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "mi", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "mi", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "mi", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "mi", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "mi", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "mi", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "mi", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "mi", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "mi", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "mi", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "mi", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.057, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.061, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.074, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.073, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.064, "resposta": "perdida", "previa": 69498, "disco": 72109, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 69501, "segundos": 0.136, "resposta": "cortada", "previa": 69502, "disco": 70000, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.166, "resposta": "perdida", "previa": 69498, "disco": 205933, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 69501, "segundos": 0.232, "resposta": "cortada", "previa": 69502, "disco": 200000, "truncado": false}
+{"arvore": "mi", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.234, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "mi", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 69501, "segundos": 1.265, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "mi", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.267, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "mi", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 69501, "segundos": 4.729, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full87", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full87", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "mint_full87", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "mint_full87", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "mint_full87", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "mint_full87", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "mint_full87", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "mint_full87", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "mint_full87", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "mint_full87", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "mint_full87", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "mint_full87", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "mint_full87", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "mint_full87", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.06, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.057, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.118, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.103, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.131, "resposta": "perdida", "previa": 69498, "disco": 72109, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 69501, "segundos": 0.109, "resposta": "cortada", "previa": 69502, "disco": 70000, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.169, "resposta": "perdida", "previa": 69498, "disco": 205933, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 69501, "segundos": 0.108, "resposta": "cortada", "previa": 69502, "disco": 200000, "truncado": false}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.14, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 69501, "segundos": 1.425, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.649, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "mint_full87", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 69501, "segundos": 4.7, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full87", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "a2int53_full87", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.054, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.058, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.069, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.072, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.059, "resposta": "perdida", "previa": 65536, "disco": 72109, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 65535, "segundos": 0.112, "resposta": "cortada", "previa": 65536, "disco": 70000, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.163, "resposta": "perdida", "previa": 65536, "disco": 205933, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 65535, "segundos": 0.161, "resposta": "cortada", "previa": 65536, "disco": 200000, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.244, "resposta": "perdida", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 65535, "segundos": 1.243, "resposta": "cortada", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.322, "resposta": "perdida", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2int53_full87", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 65535, "segundos": 4.851, "resposta": "cortada", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full87", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "miintf54_full87", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.054, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.074, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.058, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.075, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.106, "resposta": "perdida", "previa": 69498, "disco": 72109, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 69501, "segundos": 0.111, "resposta": "cortada", "previa": 69502, "disco": 70000, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.229, "resposta": "perdida", "previa": 69498, "disco": 205933, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 69501, "segundos": 0.238, "resposta": "cortada", "previa": 69502, "disco": 200000, "truncado": false}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.192, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 69501, "segundos": 1.231, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 4.967, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "miintf54_full87", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 69501, "segundos": 4.766, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p87", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p87", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p87", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "m_p87", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "m_p87", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "m_p87", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "m_p87", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "m_p87", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "m_p87", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "m_p87", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "m_p87", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "m_p87", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "m_p87", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "m_p87", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "m_p87", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "m_p87", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.065, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.059, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.113, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.059, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.057, "resposta": "perdida", "previa": 69498, "disco": 72109, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 69501, "segundos": 0.118, "resposta": "cortada", "previa": 69502, "disco": 70000, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.162, "resposta": "perdida", "previa": 69498, "disco": 205933, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 69501, "segundos": 0.114, "resposta": "cortada", "previa": 69502, "disco": 200000, "truncado": false}
+{"arvore": "m_p87", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.126, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "m_p87", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 69501, "segundos": 1.166, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "m_p87", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.598, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "m_p87", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 69501, "segundos": 5.096, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p87", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p87", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "a2_p87", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "a2_p87", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "a2_p87", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "a2_p87", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "a2_p87", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "a2_p87", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "a2_p87", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "a2_p87", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "a2_p87", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "a2_p87", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "a2_p87", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "a2_p87", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.06, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.055, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.126, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.061, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.119, "resposta": "perdida", "previa": 65536, "disco": 72109, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 65535, "segundos": 0.112, "resposta": "cortada", "previa": 65536, "disco": 70000, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.169, "resposta": "perdida", "previa": 65536, "disco": 205933, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 65535, "segundos": 0.173, "resposta": "cortada", "previa": 65536, "disco": 200000, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.182, "resposta": "perdida", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 65535, "segundos": 1.268, "resposta": "cortada", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.066, "resposta": "perdida", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2_p87", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 65535, "segundos": 5.226, "resposta": "cortada", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "parcial", "previa": "parcial"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "vazou", "previa": "vazou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]uth.verify(request)"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p87", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p87", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "alterada", "obtida": "[REDACTED] token\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\nreturn token"}
+{"arvore": "mi_p87", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "alterada", "obtida": "def login([REDACTED] -> bool:\n    return check(password)"}
+{"arvore": "mi_p87", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "mi_p87", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "alterada", "obtida": "[REDACTED]\"API_KEY\"]"}
+{"arvore": "mi_p87", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\"\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "alterada", "obtida": "DATABASE_URL = f\"postgresql://app:[REDACTED]@db:5432/app\""}
+{"arvore": "mi_p87", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "mi_p87", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "mi_p87", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "perdida", "obtida": ""}
+{"arvore": "mi_p87", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "alterada", "obtida": "pw = \"[REDACTED]\"x\"\nprint(pw)"}
+{"arvore": "mi_p87", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta.\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "alterada", "obtida": "Para trocar a [REDACTED] Configurações > Conta."}
+{"arvore": "mi_p87", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "mi_p87", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "mi_p87", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.061, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.062, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.068, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.064, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 0, "segundos": 0.137, "resposta": "perdida", "previa": 69498, "disco": 72109, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 69501, "segundos": 0.061, "resposta": "cortada", "previa": 69502, "disco": 70000, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 0, "segundos": 0.166, "resposta": "perdida", "previa": 69498, "disco": 205933, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 69501, "segundos": 0.189, "resposta": "cortada", "previa": 69502, "disco": 200000, "truncado": false}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 0, "segundos": 1.14, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 69501, "segundos": 1.276, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": 0, "segundos": 5.847, "resposta": "perdida", "previa": 69498, "disco": 1048506, "truncado": true}
+{"arvore": "mi_p87", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": 69501, "segundos": 4.294, "resposta": "cortada", "previa": 69502, "disco": 1048505, "truncado": true}

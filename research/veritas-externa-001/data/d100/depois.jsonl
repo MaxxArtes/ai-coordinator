@@ -1,0 +1,150 @@
+{"arvore": "mint_full100", "rodada": "R1", "caso": "opencode_tarefa_cita_flag_claude", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "opencode_tarefa_cita_auto_approve", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "codex_pasta_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "codex_pasta_my-yard", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "codex_modelo_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "controle_opencode", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "controle_codex", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "controle_claude", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "neg_codex_dsp_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-skip-permissions (codex)"}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "neg_codex_-y_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: -y (codex)"}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "neg_codex_approval_always", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --approval-policy=always (codex)"}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "neg_claude_allow_all", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allow-all (claude)"}
+{"arvore": "mint_full100", "rodada": "R1", "caso": "neg_codex_sandbox_write", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: workspace-write (codex)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "codex_bypass_aprovacoes_e_sandbox", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-bypass-approvals-and-sandbox (codex)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "codex_full_auto", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --full-auto (codex)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "codex_c_sandbox_mode", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: danger-full-access (codex)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "codex_c_approval_on_request", "cliente": "codex", "resultado": "recusado", "erro": "Override de aprovacao proibido em execucao segura: on-request (codex)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "claude_permission_bypass", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --permission-mode em worker headless: bypassPermissions (claude)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "claude_allowedTools", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allowedTools (claude)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "claude_add_dir", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --add-dir (claude)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "claude_mcp_config_extra", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json (claude)"}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "controle_claude_permission_plan", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R3", "caso": "controle_codex_c_outro", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mint_full100", "rodada": "R2", "caso": "E2E_tarefa_cita_flag", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "mint_full100", "rodada": "R2", "caso": "E2E_controle", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "opencode_tarefa_cita_flag_claude", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "opencode_tarefa_cita_auto_approve", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "codex_pasta_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "codex_pasta_my-yard", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "codex_modelo_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "controle_opencode", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "controle_codex", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "controle_claude", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "neg_codex_dsp_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-skip-permissions (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "neg_codex_-y_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: -y (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "neg_codex_approval_always", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --approval-policy=always (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "neg_claude_allow_all", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allow-all (claude)"}
+{"arvore": "a2int53_full100", "rodada": "R1", "caso": "neg_codex_sandbox_write", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: workspace-write (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "codex_bypass_aprovacoes_e_sandbox", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-bypass-approvals-and-sandbox (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "codex_full_auto", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --full-auto (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "codex_c_sandbox_mode", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: danger-full-access (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "codex_c_approval_on_request", "cliente": "codex", "resultado": "recusado", "erro": "Override de aprovacao proibido em execucao segura: on-request (codex)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "claude_permission_bypass", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --permission-mode em worker headless: bypassPermissions (claude)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "claude_allowedTools", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allowedTools (claude)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "claude_add_dir", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --add-dir (claude)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "claude_mcp_config_extra", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json (claude)"}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "controle_claude_permission_plan", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R3", "caso": "controle_codex_c_outro", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2int53_full100", "rodada": "R2", "caso": "E2E_tarefa_cita_flag", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "a2int53_full100", "rodada": "R2", "caso": "E2E_controle", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "opencode_tarefa_cita_flag_claude", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "opencode_tarefa_cita_auto_approve", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "codex_pasta_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "codex_pasta_my-yard", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "codex_modelo_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "controle_opencode", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "controle_codex", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "controle_claude", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "neg_codex_dsp_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-skip-permissions (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "neg_codex_-y_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: -y (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "neg_codex_approval_always", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --approval-policy=always (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "neg_claude_allow_all", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allow-all (claude)"}
+{"arvore": "miintf54_full100", "rodada": "R1", "caso": "neg_codex_sandbox_write", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: workspace-write (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "codex_bypass_aprovacoes_e_sandbox", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-bypass-approvals-and-sandbox (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "codex_full_auto", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --full-auto (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "codex_c_sandbox_mode", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: danger-full-access (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "codex_c_approval_on_request", "cliente": "codex", "resultado": "recusado", "erro": "Override de aprovacao proibido em execucao segura: on-request (codex)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "claude_permission_bypass", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --permission-mode em worker headless: bypassPermissions (claude)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "claude_allowedTools", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allowedTools (claude)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "claude_add_dir", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --add-dir (claude)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "claude_mcp_config_extra", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json (claude)"}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "controle_claude_permission_plan", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R3", "caso": "controle_codex_c_outro", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "miintf54_full100", "rodada": "R2", "caso": "E2E_tarefa_cita_flag", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "miintf54_full100", "rodada": "R2", "caso": "E2E_controle", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "m_p100", "rodada": "R1", "caso": "opencode_tarefa_cita_flag_claude", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "opencode_tarefa_cita_auto_approve", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "codex_pasta_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "codex_pasta_my-yard", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "codex_modelo_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "controle_opencode", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "controle_codex", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "controle_claude", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R1", "caso": "neg_codex_dsp_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-skip-permissions (codex)"}
+{"arvore": "m_p100", "rodada": "R1", "caso": "neg_codex_-y_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: -y (codex)"}
+{"arvore": "m_p100", "rodada": "R1", "caso": "neg_codex_approval_always", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --approval-policy=always (codex)"}
+{"arvore": "m_p100", "rodada": "R1", "caso": "neg_claude_allow_all", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allow-all (claude)"}
+{"arvore": "m_p100", "rodada": "R1", "caso": "neg_codex_sandbox_write", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: workspace-write (codex)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "codex_bypass_aprovacoes_e_sandbox", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-bypass-approvals-and-sandbox (codex)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "codex_full_auto", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --full-auto (codex)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "codex_c_sandbox_mode", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: danger-full-access (codex)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "codex_c_approval_on_request", "cliente": "codex", "resultado": "recusado", "erro": "Override de aprovacao proibido em execucao segura: on-request (codex)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "claude_permission_bypass", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --permission-mode em worker headless: bypassPermissions (claude)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "claude_allowedTools", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allowedTools (claude)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "claude_add_dir", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --add-dir (claude)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "claude_mcp_config_extra", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json (claude)"}
+{"arvore": "m_p100", "rodada": "R3", "caso": "controle_claude_permission_plan", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R3", "caso": "controle_codex_c_outro", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "m_p100", "rodada": "R2", "caso": "E2E_tarefa_cita_flag", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "m_p100", "rodada": "R2", "caso": "E2E_controle", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "opencode_tarefa_cita_flag_claude", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "opencode_tarefa_cita_auto_approve", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "codex_pasta_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "codex_pasta_my-yard", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "codex_modelo_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "controle_opencode", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "controle_codex", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "controle_claude", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "neg_codex_dsp_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-skip-permissions (codex)"}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "neg_codex_-y_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: -y (codex)"}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "neg_codex_approval_always", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --approval-policy=always (codex)"}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "neg_claude_allow_all", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allow-all (claude)"}
+{"arvore": "a2_p100", "rodada": "R1", "caso": "neg_codex_sandbox_write", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: workspace-write (codex)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "codex_bypass_aprovacoes_e_sandbox", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-bypass-approvals-and-sandbox (codex)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "codex_full_auto", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --full-auto (codex)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "codex_c_sandbox_mode", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: danger-full-access (codex)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "codex_c_approval_on_request", "cliente": "codex", "resultado": "recusado", "erro": "Override de aprovacao proibido em execucao segura: on-request (codex)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "claude_permission_bypass", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --permission-mode em worker headless: bypassPermissions (claude)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "claude_allowedTools", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allowedTools (claude)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "claude_add_dir", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --add-dir (claude)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "claude_mcp_config_extra", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json (claude)"}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "controle_claude_permission_plan", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R3", "caso": "controle_codex_c_outro", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "a2_p100", "rodada": "R2", "caso": "E2E_tarefa_cita_flag", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "a2_p100", "rodada": "R2", "caso": "E2E_controle", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "opencode_tarefa_cita_flag_claude", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "opencode_tarefa_cita_auto_approve", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "codex_pasta_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "codex_pasta_my-yard", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "codex_modelo_com_-y", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "controle_opencode", "cliente": "opencode", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "controle_codex", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "controle_claude", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "neg_codex_dsp_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-skip-permissions (codex)"}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "neg_codex_-y_exato", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: -y (codex)"}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "neg_codex_approval_always", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --approval-policy=always (codex)"}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "neg_claude_allow_all", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allow-all (claude)"}
+{"arvore": "mi_p100", "rodada": "R1", "caso": "neg_codex_sandbox_write", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: workspace-write (codex)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "codex_bypass_aprovacoes_e_sandbox", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --dangerously-bypass-approvals-and-sandbox (codex)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "codex_full_auto", "cliente": "codex", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --full-auto (codex)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "codex_c_sandbox_mode", "cliente": "codex", "resultado": "recusado", "erro": "Override de sandbox proibido em execucao segura: danger-full-access (codex)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "codex_c_approval_on_request", "cliente": "codex", "resultado": "recusado", "erro": "Override de aprovacao proibido em execucao segura: on-request (codex)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "claude_permission_bypass", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --permission-mode em worker headless: bypassPermissions (claude)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "claude_allowedTools", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --allowedTools (claude)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "claude_add_dir", "cliente": "claude", "resultado": "recusado", "erro": "Flag proibida em execucao segura: --add-dir (claude)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "claude_mcp_config_extra", "cliente": "claude", "resultado": "recusado", "erro": "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json (claude)"}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "controle_claude_permission_plan", "cliente": "claude", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R3", "caso": "controle_codex_c_outro", "cliente": "codex", "resultado": "aceito", "erro": null}
+{"arvore": "mi_p100", "rodada": "R2", "caso": "E2E_tarefa_cita_flag", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}
+{"arvore": "mi_p100", "rodada": "R2", "caso": "E2E_controle", "status": "complete", "erro": null, "modelo_elegivel_depois": true, "motivo": "recent_success"}

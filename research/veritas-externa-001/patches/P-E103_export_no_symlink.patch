@@ -1,0 +1,62 @@
+--- a/src/ai_coordinator/cli.py	2026-12-17 09:39:43.056095028 +0000
++++ b/src/ai_coordinator/cli.py	2026-12-17 09:55:21.388863432 +0000
+@@ -768,10 +768,56 @@
+             '## Tarefa e checkpoint\n\n```json\n' + json.dumps(task, ensure_ascii=False, indent=2) + '\n```\n\n'
+             '## Rotas disponiveis\n\n```json\n' + json.dumps(routes, ensure_ascii=False, indent=2) + '\n```\n\n'
+             '## Como assumir\n\nLeia objetivo, decisoes, verificacoes e pendencias acima. Diga onde paramos e o proximo passo. Com terminal local, use ai-coordinator resume --task ' + ident + ' para o estado atual e leia COORDINATOR.md. Grave checkpoint depois de progresso relevante. Delegue apenas quando reduzir custo ou melhorar resultado; traga contexto minimo. Sem acesso ao computador, solicite ao usuario os arquivos pertinentes e nao alegue executar CLIs ou consultar o armazenamento local. Modelos e quotas podem mudar.\n')
+-    path = Path(destination)
++    path = Path(os.path.abspath(destination))
++    _e103_check_destination(path, task.get('project'))
+     path.parent.mkdir(parents=True, exist_ok=True)
+-    path.write_text(scrub(text), encoding='utf-8')
+-    return {'task': ident, 'file': str(path.resolve()), 'characters': len(text)}
++    _e103_check_destination(path, task.get('project'))
++    body = scrub(text)
++    _e103_write_replace(path, body)
++    return {'task': ident, 'file': str(path), 'characters': len(body)}
++
++
++def _e103_inside(child, parent):
++    try:
++        child.relative_to(parent)
++        return True
++    except ValueError:
++        return False
++
++
++def _e103_check_destination(path, project):
++    """P-E103: a worker confined to the project can plant links there; refuse any link inside the
++    project on the way to the destination (the destination itself is replaced, never followed)."""
++    if not project:
++        return
++    roots = {Path(os.path.abspath(project))}
++    try:
++        roots.add(Path(project).resolve())
++    except OSError:
++        pass
++    for anc in path.parents:
++        if any(_e103_inside(anc, r) and anc != r for r in roots) and anc.is_symlink():
++            raise ValueError('Destino do pacote passa por link simbolico dentro do projeto: ' + str(anc))
++
++
++def _e103_write_replace(path, body):
++    """Write to a new file in the destination folder and rename it over the destination:
++    a link at the destination is replaced by the file and its target is not touched."""
++    import secrets as _secrets
++    tmp = path.parent / ('.' + path.name + '.' + _secrets.token_hex(6) + '.tmp')
++    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0), 0o666)
++    try:
++        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
++            fh.write(body)
++            fh.flush()
++            os.fsync(fh.fileno())
++        os.replace(tmp, path)
++    except BaseException:
++        try:
++            os.unlink(tmp)
++        except OSError:
++            pass
++        raise
+ 
+ def _get_version() -> str:
+     try:

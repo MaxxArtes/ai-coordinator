@@ -1,0 +1,47 @@
+{
+ "tree": "m",
+ "rows": {
+  "1000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 10.71,
+   "S5_tag_found": true,
+   "S5_ms": 9.8,
+   "S3_newest20": false,
+   "S3_ms": 10.68,
+   "S4_newest20": false,
+   "S4_ms": 10.81,
+   "capture_us": 38.8,
+   "S2_current_first": false,
+   "S2_current_in_top20": false,
+   "S2_ms": 10.97
+  },
+  "10000": {
+   "S1_rare_old_found": false,
+   "S1_ms": 24.29,
+   "S5_tag_found": false,
+   "S5_ms": 24.07,
+   "S3_newest20": false,
+   "S3_ms": 26.63,
+   "S4_newest20": false,
+   "S4_ms": 21.94,
+   "capture_us": 38.1,
+   "S2_current_first": false,
+   "S2_current_in_top20": false,
+   "S2_ms": 26.91
+  },
+  "50000": {
+   "S1_rare_old_found": false,
+   "S1_ms": 68.81,
+   "S5_tag_found": false,
+   "S5_ms": 68.93,
+   "S3_newest20": false,
+   "S3_ms": 70.9,
+   "S4_newest20": false,
+   "S4_ms": 71.4,
+   "capture_us": 47.4,
+   "S2_current_first": false,
+   "S2_current_in_top20": false,
+   "S2_ms": 85.08
+  }
+ }
+}

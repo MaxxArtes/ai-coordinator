@@ -1,0 +1,127 @@
+--- a/src/ai_coordinator/tool_broker.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/tool_broker.py	2026-12-17 00:58:24.982468540 +0000
+@@ -646,6 +646,73 @@
+ # Built-in Safe Tool Handlers
+ # ---------------------------------------------------------------------------
+ 
++def _walk_contained(root: Path, target: Path, coord_priv: Optional[Path], *, want_dir: bool,
++                    deny_hardlinks: bool) -> int:
++    """Re-open a validated path by walking from the root one component at a time with
++    O_NOFOLLOW, so a component swapped for a symlink after validation is refused instead
++    of followed. Returns an open descriptor (POSIX only). Refuses the coordinator private
++    directory by device and inode, and, when ``deny_hardlinks`` is set, regular files with
++    more than one link, whose other names may be outside the root."""
++    root_r = Path(root).resolve()
++    rel = Path(target).relative_to(root_r).parts
++    priv_id = None
++    if coord_priv is not None:
++        try:
++            pst = os.stat(coord_priv)
++            priv_id = (pst.st_dev, pst.st_ino)
++        except FileNotFoundError as err:
++            # the private directory always exists while the coordinator runs; if it is gone
++            # it may have been moved into the path being read, so fail closed
++            raise ToolAccessDeniedError("Acesso negado: diretorio confidencial do coordenador ausente") from err
++    cloexec = getattr(os, "O_CLOEXEC", 0)
++    dflags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | cloexec
++    fd = os.open(str(root_r), dflags)
++    try:
++        dirs = rel if want_dir else rel[:-1]
++        for comp in dirs:
++            try:
++                nfd = os.open(comp, dflags, dir_fd=fd)
++            except OSError as err:
++                if err.errno in (errno.ELOOP, errno.ENOTDIR):
++                    raise ToolAccessDeniedError(f"Acesso negado: componente '{comp}' mudou para link durante a leitura") from err
++                raise
++            os.close(fd)
++            fd = nfd
++            st = os.fstat(fd)
++            if priv_id is not None and (st.st_dev, st.st_ino) == priv_id:
++                raise ToolAccessDeniedError("Acesso negado: leitura de arquivos confidenciais do coordenador e proibida")
++        if want_dir:
++            out, fd = fd, -1
++            return out
++        try:
++            ffd = os.open(rel[-1], os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0) | cloexec, dir_fd=fd)
++        except OSError as err:
++            if err.errno in (errno.ELOOP, errno.ENOTDIR):
++                raise ToolAccessDeniedError(f"Acesso negado: '{rel[-1]}' mudou para link durante a leitura") from err
++            raise
++    finally:
++        if fd >= 0:
++            os.close(fd)
++    st = os.fstat(ffd)
++    if not stat.S_ISREG(st.st_mode):
++        os.close(ffd)
++        raise ValueError("O caminho especificado nao e um arquivo regular")
++    if deny_hardlinks and st.st_nlink > 1:
++        os.close(ffd)
++        raise ToolAccessDeniedError("Acesso negado: arquivo com mais de um nome (hard link) na raiz do worker")
++    return ffd
++
++
++def _open_workspace_file(ctx: ToolBrokerContext, safe_target: Path):
++    """Open a file that _resolve_workspace_file validated, without following a link
++    swapped in after validation (POSIX). Windows keeps the previous behaviour."""
++    if os.name == "nt" or not hasattr(os, "O_NOFOLLOW"):
++        return safe_target.open("rb")
++    base_root = ctx.sandbox_root if ctx.sandbox_root else ctx.project_root
++    fd = _walk_contained(base_root, safe_target, ctx.coordinator_private_dir, want_dir=False,
++                         deny_hardlinks=bool(ctx.sandbox_root))
++    return os.fdopen(fd, "rb")
++
+ def _builtin_workspace_read_file(ctx: ToolBrokerContext, params: dict) -> dict:
+     """Read file strictly inside authorized project root or worker sandbox."""
+     raw_path = params.get("path")
+@@ -674,7 +741,8 @@
+     if not safe_target.is_file():
+         raise ValueError(f"O caminho especificado nao e um arquivo regular: {raw_path}")
+ 
+-    content = safe_target.read_bytes()[:max_bytes]
++    with _open_workspace_file(ctx, safe_target) as stream:
++        content = stream.read(max_bytes)
+     text = content.decode("utf-8", errors="replace")
+     return {
+         "path": raw_path,
+@@ -704,18 +772,28 @@
+         raise FileNotFoundError(f"Diretorio nao encontrado: {subpath}")
+ 
+     entries = []
+-    for item in safe_target.iterdir():
+-        # Hide coordinator private entries
+-        if ctx.coordinator_private_dir:
+-            item_res = item.resolve()
+-            coord_priv = Path(ctx.coordinator_private_dir).resolve()
+-            if coord_priv == item_res or coord_priv in item_res.parents:
+-                continue
+-        entries.append({
+-            "name": item.name,
+-            "is_dir": item.is_dir(),
+-            "size": item.stat().st_size if item.is_file() else 0,
+-        })
++    if os.name == "nt" or not hasattr(os, "O_NOFOLLOW"):
++        scan_target = safe_target
++    else:
++        scan_target = _walk_contained(base_root, safe_target, ctx.coordinator_private_dir, want_dir=True,
++                                      deny_hardlinks=False)
++    try:
++        with os.scandir(scan_target) as children:
++            for item in children:
++                # Hide coordinator private entries
++                if ctx.coordinator_private_dir:
++                    item_res = safe_target / item.name
++                    coord_priv = Path(ctx.coordinator_private_dir).resolve()
++                    if coord_priv == item_res or coord_priv in item_res.parents:
++                        continue
++                entries.append({
++                    "name": item.name,
++                    "is_dir": item.is_dir(follow_symlinks=False),
++                    "size": item.stat(follow_symlinks=False).st_size if item.is_file(follow_symlinks=False) else 0,
++                })
++    finally:
++        if not isinstance(scan_target, Path):
++            os.close(scan_target)
+ 
+     return {"subpath": subpath, "entries": sorted(entries, key=lambda x: x["name"])}
+ 

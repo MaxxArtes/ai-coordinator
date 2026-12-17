@@ -1,0 +1,8 @@
+M1 sem conferência de links: MORTA (1 failed, 1 passed in 0.33s)
+M2 confere só a pasta-mãe imediata: MORTA (1 failed, 10 passed in 0.54s)
+M3 volta a escrever seguindo o link: MORTA (1 failed in 0.30s)
+M4 a raiz do projeto também é recusada se for link (equivalente: o Store grava o projeto já resolvido): SOBREVIVEU (11 passed in 0.49s)
+M5 caracteres contados antes da limpeza: MORTA (1 failed, 7 passed in 0.44s)
+M6 sem a conferência antes de criar as pastas: MORTA (1 failed, 10 passed in 0.55s)
+M7 sem a conferência depois de criar as pastas (defesa contra troca durante a escrita; sem teste determinístico): SOBREVIVEU (11 passed in 0.48s)
+total: 5/7 mortas

@@ -1,0 +1,10 @@
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres'
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres'
+Tool 'delegate_to_worker' failed: "Error executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'"
+Tool 'delegate_to_worker' failed: "Error executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'"
+D1_entrada_vazia | erro | False | Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres
+D2_todos_clientes_excluidos | ok | False | [],"next_step":"Verifique disponibilidade dos clientes; nao remova bloqueios sem validar"}
+D3_entrada_longa | erro | False | Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres
+D4_entrada_vazia_de_novo | erro | True | or executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'
+D5_clientes_excluidos_de_novo | erro | True | or executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'
+usos gastos: 3 de 3 | runs: 1 | runs com worker iniciado: 0

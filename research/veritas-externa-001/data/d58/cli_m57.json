@@ -1,0 +1,20 @@
+[
+ {
+  "cmd": "context",
+  "exit": 1,
+  "stderr_last": "Tree 83 page 83: btreeInitPage() returns error code 11). Pare o coordenador e guarde uma copia do arquivo antes de qualquer outra acao. Para recuperar: restaure uma copia de seguranca, ou rode `sqlite3 coordination.sqlite .recover` em uma copia e confira o resultado. A verificacao na abertura pode ser desligada com AI_COORDINATOR_DB_CHECK=off.",
+  "stdout_chars": 0
+ },
+ {
+  "cmd": "resume",
+  "exit": 1,
+  "stderr_last": "Tree 83 page 83: btreeInitPage() returns error code 11). Pare o coordenador e guarde uma copia do arquivo antes de qualquer outra acao. Para recuperar: restaure uma copia de seguranca, ou rode `sqlite3 coordination.sqlite .recover` em uma copia e confira o resultado. A verificacao na abertura pode ser desligada com AI_COORDINATOR_DB_CHECK=off.",
+  "stdout_chars": 0
+ },
+ {
+  "cmd": "new",
+  "exit": 1,
+  "stderr_last": "Tree 83 page 83: btreeInitPage() returns error code 11). Pare o coordenador e guarde uma copia do arquivo antes de qualquer outra acao. Para recuperar: restaure uma copia de seguranca, ou rode `sqlite3 coordination.sqlite .recover` em uma copia e confira o resultado. A verificacao na abertura pode ser desligada com AI_COORDINATOR_DB_CHECK=off.",
+  "stdout_chars": 0
+ }
+]

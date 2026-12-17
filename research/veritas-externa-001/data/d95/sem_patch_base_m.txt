@@ -1,0 +1,164 @@
+FFFFFFF.FFF                                                              [100%]
+=================================== FAILURES ===================================
+__________________ test_politica_trata_todos_os_nos_especiais __________________
+
+    def test_politica_trata_todos_os_nos_especiais():
+>       handled, na_sandbox, _ = _policy(1)
+                                 ^^^^^^^^^^
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+abi = 1
+
+    def _policy(abi):
+        f = getattr(fs, "landlock_ruleset_policy", None)
+>       assert f is not None, "landlock_ruleset_policy ausente"
+E       AssertionError: landlock_ruleset_policy ausente
+E       assert None is not None
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:25: AssertionError
+_____________________ test_politica_refer_a_partir_da_abi2 _____________________
+
+    def test_politica_refer_a_partir_da_abi2():
+>       assert not _policy(1)[0] & _bit("REFER")
+                   ^^^^^^^^^^
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+abi = 1
+
+    def _policy(abi):
+        f = getattr(fs, "landlock_ruleset_policy", None)
+>       assert f is not None, "landlock_ruleset_policy ausente"
+E       AssertionError: landlock_ruleset_policy ausente
+E       assert None is not None
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:25: AssertionError
+____________________ test_politica_escopos_a_partir_da_abi6 ____________________
+
+    def test_politica_escopos_a_partir_da_abi6():
+>       assert _policy(5)[2] == 0
+               ^^^^^^^^^^
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+abi = 5
+
+    def _policy(abi):
+        f = getattr(fs, "landlock_ruleset_policy", None)
+>       assert f is not None, "landlock_ruleset_policy ausente"
+E       AssertionError: landlock_ruleset_policy ausente
+E       assert None is not None
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:25: AssertionError
+_______________________ test_fifo_fora_da_sandbox_negado _______________________
+
+resultado = {'fifo_fora': True, 'socket_fora': True, 'sinal_fora': True, 'abstrato_fora': True, ...}
+
+    @precisa_landlock
+    def test_fifo_fora_da_sandbox_negado(resultado):
+>       assert resultado["fifo_fora"] is False
+E       assert True is False
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:97: AssertionError
+______________________ test_socket_fora_da_sandbox_negado ______________________
+
+resultado = {'fifo_fora': True, 'socket_fora': True, 'sinal_fora': True, 'abstrato_fora': True, ...}
+
+    @precisa_landlock
+    def test_socket_fora_da_sandbox_negado(resultado):
+>       assert resultado["socket_fora"] is False
+E       assert True is False
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:101: AssertionError
+___________________ test_sinal_para_processo_de_fora_negado ____________________
+
+resultado = {'fifo_fora': True, 'socket_fora': True, 'sinal_fora': True, 'abstrato_fora': True, ...}
+
+    @precisa_abi6
+    def test_sinal_para_processo_de_fora_negado(resultado):
+>       assert resultado["sinal_fora"] is False
+E       assert True is False
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:105: AssertionError
+_____________________ test_socket_abstrato_de_fora_negado ______________________
+
+resultado = {'fifo_fora': True, 'socket_fora': True, 'sinal_fora': True, 'abstrato_fora': True, ...}
+
+    @precisa_abi6
+    def test_socket_abstrato_de_fora_negado(resultado):
+>       assert resultado["abstrato_fora"] is False
+E       assert True is False
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:109: AssertionError
+_________________ test_prompt_igual_a_caminho_nao_abre_leitura _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-909/test_prompt_igual_a_caminho_na0')
+
+    def test_prompt_igual_a_caminho_nao_abre_leitura(tmp_path):
+        pasta = tmp_path / "dot_ssh"; pasta.mkdir()
+        alvo = pasta / "id_inventada"; alvo.write_text("CHAVE-INVENTADA")
+>       roots = _roots(["agy", "--print", str(alvo), "--model", "m"], str(alvo), tmp_path / "store")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cmd = ['agy', '--print', '/tmp/pytest-of-root/pytest-909/test_prompt_igual_a_caminho_na0/dot_ssh/id_inventada', '--model', 'm']
+prompt = '/tmp/pytest-of-root/pytest-909/test_prompt_igual_a_caminho_na0/dot_ssh/id_inventada'
+store = PosixPath('/tmp/pytest-of-root/pytest-909/test_prompt_igual_a_caminho_na0/store')
+
+    def _roots(cmd, prompt, store):
+        f = getattr(cli, "worker_read_roots", None)
+>       assert f is not None, "worker_read_roots ausente"
+E       AssertionError: worker_read_roots ausente
+E       assert None is not None
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:118: AssertionError
+____________ test_arquivo_do_lancador_continua_liberado_e_store_nao ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-909/test_arquivo_do_lancador_conti0')
+
+    def test_arquivo_do_lancador_continua_liberado_e_store_nao(tmp_path):
+        lanc = tmp_path / "bin_lancador"; lanc.mkdir(); script = lanc / "run.js"; script.write_text("//")
+        store = tmp_path / "store"; (store / "x").mkdir(parents=True); interno = store / "x" / "a.txt"; interno.write_text("y")
+>       roots = _roots(["node", str(script), str(interno), "--print", "texto"], "texto", store)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cmd = ['node', '/tmp/pytest-of-root/pytest-909/test_arquivo_do_lancador_conti0/bin_lancador/run.js', '/tmp/pytest-of-root/pytest-909/test_arquivo_do_lancador_conti0/store/x/a.txt', '--print', 'texto']
+prompt = 'texto'
+store = PosixPath('/tmp/pytest-of-root/pytest-909/test_arquivo_do_lancador_conti0/store')
+
+    def _roots(cmd, prompt, store):
+        f = getattr(cli, "worker_read_roots", None)
+>       assert f is not None, "worker_read_roots ausente"
+E       AssertionError: worker_read_roots ausente
+E       assert None is not None
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:118: AssertionError
+____________________ test_run_worker_usa_o_filtro_do_prompt ____________________
+
+    def test_run_worker_usa_o_filtro_do_prompt():
+        src = inspect.getsource(cli.run_worker)
+>       assert "worker_read_roots(cmd, worker_prompt" in src
+E       assert 'worker_read_roots(cmd, worker_prompt' in 'def run_worker(store, config, ident, category, input_file, max_attempts=None):\n    if os.environ.get("AI_COORDINATOR...NTERRUPTED, ended=now(), pid=None, error="Coordenador interrompido; verificar logs antes de repetir")\n        raise\n'
+
+../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py:136: AssertionError
+=========================== short test summary info ============================
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_politica_trata_todos_os_nos_especiais
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_politica_refer_a_partir_da_abi2
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_politica_escopos_a_partir_da_abi6
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_fifo_fora_da_sandbox_negado
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_socket_fora_da_sandbox_negado
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_sinal_para_processo_de_fora_negado
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_socket_abstrato_de_fora_negado
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_prompt_igual_a_caminho_nao_abre_leitura
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_arquivo_do_lancador_continua_liberado_e_store_nao
+FAILED ../vx/research/veritas-externa-001/tests/test_f95_landlock_ipc.py::test_run_worker_usa_o_filtro_do_prompt
+10 failed, 1 passed in 1.59s

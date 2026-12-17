@@ -1,0 +1,311 @@
+FFFFFFFFFFFFFFF.FFFFFF                                                   [100%]
+=================================== FAILURES ===================================
+______ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93 ] _______
+
+aid = 'auth-a93 '
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+______ test_authorization_id_com_espaco_ou_invisivel_recusado[ auth-a93] _______
+
+aid = ' auth-a93'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+______ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\t] ______
+
+aid = 'auth-a93\t'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+______ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\n] ______
+
+aid = 'auth-a93\n'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+_____ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\xa0] _____
+
+aid = 'auth-a93\xa0'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+____ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\u3000] ____
+
+aid = 'auth-a93\u3000'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+_____ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\x0b] _____
+
+aid = 'auth-a93\x0b'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+_____ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\x1c] _____
+
+aid = 'auth-a93\x1c'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+____ test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\u2028] ____
+
+aid = 'auth-a93\u2028'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+____ test_authorization_id_com_espaco_ou_invisivel_recusado[auth\u200ba93] _____
+
+aid = 'auth\u200ba93'
+
+    @pytest.mark.parametrize("aid", VARIANTS)
+    def test_authorization_id_com_espaco_ou_invisivel_recusado(aid):
+>       with pytest.raises(CanonicalSerializationError, match="authorization_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:53: Failed
+_________________ test_scope_e_identidade_com_espaco_recusados _________________
+
+    def test_scope_e_identidade_com_espaco_recusados():
+>       with pytest.raises(CanonicalSerializationError, match="execution_scope_id nao pode conter"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CanonicalSerializationError
+
+tests/test_a93_manifest_auth.py:58: Failed
+_______________ test_variante_em_json_nao_gera_segundo_orcamento _______________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f8787b60>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+
+    def test_variante_em_json_nao_gera_segundo_orcamento(env):
+        signer, ts, auth, principal = env
+        signed = signer.sign_manifest(_manifest())
+        store = AtomicDispatchQuotaStore(db_path=":memory:", human_authority=auth, default_human_session=principal)
+        store.register_budget_from_signed_manifest(signed, ts, COMMIT, human_operator_consent=True)
+        accepted = 0
+        for v in VARIANTS:
+            d = signed.to_dict()
+            d["manifest"]["authorization_id"] = v
+            try:
+                store.register_budget_from_signed_manifest(SignedAuthorizationManifest.from_dict(d), ts, COMMIT,
+                                                           human_operator_consent=True)
+                accepted += 1
+            except Exception:
+                pass
+>       assert accepted == 0
+E       assert 9 == 0
+
+tests/test_a93_manifest_auth.py:79: AssertionError
+___________________ test_aprovacao_sem_autoridade_nao_conta ____________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f743ce10>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+
+    def test_aprovacao_sem_autoridade_nao_conta(env):
+        signer, ts, auth, principal = env
+        fake = HumanOperationalApproval(
+            authorization_id="auth-a93", operator_identity="operador93", session_token="hsess_operador93_" + "0" * 64,
+            valid_from_utc=NOW.isoformat(), valid_until_utc=(NOW + dt.timedelta(hours=1)).isoformat(),
+            purpose=PERMISSION_DISPATCH_OPENROUTER_FREE, explicit_consent=True, approval_token="e" * 64)
+        r = TripartiteAuthorizationVerifier(trust_store=ts).verify(
+            signer.sign_manifest(_manifest()), COMMIT, MODEL, human_operator_consent=True, human_approval=fake)
+>       assert r.is_fully_authorized is False
+E       AssertionError: assert True is False
+E        +  where True = TripartiteVerificationResult(tier1_crypto_valid=True, tier1_reason='RFC 8032 Ed25519 signature verified successfully o...6='edbe987f742a0fbd1ae9153a18f71dd1840b87210c5a7793777da64df472d71b', key_id='k-a93', authorizer_identity='operador93').is_fully_authorized
+
+tests/test_a93_manifest_auth.py:92: AssertionError
+________________________ test_modo_que_exige_aprovacao _________________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f743d6d0>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+
+    def test_modo_que_exige_aprovacao(env):
+        signer, ts, auth, principal = env
+        v = TripartiteAuthorizationVerifier(trust_store=ts, human_authority=auth)
+>       r = v.verify(signer.sign_manifest(_manifest(aid="a93-x")), COMMIT, MODEL, human_operator_consent=True,
+                     require_human_approval=True)
+E       TypeError: TripartiteAuthorizationVerifier.verify() got an unexpected keyword argument 'require_human_approval'
+
+tests/test_a93_manifest_auth.py:99: TypeError
+________________ test_consentimento_booleano_marcado_no_motivo _________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f7457490>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+
+    def test_consentimento_booleano_marcado_no_motivo(env):
+        signer, ts, auth, principal = env
+        r = TripartiteAuthorizationVerifier(trust_store=ts).verify(
+            signer.sign_manifest(_manifest()), COMMIT, MODEL, human_operator_consent=True)
+        assert r.is_fully_authorized is True
+>       assert "boolean consent only" in r.tier3_reason
+E       AssertionError: assert 'boolean consent only' in 'Human operational constraints, commit match, budget, and scope fully verified'
+E        +  where 'Human operational constraints, commit match, budget, and scope fully verified' = TripartiteVerificationResult(tier1_crypto_valid=True, tier1_reason='RFC 8032 Ed25519 signature verified successfully o...6='edbe987f742a0fbd1ae9153a18f71dd1840b87210c5a7793777da64df472d71b', key_id='k-a93', authorizer_identity='operador93').tier3_reason
+
+tests/test_a93_manifest_auth.py:116: AssertionError
+_________________ test_prazo_maximo_do_manifesto[life1-False] __________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f741f650>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+life = datetime.timedelta(days=31), ok = False
+
+    @pytest.mark.parametrize("life,ok", [(dt.timedelta(days=29), True), (dt.timedelta(days=31), False),
+                                          (dt.timedelta(days=36500), False)])
+    def test_prazo_maximo_do_manifesto(env, life, ok):
+        signer, ts, auth, principal = env
+        aid = f"a93-life-{life.days}"
+        r = TripartiteAuthorizationVerifier(trust_store=ts, human_authority=auth).verify(
+            signer.sign_manifest(_manifest(aid=aid, life=life)), COMMIT, MODEL, human_operator_consent=True,
+            human_approval=auth.issue_approval(principal, aid))
+>       assert r.is_fully_authorized is ok
+E       AssertionError: assert True is False
+E        +  where True = TripartiteVerificationResult(tier1_crypto_valid=True, tier1_reason='RFC 8032 Ed25519 signature verified successfully o...6='a3cff42892f1ea7c2d1935e808a3497df9206c80467267736ba2ed96d1456c5d', key_id='k-a93', authorizer_identity='operador93').is_fully_authorized
+
+tests/test_a93_manifest_auth.py:127: AssertionError
+_________________ test_prazo_maximo_do_manifesto[life2-False] __________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f746e8b0>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+life = datetime.timedelta(days=36500), ok = False
+
+    @pytest.mark.parametrize("life,ok", [(dt.timedelta(days=29), True), (dt.timedelta(days=31), False),
+                                          (dt.timedelta(days=36500), False)])
+    def test_prazo_maximo_do_manifesto(env, life, ok):
+        signer, ts, auth, principal = env
+        aid = f"a93-life-{life.days}"
+        r = TripartiteAuthorizationVerifier(trust_store=ts, human_authority=auth).verify(
+            signer.sign_manifest(_manifest(aid=aid, life=life)), COMMIT, MODEL, human_operator_consent=True,
+            human_approval=auth.issue_approval(principal, aid))
+>       assert r.is_fully_authorized is ok
+E       AssertionError: assert True is False
+E        +  where True = TripartiteVerificationResult(tier1_crypto_valid=True, tier1_reason='RFC 8032 Ed25519 signature verified successfully o...6='93dad987720469ae8ee8b31b20c644f287b8bd6a4e6ce8d2fba30089aac84f03', key_id='k-a93', authorizer_identity='operador93').is_fully_authorized
+
+tests/test_a93_manifest_auth.py:127: AssertionError
+___________________ test_validade_antes_da_emissao_recusada ____________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f746c050>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+
+    def test_validade_antes_da_emissao_recusada(env):
+        signer, ts, auth, principal = env
+        # emitido 30 s no futuro (dentro da folga de 60 s) e valido ate 20 s no futuro: janela negativa
+        m = _manifest(aid="a93-neg", life=-dt.timedelta(seconds=10), issued=NOW + dt.timedelta(seconds=30))
+        r = TripartiteAuthorizationVerifier(trust_store=ts, human_authority=auth).verify(
+            signer.sign_manifest(m), COMMIT, MODEL, human_operator_consent=True,
+            at_time_utc=NOW, human_approval=auth.issue_approval(principal, "a93-neg", at_time_utc=NOW))
+>       assert r.is_fully_authorized is False
+E       AssertionError: assert True is False
+E        +  where True = TripartiteVerificationResult(tier1_crypto_valid=True, tier1_reason='RFC 8032 Ed25519 signature verified successfully o...6='d08d0ff5d84ca1df46a458e97f136694a6b83d46cccced54ad3bdaafff0a7ed9', key_id='k-a93', authorizer_identity='operador93').is_fully_authorized
+
+tests/test_a93_manifest_auth.py:139: AssertionError
+___________________ test_loja_exige_aprovacao_no_verificador ___________________
+
+env = (<ai_coordinator.manifest_auth.Ed25519Signer object at 0x7f51f75e3550>, <ai_coordinator.manifest_auth.TrustStore objec...r93', role='human', session_token='hsess_operador93_ed95a8615478f6695c71ad3886c2f17792a7a302f454e8acecd2f5f0209ad2b2'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f51f74edc50>
+
+    def test_loja_exige_aprovacao_no_verificador(env, monkeypatch):
+        signer, ts, auth, principal = env
+        seen = {}
+        real = TripartiteAuthorizationVerifier.verify
+    
+        def spy(self, *a, **kw):
+            seen.update(kw)
+            return real(self, *a, **kw)
+    
+        monkeypatch.setattr(TripartiteAuthorizationVerifier, "verify", spy)
+        store = AtomicDispatchQuotaStore(db_path=":memory:", human_authority=auth, default_human_session=principal)
+        store.register_budget_from_signed_manifest(signer.sign_manifest(_manifest(aid="a93-spy")), ts, COMMIT,
+                                                   human_operator_consent=True)
+>       assert seen.get("require_human_approval") is True
+E       AssertionError: assert None is True
+E        +  where None = <built-in method get of dict object at 0x7f51f735ac00>('require_human_approval')
+E        +    where <built-in method get of dict object at 0x7f51f735ac00> = {'signed_manifest': SignedAuthorizationManifest(manifest=CanonicalAuthorizationManifest(authorization_id='a93-spy', ex... 'cccccccccccccccccccccccccccccccccccccccc', 'requested_model': 'modelo/teste:free', 'requested_modality': 'text', ...}.get
+
+tests/test_a93_manifest_auth.py:156: AssertionError
+_________ test_piloto_sem_trust_store_nao_confia_na_chave_do_manifesto _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-856/test_piloto_sem_trust_store_na0')
+
+    def test_piloto_sem_trust_store_nao_confia_na_chave_do_manifesto(tmp_path):
+        os.makedirs(tmp_path / "scripts")
+        shutil.copy(ROOT / "scripts" / "prepare_pilot_text_call.py", tmp_path / "scripts" / "pp_a93.py")
+        mod = _load_pilot(tmp_path / "scripts" / "pp_a93.py", "pp_a93_sem_ts")
+        signer = Ed25519Signer.generate("chave-propria-a93")
+        signed = signer.sign_manifest(_manifest(ident="qualquer_um")).to_dict()
+        ok, msg = mod.validate_authorization_manifest(signed, MODEL, COMMIT)
+>       assert ok is False
+E       assert True is False
+
+tests/test_a93_manifest_auth.py:174: AssertionError
+____________________ test_piloto_legado_marcado_e_recusavel ____________________
+
+    def test_piloto_legado_marcado_e_recusavel():
+        mod = _load_pilot(ROOT / "scripts" / "prepare_pilot_text_call.py", "pp_a93_real")
+        legacy = {"target_model": MODEL, "max_budget_usd": 0.0, "code_commit": COMMIT, "authorizer": "qualquer_um",
+                  "valid_until": (NOW + dt.timedelta(days=1)).isoformat()}
+        ok, msg = mod.validate_authorization_manifest(legacy, MODEL, COMMIT)
+>       assert ok is True and "NÃO assinado" in msg
+E       assert (True is True and 'NÃO assinado' in "Manifesto formal comprovado (autorizador: 'qualquer_um', commit: cccccccc)")
+
+tests/test_a93_manifest_auth.py:183: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93 ]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[ auth-a93]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\t]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\n]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\xa0]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\u3000]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\x0b]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\x1c]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth-a93\u2028]
+FAILED tests/test_a93_manifest_auth.py::test_authorization_id_com_espaco_ou_invisivel_recusado[auth\u200ba93]
+FAILED tests/test_a93_manifest_auth.py::test_scope_e_identidade_com_espaco_recusados
+FAILED tests/test_a93_manifest_auth.py::test_variante_em_json_nao_gera_segundo_orcamento
+FAILED tests/test_a93_manifest_auth.py::test_aprovacao_sem_autoridade_nao_conta
+FAILED tests/test_a93_manifest_auth.py::test_modo_que_exige_aprovacao - TypeE...
+FAILED tests/test_a93_manifest_auth.py::test_consentimento_booleano_marcado_no_motivo
+FAILED tests/test_a93_manifest_auth.py::test_prazo_maximo_do_manifesto[life1-False]
+FAILED tests/test_a93_manifest_auth.py::test_prazo_maximo_do_manifesto[life2-False]
+FAILED tests/test_a93_manifest_auth.py::test_validade_antes_da_emissao_recusada
+FAILED tests/test_a93_manifest_auth.py::test_loja_exige_aprovacao_no_verificador
+FAILED tests/test_a93_manifest_auth.py::test_piloto_sem_trust_store_nao_confia_na_chave_do_manifesto
+FAILED tests/test_a93_manifest_auth.py::test_piloto_legado_marcado_e_recusavel
+21 failed, 1 passed in 0.26s

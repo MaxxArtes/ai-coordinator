@@ -1,0 +1,13 @@
+M1 sem padrão password/secret/token: MORTA (3 failed, 11 passed, 21 subtests passed in 0.43s)
+M2 sem exceção para [REDACTED]: MORTA (4 failed, 14 passed, 17 subtests passed in 0.41s)
+M3 sem bloco PEM: MORTA (1 failed, 13 passed, 21 subtests passed in 0.36s)
+M4 sem JWT: MORTA (1 failed, 13 passed, 21 subtests passed in 0.35s)
+M5 sem varrer campos de texto: MORTA (4 failed, 14 passed, 17 subtests passed in 0.38s)
+M6 sem varrer a linha gravada: MORTA (1 failed, 13 passed, 21 subtests passed in 0.39s)
+M7 sem teste por coluna: MORTA (2 failed, 12 passed, 21 subtests passed in 0.37s)
+M8 ignora UPDATE aceito: MORTA (2 failed, 12 passed, 21 subtests passed in 0.41s)
+M9 sk- volta a exigir fronteira de palavra: MORTA (1 failed, 14 passed, 20 subtests passed in 0.50s)
+M10 bearer volta a 15: MORTA (1 failed, 13 passed, 21 subtests passed in 0.46s)
+M11 sem aspas escapadas: MORTA (1 failed, 13 passed, 21 subtests passed in 0.55s)
+M12 sem desfazer a alteração da prova: equivalente (todo UPDATE aceito já encerra a verificação e um UPDATE recusado não muda a linha), não contada
+total: 11/11 mortas

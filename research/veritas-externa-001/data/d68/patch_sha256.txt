@@ -1,0 +1,2 @@
+32669497d4fe6c2586028b45ec52e63a922e99f3ef12ff5734e49b454399408f  patches/P-I68_invariant_guard.patch
+1e50fbf5f9bbad3620dbabf3430ebefa532b29c53b694b60c2f13fb6f572c822  patches/P-I68_tests.patch

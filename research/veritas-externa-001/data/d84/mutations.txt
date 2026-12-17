@@ -1,0 +1,9 @@
+M1 copia informada continua nos metadados: pega (3 failed, 6 passed in 1.64s)
+M2 arquivo de copia com permissao padrao: pega (1 failed, 8 passed in 1.94s)
+M3 pasta de copias sem restringir: pega (1 failed, 8 passed in 1.81s)
+M4 copia nao apagada depois: pega (1 failed, 8 passed in 1.78s)
+M5 apaga qualquer copia, ate a do chamador: pega (1 failed, 8 passed in 1.79s)
+M6 restaurar de texto copia a permissao da copia: pega (1 failed, 8 passed in 1.92s)
+M7 pasta do coordenador sem restringir: pega (1 failed, 8 passed in 1.97s)
+M8 ignora a opcao de compartilhar: pega (1 failed, 8 passed in 1.95s)
+total: 8/8 pegas

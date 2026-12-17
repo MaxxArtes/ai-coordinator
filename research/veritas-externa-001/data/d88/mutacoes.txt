@@ -1,0 +1,8 @@
+M1 sem a lista unica no log: PEGA (4 failed, 8 passed in 1.11s)
+M2 log por bloco, nao por linha: PEGA (4 failed, 8 passed in 1.48s)
+M3 chave privada nao segurada: PEGA (1 failed, 11 passed in 1.72s)
+M4 sem saida crua: PEGA (6 failed, 6 passed in 1.78s)
+M5 sem limite de captura: PEGA (2 failed, 10 passed in 1.71s)
+M6 cli aceita resposta cortada: PEGA (1 failed, 11 passed in 1.68s)
+M7 cli le a resposta do log limpo: PEGA (1 failed, 11 passed in 1.65s)
+M8 linha gigante cortada sem olhar a chave: PEGA (1 failed, 11 passed in 1.11s)

@@ -1,0 +1,46 @@
+--- a/src/ai_coordinator/storage.py	2026-12-16 23:30:46.555965826 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-16 23:50:18.678999865 +0000
+@@ -313,6 +313,31 @@
+ }
+ 
+ 
++def _lcp(a: str, b: str) -> int:
++    n = min(len(a), len(b)); i = 0
++    while i < n and a[i] == b[i]:
++        i += 1
++    return i
++
++
++def _unique_cut(goal: str, ordered: Sequence[str], base: int = 80) -> str:
++    """P-C29.1: corta o objetivo em ``base`` caracteres, mas estende o corte até ele deixar de ser começo de outro
++    objetivo ativo. Um corte ambíguo levava o agente a gravar na tarefa errada (DUET-033). ``ordered`` é a lista
++    ordenada dos objetivos ativos; basta olhar os vizinhos de ``goal`` nela. Sem corte único menor que o objetivo
++    inteiro, devolve o objetivo inteiro."""
++    if len(goal) <= base:
++        return goal
++    import bisect
++    lo = bisect.bisect_left(ordered, goal); hi = bisect.bisect_right(ordered, goal)
++    need = 0
++    if lo > 0:
++        need = max(need, _lcp(goal, ordered[lo - 1]))
++    if hi < len(ordered):
++        need = max(need, _lcp(goal, ordered[hi]))
++    cut = max(base, need + 1)
++    return goal if cut >= len(goal) else goal[:cut] + "..."
++
++
+ class Store:
+     """Atomic SQLite state persistence with optimistic revision fencing and conservative reconciliation."""
+ 
+@@ -1202,8 +1227,9 @@
+             "SELECT id,goal,updated FROM tasks WHERE project=? AND status='active' ORDER BY updated DESC LIMIT ? OFFSET ?",
+             (proj, cap, shown),
+         ).fetchall()
+-        omitted = [{"id": r["id"], "goal": r["goal"] if len(r["goal"]) <= 80 else r["goal"][:80] + "...", "updated": r["updated"]}
+-                   for r in rows]
++        ordered = sorted(r["goal"] for r in self.db.execute(
++            "SELECT goal FROM tasks WHERE project=? AND status='active'", (proj,)).fetchall())
++        omitted = [{"id": r["id"], "goal": _unique_cut(r["goal"], ordered), "updated": r["updated"]} for r in rows]
+         return {"total": total, "omitted": omitted, "omitted_beyond_cap": max(0, total - shown - len(omitted))}
+ 
+     def checkpoint(self, ident: str, revision: int, patch: Dict[str, Any], status: Optional[str] = None) -> Dict[str, Any]:

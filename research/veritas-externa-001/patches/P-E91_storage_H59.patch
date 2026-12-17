@@ -1,0 +1,12 @@
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -3358,6 +3358,9 @@
+         """Record an auditable experience / lesson learned."""
+         if str(author) == "human" or str(visibility) == "private_human":
+             self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project=project_id)
++        if str(visibility) == "global_authorized":
++            # P-E91: licao global chega a todos os projetos; no modo estrito pede concessao para todos ("*").
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project="*")
+         return self.experience_store.record_experience(
+             project_id=project_id,
+             problem_pattern=problem_pattern,

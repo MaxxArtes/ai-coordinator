@@ -1,0 +1,577 @@
+{
+ "summary": {
+  "orders": 21,
+  "all_applied": 21,
+  "identical": 21,
+  "failing_patches": {}
+ },
+ "trials": [
+  {
+   "order": [
+    "P-O51_lazy_init_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-T49_compact_output.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-S42_contained_open.patch",
+    "P-M39_find_paging_index.patch",
+    "P-M45_fts_candidates.patch",
+    "T50",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-A1_plus_P-A1.1_combined.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M39_find_paging_index.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-M45_fts_candidates.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-S37_storage_scrub.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-S42_contained_open.patch",
+    "P-T49_compact_output.patch",
+    "T50",
+    "P-U47_checkpoint_guidance.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-O51_lazy_init_alpha2.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-M39_find_paging_index.patch",
+    "P-T49_compact_output.patch",
+    "P-S37_storage_scrub.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "T50",
+    "P-M45_fts_candidates.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-S42_contained_open.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-U34_cli_entry_errors.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_alpha2_variant.patch",
+    "P-M39_find_paging_index.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M45_fts_candidates.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-T49_compact_output.patch",
+    "P-S42_contained_open.patch",
+    "T50",
+    "P-T19_usage_accounting.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-D52_foreign_runs_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-S37_storage_scrub.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-T19_usage_accounting.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "T50",
+    "P-M39_find_paging_index.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-S42_contained_open.patch",
+    "P-T49_compact_output.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-M45_fts_candidates.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-U47_checkpoint_guidance.patch",
+    "P-M39_find_paging_index.patch",
+    "P-S42_contained_open.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-T19_usage_accounting.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-T49_compact_output.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "T50",
+    "P-S37_storage_scrub.patch",
+    "P-M45_fts_candidates.patch",
+    "P-O51_lazy_init_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_alpha2_variant.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-S37_storage_scrub.patch",
+    "P-S42_contained_open.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-M39_find_paging_index.patch",
+    "P-T49_compact_output.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "T50",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M45_fts_candidates.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-E48_credentials_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-T19_usage_accounting.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-M39_find_paging_index.patch",
+    "P-S42_contained_open.patch",
+    "P-U34_cli_entry_errors.patch",
+    "T50",
+    "P-S37_storage_scrub.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-M45_fts_candidates.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-T49_compact_output.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-D52_foreign_runs_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-U34_cli_entry_errors.patch",
+    "P-S37_storage_scrub.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-M39_find_paging_index.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-T49_compact_output.patch",
+    "P-S42_contained_open.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "T50",
+    "P-M45_fts_candidates.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_alpha2_variant.patch",
+    "T50",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-M39_find_paging_index.patch",
+    "P-S42_contained_open.patch",
+    "P-M45_fts_candidates.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T49_compact_output.patch",
+    "P-A1_plus_P-A1.1_combined.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M39_find_paging_index.patch",
+    "P-M45_fts_candidates.patch",
+    "P-S42_contained_open.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-T19_usage_accounting.patch",
+    "T50",
+    "P-T49_compact_output.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-S37_storage_scrub.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-U47_checkpoint_guidance.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-M39_find_paging_index.patch",
+    "P-S37_storage_scrub.patch",
+    "P-T49_compact_output.patch",
+    "P-S42_contained_open.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M45_fts_candidates.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "T50",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-C29_plus_C29.1_combined.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-C29_plus_C29.1_combined.patch",
+    "P-M39_find_paging_index.patch",
+    "P-S37_storage_scrub.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-S42_contained_open.patch",
+    "P-T19_usage_accounting.patch",
+    "T50",
+    "P-M45_fts_candidates.patch",
+    "P-T49_compact_output.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-A46_approvals_mailbox_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M39_find_paging_index.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T19_usage_accounting.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-S37_storage_scrub.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-M45_fts_candidates.patch",
+    "P-S42_contained_open.patch",
+    "P-T49_compact_output.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M37_alpha2_variant.patch",
+    "T50"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_alpha2_variant.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M39_find_paging_index.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-T49_compact_output.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-S42_contained_open.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-S37_storage_scrub.patch",
+    "P-M45_fts_candidates.patch",
+    "T50",
+    "P-U47_checkpoint_guidance.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-O51_lazy_init_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-E48_credentials_alpha2.patch",
+    "P-S42_contained_open.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-M39_find_paging_index.patch",
+    "P-S37_storage_scrub.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-M45_fts_candidates.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "T50",
+    "P-T49_compact_output.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-A1_plus_P-A1.1_combined.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_alpha2_variant.patch",
+    "P-M39_find_paging_index.patch",
+    "P-T49_compact_output.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-S37_storage_scrub.patch",
+    "P-E48_credentials_alpha2.patch",
+    "T50",
+    "P-U47_checkpoint_guidance.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-S42_contained_open.patch",
+    "P-M45_fts_candidates.patch",
+    "P-T19_usage_accounting.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-D52_foreign_runs_alpha2.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-C29_plus_C29.1_combined.patch",
+    "P-T49_compact_output.patch",
+    "P-S37_storage_scrub.patch",
+    "P-M39_find_paging_index.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-M45_fts_candidates.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "T50",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-S42_contained_open.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_alpha2_variant.patch",
+    "P-S37_storage_scrub.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-T49_compact_output.patch",
+    "T50",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-M39_find_paging_index.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M45_fts_candidates.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-S42_contained_open.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-S42_contained_open.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-M39_find_paging_index.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-M37_alpha2_variant.patch",
+    "T50",
+    "P-T49_compact_output.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-E48_credentials_alpha2.patch",
+    "P-M45_fts_candidates.patch",
+    "P-T19_usage_accounting.patch",
+    "P-S37_storage_scrub.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)",
+    "P-U34_cli_entry_errors.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-E48_credentials_alpha2.patch",
+    "P-M39_find_paging_index.patch",
+    "P-A46_approvals_mailbox_alpha2.patch",
+    "P-T19_usage_accounting.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-O51_lazy_init_alpha2.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M37_alpha2_variant.patch",
+    "P-S37_storage_scrub.patch",
+    "T50",
+    "P-M45_fts_candidates.patch",
+    "P-D52_foreign_runs_alpha2.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-S42_contained_open.patch",
+    "P-T49_compact_output.patch",
+    "P-U47_checkpoint_guidance.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U34_cli_entry_errors.patch (fuzz)",
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  }
+ ]
+}

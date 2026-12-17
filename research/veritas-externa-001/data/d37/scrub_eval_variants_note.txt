@@ -1,0 +1,7 @@
+DUET-037 · P-S37 · variantes medidas (s37_scrub_eval.py, corpus src/ + docs .md de main 66b1190), 2026-12-17 ~00:12Z
+main                         : 23/24 segredos gravados crus; JSON quebrado 0; linhas alteradas md 0/4502, py 1/26788
+PS37-A (padrões de cli.scrub, valor sem \ e aspas): 2/24 vazam (DB_PASSWORD=, aws_secret_access_key=); py 28/26788
+PS37-B (A + chave com prefixo/sufixo + guarda de chamada "(" ): 0/24 vazam; py 91/26788 (0,34%); md 0/4502
+PS37 final = B + pistas por substring (mesmo resultado que B em 40.000 entradas aleatórias; 0 diferenças)
+custo do scrub em snapshot de ~4 KB: main 1,7 µs; B sem pistas 448–525 µs; final 28 µs (texto comum) / 265 µs (com "token=")
+scrub_eval_A.json é a primeira medição da variante A com testes incluídos no corpus (py 320/65455), guardada como histórico.

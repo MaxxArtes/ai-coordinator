@@ -1,0 +1,9 @@
+{"arvore": "antes", "caso": "Q1", "cliente": "codex", "escopo": "client", "cooldown_s": 1800, "outros_modelos_elegiveis": 0, "de": 2}
+{"arvore": "antes", "caso": "Q2", "cliente": "agy", "escopo": "client", "cooldown_s": 1800, "outros_modelos_elegiveis": 0, "de": 1}
+{"arvore": "antes", "caso": "Q3", "cliente": "codex", "escopo": "provider", "cooldown_s": 3600, "outros_modelos_elegiveis": 0, "de": 2}
+{"arvore": "variante_A", "caso": "Q1", "cliente": "codex", "escopo": "model", "cooldown_s": 300, "outros_modelos_elegiveis": 2, "de": 2}
+{"arvore": "variante_A", "caso": "Q2", "cliente": "agy", "escopo": "model", "cooldown_s": 300, "outros_modelos_elegiveis": 1, "de": 1}
+{"arvore": "variante_A", "caso": "Q3", "cliente": "codex", "escopo": "model", "cooldown_s": 300, "outros_modelos_elegiveis": 2, "de": 2}
+{"arvore": "variante_B_final", "caso": "Q1", "cliente": "codex", "escopo": "client", "cooldown_s": 300, "outros_modelos_elegiveis": 0, "de": 2}
+{"arvore": "variante_B_final", "caso": "Q2", "cliente": "agy", "escopo": "client", "cooldown_s": 300, "outros_modelos_elegiveis": 0, "de": 1}
+{"arvore": "variante_B_final", "caso": "Q3", "cliente": "codex", "escopo": "provider", "cooldown_s": 300, "outros_modelos_elegiveis": 0, "de": 2}

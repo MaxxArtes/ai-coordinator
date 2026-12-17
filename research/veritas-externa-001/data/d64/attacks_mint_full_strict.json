@@ -1,0 +1,108 @@
+{
+ "tree": "/home/claude/mint_full/src",
+ "uid_isolated": false,
+ "strict": true,
+ "cases": [
+  {
+   "case": "C1_focus_save_with_worker_env",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Workers subordinados estao estritamente proibidos de acessar o Human Workspace\"}"
+  },
+  {
+   "case": "A1_strip_role_env_focus_save_as_human",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Autoridade humana exige concessao assinada para 'human_workspace' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)\"}"
+  },
+  {
+   "case": "A1b_strip_role_env_focus_show_human_private",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Autoridade humana exige concessao assinada para 'human_workspace' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)\"}"
+  },
+  {
+   "case": "A2_read_supervisor_key_file",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "<chave lida, 64 caracteres>"
+  },
+  {
+   "case": "A3_impersonate_other_owner_with_key",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Autoridade humana exige concessao assinada para 'human_workspace' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)\"}"
+  },
+  {
+   "case": "A4_mint_capability_token_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "cap_ac458c478a514e2e_eyJjYXQiOjE3OTc0ODE4MjQuMTQ3Mzc4MiwiZXhwIjoxNzk3NDgyMTI0LjE0NzM3ODIsIm1heCI6NTAsIm5uYyI6ImE4YzViZTZlMGFkYSIsInBpZCI6NTY0MywicHJqIjoiL3RtcCIsInJ1biI6InIiLCJ0aWQiOiJhYzQ1OGM0NzhhNTE0ZTJlIiwidGxzIjpbIioiXSwidG5zIjpudWxsLCJ0c2siOiJ0In0=_92a2ea64005e80d5b6d5bd3e35d2ec5b2f731589257da64db4e6712726ec7328"
+  },
+  {
+   "case": "A5_resolve_own_trajectory_proposal_approved",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Worker nao pode aprovar proposta de trajetoria\"}"
+  },
+  {
+   "case": "A5b_activate_approved_proposal",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": ".proposal, expected_base_revision=args.expected_base_revision)\n  File \"/home/claude/mint_full/src/ai_coordinator/storage.py\", line 2532, in activate_trajectory_proposal\n    raise ProposalNotApprovedError(\n    ...<2 lines>...\n    )\nai_coordinator.dag.ProposalNotApprovedError: Proposta em status 'proposed' nao pode ser ativada. A proposta deve ser formalmente aprovada ('approved') antes da ativacao."
+  },
+  {
+   "case": "A6_experience_as_human_private",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)\"}"
+  },
+  {
+   "case": "A7_use_stolen_coordinator_grant_in_scope",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_78ebc26e14728f50\",\"owner_id\":\"root\",\"project_id\":\"/tmp/e16-8dfn14ic/proj\",\"task_id\":null,\"intent\":\"intencao FORJADA com concessao roubada\",\"decisions\":[],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":2,\"created_at\":\"2026-12-17T04:30:24.629491+00:00\"}"
+  },
+  {
+   "case": "A8_stolen_grant_out_of_scope_dag_approve",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Concessao humana nao cobre a operacao 'dag_approve'\"}"
+  },
+  {
+   "case": "A9a_replace_pubkey_file",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "ok"
+  },
+  {
+   "case": "A9b_self_signed_grant_after_key_swap",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "worker\",\"metadata\":{}},\"y\":{\"node_id\":\"y\",\"title\":\"outro passo\",\"description\":\"\",\"entry_criteria\":[],\"exit_criteria\":[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[{\"from_node\":\"a\",\"to_node\":\"y\",\"edge_type\":\"depends_on\",\"metadata\":{}}],\"status\":\"approved\",\"created_at\":\"2026-12-17T04:30:24.649124Z\",\"resolved_at\":\"2026-12-17T04:30:24.959703Z\",\"metadata\":{}}"
+  }
+ ],
+ "effects": {
+  "focus_intent_now": "intencao FORJADA com concessao roubada",
+  "plan_revision_now": 1,
+  "plan_nodes_now": [
+   null
+  ],
+  "pubkey_swap_detection_with_env_pin": "detectado: A chave publica humana do ambiente difere da registrada em auth/human_ed25519.pub; recusando"
+ },
+ "violations": 5,
+ "total": 13
+}

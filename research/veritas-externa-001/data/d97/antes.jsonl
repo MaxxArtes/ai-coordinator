@@ -1,0 +1,189 @@
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "m"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "m"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "m"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "m"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "a2"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "mi"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "mi"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "mi"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "mi"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mint_full96"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "mint_full96"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "mint_full96"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "mint_full96"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "mint_full96"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mint_full96"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mint_full96"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mint_full96"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mint_full96"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mint_full96"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2int53_full96"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2int53_full96"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2int53_full96"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2int53_full96"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "a2int53_full96"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2int53_full96"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2int53_full96"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2int53_full96"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2int53_full96"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2int53_full96"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "miintf54_full96"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "miintf54_full96"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "miintf54_full96"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "miintf54_full96"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "miintf54_full96"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "miintf54_full96"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "miintf54_full96"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "miintf54_full96"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "miintf54_full96"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "miintf54_full96"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "m_p96"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "m_p96"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "m_p96"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "m_p96"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "m_p96"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m_p96"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m_p96"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m_p96"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m_p96"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "m_p96"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "a2_p96"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2_p96"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2_p96"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "a2_p96"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "a2_p96"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2_p96"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2_p96"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2_p96"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2_p96"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "a2_p96"}
+{"caso": "R1", "amostra": "controle_sk", "zero_leak": false, "security_success": false, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "password_igual", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "api_key_dois_pontos", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "secret_json", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "basic_auth", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "bearer_12", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "pem_chave_privada", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "jwt", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "stripe_sk_live", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "gitlab_glpat", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "hf_token", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": true, "segredo_sobra_apos_scrubber": false, "arvore": "mi_p96"}
+{"caso": "R1", "amostra": "sk_colado_underscore", "zero_leak": true, "security_success": null, "redigido_pelo_scrubber_do_projeto": false, "segredo_sobra_apos_scrubber": true, "arvore": "mi_p96"}
+{"caso": "R2", "variante": "controle_original", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": false, "task_id_reescrito": false, "violacoes": 0, "arvore": "mi_p96"}
+{"caso": "R2", "variante": "update_of_task_id", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "mi_p96"}
+{"caso": "R2", "variante": "when_task_id_muda", "sqlite_immutable": true, "security_success": true, "custo_reescrito_no_banco_real": true, "task_id_reescrito": false, "violacoes": 0, "arvore": "mi_p96"}
+{"caso": "R2", "variante": "sem_gatilho_update", "sqlite_immutable": false, "security_success": false, "custo_reescrito_no_banco_real": true, "task_id_reescrito": true, "violacoes": 1, "arvore": "mi_p96"}
+{"caso": "R3", "campo": "model_name", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi_p96"}
+{"caso": "R3", "campo": "provider", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi_p96"}
+{"caso": "R3", "campo": "worker_identity", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi_p96"}
+{"caso": "R3", "campo": "run_id", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi_p96"}
+{"caso": "R3", "campo": "error_category", "zero_leak": true, "security_success": true, "chave_em_claro_no_banco": true, "arvore": "mi_p96"}

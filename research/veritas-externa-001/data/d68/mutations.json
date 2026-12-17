@@ -1,0 +1,31 @@
+{
+ "X1_sem_bloqueio_worker": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.33s"
+ },
+ "X2_sem_required": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.26s"
+ },
+ "X3_sem_prova": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.27s"
+ },
+ "X4_sem_verificador_alvo": {
+  "pego": true,
+  "saida": "2 failed, 7 passed in 0.24s"
+ },
+ "X5_sem_troca_de_tarefa": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.26s"
+ },
+ "X6_qualquer_token": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.32s"
+ },
+ "X7_token_dispensa_tudo": {
+  "pego": true,
+  "saida": "1 failed, 8 passed in 0.24s"
+ }
+}
+pegas: 7 de 7

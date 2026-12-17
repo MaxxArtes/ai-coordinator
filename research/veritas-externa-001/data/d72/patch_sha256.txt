@@ -1,0 +1,3 @@
+5d3631a562e0bde6528972d186c90b9e05b1bba455a6bf39d8373bb7f74c73ee  P-L72_resource_ledger_guard.patch
+a7c5ed549fafeb6e81818ddfee2e1cee1362958d178330294f75b459a30e5e4a  P-L72_tests.patch
+P-L72_resource_ledger_guard_probatio.patch 97d70fedfe67cb12450ad1619425b2c6a7657bd0eeaf67cc7ccdabbc827fdaea (variante PROBATIO: contexto P-D41 em prepare/apply)

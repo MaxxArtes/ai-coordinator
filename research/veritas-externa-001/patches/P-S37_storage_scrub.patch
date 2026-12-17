@@ -1,0 +1,49 @@
+--- a/src/ai_coordinator/storage.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 00:12:00.051600800 +0000
+@@ -120,12 +120,43 @@
+ 
+ FIELDS = {"summary", "decisions", "changed_files", "checks", "pending", "next_step"}
+ 
++# P-S37 (VERITAS EXTERNA 001): o scrub do armazenamento so cobria chaves sk-; tokens do GitHub/GitLab, chaves
++# Google e AWS, senha=..., Bearer e usuario:senha@ em URIs ficavam gravados como vieram em objetivos e snapshots.
++# Os padroes seguem os de cli.scrub, com uma diferenca: o valor nunca inclui barra invertida nem aspas, para que
++# o texto de json.dumps (onde aspas internas aparecem como \") continue JSON valido depois da limpeza.
++def _redact_key_value(m: "re.Match[str]") -> str:
++    """Limpa senha=..., token: ... e afins. Valor entre aspas, ou colado na chave com "=" (estilo .env), sai sempre;
++    depois de ": " ou " = " sai so se tiver digito, para que frases como "senha: trocar depois" fiquem legiveis."""
++    key, sep, quote, value = m.group(1), m.group(2), m.group(3) or "", m.group(4)
++    if quote or sep == "=" or any(ch.isdigit() for ch in value):
++        return key + sep + quote + "[REDACTED_SECRET]"
++    return m.group(0)
++
++_SCRUB_PATTERNS = (
++    (re.compile(r'(sk-[a-zA-Z0-9_-]{20,})'), '[REDACTED_SECRET]', ("sk-",)),
++    (re.compile(r"(?i)\b(?:AIza[a-z0-9_-]{30,}|gh[pousr]_[a-z0-9]{30,})\b"), '[REDACTED_SECRET]', ("aiza", "gh")),
++    (re.compile(r"\b(?:glpat-[A-Za-z0-9_.-]{20,}|(?:w2a|gw)-[0-9a-f]{64})\b"), '[REDACTED_SECRET]', ("glpat-", "w2a-", "gw-")),
++    (re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"), '[REDACTED_SECRET]', ("akia", "asia")),
++    # Chave com prefixo/sufixo (DB_PASSWORD, aws_secret_access_key). Valor sem aspas que termina em "(" e uma
++    # chamada de codigo (token = self.x.verify(...)) e fica como esta; ver _redact_key_value para frases.
++    (re.compile(r"(?i)\b((?:[a-z0-9]+[_-])*(?:senha|password|passwd|pwd|secret|api[_-]?key|token)(?:[_-][a-z0-9]+)*)"
++                r"(\s*[=:]\s*)(\\?['\"])?([^\s'\"\\(),]{4,}+)(?!\()"),
++     lambda m: _redact_key_value(m), ("senha", "passw", "pwd", "secret", "api", "token")),
++    (re.compile(r"(://[^:/@\s\"\\]+:)[^@\s\"\\]+@"), r"\1[REDACTED_SECRET]@", ("://",)),
++    (re.compile(r'(?i)\bBearer\s+[a-zA-Z0-9._-]{12,}'), 'Bearer [REDACTED_SECRET]', ("bearer",)),
++)
++
+ def scrub(text: str) -> str:
+-    """Basic secret scrubbing for stored texts."""
++    """Secret scrubbing for stored texts (objetivos, snapshots de checkpoint e eventos)."""
+     if not isinstance(text, str):
+         return text
+-    # Remove common patterns of bearer tokens or keys
+-    return re.sub(r'(sk-[a-zA-Z0-9_-]{20,})', '[REDACTED_SECRET]', text)
++    for pattern, replacement, hints in _SCRUB_PATTERNS:
++        # Cada padrao so casa se o texto contem uma destas pistas; o teste de substring evita o custo da regex
++        # no caso comum (texto sem credencial). As pistas sao recalculadas porque uma troca muda o texto.
++        lower = text.lower()
++        if any(hint in lower for hint in hints):
++            text = pattern.sub(replacement, text)
++    return text
+ 
+ def validate_id(ident: str) -> str:
+     if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9_-]{8,64}", ident):

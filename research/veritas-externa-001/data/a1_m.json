@@ -1,0 +1,45 @@
+[
+ {
+  "case": "I4_replay_confirm_exit",
+  "violated": true,
+  "before": "A.md",
+  "after": "B_forjado.md",
+  "error": null,
+  "tree": "m"
+ },
+ {
+  "case": "I1_update_run_revives_terminal",
+  "violated": true,
+  "after": "running",
+  "error": null,
+  "tree": "m"
+ },
+ {
+  "case": "I3_revision_rollback_reenables_stale_cas",
+  "violated": true,
+  "error": null,
+  "tree": "m"
+ },
+ {
+  "case": "I1_I2_cancel_gap",
+  "violated": true,
+  "after_reconcile": "cancelled",
+  "final": "interrupted",
+  "result_written": true,
+  "error": "ValueError",
+  "tree": "m"
+ },
+ {
+  "case": "I2_cancel_requested_then_complete",
+  "violated": true,
+  "final": "complete",
+  "note": "por projeto (saida normal concorrente), mas nenhum componente encerra o worker",
+  "tree": "m"
+ },
+ {
+  "case": "I1_heartbeat_after_terminal",
+  "violated": true,
+  "error": null,
+  "tree": "m"
+ }
+]

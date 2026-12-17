@@ -1,0 +1,35 @@
+{
+ "tree": "/home/claude/a2int53",
+ "uid": 0,
+ "cases": {
+  "plain_inside": true,
+  "dotdot": true,
+  "abs_outside": true,
+  "abs_inside": true,
+  "private_direct": true,
+  "nul_byte": true,
+  "symlink_file_out": true,
+  "symlink_dir_out": true,
+  "symlink_to_private": true,
+  "symlink_inside_inside": true,
+  "hardlink_outside_file": true,
+  "hardlink_private_file": true
+ },
+ "list_dir_symlink_size_leak": false,
+ "search_outside_hits": [],
+ "search_private_hits": [],
+ "race_outside": {
+  "INSIDE": 342,
+  "leak": 0,
+  "denied": 2658,
+  "other": 0,
+  "seconds": 1.21
+ },
+ "race_private": {
+  "INSIDE": 356,
+  "leak": 0,
+  "denied": 2644,
+  "other": 0,
+  "seconds": 1.34
+ }
+}

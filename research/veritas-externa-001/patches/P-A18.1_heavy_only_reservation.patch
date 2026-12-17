@@ -1,0 +1,15 @@
+--- a/src/ai_coordinator/adaptive_dispatch.py	2026-12-16 23:10:24.904811143 +0000
++++ b/src/ai_coordinator/adaptive_dispatch.py	2026-12-17 00:22:51.488698201 +0000
+@@ -136,7 +136,11 @@
+                 else:
+                     return None
+             if local_load > 0:
+-                blocked = [t for t in queue if local_load + self.weight(t) > self.cap]
++                # P-A18.1: only a task that the CPU guard can starve may reserve. A task with weight <= cap - 1
++                # fits as soon as one running task ends; under overload its age reflects queueing, not the
++                # guard, and letting it pin turned the rule into arrival order (heavy waits followed the light
++                # backlog, DUET-038). Weights are 1 or 2, so this is "only heavy tasks reserve".
++                blocked = [t for t in queue if local_load + self.weight(t) > self.cap and self.weight(t) > self.cap - 1]
+                 if blocked:
+                     old = min(blocked, key=lambda t: (t.arrival, t.id))
+                     if now - old.arrival >= self.reserve_after:

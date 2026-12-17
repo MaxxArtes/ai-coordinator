@@ -1,0 +1,2 @@
+fb649db0ed29a0f241a3629cac8cceef8c79b597919a475247882b83c25f645d  P-D71_drift_reset.patch
+943dc94f09e9dd35f11aefebd9f875615fcd46df560ee695bf7f94e5f1553235  P-D71_tests.patch

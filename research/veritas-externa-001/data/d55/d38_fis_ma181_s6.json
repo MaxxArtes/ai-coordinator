@@ -1,0 +1,61 @@
+{
+ "mode": "fis",
+ "seed": 6,
+ "tree": "/home/claude/ma181",
+ "none": {
+  "heavy_max_wait": 2282.3,
+  "heavy_unstarted": 1,
+  "heavies": 12,
+  "light_p95_wait": 492.1,
+  "lights_started": 527,
+  "lights": 527,
+  "idle_cpu_ms": 140,
+  "heavy_real_ms_p50": 201.2,
+  "light_real_ms_p50": 61.3,
+  "reserve_events": 0,
+  "reserve_on_light": 0,
+  "reserve_on_heavy": 0
+ },
+ "hol1000": {
+  "heavy_max_wait": 2423.5,
+  "heavy_unstarted": 1,
+  "heavies": 12,
+  "light_p95_wait": 548.8,
+  "lights_started": 527,
+  "lights": 527,
+  "idle_cpu_ms": 395,
+  "heavy_real_ms_p50": 201.3,
+  "light_real_ms_p50": 61.3,
+  "reserve_events": 8374,
+  "reserve_on_light": 492,
+  "reserve_on_heavy": 7882
+ },
+ "age500": {
+  "heavy_max_wait": 559.3,
+  "heavy_unstarted": 0,
+  "heavies": 12,
+  "light_p95_wait": 721.3,
+  "lights_started": 527,
+  "lights": 527,
+  "idle_cpu_ms": 53,
+  "heavy_real_ms_p50": 201.2,
+  "light_real_ms_p50": 61.2,
+  "reserve_events": 10,
+  "reserve_on_light": 0,
+  "reserve_on_heavy": 10
+ },
+ "age1000": {
+  "heavy_max_wait": 1060.9,
+  "heavy_unstarted": 0,
+  "heavies": 12,
+  "light_p95_wait": 674.8,
+  "lights_started": 527,
+  "lights": 527,
+  "idle_cpu_ms": 151,
+  "heavy_real_ms_p50": 201.1,
+  "light_real_ms_p50": 61.3,
+  "reserve_events": 10,
+  "reserve_on_light": 0,
+  "reserve_on_heavy": 10
+ }
+}

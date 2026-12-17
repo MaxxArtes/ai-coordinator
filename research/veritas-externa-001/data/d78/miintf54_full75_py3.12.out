@@ -1,0 +1,90 @@
+........................................................................ [  5%]
+..F..................................................................... [ 10%]
+..................s........ss........................................... [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........s...ss.......................................................... [ 30%]
+........................................................................ [ 35%]
+............................................s........................... [ 40%]
+....................ss......................F.....F.............s....... [ 45%]
+.ss..............s..............s..................ss.......s..... [ 50%]
+.............................................s...............s.......... [ 55%]
+......ss...............................................................s [ 60%]
+.......................s.....................s.......................... [ 65%]
+.s...................................................................... [ 70%]
+........................................................................ [ 75%]
+.......................................................................s [ 80%]
+....................s.s....ssss..ss..........s.......................... [ 85%]
+........................................................................ [ 90%]
+.........................................s.............................. [ 95%]
+...................................s..........sssssssssssssssssss        [100%]
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_h60_mcp_grant.py _________________
+ImportError while importing test module '/home/claude/miintf54_full75/tests/test_h60_mcp_grant.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h60_mcp_grant.py:6: in <module>
+    import anyio
+E   ModuleNotFoundError: No module named 'anyio'
+__________________ ERROR collecting tests/test_h65_refund.py ___________________
+ImportError while importing test module '/home/claude/miintf54_full75/tests/test_h65_refund.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h65_refund.py:6: in <module>
+    import anyio
+E   ModuleNotFoundError: No module named 'anyio'
+=================================== FAILURES ===================================
+______________ test_context_does_not_load_network_or_toml_modules ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-532/test_context_does_not_load_net0')
+
+    def test_context_does_not_load_network_or_toml_modules(tmp_path):
+        proj = tmp_path / "proj"; proj.mkdir()
+        heavy = json.loads(_run(tmp_path, PROBE, str(proj))[-1])
+>       assert heavy == [], heavy
+E       AssertionError: ['urllib']
+E       assert ['urllib'] == []
+E         
+E         Left contains one more item: 'urllib'
+E         Use -v to get more diff
+
+tests/test_e63_lazy_stdlib.py:36: AssertionError
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e63_lazy_stdlib.py::test_context_does_not_load_network_or_toml_modules
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+ERROR tests/test_h60_mcp_grant.py
+ERROR tests/test_h65_refund.py
+3 failed, 1368 passed, 56 skipped, 2 errors, 6 subtests passed in 79.51s (0:01:19)

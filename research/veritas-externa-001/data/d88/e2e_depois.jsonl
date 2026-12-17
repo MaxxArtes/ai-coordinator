@@ -1,0 +1,42 @@
+{"arvore": "mint_full88", "e": "E4", "item": "C1", "status": "complete", "result_md": "alterado", "gravado": "token = [REDACTED]\nreturn token", "erro": null}
+{"arvore": "mint_full88", "e": "E4", "item": "C2", "status": "complete", "result_md": "alterado", "gravado": "def login(password: [REDACTED] -> bool:\n    return check(password)", "erro": null}
+{"arvore": "mint_full88", "e": "E4", "item": "C3", "status": "complete", "result_md": "alterado", "gravado": "api_key = [REDACTED]\"API_KEY\"]", "erro": null}
+{"arvore": "mint_full88", "e": "E4", "item": "C7", "status": "complete", "result_md": "alterado", "gravado": "pw = \"password=[REDACTED]\"x\"\nprint(pw)", "erro": null}
+{"arvore": "mint_full88", "e": "E4", "item": "C8", "status": "complete", "result_md": "alterado", "gravado": "Para trocar a senha: [REDACTED] Configurações > Conta.", "erro": null}
+{"arvore": "mint_full88", "e": "E4", "item": "C9", "status": "complete", "result_md": "igual", "gravado": "x = 1\nfor i in range(10):\n    x += i", "erro": null}
+{"arvore": "mint_full88", "e": "E4", "item": "G100k", "status": "complete", "result_md": "igual", "gravado": "linha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta ", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "C1", "status": "complete", "result_md": "alterado", "gravado": "token = [REDACTED]\nreturn token", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "C2", "status": "complete", "result_md": "alterado", "gravado": "def login(password: [REDACTED] -> bool:\n    return check(password)", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "C3", "status": "complete", "result_md": "alterado", "gravado": "api_key = [REDACTED]\"API_KEY\"]", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "C7", "status": "complete", "result_md": "alterado", "gravado": "pw = \"password=[REDACTED]\"x\"\nprint(pw)", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "C8", "status": "complete", "result_md": "alterado", "gravado": "Para trocar a senha: [REDACTED] Configurações > Conta.", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "C9", "status": "complete", "result_md": "igual", "gravado": "x = 1\nfor i in range(10):\n    x += i", "erro": null}
+{"arvore": "a2int53_full88", "e": "E4", "item": "G100k", "status": "complete", "result_md": "igual", "gravado": "linha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta ", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "C1", "status": "complete", "result_md": "alterado", "gravado": "token = [REDACTED]\nreturn token", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "C2", "status": "complete", "result_md": "alterado", "gravado": "def login(password: [REDACTED] -> bool:\n    return check(password)", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "C3", "status": "complete", "result_md": "alterado", "gravado": "api_key = [REDACTED]\"API_KEY\"]", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "C7", "status": "complete", "result_md": "alterado", "gravado": "pw = \"password=[REDACTED]\"x\"\nprint(pw)", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "C8", "status": "complete", "result_md": "alterado", "gravado": "Para trocar a senha: [REDACTED] Configurações > Conta.", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "C9", "status": "complete", "result_md": "igual", "gravado": "x = 1\nfor i in range(10):\n    x += i", "erro": null}
+{"arvore": "miintf54_full88", "e": "E4", "item": "G100k", "status": "complete", "result_md": "igual", "gravado": "linha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta ", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "C1", "status": "complete", "result_md": "alterado", "gravado": "token = [REDACTED]\nreturn token", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "C2", "status": "complete", "result_md": "alterado", "gravado": "def login(password: [REDACTED] -> bool:\n    return check(password)", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "C3", "status": "complete", "result_md": "alterado", "gravado": "api_key = [REDACTED]\"API_KEY\"]", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "C7", "status": "complete", "result_md": "alterado", "gravado": "pw = \"password=[REDACTED]\"x\"\nprint(pw)", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "C8", "status": "complete", "result_md": "alterado", "gravado": "Para trocar a senha: [REDACTED] Configurações > Conta.", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "C9", "status": "complete", "result_md": "igual", "gravado": "x = 1\nfor i in range(10):\n    x += i", "erro": null}
+{"arvore": "m_p88", "e": "E4", "item": "G100k", "status": "complete", "result_md": "igual", "gravado": "linha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta ", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "C1", "status": "complete", "result_md": "alterado", "gravado": "token = [REDACTED]\nreturn token", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "C2", "status": "complete", "result_md": "alterado", "gravado": "def login(password: [REDACTED] -> bool:\n    return check(password)", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "C3", "status": "complete", "result_md": "alterado", "gravado": "api_key = [REDACTED]\"API_KEY\"]", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "C7", "status": "complete", "result_md": "alterado", "gravado": "pw = \"password=[REDACTED]\"x\"\nprint(pw)", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "C8", "status": "complete", "result_md": "alterado", "gravado": "Para trocar a senha: [REDACTED] Configurações > Conta.", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "C9", "status": "complete", "result_md": "igual", "gravado": "x = 1\nfor i in range(10):\n    x += i", "erro": null}
+{"arvore": "a2_p88", "e": "E4", "item": "G100k", "status": "complete", "result_md": "igual", "gravado": "linha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta ", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "C1", "status": "complete", "result_md": "alterado", "gravado": "token = [REDACTED]\nreturn token", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "C2", "status": "complete", "result_md": "alterado", "gravado": "def login(password: [REDACTED] -> bool:\n    return check(password)", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "C3", "status": "complete", "result_md": "alterado", "gravado": "api_key = [REDACTED]\"API_KEY\"]", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "C7", "status": "complete", "result_md": "alterado", "gravado": "pw = \"password=[REDACTED]\"x\"\nprint(pw)", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "C8", "status": "complete", "result_md": "alterado", "gravado": "Para trocar a senha: [REDACTED] Configurações > Conta.", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "C9", "status": "complete", "result_md": "igual", "gravado": "x = 1\nfor i in range(10):\n    x += i", "erro": null}
+{"arvore": "mi_p88", "e": "E4", "item": "G100k", "status": "complete", "result_md": "igual", "gravado": "linha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta util 0123456789\nlinha de resposta ", "erro": null}

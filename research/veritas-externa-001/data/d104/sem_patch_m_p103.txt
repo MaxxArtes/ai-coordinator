@@ -1,0 +1,300 @@
+FFFF........                                                             [100%]
+=================================== FAILURES ===================================
+______________________ R104Tempo.test_01_cadeia_com_hifen ______________________
+
+expr = '"token-" * 3000 + "=("'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+>           r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+
+tests/test_r104_scrub_redos.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/subprocess.py:557: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:1223: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:2156: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/usr/bin/python3', '-I', '-B', '-c', 'import ...>
+endtime = 35911.154403963, orig_timeout = 5.0, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/usr/bin/python3', '-I', '-B', '-c', 'import sys,time; sys.path.insert(0, sys.argv[1]);\nfrom ai_coordinator import secret_scrub, cli, storage\ns = "token-" * 3000 + "=("\nt = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\nprint(time.perf_counter() - t)', '/tmp/e104/s/m_p103/src']' timed out after 5.0 seconds
+
+/usr/lib/python3.13/subprocess.py:1270: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+self = <test_r104_scrub_redos.R104Tempo testMethod=test_01_cadeia_com_hifen>
+
+    def test_01_cadeia_com_hifen(self):
+>       self.assertLess(_tempo_em_subprocesso('"token-" * 3000 + "=("'), LIMITE)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r104_scrub_redos.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expr = '"token-" * 3000 + "=("'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+            r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+        except subprocess.TimeoutExpired:
+>           raise AssertionError(f"limpeza passou de {LIMITE}s")
+E           AssertionError: limpeza passou de 5.0s
+
+tests/test_r104_scrub_redos.py:27: AssertionError
+_____________________ R104Tempo.test_02_cadeia_com_prefixo _____________________
+
+expr = '"x_token-" * 3000 + "=("'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+>           r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+
+tests/test_r104_scrub_redos.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/subprocess.py:557: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:1223: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:2156: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/usr/bin/python3', '-I', '-B', '-c', 'import ...>
+endtime = 35916.21360536, orig_timeout = 5.0, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/usr/bin/python3', '-I', '-B', '-c', 'import sys,time; sys.path.insert(0, sys.argv[1]);\nfrom ai_coordinator import secret_scrub, cli, storage\ns = "x_token-" * 3000 + "=("\nt = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\nprint(time.perf_counter() - t)', '/tmp/e104/s/m_p103/src']' timed out after 5.0 seconds
+
+/usr/lib/python3.13/subprocess.py:1270: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+self = <test_r104_scrub_redos.R104Tempo testMethod=test_02_cadeia_com_prefixo>
+
+    def test_02_cadeia_com_prefixo(self):
+>       self.assertLess(_tempo_em_subprocesso('"x_token-" * 3000 + "=("'), LIMITE)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r104_scrub_redos.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expr = '"x_token-" * 3000 + "=("'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+            r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+        except subprocess.TimeoutExpired:
+>           raise AssertionError(f"limpeza passou de {LIMITE}s")
+E           AssertionError: limpeza passou de 5.0s
+
+tests/test_r104_scrub_redos.py:27: AssertionError
+_____________________ R104Tempo.test_03_cadeia_entre_aspas _____________________
+
+expr = '"\\"" + "token_" * 3000 + "\\"=("'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+>           r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+
+tests/test_r104_scrub_redos.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/subprocess.py:557: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:1223: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:2156: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/usr/bin/python3', '-I', '-B', '-c', 'import ...>
+endtime = 35921.278025157, orig_timeout = 5.0, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/usr/bin/python3', '-I', '-B', '-c', 'import sys,time; sys.path.insert(0, sys.argv[1]);\nfrom ai_coordinator import secret_scrub, cli, storage\ns = "\\"" + "token_" * 3000 + "\\"=("\nt = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\nprint(time.perf_counter() - t)', '/tmp/e104/s/m_p103/src']' timed out after 5.0 seconds
+
+/usr/lib/python3.13/subprocess.py:1270: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+self = <test_r104_scrub_redos.R104Tempo testMethod=test_03_cadeia_entre_aspas>
+
+    def test_03_cadeia_entre_aspas(self):
+>       self.assertLess(_tempo_em_subprocesso('"\\"" + "token_" * 3000 + "\\"=("'), LIMITE)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r104_scrub_redos.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expr = '"\\"" + "token_" * 3000 + "\\"=("'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+            r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+        except subprocess.TimeoutExpired:
+>           raise AssertionError(f"limpeza passou de {LIMITE}s")
+E           AssertionError: limpeza passou de 5.0s
+
+tests/test_r104_scrub_redos.py:27: AssertionError
+___________________ R104Tempo.test_04_cadeia_dentro_de_json ____________________
+
+expr = '__import__("json").dumps({"k": "token-" * 3000 + "=("})'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+>           r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+
+tests/test_r104_scrub_redos.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/subprocess.py:557: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:1223: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/subprocess.py:2156: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/usr/bin/python3', '-I', '-B', '-c', 'import ...>
+endtime = 35926.350580465, orig_timeout = 5.0, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/usr/bin/python3', '-I', '-B', '-c', 'import sys,time; sys.path.insert(0, sys.argv[1]);\nfrom ai_coordinator import secret_scrub, cli, storage\ns = __import__("json").dumps({"k": "token-" * 3000 + "=("})\nt = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\nprint(time.perf_counter() - t)', '/tmp/e104/s/m_p103/src']' timed out after 5.0 seconds
+
+/usr/lib/python3.13/subprocess.py:1270: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+self = <test_r104_scrub_redos.R104Tempo testMethod=test_04_cadeia_dentro_de_json>
+
+    def test_04_cadeia_dentro_de_json(self):
+>       self.assertLess(_tempo_em_subprocesso('__import__("json").dumps({"k": "token-" * 3000 + "=("})'), LIMITE)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_r104_scrub_redos.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expr = '__import__("json").dumps({"k": "token-" * 3000 + "=("})'
+
+    def _tempo_em_subprocesso(expr: str) -> float:
+        """Roda a limpeza num processo separado; sem a correcao ela levaria horas, entao o limite derruba o teste."""
+        code = ("import sys,time; sys.path.insert(0, sys.argv[1]);\n"
+                "from ai_coordinator import secret_scrub, cli, storage\n"
+                f"s = {expr}\n"
+                "t = time.perf_counter(); secret_scrub.scrub_text(s); cli.scrub(s); storage.scrub(s)\n"
+                "print(time.perf_counter() - t)")
+        try:
+            r = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(SRC)], capture_output=True, text=True,
+                               timeout=LIMITE)
+        except subprocess.TimeoutExpired:
+>           raise AssertionError(f"limpeza passou de {LIMITE}s")
+E           AssertionError: limpeza passou de 5.0s
+
+tests/test_r104_scrub_redos.py:27: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_r104_scrub_redos.py::R104Tempo::test_01_cadeia_com_hifen - ...
+FAILED tests/test_r104_scrub_redos.py::R104Tempo::test_02_cadeia_com_prefixo
+FAILED tests/test_r104_scrub_redos.py::R104Tempo::test_03_cadeia_entre_aspas
+FAILED tests/test_r104_scrub_redos.py::R104Tempo::test_04_cadeia_dentro_de_json
+4 failed, 8 passed in 20.50s

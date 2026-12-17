@@ -1,0 +1,34 @@
+diff --git a/src/ai_coordinator/cli.py b/src/ai_coordinator/cli.py
+index 59309d8..2423125 100644
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -433,14 +433,21 @@ def run_worker(store, config, ident, category, input_file, max_attempts=None):
+         if result:
+             metadata = runtime.aggregate_usage(attempts)
+             output = folder / "result.md"
+-            output.write_text(scrub(result), encoding="utf-8")
+-            store.confirm_exit(
+-                run_id,
+-                exit_code=0,
+-                output_path=str(output),
+-                usage=json.dumps(metadata),
+-                attempts=json.dumps(attempts),
+-            )
++            # P-A1.1: escreve em arquivo parcial; so publica result.md depois que a confirmacao for aceita.
++            partial = folder / "result.md.partial"
++            partial.write_text(scrub(result), encoding="utf-8")
++            try:
++                store.confirm_exit(
++                    run_id,
++                    exit_code=0,
++                    output_path=str(output),
++                    usage=json.dumps(metadata),
++                    attempts=json.dumps(attempts),
++                )
++            except ValueError:
++                partial.unlink(missing_ok=True)
++                raise
++            os.replace(partial, output)
+             return {"task_id": ident, "run_id": run_id, "status": "complete", "client": attempts[-1]["client"], "model": attempts[-1]["model"], "output_file": str(output), "preview": scrub(result)[:limits["output_chars"]], "truncated_preview": len(result) > limits["output_chars"], 'usage': metadata, 'skipped': skipped}
+         message = attempts[-1].get('error', 'Falha desconhecida') if attempts else 'Nenhum candidato elegivel neste momento; veja cooldown/catalogo'
+         final_row = store.db.execute("SELECT status FROM runs WHERE id=?", (run_id,)).fetchone()

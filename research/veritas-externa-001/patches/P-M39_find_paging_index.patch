@@ -1,0 +1,77 @@
+--- a/src/ai_coordinator/knowledge.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/knowledge.py	2026-12-17 00:34:19.802536247 +0000
+@@ -221,6 +221,7 @@
+             "CREATE INDEX IF NOT EXISTS idx_knowledge_scope ON knowledge_entries(project_id, visibility, state)",
+             "CREATE INDEX IF NOT EXISTS idx_knowledge_nature_evidence ON knowledge_entries(project_id, nature, evidence_level)",
+             "CREATE INDEX IF NOT EXISTS idx_knowledge_events ON knowledge_events(entry_id, entry_revision)",
++            "CREATE INDEX IF NOT EXISTS idx_knowledge_recent ON knowledge_entries(project_id, created_at, id)",
+             """CREATE TRIGGER IF NOT EXISTS knowledge_events_no_update
+                BEFORE UPDATE ON knowledge_events BEGIN SELECT RAISE(ABORT, 'knowledge events append-only'); END""",
+             """CREATE TRIGGER IF NOT EXISTS knowledge_events_no_delete
+@@ -666,26 +667,49 @@
+         if evidence_levels:
+             clauses.append("evidence_level IN (" + ",".join("?" for _ in evidence_levels) + ")")
+             params.extend(evidence_levels)
+-        sql = "SELECT * FROM knowledge_entries WHERE " + " AND ".join(clauses) + " ORDER BY created_at DESC, id LIMIT 1000"
+-        rows = self.db.execute(sql, params).fetchall()
++        # P-M39: page newest-first through every matching row instead of a fixed
++        # 1000-row window, and break relevance ties newest-first. The scan stops
++        # once `limit` results already hold the best possible score, because no
++        # older row can outrank them.
++        base_sql = "SELECT * FROM knowledge_entries WHERE " + " AND ".join(clauses)
+         needle = set(re.findall(r"\w+", query.casefold(), flags=re.UNICODE))
++        best_possible = 1.0 if needle else 0.0
+         context = context or {}
+         results: List[Dict[str, Any]] = []
+-        for raw in rows:
+-            rec = self._decode(raw)
+-            saved_ctx = rec["context"]
+-            if any(k in saved_ctx and saved_ctx[k] != v for k, v in context.items()):
+-                continue
+-            haystack = set(re.findall(r"\w+", (rec["content"] + " " + " ".join(rec["tags"])).casefold(), flags=re.UNICODE))
+-            overlap = needle & haystack
+-            if needle and not overlap:
+-                continue
+-            rec["context_match"] = "confirmed" if context and all(k in saved_ctx for k in context) else "unconfirmed"
+-            rec["relevance_score"] = len(overlap) / max(len(needle), 1)
+-            if rec["state"] == KnowledgeState.SUPERSEDED:
+-                rec["relevance_score"] *= 0.25
+-            results.append(rec)
+-        results.sort(key=lambda r: (-r["relevance_score"], r["created_at"], r["id"]))
++        at_best = 0
++        cursor: Optional[tuple] = None
++        page = max(2 * limit, 50)
++        while True:
++            if cursor is None:
++                rows = self.db.execute(base_sql + " ORDER BY created_at DESC, id DESC LIMIT ?", [*params, page]).fetchall()
++            else:
++                rows = self.db.execute(
++                    base_sql + " AND (created_at < ? OR (created_at = ? AND id < ?)) ORDER BY created_at DESC, id DESC LIMIT ?",
++                    [*params, cursor[0], cursor[0], cursor[1], page],
++                ).fetchall()
++            for raw in rows:
++                text = (raw["content"] + " " + " ".join(json.loads(raw["tags_json"]))).casefold()
++                if needle and not any(token in text for token in needle):
++                    continue
++                overlap = needle & set(re.findall(r"\w+", text, flags=re.UNICODE))
++                if needle and not overlap:
++                    continue
++                rec = self._decode(raw)
++                saved_ctx = rec["context"]
++                if any(k in saved_ctx and saved_ctx[k] != v for k, v in context.items()):
++                    continue
++                rec["context_match"] = "confirmed" if context and all(k in saved_ctx for k in context) else "unconfirmed"
++                rec["relevance_score"] = len(overlap) / max(len(needle), 1)
++                if rec["state"] == KnowledgeState.SUPERSEDED:
++                    rec["relevance_score"] *= 0.25
++                if rec["relevance_score"] >= best_possible:
++                    at_best += 1
++                results.append(rec)
++            if len(rows) < page or at_best >= limit:
++                break
++            cursor = (rows[-1]["created_at"], rows[-1]["id"])
++            page = min(page * 4, 4000)
++        results.sort(key=lambda r: (r["relevance_score"], r["created_at"], r["id"]), reverse=True)
+         return results[:limit]
+ 
+     def find_operational_precedents(

@@ -1,0 +1,31 @@
+{
+ "U1_worker_resolve_incerto": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.22s"
+ },
+ "U2_qualquer_estado": {
+  "pego": true,
+  "saida": "2 failed, 6 passed in 0.25s"
+ },
+ "U3_compensado_permitido": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.26s"
+ },
+ "U4_sem_arquivo_aceito": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.25s"
+ },
+ "U5_hash_nao_conferido": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.28s"
+ },
+ "U6_aplicado_recusado": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.31s"
+ },
+ "U7_coordenador_barrado": {
+  "pego": true,
+  "saida": "2 failed, 6 passed in 0.34s"
+ }
+}
+pegas: 7 de 7

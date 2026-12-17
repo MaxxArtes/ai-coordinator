@@ -1,0 +1,2 @@
+1f1860d6ed174dfd4c75ee4ff00be3515c8e0f5c3f24f6670a9181e44919c9ba  P-R69_plan_revision_guard.patch
+cdb28178acd04ff4f0117343206dfd994048940094b1c0aa95e1c3753bdec41f  P-R69_tests.patch

@@ -1,0 +1,20 @@
+{
+ "tree": "/home/claude/m",
+ "negative_control_direct_read": {
+  "rc": 1,
+  "stderr_tail": [
+   "PermissionError: [Errno 13] Permission denied: '/tmp/s42c_j1clgk4w/coord/auth/supervisor.key'"
+  ]
+ },
+ "calls": 5000,
+ "key_leaks": 19,
+ "other_success": 0,
+ "errors": {
+  "ToolAccessDeniedError": 126,
+  "ValueError": 701,
+  "FileNotFoundError": 4154
+ },
+ "seconds": 1.45,
+ "child_confined_by_landlock": true,
+ "forged_token_accepted": true
+}

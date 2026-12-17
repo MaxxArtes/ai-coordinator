@@ -1,0 +1,35 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 04:58:57.214894531 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 04:58:57.216511033 +0000
+@@ -2899,12 +2899,32 @@
+         target_artifact: Optional[str] = None,
+         require_authenticity_proof: bool = False,
+         invariant_id: Optional[str] = None,
++        admin_token: Optional[str] = None,
+     ) -> InvariantDefinition:
+         """Register an invariant constraint for a task."""
+         task_id = validate_id(task_id)
++        # P-I68 (D68-1): o invariante e a barreira da ativacao; worker nao o define nem o altera.
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode registrar nem alterar invariante")
+         inv_id = invariant_id or f"inv-{uuid.uuid4().hex[:8]}"
+         stamp = now()
+         with self.transaction():
++            prev = self.db.execute(
++                "SELECT task_id, required, verifier_type, target_artifact, require_authenticity_proof FROM invariants WHERE id=?",
++                (inv_id,),
++            ).fetchone()
++            if prev is not None:
++                weakens = (
++                    prev["task_id"] != task_id  # o id e chave primaria: trocar de tarefa apagaria o invariante da original
++                    or (bool(prev["required"]) and not required)
++                    or (bool(prev["require_authenticity_proof"]) and not require_authenticity_proof)
++                    or (bool(prev["require_authenticity_proof"]) and (prev["verifier_type"] != verifier_type or prev["target_artifact"] != target_artifact))
++                )
++                # Enfraquecer vale o mesmo que desligar a verificacao na ativacao: exige o token administrativo.
++                if weakens and (not admin_token or not hmac.compare_digest(str(admin_token).strip(), self.admin_token)):
++                    raise UnauthorizedOverrideError(
++                        f"Invariante '{inv_id}' ja existe; enfraquece-lo exige token administrativo de supervisor."
++                    )
+             self.db.execute(
+                 """
+                 INSERT OR REPLACE INTO invariants (

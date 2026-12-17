@@ -1,0 +1,24 @@
+{"aceito": true, "comprovado": true, "nao_assinado": true, "case": "P1_legado_sem_assinatura", "tree": "m_p93"}
+{"aceito": false, "case": "P1b_legado_modo_estrito", "tree": "m_p93"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "m_p93"}
+{"aceito": false, "comprovado": false, "case": "P3_chave_propria_sem_trust_store", "tree": "m_p93"}
+{"aceito": true, "comprovado": true, "nao_assinado": true, "case": "P1_legado_sem_assinatura", "tree": "mint_full93"}
+{"aceito": false, "case": "P1b_legado_modo_estrito", "tree": "mint_full93"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "mint_full93"}
+{"aceito": false, "comprovado": false, "case": "P3_chave_propria_sem_trust_store", "tree": "mint_full93"}
+{"aceito": true, "comprovado": true, "nao_assinado": true, "case": "P1_legado_sem_assinatura", "tree": "a2int53_full93"}
+{"aceito": false, "case": "P1b_legado_modo_estrito", "tree": "a2int53_full93"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "a2int53_full93"}
+{"aceito": false, "comprovado": false, "case": "P3_chave_propria_sem_trust_store", "tree": "a2int53_full93"}
+{"aceito": true, "comprovado": true, "nao_assinado": true, "case": "P1_legado_sem_assinatura", "tree": "miintf54_full93"}
+{"aceito": false, "case": "P1b_legado_modo_estrito", "tree": "miintf54_full93"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "miintf54_full93"}
+{"aceito": false, "comprovado": false, "case": "P3_chave_propria_sem_trust_store", "tree": "miintf54_full93"}
+{"aceito": true, "comprovado": true, "nao_assinado": true, "case": "P1_legado_sem_assinatura", "tree": "a2_p93"}
+{"aceito": false, "case": "P1b_legado_modo_estrito", "tree": "a2_p93"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "a2_p93"}
+{"aceito": false, "comprovado": false, "case": "P3_chave_propria_sem_trust_store", "tree": "a2_p93"}
+{"aceito": true, "comprovado": true, "nao_assinado": true, "case": "P1_legado_sem_assinatura", "tree": "mi_p93"}
+{"aceito": false, "case": "P1b_legado_modo_estrito", "tree": "mi_p93"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "mi_p93"}
+{"aceito": false, "comprovado": false, "case": "P3_chave_propria_sem_trust_store", "tree": "mi_p93"}

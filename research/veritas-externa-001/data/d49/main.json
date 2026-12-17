@@ -1,0 +1,211 @@
+{
+ "tree": "/home/claude/m",
+ "commands": {
+  "bootstrap": {
+   "current_indent2": {
+    "bytes": 2595,
+    "tok_bytes4": 648,
+    "tok_pieces": 720
+   },
+   "compact": {
+    "bytes": 2106,
+    "tok_bytes4": 526,
+    "tok_pieces": 543
+   },
+   "compact_without_empty": {
+    "bytes": 1830,
+    "tok_bytes4": 457,
+    "tok_pieces": 482
+   },
+   "saving_compact_pct": {
+    "bytes": 18.8,
+    "tok_bytes4": 18.8,
+    "tok_pieces": 24.6
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 29.5,
+    "tok_bytes4": 29.5,
+    "tok_pieces": 33.1
+   }
+  },
+  "resume": {
+   "current_indent2": {
+    "bytes": 3097,
+    "tok_bytes4": 774,
+    "tok_pieces": 558
+   },
+   "compact": {
+    "bytes": 2774,
+    "tok_bytes4": 693,
+    "tok_pieces": 449
+   },
+   "compact_without_empty": {
+    "bytes": 2640,
+    "tok_bytes4": 660,
+    "tok_pieces": 422
+   },
+   "saving_compact_pct": {
+    "bytes": 10.4,
+    "tok_bytes4": 10.5,
+    "tok_pieces": 19.5
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 14.8,
+    "tok_bytes4": 14.7,
+    "tok_pieces": 24.4
+   }
+  },
+  "context": {
+   "current_indent2": {
+    "bytes": 2400,
+    "tok_bytes4": 600,
+    "tok_pieces": 670
+   },
+   "compact": {
+    "bytes": 1923,
+    "tok_bytes4": 480,
+    "tok_pieces": 501
+   },
+   "compact_without_empty": {
+    "bytes": 1675,
+    "tok_bytes4": 418,
+    "tok_pieces": 445
+   },
+   "saving_compact_pct": {
+    "bytes": 19.9,
+    "tok_bytes4": 20.0,
+    "tok_pieces": 25.2
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 30.2,
+    "tok_bytes4": 30.3,
+    "tok_pieces": 33.6
+   }
+  },
+  "routes": {
+   "current_indent2": {
+    "bytes": 3133,
+    "tok_bytes4": 783,
+    "tok_pieces": 900
+   },
+   "compact": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "compact_without_empty": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "saving_compact_pct": {
+    "bytes": 41.2,
+    "tok_bytes4": 41.3,
+    "tok_pieces": 46.6
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 41.2,
+    "tok_bytes4": 41.3,
+    "tok_pieces": 46.6
+   }
+  },
+  "plan": {
+   "current_indent2": {
+    "bytes": 1582,
+    "tok_bytes4": 395,
+    "tok_pieces": 388
+   },
+   "compact": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "compact_without_empty": {
+    "bytes": 1042,
+    "tok_bytes4": 260,
+    "tok_pieces": 207
+   },
+   "saving_compact_pct": {
+    "bytes": 31.3,
+    "tok_bytes4": 31.4,
+    "tok_pieces": 44.6
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 34.1,
+    "tok_bytes4": 34.2,
+    "tok_pieces": 46.6
+   }
+  },
+  "new": {
+   "current_indent2": {
+    "bytes": 638,
+    "tok_bytes4": 159,
+    "tok_pieces": 201
+   },
+   "compact": {
+    "bytes": 537,
+    "tok_bytes4": 134,
+    "tok_pieces": 141
+   },
+   "compact_without_empty": {
+    "bytes": 359,
+    "tok_bytes4": 89,
+    "tok_pieces": 106
+   },
+   "saving_compact_pct": {
+    "bytes": 15.8,
+    "tok_bytes4": 15.7,
+    "tok_pieces": 29.9
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 43.7,
+    "tok_bytes4": 44.0,
+    "tok_pieces": 47.3
+   }
+  },
+  "checkpoint": {
+   "current_indent2": {
+    "bytes": 2949,
+    "tok_bytes4": 737,
+    "tok_pieces": 539
+   },
+   "compact": {
+    "bytes": 2723,
+    "tok_bytes4": 680,
+    "tok_pieces": 441
+   },
+   "compact_without_empty": {
+    "bytes": 2631,
+    "tok_bytes4": 657,
+    "tok_pieces": 420
+   },
+   "saving_compact_pct": {
+    "bytes": 7.7,
+    "tok_bytes4": 7.7,
+    "tok_pieces": 18.2
+   },
+   "saving_compact_without_empty_pct": {
+    "bytes": 10.8,
+    "tok_bytes4": 10.9,
+    "tok_pieces": 22.1
+   }
+  }
+ },
+ "session_cycle": {
+  "bytes": {
+   "current": 16394,
+   "compact": 12991,
+   "compact_without_empty": 12018
+  },
+  "tok_bytes4": {
+   "current": 4096,
+   "compact": 3244,
+   "compact_without_empty": 3001
+  },
+  "tok_pieces": {
+   "current": 3976,
+   "compact": 2771,
+   "compact_without_empty": 2563
+  }
+ }
+}

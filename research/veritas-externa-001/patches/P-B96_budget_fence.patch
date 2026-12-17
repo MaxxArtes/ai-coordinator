@@ -1,0 +1,252 @@
+--- a/src/ai_coordinator/synthetic_benchmark.py
++++ b/src/ai_coordinator/synthetic_benchmark.py
+@@ -953,17 +953,37 @@
+     remain within the shared flight limits.
+     """
+ 
++    # Custos guardados em nanodólares inteiros: somas exatas, sem sobra binária.
++    _NANO = 1_000_000_000
++
++    @classmethod
++    def _to_nano(cls, value: float) -> int:
++        v = float(value)
++        if not math.isfinite(v):
++            raise ValueError("custo deve ser um número finito")
++        return max(0, int(round(v * cls._NANO)))
++
++    @staticmethod
++    def _to_tokens(value: Any) -> int:
++        v = float(value)
++        if not math.isfinite(v):
++            raise ValueError("tokens devem ser um número finito")
++        # Arredonda para cima: uma estimativa de 0,9 token ainda consome 1.
++        return max(0, int(math.ceil(v)))
++
+     def __init__(self, max_tokens: int, max_cost_usd: float):
+         self.max_tokens = max(0, int(max_tokens))
+         self.max_cost_usd = max(0.0, float(max_cost_usd))
++        self._max_cost_nano = self._to_nano(self.max_cost_usd)
+         self._lock = threading.Lock()
+         self._reserved_tokens = 0
+-        self._reserved_cost_usd = 0.0
++        self._reserved_nano = 0
+         self._committed_tokens = 0
+-        self._committed_cost_usd = 0.0
+-        self._active_reservations: Dict[str, Tuple[int, float]] = {}
++        self._committed_nano = 0
++        self._active_reservations: Dict[str, Tuple[int, int]] = {}
+         self._rejected_requests: int = 0
+         self._approved_requests: int = 0
++        self._overrun_commits: int = 0
+ 
+     @property
+     def remaining_tokens(self) -> int:
+@@ -973,7 +993,7 @@
+     @property
+     def remaining_cost_usd(self) -> float:
+         with self._lock:
+-            return max(0.0, self.max_cost_usd - (self._reserved_cost_usd + self._committed_cost_usd))
++            return max(0, self._max_cost_nano - (self._reserved_nano + self._committed_nano)) / self._NANO
+ 
+     @property
+     def approved_count(self) -> int:
+@@ -986,6 +1006,12 @@
+             return self._rejected_requests
+ 
+     @property
++    def overrun_count(self) -> int:
++        """Commits cujo consumo real passou do teto (registrados mesmo assim)."""
++        with self._lock:
++            return self._overrun_commits
++
++    @property
+     def committed_tokens(self) -> int:
+         with self._lock:
+             return self._committed_tokens
+@@ -993,7 +1019,7 @@
+     @property
+     def committed_cost_usd(self) -> float:
+         with self._lock:
+-            return self._committed_cost_usd
++            return self._committed_nano / self._NANO
+ 
+     @property
+     def reserved_tokens(self) -> int:
+@@ -1003,7 +1029,7 @@
+     @property
+     def reserved_cost_usd(self) -> float:
+         with self._lock:
+-            return self._reserved_cost_usd
++            return self._reserved_nano / self._NANO
+ 
+     def reserve(self, worker_id: str, estimated_tokens: int, estimated_cost_usd: float) -> str:
+         """Attempt to atomically reserve budget BEFORE consumption.
+@@ -1011,78 +1037,72 @@
+         Raises SharedBudgetExceededError if the requested reservation would exceed shared limits.
+         Returns a unique reservation_id on success.
+         """
+-        req_tok = max(0, int(estimated_tokens))
+-        req_cost = max(0.0, float(estimated_cost_usd))
++        req_tok = self._to_tokens(estimated_tokens)
++        req_nano = self._to_nano(estimated_cost_usd)
+ 
+         with self._lock:
+             projected_tokens = self._reserved_tokens + self._committed_tokens + req_tok
+-            projected_cost = self._reserved_cost_usd + self._committed_cost_usd + req_cost
++            projected_nano = self._reserved_nano + self._committed_nano + req_nano
+ 
+-            if projected_tokens > self.max_tokens or projected_cost > self.max_cost_usd:
++            if projected_tokens > self.max_tokens or projected_nano > self._max_cost_nano:
+                 self._rejected_requests += 1
+                 raise SharedBudgetExceededError(
+                     f"Reserva de orçamento rejeitada para worker '{worker_id}' antes do consumo: "
+-                    f"tokens {projected_tokens}/{self.max_tokens}, custo ${projected_cost:.4f}/${self.max_cost_usd:.4f}"
++                    f"tokens {projected_tokens}/{self.max_tokens}, custo ${projected_nano / self._NANO:.4f}/${self.max_cost_usd:.4f}"
+                 )
+ 
+             reservation_id = f"res_{worker_id}_{uuid.uuid4().hex[:8]}"
+             self._reserved_tokens += req_tok
+-            self._reserved_cost_usd += req_cost
+-            self._active_reservations[reservation_id] = (req_tok, req_cost)
++            self._reserved_nano += req_nano
++            self._active_reservations[reservation_id] = (req_tok, req_nano)
+             self._approved_requests += 1
+             return reservation_id
+ 
+     def commit(self, reservation_id: str, actual_tokens: int, actual_cost_usd: float) -> None:
+         """Commit actual consumption for an approved reservation and release any unused reserve.
+ 
+-        If actual consumption exceeds the reserved amount, the additional consumption is
+-        atomically re-validated against remaining shared headroom.
+-        Raises SharedBudgetExceededError if the commit would cause shared limits to be breached.
++        O consumo informado já aconteceu, então ele é SEMPRE registrado. Se passar do teto
++        compartilhado, o registro é feito, o estouro é contado em ``overrun_count`` e
++        SharedBudgetExceededError é levantado para o chamador parar.
+         Raises KeyError if the reservation_id is unknown or already finalized.
+ 
+         NOTE ON PREVENTIVE CONTROL:
+-        This post-consumption re-validation does not substitute preventive pre-reservation.
++        This post-consumption check does not substitute preventive pre-reservation.
+         Production workers must always pre-allocate headroom with reserve() prior to invoking services.
+         """
+-        act_tok = max(0, int(actual_tokens))
+-        act_cost = max(0.0, float(actual_cost_usd))
++        act_tok = self._to_tokens(actual_tokens)
++        act_nano = self._to_nano(actual_cost_usd)
+ 
+         with self._lock:
+             if reservation_id not in self._active_reservations:
+                 raise KeyError(f"Reserva desconhecida, expirada ou já confirmada: '{reservation_id}'")
+ 
+-            res_tok, res_cost = self._active_reservations[reservation_id]
+-
+-            # Projected total tokens and cost across all workers if this commit is accepted
+-            other_reserved_tokens = self._reserved_tokens - res_tok
+-            other_reserved_cost = self._reserved_cost_usd - res_cost
+-            projected_tokens = self._committed_tokens + act_tok + other_reserved_tokens
+-            projected_cost = self._committed_cost_usd + act_cost + other_reserved_cost
++            res_tok, res_nano = self._active_reservations.pop(reservation_id)
++            self._reserved_tokens = max(0, self._reserved_tokens - res_tok)
++            self._reserved_nano = max(0, self._reserved_nano - res_nano)
++            self._committed_tokens += act_tok
++            self._committed_nano += act_nano
+ 
+-            if projected_tokens > self.max_tokens or projected_cost > self.max_cost_usd:
++            projected_tokens = self._committed_tokens + self._reserved_tokens
++            projected_nano = self._committed_nano + self._reserved_nano
++            if projected_tokens > self.max_tokens or projected_nano > self._max_cost_nano:
+                 self._rejected_requests += 1
++                self._overrun_commits += 1
+                 raise SharedBudgetExceededError(
+-                    f"Consumo efetivo no commit excedeu o orçamento compartilhado para '{reservation_id}': "
+-                    f"tokens projetados {projected_tokens}/{self.max_tokens}, "
+-                    f"custo projetado ${projected_cost:.4f}/${self.max_cost_usd:.4f} "
+-                    f"(reserva: {res_tok} tok, ${res_cost:.4f}; efetivo solicitado: {act_tok} tok, ${act_cost:.4f})"
++                    f"Consumo efetivo no commit excedeu o orçamento compartilhado para '{reservation_id}' "
++                    f"(registrado mesmo assim): tokens {projected_tokens}/{self.max_tokens}, "
++                    f"custo ${projected_nano / self._NANO:.4f}/${self.max_cost_usd:.4f} "
++                    f"(reserva: {res_tok} tok, ${res_nano / self._NANO:.4f}; efetivo: {act_tok} tok, ${act_nano / self._NANO:.4f})"
+                 )
+ 
+-            # Atomically commit and release reservation
+-            self._active_reservations.pop(reservation_id)
+-            self._reserved_tokens = max(0, other_reserved_tokens)
+-            self._reserved_cost_usd = max(0.0, other_reserved_cost)
+-            self._committed_tokens += act_tok
+-            self._committed_cost_usd += act_cost
+-
+     def release(self, reservation_id: str) -> None:
+         """Release an unused reservation (e.g. on worker failure or cancellation)."""
+         with self._lock:
+             if reservation_id not in self._active_reservations:
+                 return
+-            res_tok, res_cost = self._active_reservations.pop(reservation_id)
++            res_tok, res_nano = self._active_reservations.pop(reservation_id)
+             self._reserved_tokens = max(0, self._reserved_tokens - res_tok)
+-            self._reserved_cost_usd = max(0.0, self._reserved_cost_usd - res_cost)
++            self._reserved_nano = max(0, self._reserved_nano - res_nano)
+ 
+ 
+ class SyntheticBenchmarkRunner:
+--- a/tests/test_phase4c_stress_and_concurrency.py
++++ b/tests/test_phase4c_stress_and_concurrency.py
+@@ -825,22 +825,30 @@
+             fence.commit(res_id, actual_tokens=1500, actual_cost_usd=0.0010)
+         self.assertIn("Consumo efetivo no commit excedeu o orçamento compartilhado", str(ctx.exception))
+ 
+-        # Ensure committed state was not breached and rejected count incremented
+-        self.assertEqual(fence.committed_tokens, 0)
++        # P-B96: o consumo real ja aconteceu e fica registrado; o estouro e contado e a reserva encerrada
++        self.assertEqual(fence.committed_tokens, 1500)
+         self.assertEqual(fence.rejected_count, 1)
+-
+-        # Worker attempts to commit with cost exceeding max_cost_usd (0.010)
++        self.assertEqual(fence.overrun_count, 1)
++        self.assertEqual(fence.remaining_tokens, 0)
++        with self.assertRaises(KeyError):
++            fence.commit(res_id, actual_tokens=200, actual_cost_usd=0.0020)
++
++        # Estouro de custo tambem fica registrado
++        fence2 = SharedFlightBudgetFence(max_tokens=1000, max_cost_usd=0.010)
++        res2 = fence2.reserve("worker_2", estimated_tokens=100, estimated_cost_usd=0.0010)
+         with self.assertRaises(SharedBudgetExceededError):
+-            fence.commit(res_id, actual_tokens=100, actual_cost_usd=0.025)
+-        self.assertEqual(fence.committed_cost_usd, 0.0)
+-        self.assertEqual(fence.rejected_count, 2)
+-
+-        # Compliant commit succeeds
+-        fence.commit(res_id, actual_tokens=200, actual_cost_usd=0.0020)
+-        self.assertEqual(fence.committed_tokens, 200)
+-        self.assertEqual(fence.committed_cost_usd, 0.0020)
+-        self.assertEqual(fence.reserved_tokens, 0)
+-        self.assertEqual(fence.remaining_tokens, 800)
++            fence2.commit(res2, actual_tokens=100, actual_cost_usd=0.025)
++        self.assertEqual(fence2.committed_cost_usd, 0.025)
++        self.assertEqual(fence2.remaining_cost_usd, 0.0)
++
++        # Commit dentro do teto continua normal
++        fence3 = SharedFlightBudgetFence(max_tokens=1000, max_cost_usd=0.010)
++        res3 = fence3.reserve("worker_3", estimated_tokens=100, estimated_cost_usd=0.0010)
++        fence3.commit(res3, actual_tokens=200, actual_cost_usd=0.0020)
++        self.assertEqual(fence3.committed_tokens, 200)
++        self.assertEqual(fence3.committed_cost_usd, 0.0020)
++        self.assertEqual(fence3.reserved_tokens, 0)
++        self.assertEqual(fence3.remaining_tokens, 800)
+ 
+     def test_12_shared_fence_commit_race_condition(self) -> None:
+         """Validate concurrent commits exceeding individual reservations compete safely without exceeding total budget."""
+@@ -870,9 +878,11 @@
+         for t in threads:
+             t.join(timeout=10.0)
+ 
+-        # Total committed tokens must strictly be <= 1000 and total committed cost <= 0.010
+-        self.assertLessEqual(fence.committed_tokens, 1000)
+-        self.assertLessEqual(fence.committed_cost_usd, 0.010)
++        # P-B96: todo consumo real fica registrado (10 x 200); os que passaram do teto sao sinalizados
++        self.assertEqual(fence.committed_tokens, 2000)
++        self.assertAlmostEqual(fence.committed_cost_usd, 0.020)
++        self.assertEqual(fence.overrun_count, len(rejected_workers))
++        self.assertEqual(fence.remaining_tokens, 0)
+         self.assertGreater(len(committed_workers), 0)
+         self.assertGreater(len(rejected_workers), 0)
+         self.assertEqual(len(committed_workers) + len(rejected_workers), worker_count)

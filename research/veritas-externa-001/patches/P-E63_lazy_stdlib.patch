@@ -1,0 +1,40 @@
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' -x test_e63_lazy_stdlib.py mint/src/ai_coordinator/ai_memory_adapter.py mint63/src/ai_coordinator/ai_memory_adapter.py
+--- mint/src/ai_coordinator/ai_memory_adapter.py	2026-11-27 15:25:52.000000000 +0000
++++ mint63/src/ai_coordinator/ai_memory_adapter.py	2026-12-17 04:21:50.810696559 +0000
+@@ -16,7 +16,6 @@
+ import sqlite3
+ import subprocess
+ from typing import Any, Callable, Dict, List, Optional, Sequence, Union
+-import urllib.request
+ import uuid
+ 
+ from .human_workspace import HumanPrincipal, HumanWorkspaceAccessDenied
+@@ -288,6 +287,8 @@
+         if self.api_token:
+             headers["Authorization"] = f"Bearer {self.api_token}"
+ 
++        import urllib.request  # so quem consulta o servico remoto paga o custo de urllib/http/email (D63-1)
++
+         req = urllib.request.Request(req_url, data=payload, headers=headers, method="POST")
+         with urllib.request.urlopen(req, timeout=3.0) as resp:
+             if 200 <= resp.status < 300:
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' -x test_e63_lazy_stdlib.py mint/src/ai_coordinator/cli.py mint63/src/ai_coordinator/cli.py
+--- mint/src/ai_coordinator/cli.py	2026-12-17 02:12:52.410863287 +0000
++++ mint63/src/ai_coordinator/cli.py	2026-12-17 04:22:12.509168949 +0000
+@@ -12,7 +12,6 @@
+ import subprocess
+ import sys
+ import tempfile
+-import tomllib
+ import time
+ import uuid
+ from .availability import Health
+@@ -89,6 +88,8 @@
+     for ancestor in [directory, *directory.parents]:
+         marker = ancestor / '.ai-memory.toml'
+         if marker.exists():
++            import tomllib  # so quando ha marcador (D63-1)
++
+             obj = tomllib.loads(marker.read_text(encoding='utf-8-sig'))
+             if not isinstance(obj.get('workspace'), str) or not isinstance(obj.get('project'), str):
+                 raise ValueError(f'Marcador existe sem workspace/project completos; preserve e revise: {marker}')

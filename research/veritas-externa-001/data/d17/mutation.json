@@ -1,0 +1,22 @@
+{
+ "M1_no_lease": {
+  "killed": true,
+  "signal": 7
+ },
+ "M2_no_sent_marker": {
+  "killed": true,
+  "signal": 57
+ },
+ "M3_no_check_before_act": {
+  "killed": true,
+  "signal": 20
+ },
+ "M4_no_confirm_guard": {
+  "killed": true,
+  "signal": 60
+ },
+ "M5_no_key_scope": {
+  "killed": true,
+  "signal": 28
+ }
+}

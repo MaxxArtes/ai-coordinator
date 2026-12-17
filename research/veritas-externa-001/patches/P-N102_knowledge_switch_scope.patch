@@ -1,0 +1,59 @@
+--- a/src/ai_coordinator/knowledge_migration.py	2026-12-16 22:12:29.423664095 +0000
++++ b/src/ai_coordinator/knowledge_migration.py	2026-12-17 09:48:43.447234013 +0000
+@@ -16,6 +16,7 @@
+ 
+ import hashlib
+ import json
++import math
+ import os
+ import sqlite3
+ from typing import Any, Callable, Dict, List, Mapping, Optional
+@@ -87,6 +88,26 @@
+         return {"total_active": len(recs), "served_today": served, "verdicts": verdicts,
+                 "would_vanish": vanish, "vanish_ratio": (len(vanish) / served) if served else 0.0}
+ 
++    def _global_vanish(self) -> Dict[str, Any]:
++        """P-N102: the switch is global, so its threshold counts every active entry in the
++        database (all projects and private human entries), not only what the caller reads.
++        Only counts leave this method: no ids or content of unreadable entries."""
++        rows = self.db.execute(
++            "SELECT * FROM knowledge_entries WHERE state NOT IN (?,?,?) ORDER BY created_at, id",
++            list(self.core._INACTIVE_STATES)).fetchall()
++        recs = [self.core._decode(r) for r in rows]
++        validity = self.core._rows_by_entry("knowledge_validity", [r["id"] for r in recs])
++        now = self.core._clock()
++        served = vanish = 0
++        for rec in recs:
++            if rec["nature"] == KnowledgeNature.SPECULATIVE_DRAFT:
++                continue
++            served += 1
++            if rec["evidence_level"] in KnowledgeTrust.TRUSTED_EVIDENCE and \
++                    self.core._trust_verdict(rec, now, None, validity.get(rec["id"])) != "trusted":
++                vanish += 1
++        return {"served": served, "would_vanish": vanish, "vanish_ratio": (vanish / served) if served else 0.0}
++
+     # -- 2. plan ------------------------------------------------------------
+     def plan(self, principal: KnowledgePrincipal) -> Dict[str, Any]:
+         """Propose bindings only from evidence already stored; never invent a source version.
+@@ -147,12 +168,17 @@
+     def switch_to_verified(self, principal: KnowledgePrincipal, *, max_vanish_ratio: float = 0.0,
+                            force: bool = False) -> Dict[str, Any]:
+         _require_supervisor(principal)
++        if isinstance(max_vanish_ratio, bool) or not isinstance(max_vanish_ratio, (int, float)) \
++                or not math.isfinite(max_vanish_ratio) or not 0.0 <= max_vanish_ratio <= 1.0:
++            raise ValueError("max_vanish_ratio deve ser numero entre 0 e 1")
+         inv = self.inventory(principal)
+-        if inv["vanish_ratio"] > max_vanish_ratio and not force:
+-            return {"switched": False, "reason": "vanish_ratio_above_threshold", "inventory": inv}
++        glob = self._global_vanish()
++        if glob["vanish_ratio"] > max_vanish_ratio and not force:
++            return {"switched": False, "reason": "vanish_ratio_above_threshold", "inventory": inv, "global": glob}
+         self.core.set_default_trust(principal, KnowledgeTrust.VERIFIED, detail={
+-            "vanish_ratio": inv["vanish_ratio"], "would_vanish": len(inv["would_vanish"]), "forced": force})
+-        return {"switched": True, "inventory": inv}
++            "vanish_ratio": glob["vanish_ratio"], "would_vanish": glob["would_vanish"],
++            "would_vanish_readable": len(inv["would_vanish"]), "forced": force})
++        return {"switched": True, "inventory": inv, "global": glob}
+ 
+     # -- 5. rollback --------------------------------------------------------
+     def rollback(self, principal: KnowledgePrincipal, to: str = KnowledgeTrust.LEGACY) -> str:

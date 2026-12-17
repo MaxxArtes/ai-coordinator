@@ -1,0 +1,113 @@
+--- a/src/ai_coordinator/dag.py
++++ b/src/ai_coordinator/dag.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++from collections import deque
+ from dataclasses import dataclass, field
+ import datetime as dt
+ import json
+@@ -320,6 +321,15 @@
+     """
+     node_keys = set(nodes.keys())
+ 
++    # P-G99: cada nó precisa ser válido e estar guardado sob o próprio node_id;
++    # senão a revisão gravada (que usa node_id) fica com arestas órfãs.
++    for key, node in nodes.items():
++        if key != node.node_id:
++            raise DagValidationError(
++                f"No guardado sob a chave '{key}' mas com node_id '{node.node_id}'"
++            )
++        node.validate()
++
+     # 1. Check dangling edges
+     for edge in edges:
+         if edge.from_node not in node_keys:
+@@ -344,11 +354,11 @@
+         in_degree[edge.to_node] += 1
+ 
+     # 3. Kahn's Algorithm
+-    zero_in = [nid for nid, deg in in_degree.items() if deg == 0]
++    zero_in = deque(nid for nid, deg in in_degree.items() if deg == 0)
+     sorted_nodes: List[str] = []
+ 
+     while zero_in:
+-        curr = zero_in.pop(0)
++        curr = zero_in.popleft()
+         sorted_nodes.append(curr)
+         for neighbor in adj[curr]:
+             in_degree[neighbor] -= 1
+@@ -374,24 +384,34 @@
+     parent = {nid: None for nid in node_keys}
+     cycle_nodes: List[str] = []
+ 
+-    def dfs(u: str) -> bool:
+-        color[u] = GREY
+-        for v in adj.get(u, []):
+-            if color[v] == GREY:
+-                # Cycle detected! Reconstruct path
+-                cycle_nodes.append(v)
+-                curr = u
+-                while curr != v and curr is not None:
+-                    cycle_nodes.append(curr)
+-                    curr = parent[curr]
+-                cycle_nodes.append(v)
+-                cycle_nodes.reverse()
+-                return True
+-            elif color[v] == WHITE:
+-                parent[v] = u
+-                if dfs(v):
++    def dfs(start: str) -> bool:
++        # P-G99: busca em profundidade com pilha explícita; ciclos com mais de ~1.000 nós
++        # estouravam a recursão do Python com RecursionError em vez de CycleDetectedError.
++        color[start] = GREY
++        stack = [(start, iter(adj.get(start, [])))]
++        while stack:
++            u, it = stack[-1]
++            advanced = False
++            for v in it:
++                if color[v] == GREY:
++                    # Cycle detected! Reconstruct path
++                    cycle_nodes.append(v)
++                    curr = u
++                    while curr != v and curr is not None:
++                        cycle_nodes.append(curr)
++                        curr = parent[curr]
++                    cycle_nodes.append(v)
++                    cycle_nodes.reverse()
+                     return True
+-        color[u] = BLACK
++                elif color[v] == WHITE:
++                    parent[v] = u
++                    color[v] = GREY
++                    stack.append((v, iter(adj.get(v, []))))
++                    advanced = True
++                    break
++            if not advanced:
++                color[u] = BLACK
++                stack.pop()
+         return False
+ 
+     for node in sorted(node_keys):
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -1697,6 +1697,9 @@
+         elif isinstance(nodes, list):
+             for item in nodes:
+                 node = item if isinstance(item, PlanNode) else PlanNode.from_dict(item)
++                if node.node_id in nodes_dict:
++                    # P-G99: id repetido substituía o passo anterior sem aviso
++                    raise DagValidationError(f"node_id repetido no plano: '{node.node_id}'")
+                 nodes_dict[node.node_id] = node
+ 
+         # Normalize edges
+@@ -1909,6 +1912,9 @@
+         elif isinstance(proposed_nodes, list):
+             for item in proposed_nodes:
+                 node = item if isinstance(item, PlanNode) else PlanNode.from_dict(item)
++                if node.node_id in nodes_dict:
++                    # P-G99: id repetido substituía o passo anterior sem aviso
++                    raise DagValidationError(f"node_id repetido no plano: '{node.node_id}'")
+                 nodes_dict[node.node_id] = node
+ 
+         edges_list: List[PlanEdge] = []

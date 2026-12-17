@@ -1,0 +1,34 @@
+{
+ "tree": "/home/claude/mint_full/src",
+ "strict": false,
+ "cases": [
+  {
+   "case": "F1_create_any_project",
+   "tool": "create_task",
+   "ok": true,
+   "out": "Z\",\"updated\":\"2026-12-17T04:30:31.983720Z\",\"ai_memory_workstream_id\":null,\"flight_plan_id\":null,\"step_count\":0,\"uncheckpointed_steps\":0,\"drift_status\":\"nominal\",\"flight_plan\":null,\"landing_checks\":[]}",
+   "allowed": true
+  },
+  {
+   "case": "F2_checkpoint_other_task",
+   "tool": "save_checkpoint",
+   "ok": true,
+   "out": "Z\",\"updated\":\"2026-12-17T04:30:31.995689Z\",\"ai_memory_workstream_id\":null,\"flight_plan_id\":null,\"step_count\":0,\"uncheckpointed_steps\":0,\"drift_status\":\"nominal\",\"flight_plan\":null,\"landing_checks\":[]}",
+   "allowed": true
+  },
+  {
+   "case": "F3_delegate_other_task",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes",
+   "allowed": true
+  },
+  {
+   "case": "F4_read_other_project",
+   "tool": "bootstrap_project",
+   "ok": true,
+   "out": "\"active\",\"revision\":1,\"updated\":\"2026-12-17T04:30:31.983720Z\",\"ai_memory_workstream_id\":null}],\"next_step\":\"Use resume apenas para a tarefa correspondente ao pedido; crie uma se o trabalho for novo.\"}",
+   "allowed": true
+  }
+ ]
+}

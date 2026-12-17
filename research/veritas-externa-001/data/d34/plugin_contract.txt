@@ -1,0 +1,6 @@
+== m
+{"ok":false,"agent_sees_chars":787,"has_traceback":true,"leaks_secret":false,"first":"Command failed: /home/claude/vx/research/veritas-externa-001/scripts/d34_plugin/shim.sh re"}
+{"ok":false,"agent_sees_chars":1589,"has_traceback":true,"leaks_secret":true,"first":"Command failed: /home/claude/vx/research/veritas-externa-001/scripts/d34_plugin/shim.sh ch"}
+== mu
+{"ok":false,"agent_sees_chars":21,"has_traceback":false,"leaks_secret":false,"first":"Tarefa nao encontrada"}
+{"ok":false,"agent_sees_chars":60,"has_traceback":false,"leaks_secret":false,"first":"[Errno 2] No such file or directory: '/nao/token=[REDACTED]'"}

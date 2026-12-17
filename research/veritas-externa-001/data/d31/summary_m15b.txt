@@ -1,0 +1,7 @@
+tree arm | reads wrong_served(oracle/attest) forger_acc forger_db_ok comp_sup_acc | reads/8s unknown% | write_p50 read_p50 read_p95 ms | errors
+mi ctl_all_off | 693 283(275/8) 432 101 341 | 231 56.0% | 30.4 30.9 49.6 | 0 integrity={'ok'}
+mi gateway | 1674 3(0/3) 0 0 121 | 558 80.4% | 43.4 22.9 37.9 | 0 integrity={'ok'}
+mi gateway_quorum2 | 3016 0(0/0) 0 0 119 | 1005 45.2% | 45.7 24.7 37.0 | 0 integrity={'ok'}
+mi25 ctl_all_off | 760 420(407/13) 1140 285 552 | 253 51.7% | 16.4 16.3 24.8 | 0 integrity={'ok'}
+mi25 gateway | 2891 7(0/7) 0 0 209 | 964 85.6% | 24.0 12.8 20.0 | 0 integrity={'ok'}
+mi25 gateway_quorum2 | 5972 0(0/0) 0 0 234 | 1991 44.8% | 22.4 12.0 17.5 | 0 integrity={'ok'}

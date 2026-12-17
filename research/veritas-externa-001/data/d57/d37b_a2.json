@@ -1,0 +1,50 @@
+{
+ "openai_sk": {
+  "goal_stored_raw": false,
+  "snapshot_stored_raw": false,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": false
+ },
+ "github_pat": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": false
+ },
+ "google_api": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": false
+ },
+ "gitlab_pat": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": false
+ },
+ "password_kv": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": true
+ },
+ "bearer": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": true
+ },
+ "uri_userpass": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": true,
+  "ledger_scrub_would_redact": false
+ },
+ "aws_akid": {
+  "goal_stored_raw": true,
+  "snapshot_stored_raw": true,
+  "cli_scrub_would_redact": false,
+  "ledger_scrub_would_redact": false
+ }
+}

@@ -1,0 +1,67 @@
+[
+ {
+  "variant": "main",
+  "secrets": 24,
+  "leaked": 23,
+  "leaked_list": [
+   "ghp_b2b2b2b2b2b2b2b2b2b2",
+   "gho_c3c3c3c3c3c3c3c3c3c3",
+   "AIzad4d4d4d4d4d4d4d4d4d4",
+   "glpat-e5e5e5e5e5e5e5e5e5",
+   "AKIAABCDEFGH12345678",
+   "password=Hunter2FAKEFAKE",
+   "PASSWORD: s3cr3tFAKEFAKE",
+   "senha=Abc12345",
+   "api_key=k9FAKEFAKE",
+   "API-KEY: zzFAKEFAKE99",
+   "token=tokFAKEFAKE1",
+   "secret=FAKEFAKE77",
+   "password=\"quoted1FAKEFAK",
+   "api_key='q2FAKEFAKE'",
+   "Authorization: Bearer ab",
+   "postgres://admin:P4ssFAK",
+   "https://user:tokFAKEFAKE",
+   "export TOKEN=t0kFAKEFAKE",
+   "DB_PASSWORD=pwFAKEFAKE1",
+   "aws_secret_access_key=Ab",
+   "pwd=Lw9FAKEFAKE",
+   "correct horse password=c",
+   "token: eyFAKEFAKEJ9.x"
+  ],
+  "json_broken": 0,
+  "fp_md": 0,
+  "lines_md": 4502,
+  "fp_py": 48,
+  "lines_py": 65455,
+  "fp_examples": [
+   "sys.stdout.write(\"Leaked key: sk-abcdef123456789012345678\\\\n\")",
+   "self.assertNotIn(\"sk-abcdef123456789012345678\", disk_text)",
+   "error_json = '{\"error\": {\"message\": \"Invalid auth token: sk-999999999999999999999999\"}}'",
+   "self.assertNotIn(\"sk-999999999999999999999999\", scrubbed)",
+   "\"Authorization Bearer sk-ant-secretvalue1234567890123456 rate limited\",",
+   "(\"failure sk-proj-1234567890abcdef12345678\", \"failure [REDACTED_SECRET]\"),"
+  ]
+ },
+ {
+  "variant": "PS37A",
+  "secrets": 24,
+  "leaked": 2,
+  "leaked_list": [
+   "DB_PASSWORD=pwFAKEFAKE1",
+   "aws_secret_access_key=Ab"
+  ],
+  "json_broken": 0,
+  "fp_md": 0,
+  "lines_md": 4502,
+  "fp_py": 320,
+  "lines_py": 65455,
+  "fp_examples": [
+   "def verify_key_limits(self, api_key: str) -> Dict[str, Any]:",
+   "api_key: str,",
+   "api_key = os.environ.get(\"OPENROUTER_API_KEY\", \"\").strip()",
+   "api_key=api_key,",
+   "api_key = (api_key_override or os.environ.get(\"OPENROUTER_API_KEY\", \"\")).strip()",
+   "api_key=api_key,"
+  ]
+ }
+]

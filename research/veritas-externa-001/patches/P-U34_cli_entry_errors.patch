@@ -1,0 +1,26 @@
+--- a/src/ai_coordinator/cli.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/cli.py	2026-12-16 23:54:38.056325615 +0000
+@@ -899,7 +899,23 @@
+     foc_show.add_argument("--session-token-file", default=argparse.SUPPRESS, help="Path to human session token file")
+     return p
+ 
++_CLI_HANDLED_ERRORS = (ValueError, OSError, sqlite3.Error, KeyError, HumanWorkspaceError)
++
++
+ def main():
++    """Ponto de entrada de ``ai-coordinator`` e ``python -m ai_coordinator``.
++
++    P-U34 (VERITAS EXTERNA 001): o tratamento de erro com ``scrub`` existia só no bloco ``__main__`` deste arquivo,
++    que esses dois caminhos não executam. Sem ele, cada engano comum saía como traceback Python sem limpeza de
++    segredos e com código 1. Aqui o erro sai como JSON curto em stdout, limpo, com código 2 (o mesmo do bloco antigo)."""
++    try:
++        return _main()
++    except _CLI_HANDLED_ERRORS as exc:
++        emit({"error": scrub(str(exc))})
++        return 2
++
++
++def _main():
+     args = parser().parse_args()
+     root = initialize_data_dir(args.root)
+     config_path = root / "routes.json"

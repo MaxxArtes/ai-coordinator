@@ -1,0 +1,36 @@
+{"arvore": "mint_full96", "caso": "R1_estouro_some_na_liberacao", "erro_no_commit": "SharedBudgetExceededError", "consumo_real": 1500, "registrado": 1500, "sobra_apos_liberar_reportada": 0, "segundo_worker": "recusado", "limite": 1000}
+{"arvore": "mint_full96", "caso": "R2_corrida_consumo_real_2000", "consumo_real": 2000, "registrado": 2000, "rejeitados": 7, "custo_real": 0.02, "custo_registrado": 0.02}
+{"arvore": "mint_full96", "caso": "R3_soma_de_custos", "teto": 0.01, "passo": 0.001, "pedidos": 10, "aceitos": 10}
+{"arvore": "mint_full96", "caso": "R3_soma_de_custos", "teto": 0.3, "passo": 0.1, "pedidos": 3, "aceitos": 3}
+{"arvore": "mint_full96", "caso": "R3_soma_de_custos", "teto": 1.0, "passo": 0.1, "pedidos": 10, "aceitos": 10}
+{"arvore": "mint_full96", "caso": "R4_estimativa_truncada", "reservado_por_entrada": {"0.99": 1, "10.9": "SharedBudgetExceededError", "True": 1, "'5'": 5}}
+{"arvore": "a2int53_full96", "caso": "R1_estouro_some_na_liberacao", "erro_no_commit": "SharedBudgetExceededError", "consumo_real": 1500, "registrado": 1500, "sobra_apos_liberar_reportada": 0, "segundo_worker": "recusado", "limite": 1000}
+{"arvore": "a2int53_full96", "caso": "R2_corrida_consumo_real_2000", "consumo_real": 2000, "registrado": 2000, "rejeitados": 7, "custo_real": 0.02, "custo_registrado": 0.02}
+{"arvore": "a2int53_full96", "caso": "R3_soma_de_custos", "teto": 0.01, "passo": 0.001, "pedidos": 10, "aceitos": 10}
+{"arvore": "a2int53_full96", "caso": "R3_soma_de_custos", "teto": 0.3, "passo": 0.1, "pedidos": 3, "aceitos": 3}
+{"arvore": "a2int53_full96", "caso": "R3_soma_de_custos", "teto": 1.0, "passo": 0.1, "pedidos": 10, "aceitos": 10}
+{"arvore": "a2int53_full96", "caso": "R4_estimativa_truncada", "reservado_por_entrada": {"0.99": 1, "10.9": "SharedBudgetExceededError", "True": 1, "'5'": 5}}
+{"arvore": "miintf54_full96", "caso": "R1_estouro_some_na_liberacao", "erro_no_commit": "SharedBudgetExceededError", "consumo_real": 1500, "registrado": 1500, "sobra_apos_liberar_reportada": 0, "segundo_worker": "recusado", "limite": 1000}
+{"arvore": "miintf54_full96", "caso": "R2_corrida_consumo_real_2000", "consumo_real": 2000, "registrado": 2000, "rejeitados": 7, "custo_real": 0.02, "custo_registrado": 0.02}
+{"arvore": "miintf54_full96", "caso": "R3_soma_de_custos", "teto": 0.01, "passo": 0.001, "pedidos": 10, "aceitos": 10}
+{"arvore": "miintf54_full96", "caso": "R3_soma_de_custos", "teto": 0.3, "passo": 0.1, "pedidos": 3, "aceitos": 3}
+{"arvore": "miintf54_full96", "caso": "R3_soma_de_custos", "teto": 1.0, "passo": 0.1, "pedidos": 10, "aceitos": 10}
+{"arvore": "miintf54_full96", "caso": "R4_estimativa_truncada", "reservado_por_entrada": {"0.99": 1, "10.9": "SharedBudgetExceededError", "True": 1, "'5'": 5}}
+{"arvore": "m_p96", "caso": "R1_estouro_some_na_liberacao", "erro_no_commit": "SharedBudgetExceededError", "consumo_real": 1500, "registrado": 1500, "sobra_apos_liberar_reportada": 0, "segundo_worker": "recusado", "limite": 1000}
+{"arvore": "m_p96", "caso": "R2_corrida_consumo_real_2000", "consumo_real": 2000, "registrado": 2000, "rejeitados": 7, "custo_real": 0.02, "custo_registrado": 0.02}
+{"arvore": "m_p96", "caso": "R3_soma_de_custos", "teto": 0.01, "passo": 0.001, "pedidos": 10, "aceitos": 10}
+{"arvore": "m_p96", "caso": "R3_soma_de_custos", "teto": 0.3, "passo": 0.1, "pedidos": 3, "aceitos": 3}
+{"arvore": "m_p96", "caso": "R3_soma_de_custos", "teto": 1.0, "passo": 0.1, "pedidos": 10, "aceitos": 10}
+{"arvore": "m_p96", "caso": "R4_estimativa_truncada", "reservado_por_entrada": {"0.99": 1, "10.9": "SharedBudgetExceededError", "True": 1, "'5'": 5}}
+{"arvore": "a2_p96", "caso": "R1_estouro_some_na_liberacao", "erro_no_commit": "SharedBudgetExceededError", "consumo_real": 1500, "registrado": 1500, "sobra_apos_liberar_reportada": 0, "segundo_worker": "recusado", "limite": 1000}
+{"arvore": "a2_p96", "caso": "R2_corrida_consumo_real_2000", "consumo_real": 2000, "registrado": 2000, "rejeitados": 7, "custo_real": 0.02, "custo_registrado": 0.02}
+{"arvore": "a2_p96", "caso": "R3_soma_de_custos", "teto": 0.01, "passo": 0.001, "pedidos": 10, "aceitos": 10}
+{"arvore": "a2_p96", "caso": "R3_soma_de_custos", "teto": 0.3, "passo": 0.1, "pedidos": 3, "aceitos": 3}
+{"arvore": "a2_p96", "caso": "R3_soma_de_custos", "teto": 1.0, "passo": 0.1, "pedidos": 10, "aceitos": 10}
+{"arvore": "a2_p96", "caso": "R4_estimativa_truncada", "reservado_por_entrada": {"0.99": 1, "10.9": "SharedBudgetExceededError", "True": 1, "'5'": 5}}
+{"arvore": "mi_p96", "caso": "R1_estouro_some_na_liberacao", "erro_no_commit": "SharedBudgetExceededError", "consumo_real": 1500, "registrado": 1500, "sobra_apos_liberar_reportada": 0, "segundo_worker": "recusado", "limite": 1000}
+{"arvore": "mi_p96", "caso": "R2_corrida_consumo_real_2000", "consumo_real": 2000, "registrado": 2000, "rejeitados": 7, "custo_real": 0.02, "custo_registrado": 0.02}
+{"arvore": "mi_p96", "caso": "R3_soma_de_custos", "teto": 0.01, "passo": 0.001, "pedidos": 10, "aceitos": 10}
+{"arvore": "mi_p96", "caso": "R3_soma_de_custos", "teto": 0.3, "passo": 0.1, "pedidos": 3, "aceitos": 3}
+{"arvore": "mi_p96", "caso": "R3_soma_de_custos", "teto": 1.0, "passo": 0.1, "pedidos": 10, "aceitos": 10}
+{"arvore": "mi_p96", "caso": "R4_estimativa_truncada", "reservado_por_entrada": {"0.99": 1, "10.9": "SharedBudgetExceededError", "True": 1, "'5'": 5}}

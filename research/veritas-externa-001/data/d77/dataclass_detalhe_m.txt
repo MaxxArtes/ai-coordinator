@@ -1,0 +1,13 @@
+import storage 117.9 ms; @dataclass total 46.4 ms in 62 classes
+    5.1 ms   3 ai_coordinator.process
+    5.1 ms   5 ai_coordinator.baseline_runner
+    4.8 ms   5 ai_coordinator.telemetry
+    3.3 ms   4 ai_coordinator.invariants
+    2.9 ms   6 ai_coordinator.manifest_auth
+    2.6 ms   4 ai_coordinator.tool_broker
+    2.5 ms   2 ai_coordinator.synthetic_benchmark
+    2.2 ms   5 ai_coordinator.dag
+    2.2 ms   4 ai_coordinator.openrouter.atomic_quota
+    1.8 ms   3 ai_coordinator.openrouter.registry
+    1.8 ms   3 ai_coordinator.trajectory
+    1.4 ms   3 ai_coordinator.mission

@@ -1,0 +1,8 @@
+M1 explorar nao herda: PEGA (2 failed, 9 passed in 0.65s)
+M2 reavaliar nao herda: PEGA (1 failed, 10 passed in 0.60s)
+M3 conectar nao herda: PEGA (1 failed, 10 passed in 0.57s)
+M4 agente sem lista leva tudo: PEGA (1 failed, 10 passed in 0.54s)
+M5 sem limpeza de segredos: PEGA (1 failed, 10 passed in 0.59s)
+M6 id sumido conta como compartilhado: PEGA (1 failed, 10 passed in 0.61s)
+M7 cli sem portao no modo estrito: PEGA (1 failed, 10 passed in 0.79s)
+M8 ordem de visibilidade invertida: PEGA (4 failed, 7 passed in 0.67s)

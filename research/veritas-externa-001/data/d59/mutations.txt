@@ -1,0 +1,12 @@
+M1_sem_assinatura | 3 failed, 17 passed in 0.79s
+M2_sem_prazo | 2 failed, 18 passed in 0.76s
+M3_sem_revogacao | 1 failed, 19 passed in 0.72s
+M4_sem_portao | 17 failed, 3 passed in 0.73s
+M5_sem_dono | 1 failed, 19 passed in 0.71s
+M6_concessao_vaza_para_worker | 1 failed, 19 passed in 0.77s
+M7_worker_aprova_trajetoria | 1 failed, 19 passed in 0.75s
+M8_sem_projeto | 2 failed, 18 passed in 0.79s
+M9_sem_pin_env | 1 failed, 19 passed in 0.74s
+M10_sem_limite_31d | 1 failed, 19 passed in 0.77s
+20 passed in 0.73s
+M11_cache_sem_validacao | 2 failed, 19 passed in 0.80s

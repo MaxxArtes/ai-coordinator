@@ -1,0 +1,11 @@
+{
+ "M1_drop_aws": "killed",
+ "M2_no_prefix_keys": "killed",
+ "M3_backslash_in_value": "killed",
+ "M4_no_call_guard": "killed",
+ "M8_always_redact": "killed",
+ "M9_never_colon": "killed",
+ "M5_old_marker": "killed",
+ "M7_hint_typo": "killed",
+ "M6_loop_once": "killed"
+}

@@ -1,0 +1,125 @@
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mh59/src/ai_coordinator/human_authority.py mh60/src/ai_coordinator/human_authority.py
+--- mh59/src/ai_coordinator/human_authority.py	2026-12-17 03:48:45.250164127 +0000
++++ mh60/src/ai_coordinator/human_authority.py	2026-12-17 03:55:48.339434042 +0000
+@@ -42,7 +42,10 @@
+ OP_HUMAN_WORKSPACE = "human_workspace"
+ OP_DAG_APPROVE = "dag_approve"
+ OP_MEMORY_HUMAN = "memory_human"
+-KNOWN_OPS = frozenset({OP_HUMAN_WORKSPACE, OP_DAG_APPROVE, OP_MEMORY_HUMAN})
++OP_MCP_READ = "mcp_read"
++OP_MCP_WRITE = "mcp_write"
++OP_MCP_DELEGATE = "mcp_delegate"
++KNOWN_OPS = frozenset({OP_HUMAN_WORKSPACE, OP_DAG_APPROVE, OP_MEMORY_HUMAN, OP_MCP_READ, OP_MCP_WRITE, OP_MCP_DELEGATE})
+ 
+ 
+ class HumanAuthorityError(PermissionError):
+@@ -227,3 +230,26 @@
+     if not strict_enabled(root):
+         return None
+     return verify_grant(root, load_grant(grant), owner=owner, op=op, project=project)
++
++
++def consume(store, body: Dict[str, Any], op: str) -> Optional[int]:
++    """Conta um uso de `op` na concessao quando ela define max_uses[op]. Devolve quantos usos restam.
++    A contagem fica no banco do coordenador (mesma conta do SO: um worker que edite o banco pode zera-la)."""
++    limits = body.get("max_uses") or {}
++    if not isinstance(limits, dict) or op not in limits:
++        return None
++    try:
++        limit = int(limits[op])
++    except Exception as exc:
++        raise HumanAuthorityError("max_uses invalido na concessao humana") from exc
++    gid = body["grant_id"]
++    with store.transaction():
++        store.db.execute(
++            "CREATE TABLE IF NOT EXISTS human_grant_uses (grant_id TEXT NOT NULL, op TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (grant_id, op))"
++        )
++        store.db.execute("INSERT OR IGNORE INTO human_grant_uses (grant_id, op, n) VALUES (?, ?, 0)", (gid, op))
++        cur = store.db.execute("UPDATE human_grant_uses SET n = n + 1 WHERE grant_id=? AND op=? AND n < ?", (gid, op, limit))
++        if cur.rowcount != 1:
++            raise HumanAuthorityError(f"Concessao humana esgotou os {limit} usos de '{op}'")
++        n = store.db.execute("SELECT n FROM human_grant_uses WHERE grant_id=? AND op=?", (gid, op)).fetchone()[0]
++    return limit - int(n)
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mh59/src/ai_coordinator/mcp_server.py mh60/src/ai_coordinator/mcp_server.py
+--- mh59/src/ai_coordinator/mcp_server.py	2026-12-17 02:13:20.214126812 +0000
++++ mh60/src/ai_coordinator/mcp_server.py	2026-12-17 03:55:48.336566515 +0000
+@@ -23,9 +23,31 @@
+     )
+ 
+ from . import __version__
++from . import human_authority as _ha
+ from .api import Coordinator
+ 
+ 
++def _guard(coordinator: "Coordinator", op: str, project: Any = None, task_id: str | None = None) -> None:
++    """D20-1 (VERITAS EXTERNA 001, DUET-060): com chave humana registrada, cada ferramenta exige uma concessao
++    assinada que cubra a operacao e o projeto (o da tarefa, quando a chamada traz task_id). Delegar pode ter
++    limite de usos. Sem chave registrada nada muda."""
++    try:
++        if not _ha.strict_enabled(coordinator.root):
++            return
++        if task_id is not None:
++            row = coordinator.store.db.execute("SELECT project FROM tasks WHERE id=?", (str(task_id),)).fetchone()
++            project = row["project"] if row else None
++        from .storage import get_trusted_kernel_identity
++        body = _ha.verify_grant(
++            coordinator.root, _ha.load_grant(), owner=get_trusted_kernel_identity(), op=op,
++            project=(str(project) if project is not None else None),
++        )
++        if op == _ha.OP_MCP_DELEGATE:
++            _ha.consume(coordinator.store, body, op)
++    except _ha.HumanAuthorityError as exc:
++        raise PermissionError(str(exc)) from exc
++
++
+ def create_server():
+     try:
+         from mcp.server import MCPServer
+@@ -63,6 +85,7 @@
+     def bootstrap_project(project_path: str) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Return shared protocol and active task summaries for a project directory."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_READ, project=project_path)
+             return _compact_result(coordinator.bootstrap(project_path))
+ 
+     @server.tool()
+@@ -70,6 +93,7 @@
+     def list_active_tasks(project_path: str) -> Annotated[CallToolResult, list[dict[str, Any]]]:
+         """List active coordinator tasks for a project directory."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_READ, project=project_path)
+             return _compact_result(coordinator.active_tasks(project_path), wrap=True)
+ 
+     @server.tool()
+@@ -81,6 +105,7 @@
+     ) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Create a task and optionally link its ai-memory workstream UUID."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_WRITE, project=project_path)
+             return _compact_result(coordinator.new_task(project_path, goal, ai_memory_workstream_id))
+ 
+     @server.tool()
+@@ -88,6 +113,7 @@
+     def resume_task(task_id: str) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Read one task checkpoint and its recent worker runs."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_READ, task_id=task_id)
+             return _compact_result(coordinator.resume(task_id))
+ 
+     @server.tool()
+@@ -102,6 +128,7 @@
+         if status is not None and status not in {"active", "complete", "blocked"}:
+             raise ValueError("Status deve ser active, complete ou blocked")
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_WRITE, task_id=task_id)
+             return _compact_result(coordinator.checkpoint(task_id, revision, patch, status))
+ 
+     @server.tool()
+@@ -134,6 +161,7 @@
+         if response_format is not None and response_format not in {"text", "json", "python", "code"}:
+             raise ValueError("Formato deve ser text, json, python ou code")
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_DELEGATE, task_id=task_id)
+             return _compact_result(coordinator.delegate(
+                 task_id, category, input_text, max_attempts=max_attempts,
+                 response_format=response_format, exclude_clients=exclude_clients,

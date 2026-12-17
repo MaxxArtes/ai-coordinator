@@ -1,0 +1,8 @@
+U1_leitura_nao_confere pega | 4 failed, 4 passed in 0.29s
+U2_checkpoint_nao_atualiza_soma pega | 1 passed, 7 errors in 0.68s
+U3_soma_ignora_objetivo pega | 2 failed, 6 passed in 0.29s
+U4_sem_soma_vira_erro pega | 2 failed, 6 passed in 0.39s
+U5_coluna_exposta pega | 1 failed, 7 passed in 0.29s
+U6_migracao_sem_coluna pega | 1 failed, 7 errors in 1.06s
+U7_checkpoint_grava_nulo pega | 4 failed, 4 passed in 0.30s
+U8_criacao_sem_soma pega | 1 failed, 7 passed in 0.29s

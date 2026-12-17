@@ -1,0 +1,9 @@
+== mint_full85 10 passed in 0.07s
+== m_p85 10 passed in 0.14s
+== a2_p85 10 passed in 0.33s
+== a2int53_full85 10 passed in 0.08s
+== miintf54_full85 10 passed in 0.07s
+== mi_p85 10 passed in 0.33s
+== mint_full84 8 failed, 2 passed in 0.09s
+== m_p84 8 failed, 2 passed in 0.15s
+== miintf54_full84 8 failed, 2 passed in 0.10s

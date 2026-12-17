@@ -1,0 +1,19 @@
+{
+ "tree": "/home/claude/miintf54",
+ "negative_control_direct_read": {
+  "rc": 1,
+  "stderr_tail": [
+   "PermissionError: [Errno 13] Permission denied: '/tmp/s42c_i0lppor5/coord/auth/supervisor.key'"
+  ]
+ },
+ "calls": 1500,
+ "key_leaks": 0,
+ "other_success": 0,
+ "errors": {
+  "FileNotFoundError": 1229,
+  "ValueError": 209,
+  "ToolAccessDeniedError": 62
+ },
+ "seconds": 0.5,
+ "child_confined_by_landlock": true
+}

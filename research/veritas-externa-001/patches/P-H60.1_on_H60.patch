@@ -1,0 +1,33 @@
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mh60/src/ai_coordinator/mcp_server.py mh601/src/ai_coordinator/mcp_server.py
+--- mh60/src/ai_coordinator/mcp_server.py	2026-12-17 03:55:48.336566515 +0000
++++ mh601/src/ai_coordinator/mcp_server.py	2026-12-17 04:00:14.729035993 +0000
+@@ -27,7 +27,7 @@
+ from .api import Coordinator
+ 
+ 
+-def _guard(coordinator: "Coordinator", op: str, project: Any = None, task_id: str | None = None) -> None:
++def _guard(coordinator: "Coordinator", op: str, project: Any = None, task_id: str | None = None, category: str | None = None) -> None:
+     """D20-1 (VERITAS EXTERNA 001, DUET-060): com chave humana registrada, cada ferramenta exige uma concessao
+     assinada que cubra a operacao e o projeto (o da tarefa, quando a chamada traz task_id). Delegar pode ter
+     limite de usos. Sem chave registrada nada muda."""
+@@ -43,6 +43,11 @@
+             project=(str(project) if project is not None else None),
+         )
+         if op == _ha.OP_MCP_DELEGATE:
++            # P-H60.1 (D60-1): so conta o uso quando a chamada vai mesmo tentar um worker
++            if project is None:
++                raise ValueError("Tarefa nao encontrada")
++            if category is not None and category not in coordinator.config.get("routes", {}):
++                raise ValueError("Categoria desconhecida; consulte routes")
+             _ha.consume(coordinator.store, body, op)
+     except _ha.HumanAuthorityError as exc:
+         raise PermissionError(str(exc)) from exc
+@@ -161,7 +166,7 @@
+         if response_format is not None and response_format not in {"text", "json", "python", "code"}:
+             raise ValueError("Formato deve ser text, json, python ou code")
+         with Coordinator() as coordinator:
+-            _guard(coordinator, _ha.OP_MCP_DELEGATE, task_id=task_id)
++            _guard(coordinator, _ha.OP_MCP_DELEGATE, task_id=task_id, category=category)
+             return _compact_result(coordinator.delegate(
+                 task_id, category, input_text, max_attempts=max_attempts,
+                 response_format=response_format, exclude_clients=exclude_clients,

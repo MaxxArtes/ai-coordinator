@@ -1,0 +1,20 @@
+[
+ {
+  "cmd": "context",
+  "exit": 2,
+  "stderr_last": "",
+  "stdout_chars": 389
+ },
+ {
+  "cmd": "resume",
+  "exit": 2,
+  "stderr_last": "",
+  "stdout_chars": 389
+ },
+ {
+  "cmd": "new",
+  "exit": 2,
+  "stderr_last": "",
+  "stdout_chars": 389
+ }
+]

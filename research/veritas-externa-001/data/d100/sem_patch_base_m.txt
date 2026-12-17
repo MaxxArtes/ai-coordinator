@@ -1,0 +1,179 @@
+FFF..FF.FFF.                                                             [100%]
+=================================== FAILURES ===================================
+_ TestC100HeadlessContract.test_01_opencode_task_text_citing_flag_is_accepted __
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_01_opencode_task_text_citing_flag_is_accepted>
+
+    def test_01_opencode_task_text_citing_flag_is_accepted(self):
+        for text in ("Revise: nunca use --dangerously-skip-permissions.", "Explique por que --auto-approve e perigoso."):
+>           validate_headless_arguments("opencode", "worker", built("opencode", "openai/m", prompt=text))
+
+tests/test_c100_headless_contract.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = 'opencode', role = 'worker'
+command = ['/bin/true', 'run', '--standalone', '--model', 'openai/m', '--agent', ...]
+
+    def validate_headless_arguments(client: str, role: str, command: List[str]) -> None:
+        """Validate that command line flags satisfy safety constraints, include required security flags, and prevent overrides."""
+        contract = CLIENT_CONTRACTS.get(client)
+        if not contract:
+            raise ValueError(f"Cliente desconhecido para execucao headless: {client}")
+        if role == "worker" and not contract.supports_worker_headless:
+            raise ValueError(f"Cliente '{client}' nao suporta execucao como worker_headless")
+        if role == "coordinator" and not contract.supports_coordinator_headless:
+            raise ValueError(f"Cliente '{client}' nao suporta execucao como coordinator_headless")
+    
+        cmd_joined = " ".join(command)
+    
+        # 1. Prohibited flags check
+        for forbidden in contract.disallowed_flags:
+            if forbidden in command or forbidden in cmd_joined:
+>               raise ValueError(f"Flag proibida em execucao segura: {forbidden} ({client})")
+E               ValueError: Flag proibida em execucao segura: --dangerously-skip-permissions (opencode)
+
+src/ai_coordinator/contracts.py:144: ValueError
+_____ TestC100HeadlessContract.test_02_codex_path_with_dash_y_is_accepted ______
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_02_codex_path_with_dash_y_is_accepted>
+
+    def test_02_codex_path_with_dash_y_is_accepted(self):
+        for final in ("/home/maria-yasmin/.aic/tasks/t/runs/r/final-0.md", "/srv/my-yard/aic/final-0.md"):
+>           validate_headless_arguments("codex", "worker", built("codex", "gpt-5", final=final))
+
+tests/test_c100_headless_contract.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = 'codex', role = 'worker'
+command = ['/bin/true', 'exec', '--model', 'gpt-5', '--sandbox', 'read-only', ...]
+
+    def validate_headless_arguments(client: str, role: str, command: List[str]) -> None:
+        """Validate that command line flags satisfy safety constraints, include required security flags, and prevent overrides."""
+        contract = CLIENT_CONTRACTS.get(client)
+        if not contract:
+            raise ValueError(f"Cliente desconhecido para execucao headless: {client}")
+        if role == "worker" and not contract.supports_worker_headless:
+            raise ValueError(f"Cliente '{client}' nao suporta execucao como worker_headless")
+        if role == "coordinator" and not contract.supports_coordinator_headless:
+            raise ValueError(f"Cliente '{client}' nao suporta execucao como coordinator_headless")
+    
+        cmd_joined = " ".join(command)
+    
+        # 1. Prohibited flags check
+        for forbidden in contract.disallowed_flags:
+            if forbidden in command or forbidden in cmd_joined:
+>               raise ValueError(f"Flag proibida em execucao segura: {forbidden} ({client})")
+E               ValueError: Flag proibida em execucao segura: -y (codex)
+
+src/ai_coordinator/contracts.py:144: ValueError
+_____ TestC100HeadlessContract.test_03_codex_model_with_dash_y_is_accepted _____
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_03_codex_model_with_dash_y_is_accepted>
+
+    def test_03_codex_model_with_dash_y_is_accepted(self):
+>       validate_headless_arguments("codex", "worker", built("codex", "gpt-5-yolo-preview"))
+
+tests/test_c100_headless_contract.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = 'codex', role = 'worker'
+command = ['/bin/true', 'exec', '--model', 'gpt-5-yolo-preview', '--sandbox', 'read-only', ...]
+
+    def validate_headless_arguments(client: str, role: str, command: List[str]) -> None:
+        """Validate that command line flags satisfy safety constraints, include required security flags, and prevent overrides."""
+        contract = CLIENT_CONTRACTS.get(client)
+        if not contract:
+            raise ValueError(f"Cliente desconhecido para execucao headless: {client}")
+        if role == "worker" and not contract.supports_worker_headless:
+            raise ValueError(f"Cliente '{client}' nao suporta execucao como worker_headless")
+        if role == "coordinator" and not contract.supports_coordinator_headless:
+            raise ValueError(f"Cliente '{client}' nao suporta execucao como coordinator_headless")
+    
+        cmd_joined = " ".join(command)
+    
+        # 1. Prohibited flags check
+        for forbidden in contract.disallowed_flags:
+            if forbidden in command or forbidden in cmd_joined:
+>               raise ValueError(f"Flag proibida em execucao segura: {forbidden} ({client})")
+E               ValueError: Flag proibida em execucao segura: -y (codex)
+
+src/ai_coordinator/contracts.py:144: ValueError
+_________ TestC100HeadlessContract.test_06_codex_bypass_flags_refused __________
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_06_codex_bypass_flags_refused>
+
+    def test_06_codex_bypass_flags_refused(self):
+>       self.assertRefused("codex", built("codex", "gpt-5", extra=["--dangerously-bypass-approvals-and-sandbox"]),
+                           "--dangerously-bypass-approvals-and-sandbox (codex)")
+
+tests/test_c100_headless_contract.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_c100_headless_contract.py:22: in assertRefused
+    with self.assertRaises(ValueError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ValueError not raised
+_______ TestC100HeadlessContract.test_07_codex_config_overrides_refused ________
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_07_codex_config_overrides_refused>
+
+    def test_07_codex_config_overrides_refused(self):
+>       self.assertRefused("codex", built("codex", "gpt-5", extra=["-c", 'sandbox_mode="danger-full-access"']),
+                           "Override de sandbox proibido em execucao segura: danger-full-access")
+
+tests/test_c100_headless_contract.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_c100_headless_contract.py:22: in assertRefused
+    with self.assertRaises(ValueError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ValueError not raised
+___________ TestC100HeadlessContract.test_09_claude_permission_mode ____________
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_09_claude_permission_mode>
+
+    def test_09_claude_permission_mode(self):
+>       self.assertRefused("claude", built("claude", "sonnet", extra=["--permission-mode", "bypassPermissions"]),
+                           "Valor proibido para --permission-mode em worker headless: bypassPermissions")
+
+tests/test_c100_headless_contract.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_c100_headless_contract.py:22: in assertRefused
+    with self.assertRaises(ValueError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ValueError not raised
+_________ TestC100HeadlessContract.test_10_claude_tool_grants_refused __________
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_10_claude_tool_grants_refused>
+
+    def test_10_claude_tool_grants_refused(self):
+>       self.assertRefused("claude", built("claude", "sonnet", extra=["--allowedTools", "Bash"]), "--allowedTools (claude)")
+
+tests/test_c100_headless_contract.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_c100_headless_contract.py:22: in assertRefused
+    with self.assertRaises(ValueError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ValueError not raised
+_______ TestC100HeadlessContract.test_11_claude_extra_mcp_config_refused _______
+
+self = <test_c100_headless_contract.TestC100HeadlessContract testMethod=test_11_claude_extra_mcp_config_refused>
+
+    def test_11_claude_extra_mcp_config_refused(self):
+>       self.assertRefused("claude", built("claude", "sonnet", extra=["--mcp-config", "/home/u/mcp.json"]),
+                           "Valor proibido para --mcp-config em worker headless: /home/u/mcp.json")
+
+tests/test_c100_headless_contract.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_c100_headless_contract.py:22: in assertRefused
+    with self.assertRaises(ValueError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ValueError not raised
+=========================== short test summary info ============================
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_01_opencode_task_text_citing_flag_is_accepted
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_02_codex_path_with_dash_y_is_accepted
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_03_codex_model_with_dash_y_is_accepted
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_06_codex_bypass_flags_refused
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_07_codex_config_overrides_refused
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_09_claude_permission_mode
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_10_claude_tool_grants_refused
+FAILED tests/test_c100_headless_contract.py::TestC100HeadlessContract::test_11_claude_extra_mcp_config_refused
+8 failed, 4 passed in 0.36s

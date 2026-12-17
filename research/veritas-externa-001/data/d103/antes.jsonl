@@ -1,0 +1,45 @@
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "m"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "m"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "m"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "m"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "m"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "a2"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "a2"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "a2"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "a2"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "a2"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "mi"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "mi"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "mi"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "mi"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "mi"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "mint_full101"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "mint_full101"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "mint_full101"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "mint_full101"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "mint_full101"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "a2int53_full101"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "a2int53_full101"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "a2int53_full101"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "a2int53_full101"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "a2int53_full101"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "miintf54_full102"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "miintf54_full102"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "miintf54_full102"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "miintf54_full102"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "miintf54_full102"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "m_p101"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "m_p101"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "m_p101"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "m_p101"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "m_p101"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "a2_p101"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "a2_p101"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "a2_p101"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "a2_p101"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "a2_p101"}
+{"arquivo_do_usuario_sobrescrito": true, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": true, "recebeu_pacote": true, "tree": "mi_p102"}
+{"case": "S2_pasta_mae_link", "escrito_fora": true, "tree": "mi_p102"}
+{"case": "S3_link_pendente", "criado_fora": true, "tree": "mi_p102"}
+{"case": "S4_payload_shell", "comando_executado": true, "payload_no_arquivo": true, "tree": "mi_p102"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "mi_p102"}

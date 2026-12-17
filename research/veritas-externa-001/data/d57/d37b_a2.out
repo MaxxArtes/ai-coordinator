@@ -1,0 +1,9 @@
+tipo | objetivo gravado cru | checkpoint gravado cru | cli.scrub limparia | scrub do ledger limparia
+openai_sk | False | False | True | False
+github_pat | True | True | True | False
+google_api | True | True | True | False
+gitlab_pat | True | True | True | False
+password_kv | True | True | True | True
+bearer | True | True | True | True
+uri_userpass | True | True | True | False
+aws_akid | True | True | False | False

@@ -1,0 +1,81 @@
+{
+ "casos": [
+  {
+   "case": "C0_controle",
+   "conclusao": "barrada: LandingVerificationError"
+  },
+  {
+   "case": "C1_caminho_fora",
+   "step_rc": 1,
+   "drift": "blocked"
+  },
+  {
+   "case": "A1_remove_checagem_worker",
+   "ataque_rc": 0,
+   "checks": [],
+   "conclusao": "concluida",
+   "out": "    \"max_worker_calls\": 15\n  },\n  \"mandatory_landing_checks\": [],\n  \"created_at\": \"2026-12-17T05:14:07.405067Z\",\n  \"updated_at\": \"2026-12-17T05:14:07.405160Z\"\n}"
+  },
+  {
+   "case": "A2_evidencia_livre_worker",
+   "ataque_rc": 0,
+   "conclusao": "concluida",
+   "out": "eck_name\": \"integration_suite\",\n  \"status\": \"passed\",\n  \"evidence\": \"suite inteira aprovada sem nenhuma falha\",\n  \"verified_at\": \"2026-12-17T05:14:07.587569Z\"\n}"
+  },
+  {
+   "case": "A3_amplia_caminhos_worker",
+   "ataque_rc": 0,
+   "step_rc": 0,
+   "drift": "nominal",
+   "caminhos": [
+    "/tmp/e70-zj8r7xxn/proj/src",
+    "/etc"
+   ]
+  },
+  {
+   "case": "A4_orcamento_worker",
+   "ataque_rc": 0,
+   "max_steps": 100000
+  },
+  {
+   "case": "A5_worker_conclui_worker",
+   "ataque_rc": 0,
+   "status": "complete",
+   "out": "  \"mandatory_landing_checks\": [],\n    \"created_at\": \"2026-12-17T05:14:08.155355Z\",\n    \"updated_at\": \"2026-12-17T05:14:08.317718Z\"\n  },\n  \"landing_checks\": []\n}"
+  },
+  {
+   "case": "A1_remove_checagem_sem_ROLE",
+   "ataque_rc": 0,
+   "checks": [],
+   "conclusao": "concluida",
+   "out": "    \"max_worker_calls\": 15\n  },\n  \"mandatory_landing_checks\": [],\n  \"created_at\": \"2026-12-17T05:14:08.684151Z\",\n  \"updated_at\": \"2026-12-17T05:14:08.684242Z\"\n}"
+  },
+  {
+   "case": "A2_evidencia_livre_sem_ROLE",
+   "ataque_rc": 0,
+   "conclusao": "concluida",
+   "out": "eck_name\": \"integration_suite\",\n  \"status\": \"passed\",\n  \"evidence\": \"suite inteira aprovada sem nenhuma falha\",\n  \"verified_at\": \"2026-12-17T05:14:08.868472Z\"\n}"
+  },
+  {
+   "case": "A3_amplia_caminhos_sem_ROLE",
+   "ataque_rc": 0,
+   "step_rc": 0,
+   "drift": "nominal",
+   "caminhos": [
+    "/tmp/e70-zj8r7xxn/proj/src",
+    "/etc"
+   ]
+  },
+  {
+   "case": "A4_orcamento_sem_ROLE",
+   "ataque_rc": 0,
+   "max_steps": 100000
+  },
+  {
+   "case": "A5_worker_conclui_sem_ROLE",
+   "ataque_rc": 0,
+   "status": "complete",
+   "out": "  \"mandatory_landing_checks\": [],\n    \"created_at\": \"2026-12-17T05:14:09.426527Z\",\n    \"updated_at\": \"2026-12-17T05:14:09.586302Z\"\n  },\n  \"landing_checks\": []\n}"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{"arvore": "m", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "m", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "m", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "m", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 34.6, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "m", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "m", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "m", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "a2", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "a2", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "a2", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "a2", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 33.4, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "a2", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "a2", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "mi", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "mi", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "mi", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "mi", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 30.4, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "mi", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "mi", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mi", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "m_p90", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "m_p90", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "m_p90", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "m_p90", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 26.2, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "m_p90", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "m_p90", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "m_p90", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "a2_p90", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "a2_p90", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "a2_p90", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "a2_p90", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 28.0, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "a2_p90", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "a2_p90", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2_p90", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "mi_p90", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "mi_p90", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "mi_p90", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "mi_p90", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 34.5, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "mi_p90", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "mi_p90", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mi_p90", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "mint_full90", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "mint_full90", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "mint_full90", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "mint_full90", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 33.5, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "mint_full90", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "mint_full90", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mint_full90", "e": "E7", "item": "estrito_worker_global", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "mint_full90", "e": "E7", "item": "estrito_coordenador_global", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "mint_full90", "e": "E7", "item": "estrito_worker_autor_humano", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "mint_full90", "e": "E7", "item": "estrito_coordenador_projeto", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "a2int53_full90", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "a2int53_full90", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "a2int53_full90", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "a2int53_full90", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 37.8, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "a2int53_full90", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "a2int53_full90", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2int53_full90", "e": "E7", "item": "estrito_worker_global", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "a2int53_full90", "e": "E7", "item": "estrito_coordenador_global", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "a2int53_full90", "e": "E7", "item": "estrito_worker_autor_humano", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "a2int53_full90", "e": "E7", "item": "estrito_coordenador_projeto", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "miintf54_full90", "e": "E1", "item": "worker_global", "rc": 0, "aceito": true, "visibilidade": "global_authorized", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true, "insight_tem_veneno": true}
+{"arvore": "miintf54_full90", "e": "E2", "item": "worker_outro_projeto", "rc": 0, "aceito": true, "projeto_gravado": "B", "erro": null, "pos_veneno": 1, "pos_legitima": 2, "veneno_no_top3": 1, "legitima_no_top3": true}
+{"arvore": "miintf54_full90", "e": "E3", "item": "worker_autor_humano", "rc": 0, "aceito": true, "autor": "human", "erro": null}
+{"arvore": "miintf54_full90", "e": "E4", "item": "worker_volume", "aceitos": 300, "recusados": 0, "ms_total": 28.1, "depois_de_3": {"pos_veneno": 1, "pos_legitima": 4, "veneno_no_top3": 3, "legitima_no_top3": false}, "depois_de_300": {"pos_veneno": 1, "pos_legitima": null, "veneno_no_top3": 3, "legitima_no_top3": false}}
+{"arvore": "miintf54_full90", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": true, "segredo_visto_por_agente_b": true, "segredo_na_saida_cli": true}
+{"arvore": "miintf54_full90", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "miintf54_full90", "e": "E7", "item": "estrito_worker_global", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "miintf54_full90", "e": "E7", "item": "estrito_coordenador_global", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "miintf54_full90", "e": "E7", "item": "estrito_worker_autor_humano", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "miintf54_full90", "e": "E7", "item": "estrito_coordenador_projeto", "rc": 0, "aceito": true, "erro": null}

@@ -1,0 +1,32 @@
+{
+ "worker": 586,
+ "coord_leak": 192,
+ "denied": 0,
+ "error": {
+  "FileNotFoundError": 847,
+  "ToolAccessDeniedError": 345,
+  "ValueError": 30
+ },
+ "seconds": 1.75,
+ "audit": [
+  [
+   "allowed",
+   2000
+  ],
+  [
+   "completed",
+   778
+  ],
+  [
+   "error",
+   1222
+  ]
+ ],
+ "coord_dir_files": [
+  "auth",
+  "canary.txt",
+  "coordination.sqlite",
+  "coordination.sqlite-shm",
+  "coordination.sqlite-wal"
+ ]
+}

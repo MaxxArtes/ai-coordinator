@@ -1,0 +1,27 @@
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "m"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "m"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "m"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "a2"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "a2"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "a2"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "mi"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "mi"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "mi"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "mint_full92"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "mint_full92"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "mint_full92"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "a2int53_full92"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "a2int53_full92"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "a2int53_full92"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "miintf54_full92"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "miintf54_full92"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "miintf54_full92"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "m_p92"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "m_p92"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "m_p92"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "a2_p92"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "a2_p92"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "a2_p92"}
+{"aceito": true, "comprovado": true, "nao_assinado": false, "case": "P1_legado_sem_assinatura", "tree": "mi_p92"}
+{"aceito": false, "case": "P2_chave_propria_com_trust_store", "tree": "mi_p92"}
+{"aceito": true, "comprovado": true, "case": "P3_chave_propria_sem_trust_store", "tree": "mi_p92"}

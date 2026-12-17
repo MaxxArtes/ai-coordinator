@@ -1,0 +1,313 @@
+.................................................................................................................................................................................................................s/home/claude/m/src/ai_coordinator/tool_broker.py:349: ResourceWarning: unclosed file <_io.FileIO name=6 mode='rb' closefd=True>
+  self.store.db.execute("""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/m/src/ai_coordinator/tool_broker.py:349: ResourceWarning: unclosed file <_io.FileIO name=8 mode='rb' closefd=True>
+  self.store.db.execute("""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...ss...................................................................E.EEEE========================================================================================
+ AI Coordinator — Chamada Experimental Controlada (LIVE N=1)
+========================================================================================
+[ABORTADO] Execução live recusada: a flag --authorized-by-user é obrigatória.
+O piloto em ambiente real depende de autorização formal expressa do usuário.
+.========================================================================================
+ AI Coordinator — Chamada Experimental Controlada (LIVE N=1)
+========================================================================================
+[ERRO CRÍTICO] Falha ao verificar commit atual do repositório: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+..========================================================================================
+ AI Coordinator — Pré-Voo do Piloto OpenRouter Free (Modo Dry-Run / Offline)
+========================================================================================
+=========================================================================================================
+ AI Coordinator — Matriz de Pré-Requisitos Financeiros e Operacionais (Piloto 4C.1)
+=========================================================================================================
+ Requisito                    | Situação   | Origem Evidência   | Detalhes
+---------------------------------------------------------------------------------------------------------
+ API_KEY_PRESENT              | FAILED     | PENDING            | Chave de API: NÃO CONFIGURADA
+ SPEND_CAP_ENFORCED           | PENDING    | PENDING            | Pendente de comprovação efetiva na conta OpenRouter (Hard Cap US$ 0.00)
+ AUTO_RECHARGE_DISABLED       | PENDING    | PENDING            | Pendente de confirmação manual no painel OpenRouter
+ MODEL_ZERO_COST              | VERIFIED   | LOCAL_INVARIANT    | Preço $0.00 confirmado (prompt=0.0, completion=0.0)
+ MODALITY_SCOPE_RESTRICTED    | VERIFIED   | LOCAL_INVARIANT    | Restrito estritamente a TEXT (gate fail-closed [PILOT_SCOPE_RESTRICTION])
+ QUOTA_PERSISTENCE_READY      | VERIFIED   | LOCAL_INVARIANT    | SQLite atômico configurado em quotas.db
+ AUDIT_PERSISTENCE_READY      | VERIFIED   | LOCAL_INVARIANT    | AvailabilityLedger com fsync configurado em pilot_audit.jsonl
+ EXECUTION_AUTHORIZATION      | FAILED     | PENDING            | Execução não autorizada pelo operador (ausência de flag ou manifesto)
+=========================================================================================================
+
+[Execução Pré-Voo Sintética]
+  Status: SUCESSO (simulação local de bancada)
+  Catálogo: SINTÉTICO (mock local para teste de infraestrutura)
+  Modelo Selecionado: meta-llama/llama-3.2-3b-instruct:free (seleção dinâmica)
+  Latência Total: 0.01 ms (SINTÉTICA — medição local de mock, sem conexão de rede)
+  Tokens Reportados: {'prompt_tokens': 27, 'completion_tokens': 5, 'total_tokens': 32} (SINTÉTICOS — estimativa de bancada, proveniência: SYNTHETIC)
+  TTFT: None (UNKNOWN — streaming desabilitado)
+  Custo Apresentado: US$ 0.000000 (SINTÉTICO — NÃO REPRESENTA COBRANÇA EFETIVA VERIFICADA EM CONTA REAL)
+  Despacho simulado acionado: True
+  Auditoria gravada no ledger: True
+
+========================================================================================
+ Pré-voo sintético concluído com SUCESSO.
+ Nenhuma chamada externa de rede foi realizada e nenhum custo real foi verificado.
+ Para o teste operacional live quando formalmente autorizado:
+   python scripts/prepare_pilot_text_call.py --live --authorized-by-user --confirm-spend-cap-zero --confirm-no-auto-recharge
+========================================================================================
+..E...............................................................................................s......................................Store não possui método record_cognitive_telemetry; ignorando registro de telemetria
+Falha não-bloqueante ao registrar telemetria cognitiva: Database is locked or disk is full
+Traceback (most recent call last):
+  File "/home/claude/m/src/ai_coordinator/telemetry.py", line 1062, in safe_record_telemetry
+    return store.record_cognitive_telemetry(record)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/tests/test_phase4c_telemetry.py", line 482, in record_cognitive_telemetry
+    raise sqlite3.OperationalError("Database is locked or disk is full")
+sqlite3.OperationalError: Database is locked or disk is full
+....F......./usr/lib/python3.12/json/encoder.py:260: ResourceWarning: unclosed file <_io.FileIO name=4 mode='wb' closefd=True>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:260: ResourceWarning: unclosed file <_io.FileIO name=5 mode='rb' closefd=True>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......s../usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=4 mode='wb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=5 mode='rb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=7 mode='wb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=8 mode='rb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=9 mode='wb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=10 mode='rb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=11 mode='wb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/json/encoder.py:414: ResourceWarning: unclosed file <_io.FileIO name=12 mode='rb' closefd=True>
+  def _iterencode(o, _current_indent_level):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..........s.../usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=4 mode='wb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=5 mode='rb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=7 mode='wb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=8 mode='rb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=9 mode='wb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=10 mode='rb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=11 mode='wb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:2188: ResourceWarning: unclosed file <_io.FileIO name=12 mode='rb' closefd=True>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......s../usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=4 mode='wb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=5 mode='rb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=7 mode='wb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=8 mode='rb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=9 mode='wb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=10 mode='rb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=11 mode='wb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=12 mode='rb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=13 mode='wb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=14 mode='rb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=15 mode='wb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/pathlib.py:551: ResourceWarning: unclosed file <_io.FileIO name=16 mode='rb' closefd=True>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................................................s....../usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.BufferedReader name=7>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....
+======================================================================
+ERROR: test_07_authorization_manifest_validation_and_divergence (test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight.test_07_authorization_manifest_validation_and_divergence)
+Ajuste 6 & 7: Validação de manifesto externo e rejeição de divergências (modelo, commit, orçamento, validade).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 144, in resolve_current_commit
+    res = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 291, in test_07_authorization_manifest_validation_and_divergence
+    head_commit = resolve_current_commit()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 155, in resolve_current_commit
+    raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_09_single_attempt_guarantee_on_http_error (test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight.test_09_single_attempt_guarantee_on_http_error)
+Ajuste 5 & 7: Garantia de exatamente 1 tentativa em erros HTTP 429 ou 503 (zero retries).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 144, in resolve_current_commit
+    res = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 384, in test_09_single_attempt_guarantee_on_http_error
+    manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 116, in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 155, in resolve_current_commit
+    raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_10_e2e_simulated_live_execution_full_flow (test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight.test_10_e2e_simulated_live_execution_full_flow)
+Ajuste 4: Teste E2E integralmente simulado do caminho --live cobrindo catálogo, gates, quota, ledger e resultado.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 144, in resolve_current_commit
+    res = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 450, in test_10_e2e_simulated_live_execution_full_flow
+    manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 116, in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 155, in resolve_current_commit
+    raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_11_e2e_simulated_live_blocked_if_spend_cap_unverified (test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight.test_11_e2e_simulated_live_blocked_if_spend_cap_unverified)
+Ajuste 4: Se o Spend Cap estiver PENDING (não confirmado), o caminho live é BLOQUEADO antes da inferência.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 144, in resolve_current_commit
+    res = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 509, in test_11_e2e_simulated_live_blocked_if_spend_cap_unverified
+    manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 116, in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 155, in resolve_current_commit
+    raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified (test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight.test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified)
+Ajuste 4: Se recarga automática estiver PENDING (não confirmada), o caminho live é BLOQUEADO antes da inferência.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 144, in resolve_current_commit
+    res = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 545, in test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified
+    manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 116, in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 155, in resolve_current_commit
+    raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_18_execute_live_pilot_blocks_without_custom_transport (test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight.test_18_execute_live_pilot_blocks_without_custom_transport)
+Governança Fail-Closed: execute_live_pilot com custom_transport=None deve abortar fail-closed antes de consultas externas ou banco.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 144, in resolve_current_commit
+    res = subprocess.run(
+          ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 702, in test_18_execute_live_pilot_blocks_without_custom_transport
+    manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/tests/test_phase4c1_pilot_preflight.py", line 116, in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m/scripts/prepare_pilot_text_call.py", line 155, in resolve_current_commit
+    raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/m', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+======================================================================
+FAIL: test_01_frontend_bundle_artifacts_present (test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present)
+Verifies dist/index.html and built assets exist after npm run build.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/m/tests/test_phase4d2_desktop_alpha_integration.py", line 58, in test_01_frontend_bundle_artifacts_present
+    self.assertTrue(index_html.exists(), "dist/index.html must exist")
+AssertionError: False is not true : dist/index.html must exist
+
+----------------------------------------------------------------------
+Ran 534 tests in 41.573s
+
+FAILED (failures=1, errors=6, skipped=8)

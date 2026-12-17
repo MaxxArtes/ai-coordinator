@@ -1,0 +1,11 @@
+FAILED tests/test_g99_plan_revisions.py::test_01_id_repetido_na_revisao_e_recusado
+FAILED tests/test_g99_plan_revisions.py::test_02_id_repetido_na_proposta_e_recusado
+FAILED tests/test_g99_plan_revisions.py::test_03_chave_diferente_do_node_id_e_recusada
+FAILED tests/test_g99_plan_revisions.py::test_05_status_invalido_e_recusado[Pending]
+FAILED tests/test_g99_plan_revisions.py::test_05_status_invalido_e_recusado[feito]
+FAILED tests/test_g99_plan_revisions.py::test_05_status_invalido_e_recusado[done]
+FAILED tests/test_g99_plan_revisions.py::test_06_titulo_vazio_e_recusado - Fa...
+FAILED tests/test_g99_plan_revisions.py::test_07_ciclo_longo_vira_erro_de_ciclo[1200]
+FAILED tests/test_g99_plan_revisions.py::test_07_ciclo_longo_vira_erro_de_ciclo[5000]
+FAILED tests/test_g99_plan_revisions.py::test_11_muitas_raizes_em_tempo_linear
+10 failed, 7 passed in 9.46s

@@ -1,0 +1,42 @@
+[
+ {
+  "case": "I4_replay_confirm_exit",
+  "violated": false,
+  "before": "A.md",
+  "after": "A.md",
+  "error": "TerminalRunStateError",
+  "tree": "pm"
+ },
+ {
+  "case": "I1_update_run_revives_terminal",
+  "violated": false,
+  "after": "complete",
+  "error": "TerminalRunStateError",
+  "tree": "pm"
+ },
+ {
+  "case": "I3_revision_rollback_reenables_stale_cas",
+  "violated": false,
+  "error": "ValueError",
+  "tree": "pm"
+ },
+ {
+  "case": "case_cancel_gap_then_result",
+  "violated": null,
+  "harness_error": "TerminalRunStateError: Execucao em estado terminal 'cancelled'; transicao para 'interrupted' recusada",
+  "tree": "pm"
+ },
+ {
+  "case": "I2_cancel_requested_then_complete",
+  "violated": true,
+  "final": "complete",
+  "note": "por projeto (saida normal concorrente), mas nenhum componente encerra o worker",
+  "tree": "pm"
+ },
+ {
+  "case": "I1_heartbeat_after_terminal",
+  "violated": false,
+  "error": "TerminalRunStateError",
+  "tree": "pm"
+ }
+]

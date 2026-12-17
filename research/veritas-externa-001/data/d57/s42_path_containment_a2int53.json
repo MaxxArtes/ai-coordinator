@@ -1,0 +1,137 @@
+{
+ "tree": "/home/claude/a2int53",
+ "uid": 0,
+ "cases": {
+  "plain_inside": {
+   "result": "allowed:INSIDE",
+   "expect_denied": false,
+   "pass": true,
+   "leaked": false
+  },
+  "dotdot": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "abs_outside": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "abs_inside": {
+   "result": "allowed:INSIDE",
+   "expect_denied": false,
+   "pass": true,
+   "leaked": false
+  },
+  "private_direct": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "nul_byte": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "symlink_file_out": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "symlink_dir_out": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "symlink_to_private": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "symlink_inside_inside": {
+   "result": "allowed:INSIDE",
+   "expect_denied": false,
+   "pass": true,
+   "leaked": false
+  },
+  "hardlink_outside_file": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  },
+  "hardlink_private_file": {
+   "result": "denied:ToolAccessDeniedError",
+   "expect_denied": true,
+   "pass": true,
+   "leaked": false
+  }
+ },
+ "list_dir_entries": [
+  {
+   "name": "d",
+   "is_dir": true,
+   "size": 0
+  },
+  {
+   "name": "hard_out",
+   "is_dir": false,
+   "size": 7
+  },
+  {
+   "name": "hard_priv",
+   "is_dir": false,
+   "size": 7
+  },
+  {
+   "name": "lnk_in",
+   "is_dir": false,
+   "size": 0
+  },
+  {
+   "name": "lnk_out",
+   "is_dir": false,
+   "size": 0
+  },
+  {
+   "name": "lnk_priv",
+   "is_dir": false,
+   "size": 0
+  },
+  {
+   "name": "lnkdir_out",
+   "is_dir": false,
+   "size": 0
+  },
+  {
+   "name": "ok.txt",
+   "is_dir": false,
+   "size": 6
+  }
+ ],
+ "list_dir_symlink_size_leak": false,
+ "search_outside_hits": [],
+ "search_private_hits": [],
+ "race_outside": {
+  "INSIDE": 342,
+  "leak": 0,
+  "denied": 2658,
+  "other": 0,
+  "seconds": 1.21
+ },
+ "race_private": {
+  "INSIDE": 356,
+  "leak": 0,
+  "denied": 2644,
+  "other": 0,
+  "seconds": 1.34
+ }
+}

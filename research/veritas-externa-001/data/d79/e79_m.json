@@ -1,0 +1,321 @@
+{
+ "tree": "/home/claude/m",
+ "trials": [
+  {
+   "seed": 1,
+   "task_index": 5,
+   "field": "decisao",
+   "offset": 415705,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 2,
+   "task_index": 36,
+   "field": "decisao",
+   "offset": 427592,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 3,
+   "task_index": 10,
+   "field": "objetivo",
+   "offset": 421612,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 4,
+   "task_index": 10,
+   "field": "objetivo",
+   "offset": 421591,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 5,
+   "task_index": 26,
+   "field": "passo",
+   "offset": 423621,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 6,
+   "task_index": 33,
+   "field": "decisao",
+   "offset": 428747,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 7,
+   "task_index": 13,
+   "field": "decisao",
+   "offset": 420534,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 8,
+   "task_index": 9,
+   "field": "decisao",
+   "offset": 414188,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 9,
+   "task_index": 19,
+   "field": "decisao",
+   "offset": 418294,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 10,
+   "task_index": 24,
+   "field": "passo",
+   "offset": 424354,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 11,
+   "task_index": 19,
+   "field": "objetivo",
+   "offset": 418217,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 12,
+   "task_index": 20,
+   "field": "objetivo",
+   "offset": 425685,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 13,
+   "task_index": 11,
+   "field": "objetivo",
+   "offset": 421213,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 14,
+   "task_index": 4,
+   "field": "passo",
+   "offset": 416211,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 15,
+   "task_index": 8,
+   "field": "decisao",
+   "offset": 414549,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 16,
+   "task_index": 15,
+   "field": "passo",
+   "offset": 419919,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 17,
+   "task_index": 22,
+   "field": "objetivo",
+   "offset": 424942,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 18,
+   "task_index": 7,
+   "field": "decisao",
+   "offset": 414929,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 19,
+   "task_index": 28,
+   "field": "decisao",
+   "offset": 422742,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 20,
+   "task_index": 38,
+   "field": "passo",
+   "offset": 426999,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 21,
+   "task_index": 7,
+   "field": "objetivo",
+   "offset": 414865,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 22,
+   "task_index": 38,
+   "field": "decisao",
+   "offset": 426841,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 23,
+   "task_index": 39,
+   "field": "passo",
+   "offset": 426588,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 24,
+   "task_index": 30,
+   "field": "passo",
+   "offset": 429989,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 25,
+   "task_index": 16,
+   "field": "objetivo",
+   "offset": 419304,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 26,
+   "task_index": 31,
+   "field": "decisao",
+   "offset": 429482,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 27,
+   "task_index": 27,
+   "field": "decisao",
+   "offset": 423140,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 28,
+   "task_index": 4,
+   "field": "decisao",
+   "offset": 416088,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 29,
+   "task_index": 23,
+   "field": "passo",
+   "offset": 424733,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 30,
+   "task_index": 23,
+   "field": "objetivo",
+   "offset": 424555,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  }
+ ],
+ "has_hash_column": false,
+ "occurrences": 120,
+ "summary": {
+  "silencioso": 30
+ },
+ "por_campo": {
+  "objetivo": {
+   "silencioso": 9
+  },
+  "passo": {
+   "silencioso": 8
+  },
+  "decisao": {
+   "silencioso": 13
+  }
+ }
+}

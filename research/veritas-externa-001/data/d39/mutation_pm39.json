@@ -1,0 +1,9 @@
+{
+ "M1_oldest_first_ties": "killed",
+ "M2_single_page": "killed",
+ "M3_prefilter_ignores_tags": "killed",
+ "M4_stop_on_any_match": "killed",
+ "M5_no_context_filter": "killed",
+ "M6_no_casefold": "killed",
+ "M7_no_index_perf_only": "killed"
+}

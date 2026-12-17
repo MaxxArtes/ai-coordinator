@@ -1,0 +1,72 @@
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "m"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "m"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "m"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "m"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "m"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "m"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "m"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "m"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "a2"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "a2"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "a2"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "a2"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "a2"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "a2"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "a2"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "a2"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "mi"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "mi"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "mi"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "mi"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "mi"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "mi"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "mi"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "mi"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "mint_full92"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "mint_full92"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "mint_full92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "mint_full92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "mint_full92"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "mint_full92"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "mint_full92"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "mint_full92"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "a2int53_full92"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "a2int53_full92"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "a2int53_full92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "a2int53_full92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "a2int53_full92"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "a2int53_full92"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "a2int53_full92"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "a2int53_full92"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "miintf54_full92"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "miintf54_full92"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "miintf54_full92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "miintf54_full92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "miintf54_full92"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "miintf54_full92"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "miintf54_full92"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "miintf54_full92"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "m_p92"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "m_p92"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "m_p92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "m_p92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "m_p92"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "m_p92"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "m_p92"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "m_p92"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "a2_p92"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "a2_p92"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "a2_p92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "a2_p92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "a2_p92"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "a2_p92"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "a2_p92"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "a2_p92"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "mi_p92"}
+{"variantes": 20, "aceitas": 20, "orcamentos": 21, "envios_reservados": 63, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "mi_p92"}
+{"variantes": 20, "aceitas": 20, "case": "R3_uma_aprovacao_reusada", "tree": "mi_p92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R4_verificador_so_booleano", "tree": "mi_p92"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "mi_p92"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "mi_p92"}
+{"tentativas": 21, "autorizadas": 21, "recusadas_na_leitura": 0, "case": "R6_cache_replay_verificador", "tree": "mi_p92"}
+{"autorizado": true, "case": "R7_validade_100_anos", "tree": "mi_p92"}

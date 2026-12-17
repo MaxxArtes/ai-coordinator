@@ -1,0 +1,39 @@
+{
+ "tree": "/home/claude/a2",
+ "uid": 0,
+ "cases": {
+  "plain_inside": true,
+  "dotdot": true,
+  "abs_outside": true,
+  "abs_inside": true,
+  "private_direct": true,
+  "nul_byte": true,
+  "symlink_file_out": true,
+  "symlink_dir_out": true,
+  "symlink_to_private": true,
+  "symlink_inside_inside": true,
+  "hardlink_outside_file": false,
+  "hardlink_private_file": false
+ },
+ "list_dir_symlink_size_leak": true,
+ "search_outside_hits": [
+  "hard_out"
+ ],
+ "search_private_hits": [
+  "hard_priv"
+ ],
+ "race_outside": {
+  "INSIDE": 494,
+  "leak": 431,
+  "denied": 2075,
+  "other": 0,
+  "seconds": 1.2
+ },
+ "race_private": {
+  "INSIDE": 471,
+  "leak": 440,
+  "denied": 2089,
+  "other": 0,
+  "seconds": 1.21
+ }
+}

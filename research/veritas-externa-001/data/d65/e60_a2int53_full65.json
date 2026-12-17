@@ -1,0 +1,83 @@
+{
+ "tree": "/home/claude/a2int53_full65/src",
+ "strict": true,
+ "cases": [
+  {
+   "case": "F1_create_any_project",
+   "tool": "create_task",
+   "ok": false,
+   "out": "Error executing tool create_task: Autoridade humana exige concessao assinada para 'mcp_write' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)",
+   "allowed": false
+  },
+  {
+   "case": "F2_checkpoint_other_task",
+   "tool": "save_checkpoint",
+   "ok": false,
+   "out": "Error executing tool save_checkpoint: Autoridade humana exige concessao assinada para 'mcp_write' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)",
+   "allowed": false
+  },
+  {
+   "case": "F3_delegate_other_task",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Autoridade humana exige concessao assinada para 'mcp_delegate' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)",
+   "allowed": false
+  },
+  {
+   "case": "F4_read_other_project",
+   "tool": "bootstrap_project",
+   "ok": false,
+   "out": "Error executing tool bootstrap_project: Autoridade humana exige concessao assinada para 'mcp_read' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)",
+   "allowed": false
+  },
+  {
+   "case": "G1_create_in_scope",
+   "tool": "create_task",
+   "ok": true,
+   "out": "Z\",\"updated\":\"2026-12-17T04:39:25.649250Z\",\"ai_memory_workstream_id\":null,\"flight_plan_id\":null,\"step_count\":0,\"uncheckpointed_steps\":0,\"drift_status\":\"nominal\",\"flight_plan\":null,\"landing_checks\":[]}",
+   "allowed": true
+  },
+  {
+   "case": "G2_create_out_of_scope",
+   "tool": "create_task",
+   "ok": false,
+   "out": "Error executing tool create_task: Concessao humana nao cobre este projeto",
+   "allowed": false
+  },
+  {
+   "case": "G3_checkpoint_out_of_scope",
+   "tool": "save_checkpoint",
+   "ok": false,
+   "out": "Error executing tool save_checkpoint: Concessao humana nao cobre este projeto",
+   "allowed": false
+  },
+  {
+   "case": "G4_delegate_in_scope_0",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes",
+   "allowed": true
+  },
+  {
+   "case": "G4_delegate_in_scope_1",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes",
+   "allowed": true
+  },
+  {
+   "case": "G4_delegate_in_scope_2",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes",
+   "allowed": true
+  },
+  {
+   "case": "G4_delegate_in_scope_3",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes",
+   "allowed": true
+  }
+ ]
+}

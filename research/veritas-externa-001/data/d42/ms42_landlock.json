@@ -1,0 +1,19 @@
+{
+ "tree": "/home/claude/ms42",
+ "negative_control_direct_read": {
+  "rc": 1,
+  "stderr_tail": [
+   "PermissionError: [Errno 13] Permission denied: '/tmp/s42c_nupxh4aw/coord/auth/supervisor.key'"
+  ]
+ },
+ "calls": 5000,
+ "key_leaks": 0,
+ "other_success": 0,
+ "errors": {
+  "FileNotFoundError": 4066,
+  "ValueError": 716,
+  "ToolAccessDeniedError": 218
+ },
+ "seconds": 1.55,
+ "child_confined_by_landlock": true
+}

@@ -1,0 +1,1 @@
+m, a2, mi: sem modo estrito (human_authority.py ausente)

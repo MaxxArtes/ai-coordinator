@@ -1,0 +1,90 @@
+[
+ {
+  "variant": "base",
+  "n": 600,
+  "ms": {
+   "propose": {
+    "p50": 1.08,
+    "p95": 1.933
+   },
+   "verify": {
+    "p50": 0.982,
+    "p95": 1.821
+   },
+   "read": {
+    "p50": 5.932,
+    "p95": 8.317
+   }
+  },
+  "commits_per_op": 3.67,
+  "wrong_or_unknown_reads": 125,
+  "partial_write_after_refused_op": 1,
+  "refused_ok": false
+ },
+ {
+  "variant": "targeted",
+  "n": 600,
+  "ms": {
+   "propose": {
+    "p50": 1.007,
+    "p95": 1.575
+   },
+   "verify": {
+    "p50": 0.931,
+    "p95": 1.6
+   },
+   "read": {
+    "p50": 5.284,
+    "p95": 8.608
+   }
+  },
+  "commits_per_op": 2.67,
+  "wrong_or_unknown_reads": 125,
+  "partial_write_after_refused_op": 1,
+  "refused_ok": false
+ },
+ {
+  "variant": "txn",
+  "n": 600,
+  "ms": {
+   "propose": {
+    "p50": 0.985,
+    "p95": 1.385
+   },
+   "verify": {
+    "p50": 0.835,
+    "p95": 1.352
+   },
+   "read": {
+    "p50": 5.667,
+    "p95": 8.846
+   }
+  },
+  "commits_per_op": 1.0,
+  "wrong_or_unknown_reads": 125,
+  "partial_write_after_refused_op": 0,
+  "refused_ok": false
+ },
+ {
+  "variant": "both",
+  "n": 600,
+  "ms": {
+   "propose": {
+    "p50": 0.952,
+    "p95": 1.424
+   },
+   "verify": {
+    "p50": 0.809,
+    "p95": 1.357
+   },
+   "read": {
+    "p50": 5.46,
+    "p95": 8.776
+   }
+  },
+  "commits_per_op": 1.0,
+  "wrong_or_unknown_reads": 125,
+  "partial_write_after_refused_op": 0,
+  "refused_ok": false
+ }
+]

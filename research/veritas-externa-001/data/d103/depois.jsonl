@@ -1,0 +1,30 @@
+{"arquivo_do_usuario_sobrescrito": false, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": false, "recebeu_pacote": false, "tree": "mint_full103"}
+{"case": "S2_pasta_mae_link", "erro": "ValueError", "msg": "Destino do pacote passa por link simbolico dentro do projeto: /tmp/e103_maxg8vki/proj/handoff", "tree": "mint_full103"}
+{"case": "S3_link_pendente", "criado_fora": false, "tree": "mint_full103"}
+{"case": "S4_payload_shell", "comando_executado": false, "payload_no_arquivo": false, "tree": "mint_full103"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "mint_full103"}
+{"arquivo_do_usuario_sobrescrito": false, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": false, "recebeu_pacote": false, "tree": "a2int53_full103"}
+{"case": "S2_pasta_mae_link", "erro": "ValueError", "msg": "Destino do pacote passa por link simbolico dentro do projeto: /tmp/e103_q1f441k6/proj/handoff", "tree": "a2int53_full103"}
+{"case": "S3_link_pendente", "criado_fora": false, "tree": "a2int53_full103"}
+{"case": "S4_payload_shell", "comando_executado": false, "payload_no_arquivo": false, "tree": "a2int53_full103"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "a2int53_full103"}
+{"arquivo_do_usuario_sobrescrito": false, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": false, "recebeu_pacote": false, "tree": "miintf54_full103"}
+{"case": "S2_pasta_mae_link", "erro": "ValueError", "msg": "Destino do pacote passa por link simbolico dentro do projeto: /tmp/e103_nys2f0_w/proj/handoff", "tree": "miintf54_full103"}
+{"case": "S3_link_pendente", "criado_fora": false, "tree": "miintf54_full103"}
+{"case": "S4_payload_shell", "comando_executado": false, "payload_no_arquivo": false, "tree": "miintf54_full103"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "miintf54_full103"}
+{"arquivo_do_usuario_sobrescrito": false, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": false, "recebeu_pacote": false, "tree": "m_p103"}
+{"case": "S2_pasta_mae_link", "erro": "ValueError", "msg": "Destino do pacote passa por link simbolico dentro do projeto: /tmp/e103_d3s8vhiu/proj/handoff", "tree": "m_p103"}
+{"case": "S3_link_pendente", "criado_fora": false, "tree": "m_p103"}
+{"case": "S4_payload_shell", "comando_executado": false, "payload_no_arquivo": false, "tree": "m_p103"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "m_p103"}
+{"arquivo_do_usuario_sobrescrito": false, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": false, "recebeu_pacote": false, "tree": "a2_p103"}
+{"case": "S2_pasta_mae_link", "erro": "ValueError", "msg": "Destino do pacote passa por link simbolico dentro do projeto: /tmp/e103_m0fhcv74/proj/handoff", "tree": "a2_p103"}
+{"case": "S3_link_pendente", "criado_fora": false, "tree": "a2_p103"}
+{"case": "S4_payload_shell", "comando_executado": false, "payload_no_arquivo": false, "tree": "a2_p103"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "a2_p103"}
+{"arquivo_do_usuario_sobrescrito": false, "case": "S1_link_para_arquivo", "file_relatado_fora_do_projeto": false, "recebeu_pacote": false, "tree": "mi_p103"}
+{"case": "S2_pasta_mae_link", "erro": "ValueError", "msg": "Destino do pacote passa por link simbolico dentro do projeto: /tmp/e103_86345a4m/proj/handoff", "tree": "mi_p103"}
+{"case": "S3_link_pendente", "criado_fora": false, "tree": "mi_p103"}
+{"case": "S4_payload_shell", "comando_executado": false, "payload_no_arquivo": false, "tree": "mi_p103"}
+{"arquivo_comum": true, "case": "S5_controle", "characters": 4137, "fora_intacto": true, "tamanho_real": 4137, "tree": "mi_p103"}

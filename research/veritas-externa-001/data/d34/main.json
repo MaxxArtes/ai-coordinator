@@ -1,0 +1,233 @@
+{
+ "tree": "/home/claude/m",
+ "subcommands": 30,
+ "with_summary": 3,
+ "options": 126,
+ "options_with_text": 16,
+ "per_command": {
+  "new": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 0
+  },
+  "context": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "bootstrap": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "resume": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "checkpoint": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 1
+  },
+  "flight-plan": {
+   "has_summary": false,
+   "options": 3,
+   "options_with_text": 0
+  },
+  "landing-check": {
+   "has_summary": false,
+   "options": 5,
+   "options_with_text": 1
+  },
+  "step": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 0
+  },
+  "plan": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "availability": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "run": {
+   "has_summary": false,
+   "options": 6,
+   "options_with_text": 2
+  },
+  "recover": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "cancel": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "launch": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 1
+  },
+  "dag-revision": {
+   "has_summary": false,
+   "options": 7,
+   "options_with_text": 0
+  },
+  "dag-proposal": {
+   "has_summary": false,
+   "options": 11,
+   "options_with_text": 1
+  },
+  "trajectory-predict": {
+   "has_summary": false,
+   "options": 5,
+   "options_with_text": 0
+  },
+  "trajectory-history": {
+   "has_summary": false,
+   "options": 3,
+   "options_with_text": 0
+  },
+  "invariant-check": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "resource-ledger": {
+   "has_summary": false,
+   "options": 3,
+   "options_with_text": 0
+  },
+  "resource-reconcile": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "experience": {
+   "has_summary": false,
+   "options": 13,
+   "options_with_text": 6
+  },
+  "insight": {
+   "has_summary": false,
+   "options": 19,
+   "options_with_text": 4
+  },
+  "route-reconstruct": {
+   "has_summary": false,
+   "options": 9,
+   "options_with_text": 0
+  },
+  "routes": {
+   "has_summary": false,
+   "options": 0,
+   "options_with_text": 0
+  },
+  "scope": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "export": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "benchmark": {
+   "has_summary": true,
+   "options": 7,
+   "options_with_text": 0
+  },
+  "benchmark-report": {
+   "has_summary": true,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "focus": {
+   "has_summary": true,
+   "options": 0,
+   "options_with_text": 0
+  }
+ },
+ "errors": {
+  "resume_unknown_id": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 673,
+   "first_line": "ValueError: Tarefa nao encontrada",
+   "has_next_action": false,
+   "lang": "pt"
+  },
+  "checkpoint_stale_revision": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 722,
+   "first_line": "ValueError: Revisao mudou: releia resume antes de gravar",
+   "has_next_action": true,
+   "lang": "pt"
+  },
+  "checkpoint_invalid_json": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 1275,
+   "first_line": "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "checkpoint_unknown_field": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 710,
+   "first_line": "ValueError: Checkpoint possui campos desconhecidos",
+   "has_next_action": false,
+   "lang": "pt"
+  },
+  "checkpoint_missing_file": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 1417,
+   "first_line": "FileNotFoundError: [Errno 2] No such file or directory: '/nao/existe.json'",
+   "has_next_action": false,
+   "lang": "pt"
+  },
+  "bootstrap_missing_project": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 708,
+   "first_line": "ValueError: Diretorio do projeto nao existe",
+   "has_next_action": false,
+   "lang": "pt"
+  },
+  "new_empty_goal": {
+   "exit": 1,
+   "traceback": true,
+   "chars": 717,
+   "first_line": "ValueError: Objetivo deve ter 1 a 1500 caracteres",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "unknown_command": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 1128,
+   "first_line": "ai-coordinator: error: argument command: invalid choice: 'resum' (choose from 'new', 'context', 'bootstrap', 'resume', 'checkpoint', 'flight-plan', 'landing-che",
+   "has_next_action": true,
+   "lang": "en"
+  },
+  "missing_required": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 275,
+   "first_line": "ai-coordinator checkpoint: error: the following arguments are required: --revision, --file",
+   "has_next_action": true,
+   "lang": "en"
+  }
+ }
+}

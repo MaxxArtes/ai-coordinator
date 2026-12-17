@@ -1,0 +1,47 @@
+{
+ "tree": "mkf3",
+ "rows": {
+  "1000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 0.06,
+   "S5_tag_found": true,
+   "S5_ms": 0.05,
+   "S3_newest20": true,
+   "S3_ms": 1.77,
+   "S4_newest20": true,
+   "S4_ms": 0.55,
+   "capture_us": 57.5,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 1.54
+  },
+  "10000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 0.06,
+   "S5_tag_found": true,
+   "S5_ms": 0.06,
+   "S3_newest20": true,
+   "S3_ms": 0.76,
+   "S4_newest20": true,
+   "S4_ms": 0.61,
+   "capture_us": 56.6,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.61
+  },
+  "100000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 0.06,
+   "S5_tag_found": true,
+   "S5_ms": 0.05,
+   "S3_newest20": true,
+   "S3_ms": 0.7,
+   "S4_newest20": true,
+   "S4_ms": 0.58,
+   "capture_us": 93.0,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.77
+  }
+ }
+}

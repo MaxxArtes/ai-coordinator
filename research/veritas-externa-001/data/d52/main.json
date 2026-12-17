@@ -1,0 +1,512 @@
+{
+ "tree": "/home/claude/m",
+ "kernel": "6.18.44-fc-v2771",
+ "summary": {
+  "E1_controle_mesmo_ns": {
+   "n": 5,
+   "marked_interrupted": 0,
+   "duplicate_reserve": 0,
+   "holder_result_lost": 0
+  },
+  "E2_agente2_em_conteiner": {
+   "n": 5,
+   "marked_interrupted": 5,
+   "duplicate_reserve": 5,
+   "holder_result_lost": 5
+  },
+  "E3_agente1_em_conteiner": {
+   "n": 5,
+   "marked_interrupted": 5,
+   "duplicate_reserve": 5,
+   "holder_result_lost": 5
+  },
+  "E4_conteineres_distintos": {
+   "n": 5,
+   "marked_interrupted": 5,
+   "duplicate_reserve": 5,
+   "holder_result_lost": 5
+  }
+ },
+ "runs": [
+  {
+   "label": "E1_controle_mesmo_ns_r0",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "cb9ffe72bbd046fd",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r0",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "a6638deca8c74f5f",
+     "status": "interrupted"
+    },
+    {
+     "id": "b464d0780d094f75",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r0",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "4f3f181964594b54",
+     "status": "interrupted"
+    },
+    {
+     "id": "0bab96d7faff4029",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E4_conteineres_distintos_r0",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "640c9f365c6644a6",
+     "status": "interrupted"
+    },
+    {
+     "id": "53c606cdadbc4d92",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r1",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "a348f333bb6c473a",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r1",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "7d6e9a238b41404d",
+     "status": "interrupted"
+    },
+    {
+     "id": "5ca968fe8be244d3",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r1",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "4d2ea6b30e8e4cff",
+     "status": "interrupted"
+    },
+    {
+     "id": "d055cda075484d63",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E4_conteineres_distintos_r1",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "15977fe8f7cc405b",
+     "status": "interrupted"
+    },
+    {
+     "id": "dd9acad05d4c43e5",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r2",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "60563f0e74ea4818",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r2",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "ccd350bd6c684300",
+     "status": "interrupted"
+    },
+    {
+     "id": "234b297007594d68",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r2",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "80bd35122e374543",
+     "status": "interrupted"
+    },
+    {
+     "id": "39877fc58d824ff9",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E4_conteineres_distintos_r2",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "f38586eef6cd47e6",
+     "status": "interrupted"
+    },
+    {
+     "id": "8a6f68deebd64ccc",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r3",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "fd0b9a15a46e4231",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r3",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "e2a48a8ae90b4271",
+     "status": "interrupted"
+    },
+    {
+     "id": "b2038c8e7f6449dd",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r3",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "83e8257016dc4b40",
+     "status": "interrupted"
+    },
+    {
+     "id": "4c50b8910a3743be",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E4_conteineres_distintos_r3",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "2053845be9784656",
+     "status": "interrupted"
+    },
+    {
+     "id": "f5e210cd46b545cc",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r4",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "0b18d7b5e1ea4c62",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r4",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "a6cd6045ff0a4da7",
+     "status": "interrupted"
+    },
+    {
+     "id": "2793abdf5d4d4fdd",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r4",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "ffab01c1746c4910",
+     "status": "interrupted"
+    },
+    {
+     "id": "91f655ab20cf4e0a",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  },
+  {
+   "label": "E4_conteineres_distintos_r4",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "interrupted",
+   "second_reserve_accepted": true,
+   "reserve_error": null,
+   "holder_finish": {
+    "ok": false,
+    "error": "Transicao de estado invalida: interrupted -> complete"
+   },
+   "runs": [
+    {
+     "id": "94b04156f7b7454c",
+     "status": "interrupted"
+    },
+    {
+     "id": "4d6ef39e24cf4d05",
+     "status": "reserved"
+    }
+   ],
+   "violation_live_run_marked_interrupted": true,
+   "violation_duplicate_worker": true
+  }
+ ]
+}

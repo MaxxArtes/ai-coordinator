@@ -1,0 +1,186 @@
+{
+ "tree": "/home/claude/a2",
+ "python": "3.13.18",
+ "N": 15,
+ "import_cli_ms_median": 134.71,
+ "pkg_modules_loaded": 38,
+ "mods": [
+  "ai_coordinator",
+  "ai_coordinator.api",
+  "ai_coordinator.availability",
+  "ai_coordinator.baseline_runner",
+  "ai_coordinator.cli",
+  "ai_coordinator.contracts",
+  "ai_coordinator.crypto_signatures",
+  "ai_coordinator.dag",
+  "ai_coordinator.data",
+  "ai_coordinator.experience",
+  "ai_coordinator.fs_sandbox",
+  "ai_coordinator.human_workspace",
+  "ai_coordinator.insights",
+  "ai_coordinator.invariants",
+  "ai_coordinator.knowledge",
+  "ai_coordinator.knowledge_learning",
+  "ai_coordinator.manifest_auth",
+  "ai_coordinator.mission",
+  "ai_coordinator.openrouter",
+  "ai_coordinator.openrouter.adapters",
+  "ai_coordinator.openrouter.atomic_quota",
+  "ai_coordinator.openrouter.availability",
+  "ai_coordinator.openrouter.cost_guard",
+  "ai_coordinator.openrouter.registry",
+  "ai_coordinator.openrouter.resilience",
+  "ai_coordinator.openrouter.runner",
+  "ai_coordinator.openrouter.transport",
+  "ai_coordinator.process",
+  "ai_coordinator.reconstruction",
+  "ai_coordinator.resource_ledger",
+  "ai_coordinator.runtime",
+  "ai_coordinator.storage",
+  "ai_coordinator.streaming",
+  "ai_coordinator.synthetic_benchmark",
+  "ai_coordinator.telemetry",
+  "ai_coordinator.tool_broker",
+  "ai_coordinator.trajectory",
+  "ai_coordinator.worker_audit"
+ ],
+ "heavy_loaded": [
+  "cryptography",
+  "sqlite3",
+  "tomllib",
+  "subprocess",
+  "urllib.request",
+  "ssl",
+  "http.client"
+ ],
+ "python_bare_ms_median": 14.0,
+ "cli_help_wall_ms_median": 179.0,
+ "cli_help_rc": 0,
+ "importtime_top_cumulative_us": [
+  {
+   "cum_us": 137552,
+   "self_us": 42,
+   "mod": "ai_coordinator.cli"
+  },
+  {
+   "cum_us": 137511,
+   "self_us": 531,
+   "mod": "ai_coordinator"
+  },
+  {
+   "cum_us": 80036,
+   "self_us": 352,
+   "mod": "ai_coordinator.api"
+  },
+  {
+   "cum_us": 41818,
+   "self_us": 768,
+   "mod": "ai_coordinator.cli"
+  },
+  {
+   "cum_us": 33685,
+   "self_us": 1355,
+   "mod": "ai_coordinator.storage"
+  },
+  {
+   "cum_us": 28544,
+   "self_us": 427,
+   "mod": "ai_coordinator.openrouter"
+  },
+  {
+   "cum_us": 18277,
+   "self_us": 2600,
+   "mod": "ai_coordinator.openrouter.registry"
+  },
+  {
+   "cum_us": 17686,
+   "self_us": 390,
+   "mod": "ai_coordinator.runtime"
+  },
+  {
+   "cum_us": 15199,
+   "self_us": 1566,
+   "mod": "urllib.request"
+  },
+  {
+   "cum_us": 13422,
+   "self_us": 983,
+   "mod": "http.client"
+  },
+  {
+   "cum_us": 9636,
+   "self_us": 5806,
+   "mod": "ai_coordinator.telemetry"
+  },
+  {
+   "cum_us": 9045,
+   "self_us": 3364,
+   "mod": "ai_coordinator.manifest_auth"
+  },
+  {
+   "cum_us": 8652,
+   "self_us": 226,
+   "mod": "json"
+  },
+  {
+   "cum_us": 7975,
+   "self_us": 483,
+   "mod": "json.decoder"
+  },
+  {
+   "cum_us": 6939,
+   "self_us": 1089,
+   "mod": "ai_coordinator.contracts"
+  },
+  {
+   "cum_us": 6602,
+   "self_us": 607,
+   "mod": "re"
+  },
+  {
+   "cum_us": 5955,
+   "self_us": 237,
+   "mod": "email.parser"
+  },
+  {
+   "cum_us": 5950,
+   "self_us": 873,
+   "mod": "subprocess"
+  },
+  {
+   "cum_us": 5851,
+   "self_us": 649,
+   "mod": "dataclasses"
+  },
+  {
+   "cum_us": 5814,
+   "self_us": 3150,
+   "mod": "ai_coordinator.tool_broker"
+  },
+  {
+   "cum_us": 5719,
+   "self_us": 507,
+   "mod": "email.feedparser"
+  },
+  {
+   "cum_us": 5351,
+   "self_us": 5351,
+   "mod": "ai_coordinator.process"
+  },
+  {
+   "cum_us": 4992,
+   "self_us": 2181,
+   "mod": "inspect"
+  },
+  {
+   "cum_us": 4979,
+   "self_us": 735,
+   "mod": "tempfile"
+  },
+  {
+   "cum_us": 4896,
+   "self_us": 4158,
+   "mod": "ai_coordinator.baseline_runner"
+  }
+ ]
+}

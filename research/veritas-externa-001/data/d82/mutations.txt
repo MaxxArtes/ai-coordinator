@@ -1,0 +1,10 @@
+M1 sem checagem de escopo: pega (1 failed, 8 passed in 4.70s)
+M2 escopo sem base: pega (1 failed, 8 passed in 2.04s)
+M3 escopo exige plano para tudo: pega (6 failed, 3 passed in 2.23s)
+M4 escopo vale para externo: pega (1 failed, 8 passed in 2.22s)
+M5 pre_hash nao conferido: pega (1 failed, 8 passed in 1.95s)
+M6 copia nao conferida: pega (2 failed, 7 passed in 2.08s)
+M7 backup_path nao conferido: pega (1 failed, 8 passed in 2.35s)
+M8 conteudo nao conferido: pega (1 failed, 8 passed in 2.04s)
+M9 conferencia invertida: pega (4 failed, 5 passed in 2.33s)
+total: 9/9 pegas

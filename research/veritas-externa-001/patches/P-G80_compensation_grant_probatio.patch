@@ -1,0 +1,76 @@
+diff -ruN g80c/src/ai_coordinator/human_authority.py g80d/src/ai_coordinator/human_authority.py
+--- a/src/ai_coordinator/human_authority.py	2026-12-17 06:08:55.619899393 +0000
++++ b/src/ai_coordinator/human_authority.py	2026-12-17 06:08:55.622072005 +0000
+@@ -45,7 +45,10 @@
+ OP_MCP_READ = "mcp_read"
+ OP_MCP_WRITE = "mcp_write"
+ OP_MCP_DELEGATE = "mcp_delegate"
+-KNOWN_OPS = frozenset({OP_HUMAN_WORKSPACE, OP_DAG_APPROVE, OP_MEMORY_HUMAN, OP_MCP_READ, OP_MCP_WRITE, OP_MCP_DELEGATE})
++# P-G80 (D80-1): compensacao irreversivel de recurso protegido e decisao humana no modo estrito.
++OP_RESOURCE_COMPENSATE = "resource_compensate"
++KNOWN_OPS = frozenset({OP_HUMAN_WORKSPACE, OP_DAG_APPROVE, OP_MEMORY_HUMAN, OP_MCP_READ, OP_MCP_WRITE, OP_MCP_DELEGATE,
++                       OP_RESOURCE_COMPENSATE})
+ 
+ 
+ class HumanAuthorityError(PermissionError):
+diff -ruN g80c/src/ai_coordinator/storage.py g80d/src/ai_coordinator/storage.py
+--- a/src/ai_coordinator/storage.py	2026-12-17 06:08:55.623682960 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 06:08:55.625534335 +0000
+@@ -3242,12 +3242,31 @@
+         with self.transaction():
+             return self.resource_ledger.reconcile_resources(task_id=task_id)
+ 
++    def _require_compensation_grant(self, resource_id: str, human_grant: Optional[Any]) -> None:
++        """P-G80 (D80-1): no modo estrito, compensar recurso protegido ou irreversivel exige concessao humana
++        assinada para o projeto da tarefa; fora do modo estrito e para recurso comum nada muda."""
++        row = self.db.execute(
++            "SELECT r.compensable, r.requires_authorization, r.status, t.project FROM resource_ledger r "
++            "LEFT JOIN tasks t ON t.id = r.task_id WHERE r.id=?",
++            (resource_id,),
++        ).fetchone()
++        if row is None or row["status"] == ResourceState.COMPENSATED:
++            return
++        if row["compensable"] and not row["requires_authorization"]:
++            return
++        self._require_human_grant(
++            _human_authority.OP_RESOURCE_COMPENSATE,
++            project=row["project"],
++            grant=human_grant,
++        )
++
+     def prepare_resource_compensation(
+         self,
+         resource_id: str,
+         authorized: bool = False,
+         owner: Optional[str] = None,
+         lease_s: float = 30.0,
++        human_grant: Optional[Any] = None,
+     ) -> ResourceRecord:
+         """Prepare resource compensation, checking authorization for irreversible actions.
+ 
+@@ -3255,6 +3274,8 @@
+         if authorized and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
+             # P-L72: a autorizacao para compensacao irreversivel nao pode ser declarada pelo proprio worker.
+             raise HumanWorkspaceAccessDenied("Worker nao pode autorizar compensacao de recurso protegido")
++        if authorized:
++            self._require_compensation_grant(resource_id, human_grant)
+         from . import external_reconcile as _xr
+         with self.transaction():
+             row = self.db.execute(
+@@ -3270,6 +3291,7 @@
+         resource_id: str,
+         authorized: bool = False,
+         owner: Optional[str] = None,
++        human_grant: Optional[Any] = None,
+     ) -> ResourceRecord:
+         """Execute compensation step idempotently and with third-party modification guards.
+ 
+@@ -3277,6 +3299,8 @@
+         if authorized and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
+             # P-L72: a autorizacao para compensacao irreversivel nao pode ser declarada pelo proprio worker.
+             raise HumanWorkspaceAccessDenied("Worker nao pode autorizar compensacao de recurso protegido")
++        if authorized:
++            self._require_compensation_grant(resource_id, human_grant)
+         from . import external_reconcile as _xr
+         me = owner or _xr.default_owner()
+         with self.transaction():

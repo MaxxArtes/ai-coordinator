@@ -1,0 +1,68 @@
+--- a/src/ai_coordinator/knowledge.py	2026-12-16 22:12:29.423639442 +0000
++++ b/src/ai_coordinator/knowledge.py	2026-12-16 23:25:47.774927627 +0000
+@@ -1093,6 +1093,48 @@
+                 g["ids"].add(r[3])
+         return {k: sorted(g["ids"]) for k, g in groups.items() if len(g["digests"]) > 1}
+ 
++    def _candidates_by_fact(self, principal: KnowledgePrincipal, *, fact_kind: Optional[str], fact_key: str,
++                            query: str, project_id: Optional[str], kinds: Sequence[str],
++                            context: Optional[Mapping[str, Any]]) -> List[Dict[str, Any]]:
++        if any(k not in KnowledgeKind.ALL for k in kinds):
++            raise ValueError("kind invalido")
++        clause, params = self._can_read_sql(principal)
++        clauses = [clause]
++        sub = "SELECT entry_id FROM knowledge_facts WHERE fact_key = ?"
++        sub_params: List[Any] = [fact_key]
++        if fact_kind is not None:
++            sub += " AND fact_kind = ?"
++            sub_params.append(fact_kind)
++        clauses.append(f"id IN ({sub})")
++        params.extend(sub_params)
++        if project_id is not None:
++            clauses.append("project_id = ?")
++            params.append(project_id)
++        if kinds:
++            clauses.append("kind IN (" + ",".join("?" for _ in kinds) + ")")
++            params.extend(kinds)
++        rows = self.db.execute("SELECT * FROM knowledge_entries WHERE " + " AND ".join(clauses)
++                               + " ORDER BY created_at DESC, id DESC", params).fetchall()
++        needle = set(re.findall(r"\w+", query.casefold(), flags=re.UNICODE))
++        context = context or {}
++        out: List[Dict[str, Any]] = []
++        for raw in rows:
++            rec = self._decode(raw)
++            saved_ctx = rec["context"]
++            if any(k in saved_ctx and saved_ctx[k] != v for k, v in context.items()):
++                continue
++            hay = set(re.findall(r"\w+", (rec["content"] + " " + " ".join(rec["tags"])).casefold(), flags=re.UNICODE))
++            overlap = needle & hay
++            if needle and not overlap:
++                continue
++            rec["context_match"] = "confirmed" if context and all(k in saved_ctx for k in context) else "unconfirmed"
++            # same field as find(), so callers that read it keep working; order stays newest first
++            rec["relevance_score"] = len(overlap) / max(len(needle), 1)
++            if rec["state"] == KnowledgeState.SUPERSEDED:
++                rec["relevance_score"] *= 0.25
++            out.append(rec)
++        return out
++
+     def find_trusted(
+         self,
+         principal: KnowledgePrincipal,
+@@ -1112,8 +1154,14 @@
+         "unknown" is explicit: nothing trusted matched, whatever unverified data exists.
+         A contradiction among *trusted* entries withholds both values ("conflict").
+         """
+-        candidates = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
+-                               include_speculative=True, limit=100, trust=KnowledgeTrust.LEGACY)
++        if fact_key is not None:
++            # P-M25: a typed key is answered from the (fact_kind, fact_key) index, newest first, with no
++            # fixed window; trust and contradiction are judged over every readable version of the key.
++            candidates = self._candidates_by_fact(principal, fact_kind=fact_kind, fact_key=fact_key, query=query,
++                                                  project_id=project_id, kinds=kinds, context=context)
++        else:
++            candidates = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
++                                   include_speculative=True, limit=100, trust=KnowledgeTrust.LEGACY)
+         facts = self._rows_by_entry("knowledge_facts", [r["id"] for r in candidates])
+         if fact_kind is not None or fact_key is not None:
+             keep = []

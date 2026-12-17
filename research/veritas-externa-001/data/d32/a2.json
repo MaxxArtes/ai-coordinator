@@ -1,0 +1,123 @@
+{
+ "modules": 33,
+ "lines": 24616,
+ "edges": 87,
+ "cycles": [
+  {
+   "size": 2,
+   "modules": [
+    "mission",
+    "trajectory"
+   ],
+   "lines": 1231
+  }
+ ],
+ "largest_modules": [
+  [
+   3052,
+   "storage"
+  ],
+  [
+   1841,
+   "tool_broker"
+  ],
+  [
+   1661,
+   "process"
+  ],
+  [
+   1327,
+   "cli"
+  ],
+  [
+   1273,
+   "manifest_auth"
+  ],
+  [
+   1225,
+   "synthetic_benchmark"
+  ],
+  [
+   1206,
+   "human_workspace"
+  ],
+  [
+   1067,
+   "telemetry"
+  ]
+ ],
+ "top_fan_out": [
+  [
+   24,
+   "__init__"
+  ],
+  [
+   15,
+   "storage"
+  ],
+  [
+   11,
+   "cli"
+  ],
+  [
+   4,
+   "reconstruction"
+  ],
+  [
+   3,
+   "runtime"
+  ],
+  [
+   3,
+   "bridge"
+  ]
+ ],
+ "top_fan_in": [
+  [
+   7,
+   "process"
+  ],
+  [
+   7,
+   "invariants"
+  ],
+  [
+   5,
+   "human_workspace"
+  ],
+  [
+   5,
+   "experience"
+  ],
+  [
+   5,
+   "dag"
+  ],
+  [
+   4,
+   "telemetry"
+  ]
+ ],
+ "transitive": {
+  "cli": {
+   "modules": 24,
+   "lines": 18855
+  },
+  "mcp_server": {
+   "modules": 26,
+   "lines": 20296
+  },
+  "api": {
+   "modules": 25,
+   "lines": 20182
+  },
+  "storage": {
+   "modules": 17,
+   "lines": 13620
+  },
+  "knowledge": {
+   "modules": 1,
+   "lines": 542
+  }
+ }
+}

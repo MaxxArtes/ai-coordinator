@@ -1,0 +1,2 @@
+9d11fbfdfb0cbe658b22365525a3738a4f888b4ee4ec578c09b7c473fc9b0834  patches/P-D57.1_on_D57.patch
+8f594f0286ad00353e1be447cdbeba0eaa1392ecbc91cf2ac19c25a19330874b  patches/P-D57.1_tests.patch

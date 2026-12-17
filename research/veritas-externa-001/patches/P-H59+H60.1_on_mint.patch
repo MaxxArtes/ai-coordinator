@@ -1,0 +1,578 @@
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mint/src/ai_coordinator/cli.py mh601/src/ai_coordinator/cli.py
+--- mint/src/ai_coordinator/cli.py	2026-12-17 02:12:52.410863287 +0000
++++ mh601/src/ai_coordinator/cli.py	2026-12-17 03:46:18.923850856 +0000
+@@ -831,6 +831,7 @@
+     p.add_argument("--supervisor-key-file", help="Path to supervisor key file")
+     p.add_argument("--session-token", help="Human session token")
+     p.add_argument("--session-token-file", help="Path to human session token file")
++    p.add_argument("--human-grant", help="Concessao humana assinada (JSON); exigida no modo estrito")
+     sub = p.add_subparsers(dest="command", required=True)
+     n = sub.add_parser("new"); n.add_argument("--project", required=True); n.add_argument("--goal", required=True); n.add_argument("--ai-memory-workstream-id"); n.add_argument("--flight-plan")
+     c = sub.add_parser("context"); c.add_argument("--project", required=True)
+@@ -970,6 +971,8 @@
+ 
+ def _main():
+     args = parser().parse_args()
++    if getattr(args, "human_grant", None):
++        os.environ["AI_COORDINATOR_HUMAN_GRANT"] = str(Path(args.human_grant).expanduser())
+     root = initialize_data_dir(args.root)
+     config_path = root / "routes.json"
+     config = read_json(config_path)
+@@ -1078,7 +1081,7 @@
+                 props = store.list_trajectory_proposals(args.task, status=args.status)
+                 emit([p.to_dict() for p in props])
+             elif getattr(args, "resolve", None):
+-                prop = store.resolve_trajectory_proposal(args.proposal, args.resolve)
++                prop = store.resolve_trajectory_proposal(args.proposal, args.resolve, human_grant=getattr(args, "human_grant", None))
+                 emit(prop.to_dict())
+             elif getattr(args, "activate", False):
+                 new_rev = store.activate_trajectory_proposal(args.proposal, expected_base_revision=args.expected_base_revision)
+@@ -1303,6 +1306,8 @@
+                 owner=requested_owner,
+                 session_token=sess_token,
+                 supervisor_key=sup_key_val,
++                human_grant=getattr(args, "human_grant", None),
++                project=(str(project_path(args.project)) if getattr(args, "project", None) else None),
+             )
+             if args.focus_command == "resume":
+                 emit(store.resume_human_project(principal, project=args.project, task_id=getattr(args, "task", None)))
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mint/src/ai_coordinator/human_authority.py mh601/src/ai_coordinator/human_authority.py
+--- mint/src/ai_coordinator/human_authority.py	1970-01-01 00:00:00.000000000 +0000
++++ mh601/src/ai_coordinator/human_authority.py	2026-12-17 03:55:48.339434042 +0000
+@@ -0,0 +1,255 @@
++"""Autoridade humana verificavel (modo estrito opcional).
++
++Quando uma chave publica Ed25519 do humano esta registrada, nenhuma operacao com autoridade humana
++e aceita so porque o processo roda na conta do SO do dono, conhece a chave do supervisor ou nao tem
++AI_COORDINATOR_ROLE=worker. Ela exige uma concessao assinada pela chave privada do humano, que fica
++fora do diretorio do coordenador (no dispositivo do humano). A concessao tem dono, operacoes,
++projetos, inicio, fim e identificador revogavel. Assim a autorizacao continua com o humano ausente,
++dentro dos limites que ele assinou.
++
++Sem chave registrada nada muda (modo compativel).
++
++Onde fica a chave publica:
++  - variavel AI_COORDINATOR_HUMAN_PUBKEY (base64 dos 32 bytes), ou
++  - arquivo <root>/auth/human_ed25519.pub (mesmo formato).
++Se as duas existirem e forem diferentes, o coordenador recusa.
++
++Onde fica a concessao: arquivo JSON {"body": {...}, "sig": "<base64>"} indicado por
++AI_COORDINATOR_HUMAN_GRANT ou passado explicitamente.
++
++Limite conhecido: um worker na MESMA conta do SO pode ler o arquivo da concessao (credencial ao
++portador, limitada por escopo e prazo), trocar o arquivo da chave publica ou editar o banco direto.
++So o isolamento de conta do SO fecha esses caminhos. Esta camada fecha os caminhos que usam as
++interfaces do produto e torna a autoridade humana limitada, expiravel e revogavel.
++"""
++from __future__ import annotations
++
++import base64
++import json
++import os
++import time
++from pathlib import Path
++from typing import Any, Dict, Iterable, Optional
++
++PUBKEY_ENV = "AI_COORDINATOR_HUMAN_PUBKEY"
++GRANT_ENV = "AI_COORDINATOR_HUMAN_GRANT"
++PUBKEY_FILE = ("auth", "human_ed25519.pub")
++REVOCATIONS_FILE = ("auth", "human_revocations.jsonl")
++GRANT_KIND = "human_grant"
++REVOKE_KIND = "human_revoke"
++MAX_GRANT_SECONDS = 31 * 24 * 3600
++
++OP_HUMAN_WORKSPACE = "human_workspace"
++OP_DAG_APPROVE = "dag_approve"
++OP_MEMORY_HUMAN = "memory_human"
++OP_MCP_READ = "mcp_read"
++OP_MCP_WRITE = "mcp_write"
++OP_MCP_DELEGATE = "mcp_delegate"
++KNOWN_OPS = frozenset({OP_HUMAN_WORKSPACE, OP_DAG_APPROVE, OP_MEMORY_HUMAN, OP_MCP_READ, OP_MCP_WRITE, OP_MCP_DELEGATE})
++
++
++class HumanAuthorityError(PermissionError):
++    """Autoridade humana exigida e nao comprovada."""
++
++
++def canon(body: Dict[str, Any]) -> bytes:
++    return json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
++
++
++def _decode_pub(text: str):
++    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
++    raw = base64.b64decode(text.strip(), validate=True)
++    if len(raw) != 32:
++        raise HumanAuthorityError("Chave publica humana invalida: esperado Ed25519 de 32 bytes em base64")
++    return Ed25519PublicKey.from_public_bytes(raw), raw
++
++
++def pinned_key(root: Path):
++    """Retorna (chave, bytes) ou (None, None) quando o modo estrito esta desligado."""
++    env_text = os.environ.get(PUBKEY_ENV, "").strip()
++    path = Path(root).joinpath(*PUBKEY_FILE)
++    file_text = path.read_text(encoding="utf-8").strip() if path.is_file() else ""
++    if not env_text and not file_text:
++        return None, None
++    try:
++        env_key = _decode_pub(env_text) if env_text else None
++        file_key = _decode_pub(file_text) if file_text else None
++    except HumanAuthorityError:
++        raise
++    except Exception as exc:
++        raise HumanAuthorityError(f"Chave publica humana ilegivel: {exc}") from exc
++    if env_key and file_key and env_key[1] != file_key[1]:
++        raise HumanAuthorityError(
++            "A chave publica humana do ambiente difere da registrada em auth/human_ed25519.pub; recusando"
++        )
++    return env_key or file_key
++
++
++def strict_enabled(root: Path) -> bool:
++    return pinned_key(root)[0] is not None
++
++
++def load_grant(source: Optional[Any] = None) -> Optional[Dict[str, Any]]:
++    """Aceita envelope pronto (dict), caminho de arquivo ou nada (usa AI_COORDINATOR_HUMAN_GRANT)."""
++    if isinstance(source, dict):
++        return source
++    path = source or os.environ.get(GRANT_ENV, "").strip()
++    if not path:
++        return None
++    p = Path(str(path)).expanduser()
++    if not p.is_file():
++        raise HumanAuthorityError(f"Concessao humana nao encontrada: {p}")
++    try:
++        env = json.loads(p.read_text(encoding="utf-8"))
++    except Exception as exc:
++        raise HumanAuthorityError(f"Concessao humana ilegivel: {exc}") from exc
++    if not isinstance(env, dict):
++        raise HumanAuthorityError("Concessao humana deve ser um objeto JSON")
++    return env
++
++
++def _sig_ok(pub, envelope: Dict[str, Any]) -> bool:
++    try:
++        body = envelope["body"]
++        sig = base64.b64decode(str(envelope["sig"]), validate=True)
++        if not isinstance(body, dict):
++            return False
++        pub.verify(sig, canon(body))
++        return True
++    except Exception:
++        return False
++
++
++_REVOCATION_CACHE: Dict[tuple, frozenset] = {}
++
++
++def revoked_ids(root: Path, pub) -> set:
++    """Revogacoes validas: linhas assinadas pela mesma chave humana. Linhas sem assinatura valida sao ignoradas.
++    O resultado fica em cache por (arquivo, tamanho, mtime, chave); qualquer alteracao do arquivo refaz a leitura."""
++    path = Path(root).joinpath(*REVOCATIONS_FILE)
++    out = set()
++    if not path.is_file():
++        return out
++    from cryptography.hazmat.primitives import serialization as _ser
++    st = path.stat()
++    raw = pub.public_bytes(_ser.Encoding.Raw, _ser.PublicFormat.Raw)
++    cache_key = (str(path.resolve()), st.st_size, st.st_mtime_ns, st.st_ino, raw)
++    hit = _REVOCATION_CACHE.get(cache_key)
++    if hit is not None:
++        return set(hit)
++    for line in path.read_text(encoding="utf-8").splitlines():
++        line = line.strip()
++        if not line:
++            continue
++        try:
++            env = json.loads(line)
++        except Exception:
++            continue
++        if isinstance(env, dict) and _sig_ok(pub, env) and env["body"].get("kind") == REVOKE_KIND:
++            gid = env["body"].get("grant_id")
++            if isinstance(gid, str) and gid:
++                out.add(gid)
++    if len(_REVOCATION_CACHE) > 64:
++        _REVOCATION_CACHE.clear()
++    _REVOCATION_CACHE[cache_key] = frozenset(out)
++    return out
++
++
++def _project_match(allowed: Iterable[str], project: Optional[str]) -> bool:
++    allowed = list(allowed or [])
++    if "*" in allowed:
++        return True
++    if project is None:
++        return False
++    try:
++        target = str(Path(project).expanduser().resolve())
++    except Exception:
++        target = str(project)
++    for item in allowed:
++        try:
++            if str(Path(str(item)).expanduser().resolve()) == target:
++                return True
++        except Exception:
++            if str(item) == target:
++                return True
++    return False
++
++
++def verify_grant(
++    root: Path,
++    envelope: Optional[Dict[str, Any]],
++    *,
++    owner: str,
++    op: str,
++    project: Optional[str] = None,
++    now: Optional[float] = None,
++) -> Dict[str, Any]:
++    """Confere a concessao para (dono, operacao, projeto). Devolve o corpo ou levanta HumanAuthorityError."""
++    pub, _raw = pinned_key(root)
++    if pub is None:
++        raise HumanAuthorityError("Modo estrito desligado: nenhuma chave humana registrada")
++    if op not in KNOWN_OPS:
++        raise HumanAuthorityError(f"Operacao humana desconhecida: {op}")
++    if not envelope:
++        raise HumanAuthorityError(
++            f"Autoridade humana exige concessao assinada para '{op}' (defina {GRANT_ENV} ou --human-grant)"
++        )
++    if not isinstance(envelope, dict) or "body" not in envelope or "sig" not in envelope:
++        raise HumanAuthorityError("Concessao humana mal formada: esperado {body, sig}")
++    if not _sig_ok(pub, envelope):
++        raise HumanAuthorityError("Assinatura da concessao humana invalida")
++    body = envelope["body"]
++    if body.get("kind") != GRANT_KIND or body.get("v") != 1:
++        raise HumanAuthorityError("Tipo ou versao da concessao humana invalidos")
++    gid = body.get("grant_id")
++    if not isinstance(gid, str) or not gid:
++        raise HumanAuthorityError("Concessao humana sem identificador")
++    if str(body.get("owner", "")) != str(owner):
++        raise HumanAuthorityError(f"Concessao humana pertence a outro dono ({body.get('owner')!r} != {owner!r})")
++    ops = body.get("ops") or []
++    if not isinstance(ops, list) or op not in ops:
++        raise HumanAuthorityError(f"Concessao humana nao cobre a operacao '{op}'")
++    if not _project_match(body.get("projects") or [], project):
++        raise HumanAuthorityError("Concessao humana nao cobre este projeto")
++    t = time.time() if now is None else now
++    try:
++        nb, exp = float(body["not_before"]), float(body["expires"])
++    except Exception as exc:
++        raise HumanAuthorityError("Concessao humana sem periodo valido") from exc
++    if exp - nb > MAX_GRANT_SECONDS:
++        raise HumanAuthorityError("Concessao humana com periodo acima do maximo de 31 dias")
++    if not (nb <= t < exp):
++        raise HumanAuthorityError("Concessao humana fora do periodo de validade")
++    if gid in revoked_ids(root, pub):
++        raise HumanAuthorityError("Concessao humana revogada")
++    return body
++
++
++def require(root: Path, *, owner: str, op: str, project: Optional[str] = None, grant: Optional[Any] = None) -> Optional[Dict[str, Any]]:
++    """No modo estrito exige concessao valida; fora dele nao faz nada e devolve None."""
++    if not strict_enabled(root):
++        return None
++    return verify_grant(root, load_grant(grant), owner=owner, op=op, project=project)
++
++
++def consume(store, body: Dict[str, Any], op: str) -> Optional[int]:
++    """Conta um uso de `op` na concessao quando ela define max_uses[op]. Devolve quantos usos restam.
++    A contagem fica no banco do coordenador (mesma conta do SO: um worker que edite o banco pode zera-la)."""
++    limits = body.get("max_uses") or {}
++    if not isinstance(limits, dict) or op not in limits:
++        return None
++    try:
++        limit = int(limits[op])
++    except Exception as exc:
++        raise HumanAuthorityError("max_uses invalido na concessao humana") from exc
++    gid = body["grant_id"]
++    with store.transaction():
++        store.db.execute(
++            "CREATE TABLE IF NOT EXISTS human_grant_uses (grant_id TEXT NOT NULL, op TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (grant_id, op))"
++        )
++        store.db.execute("INSERT OR IGNORE INTO human_grant_uses (grant_id, op, n) VALUES (?, ?, 0)", (gid, op))
++        cur = store.db.execute("UPDATE human_grant_uses SET n = n + 1 WHERE grant_id=? AND op=? AND n < ?", (gid, op, limit))
++        if cur.rowcount != 1:
++            raise HumanAuthorityError(f"Concessao humana esgotou os {limit} usos de '{op}'")
++        n = store.db.execute("SELECT n FROM human_grant_uses WHERE grant_id=? AND op=?", (gid, op)).fetchone()[0]
++    return limit - int(n)
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mint/src/ai_coordinator/mcp_server.py mh601/src/ai_coordinator/mcp_server.py
+--- mint/src/ai_coordinator/mcp_server.py	2026-12-17 02:13:20.214126812 +0000
++++ mh601/src/ai_coordinator/mcp_server.py	2026-12-17 04:00:14.729035993 +0000
+@@ -23,9 +23,36 @@
+     )
+ 
+ from . import __version__
++from . import human_authority as _ha
+ from .api import Coordinator
+ 
+ 
++def _guard(coordinator: "Coordinator", op: str, project: Any = None, task_id: str | None = None, category: str | None = None) -> None:
++    """D20-1 (VERITAS EXTERNA 001, DUET-060): com chave humana registrada, cada ferramenta exige uma concessao
++    assinada que cubra a operacao e o projeto (o da tarefa, quando a chamada traz task_id). Delegar pode ter
++    limite de usos. Sem chave registrada nada muda."""
++    try:
++        if not _ha.strict_enabled(coordinator.root):
++            return
++        if task_id is not None:
++            row = coordinator.store.db.execute("SELECT project FROM tasks WHERE id=?", (str(task_id),)).fetchone()
++            project = row["project"] if row else None
++        from .storage import get_trusted_kernel_identity
++        body = _ha.verify_grant(
++            coordinator.root, _ha.load_grant(), owner=get_trusted_kernel_identity(), op=op,
++            project=(str(project) if project is not None else None),
++        )
++        if op == _ha.OP_MCP_DELEGATE:
++            # P-H60.1 (D60-1): so conta o uso quando a chamada vai mesmo tentar um worker
++            if project is None:
++                raise ValueError("Tarefa nao encontrada")
++            if category is not None and category not in coordinator.config.get("routes", {}):
++                raise ValueError("Categoria desconhecida; consulte routes")
++            _ha.consume(coordinator.store, body, op)
++    except _ha.HumanAuthorityError as exc:
++        raise PermissionError(str(exc)) from exc
++
++
+ def create_server():
+     try:
+         from mcp.server import MCPServer
+@@ -63,6 +90,7 @@
+     def bootstrap_project(project_path: str) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Return shared protocol and active task summaries for a project directory."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_READ, project=project_path)
+             return _compact_result(coordinator.bootstrap(project_path))
+ 
+     @server.tool()
+@@ -70,6 +98,7 @@
+     def list_active_tasks(project_path: str) -> Annotated[CallToolResult, list[dict[str, Any]]]:
+         """List active coordinator tasks for a project directory."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_READ, project=project_path)
+             return _compact_result(coordinator.active_tasks(project_path), wrap=True)
+ 
+     @server.tool()
+@@ -81,6 +110,7 @@
+     ) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Create a task and optionally link its ai-memory workstream UUID."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_WRITE, project=project_path)
+             return _compact_result(coordinator.new_task(project_path, goal, ai_memory_workstream_id))
+ 
+     @server.tool()
+@@ -88,6 +118,7 @@
+     def resume_task(task_id: str) -> Annotated[CallToolResult, dict[str, Any]]:
+         """Read one task checkpoint and its recent worker runs."""
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_READ, task_id=task_id)
+             return _compact_result(coordinator.resume(task_id))
+ 
+     @server.tool()
+@@ -102,6 +133,7 @@
+         if status is not None and status not in {"active", "complete", "blocked"}:
+             raise ValueError("Status deve ser active, complete ou blocked")
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_WRITE, task_id=task_id)
+             return _compact_result(coordinator.checkpoint(task_id, revision, patch, status))
+ 
+     @server.tool()
+@@ -134,6 +166,7 @@
+         if response_format is not None and response_format not in {"text", "json", "python", "code"}:
+             raise ValueError("Formato deve ser text, json, python ou code")
+         with Coordinator() as coordinator:
++            _guard(coordinator, _ha.OP_MCP_DELEGATE, task_id=task_id, category=category)
+             return _compact_result(coordinator.delegate(
+                 task_id, category, input_text, max_attempts=max_attempts,
+                 response_format=response_format, exclude_clients=exclude_clients,
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mint/src/ai_coordinator/process.py mh601/src/ai_coordinator/process.py
+--- mint/src/ai_coordinator/process.py	2026-11-27 15:25:52.000000000 +0000
++++ mh601/src/ai_coordinator/process.py	2026-12-17 03:47:05.799327269 +0000
+@@ -176,6 +176,7 @@
+     "ai_memory_auth_token",
+     "human_workspace_supervisor_key",
+     "human_workspace_secret",
++    "ai_coordinator_human_grant",
+ })
+ 
+ SAFE_BASE_WORKER_ENV_NAMES = frozenset({
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mint/src/ai_coordinator/storage.py mh601/src/ai_coordinator/storage.py
+--- mint/src/ai_coordinator/storage.py	2026-12-17 02:12:52.405669166 +0000
++++ mh601/src/ai_coordinator/storage.py	2026-12-17 03:47:05.797061196 +0000
+@@ -115,6 +115,7 @@
+ )
+ from .knowledge import UnifiedKnowledgeCore
+ from .knowledge_learning import KnowledgeLearning
++from . import human_authority as _human_authority
+ from .human_workspace import (
+     HumanWorkspace,
+     HumanPrincipal,
+@@ -752,6 +753,8 @@
+         owner: Optional[str] = None,
+         session_token: Optional[str] = None,
+         supervisor_key: Optional[str] = None,
++        human_grant: Optional[Any] = None,
++        project: Optional[str] = None,
+     ) -> HumanPrincipal:
+         """Resolve and authenticate a HumanPrincipal for CLI operations with strict privilege separation.
+         Prevents arbitrary owner impersonation, ephemeral key fabrication, and worker bypass.
+@@ -763,6 +766,10 @@
+ 
+         target_owner = (str(owner).strip() if owner else effective_os_user)
+ 
++        # Modo estrito (chave humana registrada): autoridade humana so com concessao assinada.
++        # A conta do SO, a chave do supervisor ou um token de sessao nao bastam sozinhos.
++        grant_body = self._require_human_grant(_human_authority.OP_HUMAN_WORKSPACE, owner=target_owner, project=project, grant=human_grant)
++
+         # 1. Prioritize explicit session token if provided
+         if session_token:
+             clean_token = str(session_token).strip()
+@@ -783,14 +790,36 @@
+ 
+         # 3. No supervisor key and no session token:
+         # Caller wants to act as another owner without supervisor credentials -> REJECT
+-        if owner and owner != effective_os_user:
++        if owner and owner != effective_os_user and grant_body is None:
+             raise HumanWorkspaceAccessDenied(
+                 f"Acesso negado: a selecao de outro proprietario ('{owner}') requer credencial de supervisor autenticada"
+             )
+ 
+         # 4. Local OS user acting as themselves backed by local protected file permissions
+-        issued_token = self.human_workspace.issue_session_token(effective_os_user, supervisor_key=self.supervisor_key)
+-        return HumanPrincipal(owner_id=effective_os_user, role="human", session_token=issued_token)
++        #    (no modo estrito, o dono comprovado pela concessao assinada)
++        issued_token = self.human_workspace.issue_session_token(target_owner, supervisor_key=self.supervisor_key)
++        return HumanPrincipal(owner_id=target_owner, role="human", session_token=issued_token)
++
++    def _require_human_grant(
++        self,
++        op: str,
++        owner: Optional[str] = None,
++        project: Optional[str] = None,
++        grant: Optional[Any] = None,
++    ) -> Optional[Dict[str, Any]]:
++        """No modo estrito exige concessao humana assinada; fora dele devolve None sem efeito."""
++        try:
++            if not _human_authority.strict_enabled(self.root):
++                return None
++            return _human_authority.verify_grant(
++                self.root,
++                _human_authority.load_grant(grant),
++                owner=owner or get_trusted_kernel_identity(),
++                op=op,
++                project=project,
++            )
++        except _human_authority.HumanAuthorityError as exc:
++            raise HumanWorkspaceAccessDenied(str(exc)) from exc
+ 
+     def get_run_for_task(self, task_id: str, run_id: str) -> Optional[Dict[str, Any]]:
+         """Lookup execution run record for a specific task."""
+@@ -2279,12 +2308,28 @@
+         self,
+         proposal_id: str,
+         decision: str,
+-        notes: str = ""
++        notes: str = "",
++        human_grant: Optional[Any] = None,
+     ) -> TrajectoryProposal:
+         """Resolve a trajectory proposal (approved or rejected)."""
+         valid_decisions = {"approved", "rejected", "cancelled"}
+         if decision not in valid_decisions:
+             raise ValueError(f"Decisao '{decision}' invalida. Use uma de: {valid_decisions}")
++        grant_body = None
++        if decision == "approved":
++            if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++                raise HumanWorkspaceAccessDenied("Worker nao pode aprovar proposta de trajetoria")
++            pending = self.get_trajectory_proposal(proposal_id)
++            if not pending:
++                raise ValueError("Proposta nao encontrada")
++            task_row = self.db.execute("SELECT project FROM tasks WHERE id=?", (pending.task_id,)).fetchone()
++            grant_body = self._require_human_grant(
++                _human_authority.OP_DAG_APPROVE,
++                project=(task_row["project"] if task_row else None),
++                grant=human_grant,
++            )
++            if grant_body is not None:
++                notes = (notes + " " if notes else "") + f"[concessao humana {grant_body['grant_id']}]"
+ 
+         with self.transaction():
+             p = self.get_trajectory_proposal(proposal_id)
+@@ -2955,6 +3000,8 @@
+         record_id: Optional[str] = None,
+     ) -> ExperienceRecord:
+         """Record an auditable experience / lesson learned."""
++        if str(author) == "human" or str(visibility) == "private_human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project=project_id)
+         return self.experience_store.record_experience(
+             project_id=project_id,
+             problem_pattern=problem_pattern,
+@@ -2977,6 +3024,8 @@
+         caller_authorized_projects: Optional[List[str]] = None,
+     ) -> Optional[ExperienceRecord]:
+         """Fetch experience record with privacy gating and scope bounding."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project="*")
+         return self.experience_store.get_experience(
+             record_id,
+             caller_role=caller_role,
+@@ -2996,6 +3045,8 @@
+         limit: int = 10,
+     ) -> List[ExperienceRecord]:
+         """Deterministic experience search with privacy gating and token ranking."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project=project_id or "*")
+         return self.experience_store.find_experiences(
+             project_id=project_id,
+             query_text=query_text,
+@@ -3017,6 +3068,8 @@
+ 
+     def get_insight(self, insight_id: str, caller_role: str = "agent") -> Optional[Insight]:
+         """Fetch insight by ID with privacy gating."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project="*")
+         return self.insight_engine.get_insight(insight_id, caller_role=caller_role)
+ 
+     def list_incubator(
+@@ -3029,6 +3082,8 @@
+         limit: int = 50,
+     ) -> List[Insight]:
+         """List incubating insights respecting privacy and project authorization."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project=project_id)
+         return self.insight_engine.list_incubator(
+             project_id=project_id,
+             status=status,
+@@ -3046,6 +3101,8 @@
+         caller_role: str = "human",
+     ) -> Insight:
+         """Update incubation status of an insight."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project="*")
+         return self.insight_engine.update_insight_status(
+             insight_id=insight_id,
+             new_status=new_status,
+@@ -3061,6 +3118,8 @@
+         caller_authorized_projects: Optional[List[str]] = None,
+     ) -> List[Insight]:
+         """Fetch incubating insights relevant for contextual suggestion."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project=project_id)
+         return self.insight_engine.get_contextual_insights(
+             project_id=project_id,
+             task_id=task_id,
+@@ -3076,6 +3135,8 @@
+         caller_authorized_projects: Optional[List[str]] = None,
+     ) -> List[Dict[str, Any]]:
+         """Evaluate which incubating ideas in project have gained relevance since last work."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project=project_id)
+         return self.insight_engine.evaluate_incubator_relevance(
+             project_id=project_id,
+             since_timestamp=since_timestamp,
+@@ -3097,6 +3158,8 @@
+         caller_role: str = "human",
+     ) -> TrajectoryProposal:
+         """Promote an incubating insight into a trajectory proposal with collision safety."""
++        if caller_role == "human":
++            self._require_human_grant(_human_authority.OP_MEMORY_HUMAN, project="*")
+         return self.insight_engine.promote_to_trajectory_proposal(
+             store=self,
+             insight_id=insight_id,

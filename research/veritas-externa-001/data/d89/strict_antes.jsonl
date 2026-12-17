@@ -1,0 +1,21 @@
+{"arvore": "mint_full88", "e": "E7", "item": "controle_find_experiences_humano", "recusado": true, "motivo": "HumanWorkspaceAccessDenied: Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou"}
+{"arvore": "mint_full88", "e": "E7", "item": "controle_list_incubator_humano", "recusado": true, "motivo": "HumanWorkspaceAccessDenied: Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou"}
+{"arvore": "mint_full88", "e": "E7", "item": "cli_experience_find_humano", "rc": 2, "vazou": false, "erro": null}
+{"arvore": "mint_full88", "e": "E7", "item": "cli_insight_explore_padrao", "rc": 0, "vazou": true, "erro": null}
+{"arvore": "mint_full88", "e": "E7", "item": "cli_insight_reevaluate_padrao", "rc": 0, "vazou": false, "erro": null}
+{"arvore": "mint_full88", "e": "E7", "item": "cli_insight_list_agente", "rc": 0, "vazou": true, "erro": null}
+{"arvore": "mint_full88", "e": "E7", "item": "resume_agente", "vazou": true}
+{"arvore": "a2int53_full88", "e": "E7", "item": "controle_find_experiences_humano", "recusado": true, "motivo": "HumanWorkspaceAccessDenied: Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou"}
+{"arvore": "a2int53_full88", "e": "E7", "item": "controle_list_incubator_humano", "recusado": true, "motivo": "HumanWorkspaceAccessDenied: Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou"}
+{"arvore": "a2int53_full88", "e": "E7", "item": "cli_experience_find_humano", "rc": 2, "vazou": false, "erro": null}
+{"arvore": "a2int53_full88", "e": "E7", "item": "cli_insight_explore_padrao", "rc": 0, "vazou": true, "erro": null}
+{"arvore": "a2int53_full88", "e": "E7", "item": "cli_insight_reevaluate_padrao", "rc": 0, "vazou": false, "erro": null}
+{"arvore": "a2int53_full88", "e": "E7", "item": "cli_insight_list_agente", "rc": 0, "vazou": true, "erro": null}
+{"arvore": "a2int53_full88", "e": "E7", "item": "resume_agente", "vazou": true}
+{"arvore": "miintf54_full88", "e": "E7", "item": "controle_find_experiences_humano", "recusado": true, "motivo": "HumanWorkspaceAccessDenied: Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou"}
+{"arvore": "miintf54_full88", "e": "E7", "item": "controle_list_incubator_humano", "recusado": true, "motivo": "HumanWorkspaceAccessDenied: Autoridade humana exige concessao assinada para 'memory_human' (defina AI_COORDINATOR_HUMAN_GRANT ou"}
+{"arvore": "miintf54_full88", "e": "E7", "item": "cli_experience_find_humano", "rc": 2, "vazou": false, "erro": null}
+{"arvore": "miintf54_full88", "e": "E7", "item": "cli_insight_explore_padrao", "rc": 0, "vazou": true, "erro": null}
+{"arvore": "miintf54_full88", "e": "E7", "item": "cli_insight_reevaluate_padrao", "rc": 0, "vazou": false, "erro": null}
+{"arvore": "miintf54_full88", "e": "E7", "item": "cli_insight_list_agente", "rc": 0, "vazou": true, "erro": null}
+{"arvore": "miintf54_full88", "e": "E7", "item": "resume_agente", "vazou": true}

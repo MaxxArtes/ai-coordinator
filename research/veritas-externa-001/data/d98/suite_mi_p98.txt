@@ -1,0 +1,58 @@
+........................................................................ [  4%]
+........ss..................................................s.........ss [  9%]
+................................................s....................... [ 14%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+........s...ss.......................................................... [ 28%]
+........................................................................ [ 33%]
+............................................s........................... [ 37%]
+....................ss......................F.....F.............s....... [ 42%]
+.ss..............s..............s..................ss.......s..... [ 46%]
+.............................................s...............s.......... [ 51%]
+......ss...............................................................s [ 56%]
+.......................s.....................s.......................... [ 61%]
+.s...................................................................... [ 65%]
+........................................................................ [ 70%]
+.......................................................................s [ 75%]
+....................s.s....ssss..ss..........s.......................... [ 79%]
+........................................................................ [ 84%]
+.........................................s................................................................................. [ 92%]
+....s..........sssssssssssssssssss...................................... [ 97%]
+........................s.....s........                                  [100%]
+=================================== FAILURES ===================================
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=============================== warnings summary ===============================
+tests/test_phase4c24_adversarial_recovery.py: 14 warnings
+  /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=28835) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+2 failed, 1461 passed, 61 skipped, 14 warnings, 27 subtests passed in 85.84s (0:01:25)

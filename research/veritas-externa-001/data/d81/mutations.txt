@@ -1,0 +1,10 @@
+M1 passo sem base: pega (3 failed, 5 passed in 1.96s)
+M2 base ignorada no ajudante: pega (4 failed, 4 passed in 2.13s)
+M3 base so no alvo: pega (4 failed, 4 passed in 2.06s)
+M4 base so no plano: pega (3 failed, 5 passed in 1.88s)
+M5 raiz volta a bloquear: pega (1 failed, 7 passed in 1.86s)
+M6 prefixo sem separador: pega (1 failed, 7 passed in 1.94s)
+M7 sem realpath: pega (2 failed, 6 passed in 2.05s)
+M8 base no lugar do cwd mesmo sem base: pega (1 failed, 7 passed in 1.98s)
+M9 enfraquecimento sem base: pega (1 failed, 7 passed in 2.17s)
+total: 9/9 pegas

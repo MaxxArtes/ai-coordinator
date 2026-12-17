@@ -1,0 +1,228 @@
+{
+ "tree": "/home/claude/mi",
+ "trials": [
+  {
+   "seed": 1,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 1,
+   "kind": "flip",
+   "class": "recusa_OperationalError",
+   "detail": "OperationalError: Could not decode to UTF-8 column 'type' with text 'IN�EGER'",
+   "tasks_bad": null
+  },
+  {
+   "seed": 2,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 2,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 3
+  },
+  {
+   "seed": 3,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 3,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (idx_resource_ledger_status) - no such column: status",
+   "tasks_bad": null
+  },
+  {
+   "seed": 4,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 4,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 1
+  },
+  {
+   "seed": 5,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 5,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 91: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 6,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 6,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (knowledge_validity) - unknown column \"entry_id\" in foreign key definition",
+   "tasks_bad": null
+  },
+  {
+   "seed": 7,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 7,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (idx_human_inbox_converted_task)",
+   "tasks_bad": null
+  },
+  {
+   "seed": 8,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 8,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (idx_tb_tokens_task) - no such column: task_id",
+   "tasks_bad": null
+  },
+  {
+   "seed": 9,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 9,
+   "kind": "flip",
+   "class": "recusa_OperationalError",
+   "detail": "OperationalError: Could not decode to UTF-8 column 'type' with text '�NTEGER'",
+   "tasks_bad": null
+  },
+  {
+   "seed": 10,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 10,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (knowledge_migrations_no_delete) - near \"SELECT\": syntax error",
+   "tasks_bad": null
+  },
+  {
+   "seed": 11,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 11,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 2
+  },
+  {
+   "seed": 12,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 12,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 2
+  },
+  {
+   "seed": 13,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 13,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9d in position 52: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 14,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 14,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa0 in position 35: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 15,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 15,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 1
+  }
+ ],
+ "pages": 125,
+ "summary": {
+  "pages": {
+   "abre_e_quebra_depois": 7,
+   "recusa_DatabaseError": 8
+  },
+  "flip": {
+   "recusa_OperationalError": 2,
+   "abre_ok_com_tarefas_ruins": 5,
+   "recusa_DatabaseError": 5,
+   "recusa_UnicodeDecodeError": 3
+  }
+ }
+}

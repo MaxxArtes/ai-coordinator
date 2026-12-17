@@ -1,0 +1,158 @@
+diff -ru -x __pycache__ mi/src/ai_coordinator/external_reconcile.py md/src/ai_coordinator/external_reconcile.py
+--- a/src/ai_coordinator/external_reconcile.py	2026-12-16 22:12:29.424862680 +0000
++++ b/src/ai_coordinator/external_reconcile.py	2026-12-17 00:43:12.017799643 +0000
+@@ -10,12 +10,40 @@
+ from __future__ import annotations
+ 
+ import os
++import threading
++import time
++from contextlib import contextmanager
+ from typing import Callable, Dict, Iterable, Optional
+ 
+ from .resource_ledger import ResourceLedger, ResourceState, ResourceType
+ 
+ ENV_FLAG = "AI_COORDINATOR_EXTERNAL_RECONCILE"
+ 
++# P-D17: arrendamento com ficha de cerca e marca de envio por recurso.
++LEASE_BUSY = "lease_busy"
++FENCED_OUT = "fenced_out"
++_LEASE_DDL = (
++    "CREATE TABLE IF NOT EXISTS external_compensation_lease("
++    "resource_id TEXT PRIMARY KEY, owner TEXT NOT NULL, token INTEGER NOT NULL, "
++    "expires_at REAL NOT NULL, sent_at REAL)"
++)
++
++
++@contextmanager
++def _immediate(db):
++    """Transação com trava de escrita. Dentro de uma transação do chamador, usa a dele."""
++    if db.in_transaction:
++        yield
++        return
++    db.execute("BEGIN IMMEDIATE")
++    try:
++        yield
++    except BaseException:
++        db.rollback()
++        raise
++    else:
++        db.commit()
++
+ 
+ def enabled(env: Optional[Dict[str, str]] = None) -> bool:
+     return (env if env is not None else os.environ).get(ENV_FLAG, "0") == "1"
+@@ -51,21 +79,74 @@
+     compensate: Callable[[str], None],
+     is_compensated: Callable[[str], bool],
+     authorized: bool = False,
++    *,
++    owner: Optional[str] = None,
++    lease_s: float = 30.0,
++    resend_after_s: float = 0.5,
++    clock: Callable[[], float] = time.time,
+ ) -> str:
+-    """Retorna o estado final. Nunca grava COMPENSATED sem confirmação do destino."""
+-    rec = ledger.prepare_compensation(resource_id, authorized=authorized)
++    """Retorna o estado final. Nunca grava COMPENSATED sem confirmação do destino.
++
++    P-D17: (1) só um reconciliador por recurso, com arrendamento e ficha de cerca;
++    (2) pergunta ao destino antes de compensar; (3) grava a marca de envio antes de chamar e
++    não reenvia antes de resend_after_s; (4) só grava COMPENSATED se a ficha ainda for a vigente.
++    Devolve LEASE_BUSY se outro dono tem o arrendamento e FENCED_OUT se a ficha foi tomada.
++    Sem owner, o dono é este processo e esta thread."""
++    if owner is None:
++        owner = f"{os.getpid()}:{threading.get_ident()}"
++    db = ledger.db
++    with _immediate(db):
++        db.execute(_LEASE_DDL)
++        row = db.execute(
++            "SELECT owner, token, expires_at, sent_at FROM external_compensation_lease WHERE resource_id=?",
++            (resource_id,),
++        ).fetchone()
++        now = clock()
++        if row and row[2] > now and row[0] != owner:
++            return LEASE_BUSY
++        token = (row[1] + 1) if row else 1
++        sent_at = row[3] if row else None
++        db.execute(
++            "INSERT INTO external_compensation_lease(resource_id, owner, token, expires_at, sent_at) "
++            "VALUES(?,?,?,?,?) ON CONFLICT(resource_id) DO UPDATE SET owner=excluded.owner, "
++            "token=excluded.token, expires_at=excluded.expires_at",
++            (resource_id, owner, token, now + lease_s, sent_at),
++        )
++        rec = ledger.prepare_compensation(resource_id, authorized=authorized)
+     if rec.status == ResourceState.COMPENSATED:
+         return rec.status
+     if rec.resource_type != ResourceType.EXTERNAL:
+         raise ValueError("compensate_external aceita apenas recursos EXTERNAL")
++    key = rec.idempotency_key
+     try:
+-        compensate(rec.idempotency_key)
+-        ok = bool(is_compensated(rec.idempotency_key))
++        ok = bool(is_compensated(key))
++        if not ok:
++            if sent_at is None or clock() - sent_at > resend_after_s:
++                with _immediate(db):
++                    cur = db.execute(
++                        "UPDATE external_compensation_lease SET sent_at=? WHERE resource_id=? AND token=?",
++                        (clock(), resource_id, token),
++                    )
++                    if cur.rowcount != 1:
++                        return FENCED_OUT
++                compensate(key)
++            ok = bool(is_compensated(key))
+     except Exception:
+         ok = False
+     if not ok:
+         return ResourceState.COMPENSATION_PENDING
+-    return ledger.apply_compensation_step(resource_id, authorized=authorized).status
++    with _immediate(db):
++        cur = db.execute(
++            "SELECT token FROM external_compensation_lease WHERE resource_id=?", (resource_id,)
++        ).fetchone()
++        if not cur or cur[0] != token:
++            return FENCED_OUT
++        status = ledger.apply_compensation_step(resource_id, authorized=authorized).status
++        db.execute(
++            "UPDATE external_compensation_lease SET expires_at=0 WHERE resource_id=? AND token=?",
++            (resource_id, token),
++        )
++    return status
+ 
+ 
+ def summarize(records: Iterable) -> Dict[str, int]:
+diff -ru -x __pycache__ mi/src/ai_coordinator/resource_ledger.py md/src/ai_coordinator/resource_ledger.py
+--- a/src/ai_coordinator/resource_ledger.py	2026-12-16 22:12:28.983941783 +0000
++++ b/src/ai_coordinator/resource_ledger.py	2026-12-17 00:43:12.017242244 +0000
+@@ -249,6 +249,18 @@
+         if existing:
+             return ResourceRecord.from_row(existing)
+ 
++        # P-D17: tarefa concluída não recebe intenção nova de efeito externo.
++        if resource_type == ResourceType.EXTERNAL:
++            has_tasks = self.db.execute(
++                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='tasks'"
++            ).fetchone()
++            if has_tasks:
++                task_row = self.db.execute("SELECT status FROM tasks WHERE id=?", (task_id,)).fetchone()
++                if task_row and task_row[0] in ("complete", "cancelled"):
++                    raise ResourceLedgerError(
++                        f"Tarefa {task_id} esta '{task_row[0]}': intencao externa recusada"
++                    )
++
+         # Compute pre_hash for files if modifying and pre_hash is omitted
+         captured_pre_hash = pre_hash
+         if metadata is None:
+@@ -341,6 +353,11 @@
+             raise ResourceLedgerError(f"Recurso {resource_id} nao encontrado no ledger")
+ 
+         rec = ResourceRecord.from_row(row)
++        # P-D17: um ACK atrasado não pode desfazer uma compensação nem pular estados.
++        if rec.status not in (ResourceState.INTENT_RECORDED, ResourceState.UNCERTAIN, ResourceState.APPLIED):
++            raise ResourceLedgerError(
++                f"Recurso {resource_id} em '{rec.status}' nao pode ser confirmado como aplicado"
++            )
+         captured_post_hash = post_hash
+ 
+         # For files: if post_hash is omitted, compute directly from disk

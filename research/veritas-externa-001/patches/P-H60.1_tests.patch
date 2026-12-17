@@ -1,0 +1,24 @@
+--- mh60/tests/test_h60_mcp_grant.py	2026-12-17 03:55:37.871920435 +0000
++++ mh601/tests/test_h60_mcp_grant.py	2026-12-17 04:00:11.326289797 +0000
+@@ -114,10 +114,18 @@
+     ok, text, _ = _call(server, "delegate_to_worker", args)
+     assert not ok and "mcp_delegate" in text
+     use(_grant(key, [ha.OP_MCP_DELEGATE], projects=[a], gid="d2", max_uses={ha.OP_MCP_DELEGATE: 2}))
+-    for _ in range(2):
++    for _ in range(3):  # categoria inexistente nao gasta uso (D60-1)
+         ok, text, _ = _call(server, "delegate_to_worker", args)
+-        assert not ok and "Categoria desconhecida" in text  # passou pelo portao; falha antes de qualquer chamada externa
+-    ok, text, _ = _call(server, "delegate_to_worker", args)
++        assert not ok and "Categoria desconhecida" in text
++    from ai_coordinator.api import Coordinator
++    with Coordinator() as c:
++        _ha_consume = ha.consume
++        body = ha.load_grant()["body"]
++        assert _ha_consume(c.store, body, ha.OP_MCP_DELEGATE) == 1
++        assert _ha_consume(c.store, body, ha.OP_MCP_DELEGATE) == 0
++        real_category = sorted(c.config["routes"])[0]
++    # categoria real, mas a concessao ja esgotou: recusa antes de qualquer chamada externa
++    ok, text, _ = _call(server, "delegate_to_worker", dict(args, category=real_category))
+     assert not ok and "esgotou" in text
+ 
+ 

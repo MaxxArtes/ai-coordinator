@@ -1,0 +1,132 @@
+{"arvore": "mint_full101", "rodada": "R1", "caso": "opencode_custo_nan", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "opencode_custo_negativo", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "opencode_custo_inf", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "opencode_tokens_bool", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "opencode_tokens_negativos", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "opencode_controle", "usage_cost": 0.03, "usage_tokens": 30, "agregado_cost": 0.031, "agregado_tokens": 35, "status": "complete"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "claude_custo_nan", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "claude_custo_negativo", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "mint_full101", "rodada": "R1", "caso": "claude_controle", "usage_cost": 0.01, "agregado_cost": 0.01, "status": "complete"}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "controle_mais_barato_primeiro", "primeiro": "barato/y", "linhas": ["| barato/y | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |"]}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "custo_negativo_passa_na_frente", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| negativo/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "custo_nan_depois", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "custo_nan_antes", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "custo_nan_tres", "primeiro": "barato/x", "linhas": ["| barato/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/z | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "tempo_negativo", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 2.00 | 100 | 0.01 |", "| tempo/y | 1 | 1 | 4.00 | n/d | 100 | 0.01 |"]}
+{"arvore": "mint_full101", "rodada": "R2", "caso": "tokens_bool", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| bool/y | 1 | 1 | 4.00 | 1.00 | 0 | 0.01 |"]}
+{"arvore": "mint_full101", "rodada": "R3", "caso": "json_nan", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "mint_full101", "rodada": "R3", "caso": "json_infinity", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "mint_full101", "rodada": "R3", "caso": "json_chave_repetida", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "mint_full101", "rodada": "R3", "caso": "json_controle", "resultado": "aceito", "saida": "{\"aprovado\": true}", "json_estrito": true}
+{"arvore": "mint_full101", "rodada": "R4", "caso": "E2E_custo_nan", "status": "complete", "cost": null, "tokens": 12, "contabilidade": "partial"}
+{"arvore": "mint_full101", "rodada": "R4", "caso": "E2E_controle", "status": "complete", "cost": 0.002, "tokens": 12, "contabilidade": "complete"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "opencode_custo_nan", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "opencode_custo_negativo", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "opencode_custo_inf", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "opencode_tokens_bool", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "opencode_tokens_negativos", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "opencode_controle", "usage_cost": 0.03, "usage_tokens": 30, "agregado_cost": 0.031, "agregado_tokens": 35, "status": "complete"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "claude_custo_nan", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "claude_custo_negativo", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R1", "caso": "claude_controle", "usage_cost": 0.01, "agregado_cost": 0.01, "status": "complete"}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "controle_mais_barato_primeiro", "primeiro": "barato/y", "linhas": ["| barato/y | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |"]}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "custo_negativo_passa_na_frente", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| negativo/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "custo_nan_depois", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "custo_nan_antes", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "custo_nan_tres", "primeiro": "barato/x", "linhas": ["| barato/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/z | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "tempo_negativo", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 2.00 | 100 | 0.01 |", "| tempo/y | 1 | 1 | 4.00 | n/d | 100 | 0.01 |"]}
+{"arvore": "a2int53_full101", "rodada": "R2", "caso": "tokens_bool", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| bool/y | 1 | 1 | 4.00 | 1.00 | 0 | 0.01 |"]}
+{"arvore": "a2int53_full101", "rodada": "R3", "caso": "json_nan", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "a2int53_full101", "rodada": "R3", "caso": "json_infinity", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "a2int53_full101", "rodada": "R3", "caso": "json_chave_repetida", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "a2int53_full101", "rodada": "R3", "caso": "json_controle", "resultado": "aceito", "saida": "{\"aprovado\": true}", "json_estrito": true}
+{"arvore": "a2int53_full101", "rodada": "R4", "caso": "E2E_custo_nan", "status": "complete", "cost": null, "tokens": 12, "contabilidade": "partial"}
+{"arvore": "a2int53_full101", "rodada": "R4", "caso": "E2E_controle", "status": "complete", "cost": 0.002, "tokens": 12, "contabilidade": "complete"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "opencode_custo_nan", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "opencode_custo_negativo", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "opencode_custo_inf", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "opencode_tokens_bool", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "opencode_tokens_negativos", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "opencode_controle", "usage_cost": 0.03, "usage_tokens": 30, "agregado_cost": 0.031, "agregado_tokens": 35, "status": "complete"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "claude_custo_nan", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "claude_custo_negativo", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R1", "caso": "claude_controle", "usage_cost": 0.01, "agregado_cost": 0.01, "status": "complete"}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "controle_mais_barato_primeiro", "primeiro": "barato/y", "linhas": ["| barato/y | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |"]}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "custo_negativo_passa_na_frente", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| negativo/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "custo_nan_depois", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "custo_nan_antes", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "custo_nan_tres", "primeiro": "barato/x", "linhas": ["| barato/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/z | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "tempo_negativo", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 2.00 | 100 | 0.01 |", "| tempo/y | 1 | 1 | 4.00 | n/d | 100 | 0.01 |"]}
+{"arvore": "miintf54_full101", "rodada": "R2", "caso": "tokens_bool", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| bool/y | 1 | 1 | 4.00 | 1.00 | 0 | 0.01 |"]}
+{"arvore": "miintf54_full101", "rodada": "R3", "caso": "json_nan", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "miintf54_full101", "rodada": "R3", "caso": "json_infinity", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "miintf54_full101", "rodada": "R3", "caso": "json_chave_repetida", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "miintf54_full101", "rodada": "R3", "caso": "json_controle", "resultado": "aceito", "saida": "{\"aprovado\": true}", "json_estrito": true}
+{"arvore": "miintf54_full101", "rodada": "R4", "caso": "E2E_custo_nan", "status": "complete", "cost": null, "tokens": 12, "contabilidade": "partial"}
+{"arvore": "miintf54_full101", "rodada": "R4", "caso": "E2E_controle", "status": "complete", "cost": 0.002, "tokens": 12, "contabilidade": "complete"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "opencode_custo_nan", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "opencode_custo_negativo", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "opencode_custo_inf", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "opencode_tokens_bool", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "opencode_tokens_negativos", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "opencode_controle", "usage_cost": 0.03, "usage_tokens": 30, "agregado_cost": 0.031, "agregado_tokens": 35, "status": "complete"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "claude_custo_nan", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "claude_custo_negativo", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "m_p101", "rodada": "R1", "caso": "claude_controle", "usage_cost": 0.01, "agregado_cost": 0.01, "status": "complete"}
+{"arvore": "m_p101", "rodada": "R2", "caso": "controle_mais_barato_primeiro", "primeiro": "barato/y", "linhas": ["| barato/y | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |"]}
+{"arvore": "m_p101", "rodada": "R2", "caso": "custo_negativo_passa_na_frente", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| negativo/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "m_p101", "rodada": "R2", "caso": "custo_nan_depois", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "m_p101", "rodada": "R2", "caso": "custo_nan_antes", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "m_p101", "rodada": "R2", "caso": "custo_nan_tres", "primeiro": "barato/x", "linhas": ["| barato/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/z | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "m_p101", "rodada": "R2", "caso": "tempo_negativo", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 2.00 | 100 | 0.01 |", "| tempo/y | 1 | 1 | 4.00 | n/d | 100 | 0.01 |"]}
+{"arvore": "m_p101", "rodada": "R2", "caso": "tokens_bool", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| bool/y | 1 | 1 | 4.00 | 1.00 | 0 | 0.01 |"]}
+{"arvore": "m_p101", "rodada": "R3", "caso": "json_nan", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "m_p101", "rodada": "R3", "caso": "json_infinity", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "m_p101", "rodada": "R3", "caso": "json_chave_repetida", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "m_p101", "rodada": "R3", "caso": "json_controle", "resultado": "aceito", "saida": "{\"aprovado\": true}", "json_estrito": true}
+{"arvore": "m_p101", "rodada": "R4", "caso": "E2E_custo_nan", "status": "complete", "cost": null, "tokens": 12, "contabilidade": "partial"}
+{"arvore": "m_p101", "rodada": "R4", "caso": "E2E_controle", "status": "complete", "cost": 0.002, "tokens": 12, "contabilidade": "complete"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "opencode_custo_nan", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "opencode_custo_negativo", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "opencode_custo_inf", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "opencode_tokens_bool", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "opencode_tokens_negativos", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "opencode_controle", "usage_cost": 0.03, "usage_tokens": 30, "agregado_cost": 0.031, "agregado_tokens": 35, "status": "complete"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "claude_custo_nan", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "claude_custo_negativo", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "a2_p101", "rodada": "R1", "caso": "claude_controle", "usage_cost": 0.01, "agregado_cost": 0.01, "status": "complete"}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "controle_mais_barato_primeiro", "primeiro": "barato/y", "linhas": ["| barato/y | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |"]}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "custo_negativo_passa_na_frente", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| negativo/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "custo_nan_depois", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "custo_nan_antes", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "custo_nan_tres", "primeiro": "barato/x", "linhas": ["| barato/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/z | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "tempo_negativo", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 2.00 | 100 | 0.01 |", "| tempo/y | 1 | 1 | 4.00 | n/d | 100 | 0.01 |"]}
+{"arvore": "a2_p101", "rodada": "R2", "caso": "tokens_bool", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| bool/y | 1 | 1 | 4.00 | 1.00 | 0 | 0.01 |"]}
+{"arvore": "a2_p101", "rodada": "R3", "caso": "json_nan", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "a2_p101", "rodada": "R3", "caso": "json_infinity", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "a2_p101", "rodada": "R3", "caso": "json_chave_repetida", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "a2_p101", "rodada": "R3", "caso": "json_controle", "resultado": "aceito", "saida": "{\"aprovado\": true}", "json_estrito": true}
+{"arvore": "a2_p101", "rodada": "R4", "caso": "E2E_custo_nan", "status": "complete", "cost": null, "tokens": 12, "contabilidade": "partial"}
+{"arvore": "a2_p101", "rodada": "R4", "caso": "E2E_controle", "status": "complete", "cost": 0.002, "tokens": 12, "contabilidade": "complete"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "opencode_custo_nan", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "opencode_custo_negativo", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "opencode_custo_inf", "usage_cost": null, "usage_tokens": 10, "agregado_cost": 0.001, "agregado_tokens": 15, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "opencode_tokens_bool", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "opencode_tokens_negativos", "usage_cost": 0.01, "usage_tokens": null, "agregado_cost": 0.011, "agregado_tokens": 5, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "opencode_controle", "usage_cost": 0.03, "usage_tokens": 30, "agregado_cost": 0.031, "agregado_tokens": 35, "status": "complete"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "claude_custo_nan", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "claude_custo_negativo", "usage_cost": null, "agregado_cost": null, "status": "partial"}
+{"arvore": "mi_p101", "rodada": "R1", "caso": "claude_controle", "usage_cost": 0.01, "agregado_cost": 0.01, "status": "complete"}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "controle_mais_barato_primeiro", "primeiro": "barato/y", "linhas": ["| barato/y | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |"]}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "custo_negativo_passa_na_frente", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| negativo/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "custo_nan_depois", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "custo_nan_antes", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "custo_nan_tres", "primeiro": "barato/x", "linhas": ["| barato/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| caro/z | 1 | 1 | 4.00 | 1.00 | 100 | 0.05 |", "| nan/y | 1 | 1 | 4.00 | 1.00 | 100 | n/d |"]}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "tempo_negativo", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 2.00 | 100 | 0.01 |", "| tempo/y | 1 | 1 | 4.00 | n/d | 100 | 0.01 |"]}
+{"arvore": "mi_p101", "rodada": "R2", "caso": "tokens_bool", "primeiro": "honesto/x", "linhas": ["| honesto/x | 1 | 1 | 4.00 | 1.00 | 100 | 0.01 |", "| bool/y | 1 | 1 | 4.00 | 1.00 | 0 | 0.01 |"]}
+{"arvore": "mi_p101", "rodada": "R3", "caso": "json_nan", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "mi_p101", "rodada": "R3", "caso": "json_infinity", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "mi_p101", "rodada": "R3", "caso": "json_chave_repetida", "resultado": "recusado", "erro": "Invalid output: JSON invalido"}
+{"arvore": "mi_p101", "rodada": "R3", "caso": "json_controle", "resultado": "aceito", "saida": "{\"aprovado\": true}", "json_estrito": true}
+{"arvore": "mi_p101", "rodada": "R4", "caso": "E2E_custo_nan", "status": "complete", "cost": null, "tokens": 12, "contabilidade": "partial"}
+{"arvore": "mi_p101", "rodada": "R4", "caso": "E2E_controle", "status": "complete", "cost": 0.002, "tokens": 12, "contabilidade": "complete"}

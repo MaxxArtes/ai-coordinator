@@ -1,0 +1,96 @@
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": false, "erro": "DagValidationError", "nos_enviados": 3, "arvore": "mint_full99"}
+{"caso": "R1_duplicado_some_passo", "aceito": false, "erro": "DagValidationError", "nos_enviados": 2, "arvore": "mint_full99"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mint_full99"}
+{"caso": "R1_proposta_duplicada", "aceito": false, "erro": "DagValidationError", "arvore": "mint_full99"}
+{"caso": "R2_chave_diferente_do_id", "aceito": false, "erro": "DagValidationError", "arvore": "mint_full99"}
+{"caso": "R3_status_maiusculo", "aceito": false, "erro": "DagValidationError", "arvore": "mint_full99"}
+{"caso": "R3_status_inventado", "aceito": false, "erro": "DagValidationError", "arvore": "mint_full99"}
+{"caso": "R3_titulo_vazio", "aceito": false, "erro": "DagValidationError", "arvore": "mint_full99"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "mint_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mint_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mint_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mint_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mint_full99"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "CycleDetectedError", "arvore": "mint_full99"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.04, "arvore": "mint_full99"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 0.47, "arvore": "mint_full99"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": false, "erro": "DagValidationError", "nos_enviados": 3, "arvore": "a2int53_full99"}
+{"caso": "R1_duplicado_some_passo", "aceito": false, "erro": "DagValidationError", "nos_enviados": 2, "arvore": "a2int53_full99"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2int53_full99"}
+{"caso": "R1_proposta_duplicada", "aceito": false, "erro": "DagValidationError", "arvore": "a2int53_full99"}
+{"caso": "R2_chave_diferente_do_id", "aceito": false, "erro": "DagValidationError", "arvore": "a2int53_full99"}
+{"caso": "R3_status_maiusculo", "aceito": false, "erro": "DagValidationError", "arvore": "a2int53_full99"}
+{"caso": "R3_status_inventado", "aceito": false, "erro": "DagValidationError", "arvore": "a2int53_full99"}
+{"caso": "R3_titulo_vazio", "aceito": false, "erro": "DagValidationError", "arvore": "a2int53_full99"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "a2int53_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2int53_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2int53_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2int53_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2int53_full99"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "CycleDetectedError", "arvore": "a2int53_full99"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.05, "arvore": "a2int53_full99"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 0.4, "arvore": "a2int53_full99"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": false, "erro": "DagValidationError", "nos_enviados": 3, "arvore": "miintf54_full99"}
+{"caso": "R1_duplicado_some_passo", "aceito": false, "erro": "DagValidationError", "nos_enviados": 2, "arvore": "miintf54_full99"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "miintf54_full99"}
+{"caso": "R1_proposta_duplicada", "aceito": false, "erro": "DagValidationError", "arvore": "miintf54_full99"}
+{"caso": "R2_chave_diferente_do_id", "aceito": false, "erro": "DagValidationError", "arvore": "miintf54_full99"}
+{"caso": "R3_status_maiusculo", "aceito": false, "erro": "DagValidationError", "arvore": "miintf54_full99"}
+{"caso": "R3_status_inventado", "aceito": false, "erro": "DagValidationError", "arvore": "miintf54_full99"}
+{"caso": "R3_titulo_vazio", "aceito": false, "erro": "DagValidationError", "arvore": "miintf54_full99"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "miintf54_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "miintf54_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "miintf54_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "miintf54_full99"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "miintf54_full99"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "CycleDetectedError", "arvore": "miintf54_full99"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.05, "arvore": "miintf54_full99"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 0.45, "arvore": "miintf54_full99"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": false, "erro": "DagValidationError", "nos_enviados": 3, "arvore": "m_p99"}
+{"caso": "R1_duplicado_some_passo", "aceito": false, "erro": "DagValidationError", "nos_enviados": 2, "arvore": "m_p99"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "m_p99"}
+{"caso": "R1_proposta_duplicada", "aceito": false, "erro": "DagValidationError", "arvore": "m_p99"}
+{"caso": "R2_chave_diferente_do_id", "aceito": false, "erro": "DagValidationError", "arvore": "m_p99"}
+{"caso": "R3_status_maiusculo", "aceito": false, "erro": "DagValidationError", "arvore": "m_p99"}
+{"caso": "R3_status_inventado", "aceito": false, "erro": "DagValidationError", "arvore": "m_p99"}
+{"caso": "R3_titulo_vazio", "aceito": false, "erro": "DagValidationError", "arvore": "m_p99"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "m_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m_p99"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "CycleDetectedError", "arvore": "m_p99"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.05, "arvore": "m_p99"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 0.4, "arvore": "m_p99"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": false, "erro": "DagValidationError", "nos_enviados": 3, "arvore": "a2_p99"}
+{"caso": "R1_duplicado_some_passo", "aceito": false, "erro": "DagValidationError", "nos_enviados": 2, "arvore": "a2_p99"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2_p99"}
+{"caso": "R1_proposta_duplicada", "aceito": false, "erro": "DagValidationError", "arvore": "a2_p99"}
+{"caso": "R2_chave_diferente_do_id", "aceito": false, "erro": "DagValidationError", "arvore": "a2_p99"}
+{"caso": "R3_status_maiusculo", "aceito": false, "erro": "DagValidationError", "arvore": "a2_p99"}
+{"caso": "R3_status_inventado", "aceito": false, "erro": "DagValidationError", "arvore": "a2_p99"}
+{"caso": "R3_titulo_vazio", "aceito": false, "erro": "DagValidationError", "arvore": "a2_p99"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "a2_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2_p99"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "CycleDetectedError", "arvore": "a2_p99"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.05, "arvore": "a2_p99"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 0.45, "arvore": "a2_p99"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": false, "erro": "DagValidationError", "nos_enviados": 3, "arvore": "mi_p99"}
+{"caso": "R1_duplicado_some_passo", "aceito": false, "erro": "DagValidationError", "nos_enviados": 2, "arvore": "mi_p99"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mi_p99"}
+{"caso": "R1_proposta_duplicada", "aceito": false, "erro": "DagValidationError", "arvore": "mi_p99"}
+{"caso": "R2_chave_diferente_do_id", "aceito": false, "erro": "DagValidationError", "arvore": "mi_p99"}
+{"caso": "R3_status_maiusculo", "aceito": false, "erro": "DagValidationError", "arvore": "mi_p99"}
+{"caso": "R3_status_inventado", "aceito": false, "erro": "DagValidationError", "arvore": "mi_p99"}
+{"caso": "R3_titulo_vazio", "aceito": false, "erro": "DagValidationError", "arvore": "mi_p99"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "mi_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi_p99"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi_p99"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "CycleDetectedError", "arvore": "mi_p99"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.05, "arvore": "mi_p99"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 0.5, "arvore": "mi_p99"}

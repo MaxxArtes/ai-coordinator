@@ -1,0 +1,41 @@
+[
+ {
+  "case": "I4_replay_confirm_exit",
+  "violated": false,
+  "before": "A.md",
+  "after": "A.md",
+  "error": "TerminalRunStateError",
+  "tree": "a2int"
+ },
+ {
+  "case": "I1_update_run_revives_terminal",
+  "violated": false,
+  "after": "complete",
+  "error": "TerminalRunStateError",
+  "tree": "a2int"
+ },
+ {
+  "case": "I3_revision_rollback_reenables_stale_cas",
+  "violated": false,
+  "error": "ValueError",
+  "tree": "a2int"
+ },
+ {
+  "case": "case_cancel_gap_then_result",
+  "violated": null,
+  "harness_error": "TerminalRunStateError: Execucao em estado terminal 'cancelled'; transicao para 'interrupted' recusada",
+  "tree": "a2int"
+ },
+ {
+  "case": "case_cancel_never_stops_worker",
+  "violated": null,
+  "harness_error": "ValueError: Transicao de estado invalida: identity_unknown -> complete",
+  "tree": "a2int"
+ },
+ {
+  "case": "I1_heartbeat_after_terminal",
+  "violated": false,
+  "error": "TerminalRunStateError",
+  "tree": "a2int"
+ }
+]

@@ -1,0 +1,130 @@
+--- a/src/ai_coordinator/streaming.py
++++ b/src/ai_coordinator/streaming.py
+@@ -163,11 +163,73 @@
+     stdout_bytes: int = 0
+     stderr_bytes: int = 0
+     truncated: bool = False
++    # P-W88: saida crua so em memoria, para extrair a resposta sem a limpeza dos logs
++    raw_stdout: Optional[str] = None
++    raw_stderr: Optional[str] = None
++    raw_truncated: bool = False
++
++
++# P-W88: o log sai por linha inteira, limpo pelas regras antigas e pela lista unica (P-U85).
++try:
++    from . import secret_scrub as _secret_scrub_w88
++except ImportError:  # pragma: no cover - arvore sem P-U85
++    _secret_scrub_w88 = None
++
++_KEY_TAIL_W88 = re.compile(
++    r"(?i)(?:bearer|basic|authorization|cookie|senha|passw|pwd|secret|api[_-]?key|token|private|"
++    r"sk-|sk_|gh[pousr]_|github_pat_|glpat-|xox[abpr]-|hf_|AKIA|AIza|GOCSPX-|eyJ|://)[^\n]{0,200}$"
++)
++
++
++class _LineScrubberW88:
++    """Emite so linhas completas; uma linha enorme sai em pedacos cortados antes de qualquer chave."""
++
++    def __init__(self, base: "StreamingScrubber", hold_max: int = 65_536, keep: int = 4_096):
++        self.base = base
++        self.hold_max = hold_max
++        self.keep = keep
++        self.buf = ""
++
++    def _clean(self, text: str) -> str:
++        # lista unica primeiro (nao corta valor entre aspas pela metade), depois as regras antigas
++        if _secret_scrub_w88 is not None:
++            text = _secret_scrub_w88.scrub_text(text, "[REDACTED]")
++        return self.base.scrub(text)
++
++    def feed(self, chunk: str) -> str:
++        self.buf += chunk
++        cut = self.buf.rfind("\n") + 1
++        pem = self.buf.rfind("-----BEGIN", 0, cut)
++        if pem != -1 and "PRIVATE KEY" in self.buf[pem:pem + 80] and "-----END" not in self.buf[pem:cut]:
++            cut = pem
++            if len(self.buf) - pem > self.hold_max:
++                self.buf = self.buf[pem + 10:]
++                return "[REDACTED_PRIVATE_KEY]"
++        if cut == 0 and len(self.buf) > self.hold_max:
++            limite = len(self.buf) - self.keep
++            cut = max(self.buf.rfind(c, 0, limite) for c in (" ", "\t", ",", ";")) + 1
++            m = _KEY_TAIL_W88.search(self.buf[max(0, cut - 256):cut])
++            if m:
++                cut = max(0, cut - 256) + m.start()
++            if cut <= 0:
++                cut = limite
++                self.buf = self.buf[cut:]
++                return "[REDACTED_OVERSIZED_LINE]"
++        if cut <= 0:
++            return ""
++        out, self.buf = self.buf[:cut], self.buf[cut:]
++        return self._clean(out)
++
++    def flush(self) -> str:
++        out, self.buf = self.buf, ""
++        return self._clean(out) if out else ""
+ 
+ 
+ class SafeStreamConsumer:
+     """Consumes stdout and stderr concurrently, scrubs in real time, and bounds memory."""
+ 
++    max_capture_chars = 8_388_608  # P-W88: limite da saida crua guardada para a resposta
++
+     def __init__(
+         self,
+         stdout_path: Optional[Union[str, Path]] = None,
+@@ -192,11 +254,12 @@
+         on_poll: Optional[Callable[[], None]] = None,
+     ) -> StreamConsumeResult:
+         """Concurrently read and sanitize proc stdout/stderr with timeout and memory bounds."""
+-        stdout_scrubber = StreamingScrubber(exact_secrets=self.exact_secrets)
+-        stderr_scrubber = StreamingScrubber(exact_secrets=self.exact_secrets)
++        stdout_scrubber = _LineScrubberW88(StreamingScrubber(exact_secrets=self.exact_secrets))
++        stderr_scrubber = _LineScrubberW88(StreamingScrubber(exact_secrets=self.exact_secrets))
+ 
+         stdout_acc: list[str] = []
+         stderr_acc: list[str] = []
++        raw = {"stdout": [], "stderr": [], "n_stdout": 0, "n_stderr": 0, "truncated": False}
+         counts = {"stdout": 0, "stderr": 0, "truncated": False}
+ 
+         stdout_file = self.stdout_path.open("w", encoding="utf-8", buffering=1) if self.stdout_path else None
+@@ -208,6 +271,11 @@
+                     chunk = pipe.read(self.chunk_size)
+                     if not chunk:
+                         break
++                    if raw["n_" + key] + len(chunk) <= self.max_capture_chars:
++                        raw[key].append(chunk)
++                        raw["n_" + key] += len(chunk)
++                    elif key == "stdout":
++                        raw["truncated"] = True
+                     scrubbed = scrubber.feed(chunk)
+                     if scrubbed:
+                         counts[key] += len(scrubbed)
+@@ -306,6 +374,9 @@
+         returncode = proc.returncode if proc.returncode is not None else 0
+ 
+         return StreamConsumeResult(
++            raw_stdout="".join(raw["stdout"]),
++            raw_stderr="".join(raw["stderr"]),
++            raw_truncated=raw["truncated"],
+             stdout="".join(stdout_acc),
+             stderr="".join(stderr_acc),
+             returncode=returncode,
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -367,8 +367,12 @@
+                 )
+                 store.record_heartbeat(run_id)
+                 stdout, stderr = stream_res.stdout, stream_res.stderr
+-                result = response_text(candidate["client"], stdout, final) if stream_res.returncode == 0 else ""
+-                metadata = runtime.usage(candidate['client'], stdout)
++                # P-W88: a resposta vem da saida crua; a limpa fica para logs e diagnostico
++                answer_out = stream_res.raw_stdout if getattr(stream_res, "raw_stdout", None) is not None else stdout
++                if getattr(stream_res, "raw_truncated", False) and stream_res.returncode == 0:
++                    raise ValueError("Invalid output: resposta maior que o limite de captura")
++                result = response_text(candidate["client"], answer_out, final) if stream_res.returncode == 0 else ""
++                metadata = runtime.usage(candidate['client'], answer_out)
+                 attempts[-1]['usage'] = metadata
+                 store.update_run(run_id, usage=json.dumps(metadata))
+                 if not isinstance(result, str) or not result.strip():

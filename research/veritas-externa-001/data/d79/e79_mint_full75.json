@@ -1,0 +1,621 @@
+{
+ "tree": "/home/claude/mint_full75",
+ "trials": [
+  {
+   "seed": 1,
+   "task_index": 5,
+   "field": "decisao",
+   "offset": 440281,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 2,
+   "task_index": 36,
+   "field": "decisao",
+   "offset": 452168,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 3,
+   "task_index": 10,
+   "field": "objetivo",
+   "offset": 446188,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 4,
+   "task_index": 10,
+   "field": "objetivo",
+   "offset": 446167,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 5,
+   "task_index": 26,
+   "field": "passo",
+   "offset": 448197,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 6,
+   "task_index": 33,
+   "field": "decisao",
+   "offset": 453323,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 7,
+   "task_index": 13,
+   "field": "decisao",
+   "offset": 445110,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 8,
+   "task_index": 9,
+   "field": "decisao",
+   "offset": 438764,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 9,
+   "task_index": 19,
+   "field": "decisao",
+   "offset": 442870,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 10,
+   "task_index": 24,
+   "field": "passo",
+   "offset": 448930,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 11,
+   "task_index": 19,
+   "field": "objetivo",
+   "offset": 442793,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 12,
+   "task_index": 20,
+   "field": "objetivo",
+   "offset": 450261,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 13,
+   "task_index": 11,
+   "field": "objetivo",
+   "offset": 445789,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 14,
+   "task_index": 4,
+   "field": "passo",
+   "offset": 440787,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 15,
+   "task_index": 8,
+   "field": "decisao",
+   "offset": 439125,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 16,
+   "task_index": 15,
+   "field": "passo",
+   "offset": 444495,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 17,
+   "task_index": 22,
+   "field": "objetivo",
+   "offset": 449518,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 18,
+   "task_index": 7,
+   "field": "decisao",
+   "offset": 439505,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 19,
+   "task_index": 28,
+   "field": "decisao",
+   "offset": 447318,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 20,
+   "task_index": 38,
+   "field": "passo",
+   "offset": 451575,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 21,
+   "task_index": 7,
+   "field": "objetivo",
+   "offset": 439441,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 22,
+   "task_index": 38,
+   "field": "decisao",
+   "offset": 451417,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 23,
+   "task_index": 39,
+   "field": "passo",
+   "offset": 451164,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 24,
+   "task_index": 30,
+   "field": "passo",
+   "offset": 454565,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 25,
+   "task_index": 16,
+   "field": "objetivo",
+   "offset": 443880,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 26,
+   "task_index": 31,
+   "field": "decisao",
+   "offset": 454058,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 27,
+   "task_index": 27,
+   "field": "decisao",
+   "offset": 447716,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 28,
+   "task_index": 4,
+   "field": "decisao",
+   "offset": 440664,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 29,
+   "task_index": 23,
+   "field": "passo",
+   "offset": 449309,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 30,
+   "task_index": 23,
+   "field": "objetivo",
+   "offset": 449131,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 31,
+   "task_index": 0,
+   "field": "passo",
+   "offset": 442284,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 32,
+   "task_index": 3,
+   "field": "objetivo",
+   "offset": 440929,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 33,
+   "task_index": 24,
+   "field": "passo",
+   "offset": 448943,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 34,
+   "task_index": 22,
+   "field": "passo",
+   "offset": 449712,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 35,
+   "task_index": 23,
+   "field": "passo",
+   "offset": 449333,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 36,
+   "task_index": 14,
+   "field": "objetivo",
+   "offset": 444637,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 37,
+   "task_index": 29,
+   "field": "objetivo",
+   "offset": 446893,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 38,
+   "task_index": 27,
+   "field": "objetivo",
+   "offset": 447633,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 39,
+   "task_index": 8,
+   "field": "decisao",
+   "offset": 439138,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 40,
+   "task_index": 19,
+   "field": "passo",
+   "offset": 442996,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 41,
+   "task_index": 16,
+   "field": "objetivo",
+   "offset": 443907,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 42,
+   "task_index": 27,
+   "field": "objetivo",
+   "offset": 447606,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 43,
+   "task_index": 1,
+   "field": "passo",
+   "offset": 441892,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 44,
+   "task_index": 17,
+   "field": "passo",
+   "offset": 443745,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 45,
+   "task_index": 11,
+   "field": "passo",
+   "offset": 445998,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 46,
+   "task_index": 37,
+   "field": "decisao",
+   "offset": 451792,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 47,
+   "task_index": 15,
+   "field": "objetivo",
+   "offset": 444261,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 48,
+   "task_index": 23,
+   "field": "passo",
+   "offset": 449332,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 49,
+   "task_index": 2,
+   "field": "decisao",
+   "offset": 441403,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 50,
+   "task_index": 21,
+   "field": "objetivo",
+   "offset": 449884,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 51,
+   "task_index": 10,
+   "field": "passo",
+   "offset": 446383,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 52,
+   "task_index": 11,
+   "field": "passo",
+   "offset": 445966,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 53,
+   "task_index": 26,
+   "field": "objetivo",
+   "offset": 447990,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 54,
+   "task_index": 38,
+   "field": "decisao",
+   "offset": 451417,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 55,
+   "task_index": 3,
+   "field": "decisao",
+   "offset": 441016,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 56,
+   "task_index": 36,
+   "field": "objetivo",
+   "offset": 452116,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 57,
+   "task_index": 1,
+   "field": "decisao",
+   "offset": 441780,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 58,
+   "task_index": 24,
+   "field": "decisao",
+   "offset": 448831,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 59,
+   "task_index": 9,
+   "field": "passo",
+   "offset": 438861,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  },
+  {
+   "seed": 60,
+   "task_index": 13,
+   "field": "objetivo",
+   "offset": 445035,
+   "classe": "silencioso",
+   "mudou": 1,
+   "detectou": [],
+   "outros": []
+  }
+ ],
+ "has_hash_column": false,
+ "occurrences": 120,
+ "summary": {
+  "silencioso": 60
+ },
+ "por_campo": {
+  "objetivo": {
+   "silencioso": 20
+  },
+  "passo": {
+   "silencioso": 20
+  },
+  "decisao": {
+   "silencioso": 20
+  }
+ }
+}

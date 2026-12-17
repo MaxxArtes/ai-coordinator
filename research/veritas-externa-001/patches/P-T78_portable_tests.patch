@@ -1,0 +1,40 @@
+--- a/tests/test_e63_lazy_stdlib.py	2026-12-17 05:50:50.336857373 +0000
++++ b/tests/test_e63_lazy_stdlib.py	2026-12-17 05:50:50.361991221 +0000
+@@ -18,7 +18,8 @@
+     c.main()
+ except SystemExit:
+     pass
+-heavy = sorted(m for m in sys.modules if m.split(".")[0] in ("urllib", "http", "email", "tomllib") and m != "urllib.parse")
++heavy = sorted(m for m in sys.modules if m.split(".")[0] in ("urllib", "http", "email", "tomllib") and m not in ("urllib", "urllib.parse"))
++# No Python 3.11 e 3.12 o pathlib importa urllib.parse (e o pacote urllib) ao carregar; isso nao e rede.
+ print(json.dumps(heavy))
+ '''
+ 
+--- a/tests/test_h60_mcp_grant.py	2026-12-17 05:50:50.336816660 +0000
++++ b/tests/test_h60_mcp_grant.py	2026-12-17 05:50:50.361771593 +0000
+@@ -3,10 +3,10 @@
+ import json
+ import time
+ 
+-import anyio
+ import pytest
+ 
+ pytest.importorskip("mcp")
++import anyio  # vem com o mcp; importar depois do skip
+ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+ from cryptography.hazmat.primitives import serialization
+ 
+--- a/tests/test_h65_refund.py	2026-12-17 05:50:50.336842226 +0000
++++ b/tests/test_h65_refund.py	2026-12-17 05:50:50.361935046 +0000
+@@ -3,10 +3,10 @@
+ import json
+ import time
+ 
+-import anyio
+ import pytest
+ 
+ pytest.importorskip("mcp")
++import anyio  # vem com o mcp; importar depois do skip
+ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+ from cryptography.hazmat.primitives import serialization
+ 

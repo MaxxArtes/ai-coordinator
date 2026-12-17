@@ -1,0 +1,40 @@
+--- a/src/ai_coordinator/experience.py
++++ b/src/ai_coordinator/experience.py
+@@ -13,6 +13,23 @@
+ import sqlite3
+ from typing import Any, Dict, List, Optional, Set, Tuple, Union
+ import uuid
++import os
++
++# P-E91: o coordenador e o unico escritor da memoria coletiva; worker nao grava licao.
++try:
++    from . import secret_scrub as _secret_scrub_e91
++except ImportError:  # pragma: no cover - arvore sem P-U85
++    _secret_scrub_e91 = None
++
++
++class ExperienceWriteDenied(ValueError):
++    """Gravacao de licao recusada (P-E91)."""
++
++
++def _limpa_e91(valor: Any) -> Any:
++    if _secret_scrub_e91 is None or not isinstance(valor, str):
++        return valor
++    return _secret_scrub_e91.scrub_text(valor, "[REDACTED]")
+ 
+ now = lambda: dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+ 
+@@ -206,6 +223,13 @@
+         record_id: Optional[str] = None,
+     ) -> ExperienceRecord:
+         """Create and persist an auditable experience record."""
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise ExperienceWriteDenied(
++                "Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra"
++            )
++        problem_pattern = _limpa_e91(problem_pattern)
++        solution_pattern = _limpa_e91(solution_pattern)
++        context_tags = [_limpa_e91(t) for t in (context_tags or [])]
+         rec_id = record_id or f"exp-{uuid.uuid4().hex[:12]}"
+         stamp = now()
+         tags = [str(t).strip().lower() for t in (context_tags or []) if str(t).strip()]

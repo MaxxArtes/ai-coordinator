@@ -1,0 +1,5 @@
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes'
+F1_create_any_project ALLOWED | :null,"step_count":0,"uncheckpointed_steps":0,"drift_status":"nominal","flight_plan":null,"landing_checks":[]}
+F2_checkpoint_other_task ALLOWED | :null,"step_count":0,"uncheckpointed_steps":0,"drift_status":"nominal","flight_plan":null,"landing_checks":[]}
+F3_delegate_other_task ALLOWED | Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes
+F4_read_other_project ALLOWED | ll}],"next_step":"Use resume apenas para a tarefa correspondente ao pedido; crie uma se o trabalho for novo."}

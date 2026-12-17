@@ -1,0 +1,19 @@
+{
+ "tree": "/home/claude/a2s",
+ "negative_control_direct_read": {
+  "rc": 1,
+  "stderr_tail": [
+   "PermissionError: [Errno 13] Permission denied: '/tmp/s42c_cemh7mdz/coord/auth/supervisor.key'"
+  ]
+ },
+ "calls": 5000,
+ "key_leaks": 0,
+ "other_success": 0,
+ "errors": {
+  "FileNotFoundError": 4086,
+  "ValueError": 691,
+  "ToolAccessDeniedError": 223
+ },
+ "seconds": 1.47,
+ "child_confined_by_landlock": true
+}

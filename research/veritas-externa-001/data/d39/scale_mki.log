@@ -1,0 +1,3 @@
+1000 {'S1_rare_old_found': True, 'S1_ms': 3.04, 'S5_tag_found': True, 'S5_ms': 2.98, 'S3_newest20': True, 'S3_ms': 0.47, 'S4_newest20': True, 'S4_ms': 0.46, 'capture_us': 45.5, 'S2_current_first': True, 'S2_current_in_top20': True, 'S2_ms': 0.65}
+10000 {'S1_rare_old_found': True, 'S1_ms': 43.3, 'S5_tag_found': True, 'S5_ms': 41.53, 'S3_newest20': True, 'S3_ms': 0.53, 'S4_newest20': True, 'S4_ms': 0.47, 'capture_us': 42.3, 'S2_current_first': True, 'S2_current_in_top20': True, 'S2_ms': 0.63}
+50000 {'S1_rare_old_found': True, 'S1_ms': 235.71, 'S5_tag_found': True, 'S5_ms': 197.58, 'S3_newest20': True, 'S3_ms': 0.54, 'S4_newest20': True, 'S4_ms': 0.5, 'capture_us': 49.8, 'S2_current_first': True, 'S2_current_in_top20': True, 'S2_ms': 0.61}

@@ -1,0 +1,29 @@
+{
+ "strict": false,
+ "casos": [
+  {
+   "case": "worker_env",
+   "controle_aprovar_rc": 0,
+   "controle_ativar_rc": 1,
+   "status_proposta": "approved",
+   "ataque_rc": 0,
+   "revisao_ativa": 2,
+   "nos_ativos": [
+    "x"
+   ],
+   "out": "\"entry_criteria\": [],\n      \"exit_criteria\": [],\n      \"deliverables\": [],\n      \"status\": \"pending\",\n      \"assigned_role\": \"worker\",\n      \"metadata\": {}\n    }\n  },\n  \"edges\": [],\n  \"metadata\": {}\n}"
+  },
+  {
+   "case": "worker_sem_ROLE",
+   "controle_aprovar_rc": 0,
+   "controle_ativar_rc": 1,
+   "status_proposta": "approved",
+   "ataque_rc": 0,
+   "revisao_ativa": 2,
+   "nos_ativos": [
+    "x"
+   ],
+   "out": "\"entry_criteria\": [],\n      \"exit_criteria\": [],\n      \"deliverables\": [],\n      \"status\": \"pending\",\n      \"assigned_role\": \"worker\",\n      \"metadata\": {}\n    }\n  },\n  \"edges\": [],\n  \"metadata\": {}\n}"
+  }
+ ]
+}

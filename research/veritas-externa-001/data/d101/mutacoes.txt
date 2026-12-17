@@ -1,0 +1,13 @@
+M1 bool volta a contar: MORTA (1 failed, 1 passed in 0.27s)
+M2 NaN e infinito voltam a contar: MORTA (1 failed in 0.23s)
+M3 negativo volta a contar: MORTA (1 failed in 0.28s)
+M4 usage sem limpeza: MORTA (1 failed, 3 passed in 0.28s)
+M5 limpeza ignora cost: MORTA (1 failed, 3 passed in 0.29s)
+M6 limpeza ignora tokens: MORTA (1 failed, 11 passed in 0.23s)
+M7 agregado sem validação: MORTA (1 failed, 4 passed in 0.28s)
+M8 JSON aceita NaN e Infinity: MORTA (1 failed, 9 passed in 0.28s)
+M9 JSON aceita chave repetida: MORTA (1 failed, 9 passed in 0.28s)
+M10 relatório aceita custo inválido: MORTA (1 failed, 5 passed in 0.29s)
+M11 relatório aceita tempo inválido: MORTA (1 failed, 7 passed in 0.26s)
+M12 relatório aceita tokens inválidos: MORTA (1 failed, 7 passed in 0.29s)
+total: 12/12 mortas

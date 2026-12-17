@@ -1,0 +1,73 @@
+........................................................................ [  5%]
+.....s.....F...ss...........................s........................... [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+....s...ss.............................................................. [ 26%]
+........................................................................ [ 32%]
+........................................s............................... [ 37%]
+................ss......................F.....F.............s........ss. [ 42%]
+.............s..............s..................ss.......s......... [ 47%]
+.........................................s...............s.............. [ 53%]
+..ss...............................................................s.... [ 58%]
+...................s.....................s...........................s.. [ 63%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+...................................................................s.... [ 79%]
+................s.s....ssss..ss..........s.............................. [ 85%]
+........................................................................ [ 90%]
+.....................................s.................................. [ 95%]
+...........................s..........sssssssssssssssssss                [100%]
+=================================== FAILURES ===================================
+_____________ test_modify_sem_troca_restaura_conteudo_e_permissao ______________
+
+env = (<ai_coordinator.storage.Store object at 0x7fab444fa950>, 'c96cb684104d4c4d', PosixPath('/tmp/pytest-of-root/pytest-73...st_modify_sem_troca_restaura0/proj'), PosixPath('/tmp/pytest-of-root/pytest-730/test_modify_sem_troca_restaura0/home'))
+
+    def test_modify_sem_troca_restaura_conteudo_e_permissao(env):
+        s, tid, proj, fora = env
+        f = proj / "build" / "cfg.txt"
+        f.write_text("original")
+        os.chmod(f, 0o640)
+        r = s.record_resource_intent(tid, 1, "file", str(f), "modify", idempotency_key="k")
+        f.write_text("versao do worker")
+        os.chmod(f, 0o600)
+        s.confirm_resource_applied(r.id)
+        assert _compensar(s, r.id).status == ResourceState.COMPENSATED
+        assert f.read_text() == "original"
+        bp = (r.metadata or {}).get("backup_path")
+        assert bp, "o livro deveria ter feito a copia automatica"
+>       assert (os.stat(f).st_mode & 0o777) == (os.stat(bp).st_mode & 0o777) == 0o640
+                                                ^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-730/test_modify_sem_troca_restaura0/root/backups/bak_c96cb684104d4c4d_k_cda6fbb8.bak'
+
+../mi_p83/tests/test_l83_ledger_symlink.py:111: FileNotFoundError
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+../mi_p82/tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+../mi_p82/tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_l83_ledger_symlink.py::test_modify_sem_troca_restaura_conteudo_e_permissao
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+3 failed, 1287 passed, 57 skipped, 6 subtests passed in 72.51s (0:01:12)

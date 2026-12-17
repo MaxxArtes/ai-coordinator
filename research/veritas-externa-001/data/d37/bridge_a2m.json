@@ -1,0 +1,84 @@
+{
+ "tree": "/tmp/a2m",
+ "opener_rc": 0,
+ "opener_err": "",
+ "sem_sessao": {
+  "tools": 8,
+  "bridge_status": "ausente",
+  "workspace_read_lines": "ausente"
+ },
+ "sessao_inexistente": {
+  "tools": 13,
+  "calls": [
+   {
+    "tool": "bridge_status",
+    "args": {},
+    "isError": true,
+    "chars": 130,
+    "code_visivel": "invalid_session",
+    "text": "Error executing tool bridge_status: {\"status\": \"denied\", \"code\": \"invalid_session\", \"message\": \"Identificador de sessao invalido\"}"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "../fora.txt",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 137,
+    "code_visivel": "invalid_session",
+    "text": "Error executing tool workspace_read_lines: {\"status\": \"denied\", \"code\": \"invalid_session\", \"message\": \"Identificador de sessao invalido\"}"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "mod.py",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 137,
+    "code_visivel": "invalid_session",
+    "text": "Error executing tool workspace_read_lines: {\"status\": \"denied\", \"code\": \"invalid_session\", \"message\": \"Identificador de sessao invalido\"}"
+   }
+  ]
+ },
+ "sessao_real": {
+  "tools": 13,
+  "calls": [
+   {
+    "tool": "bridge_status",
+    "args": {},
+    "isError": false,
+    "chars": 1000,
+    "code_visivel": null,
+    "text": "{\n  \"contract\": \"ai-coordinator-bridge/1\",\n  \"session_id\": \"4f83377510e84686aaff2c5299904173\",\n  \"task_id\": \"01a434a875164f0c\",\n  \"revision\": 1,\n  \"task_revisio"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "../fora.txt",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 237,
+    "code_visivel": "broker_denied",
+    "text": "Error executing tool workspace_read_lines: {\"status\": \"denied\", \"code\": \"broker_denied\", \"message\": \"ToolAccessDeniedError: Acesso negado: caminho escapa da rai"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "mod.py",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 154,
+    "code_visivel": "session_budget_exhausted",
+    "text": "Error executing tool workspace_read_lines: {\"status\": \"denied\", \"code\": \"session_budget_exhausted\", \"message\": \"Orcamento de chamadas da sessao esgotado\"}"
+   }
+  ]
+ }
+}

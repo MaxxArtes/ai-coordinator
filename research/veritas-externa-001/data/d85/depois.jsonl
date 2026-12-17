@@ -1,0 +1,1440 @@
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B02", "resultado": "alterado", "saida": "senha: [REDACTED] depois"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B08", "resultado": "alterado", "saida": "token = [REDACTED]"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p85", "limpeza": "cli.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B08", "resultado": "intacto", "saida": "token = self.auth.verify(request)"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p85", "limpeza": "storage.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B08", "resultado": "alterado", "saida": "token=[REDACTED_SECRET]"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p85", "limpeza": "telemetry.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B08", "resultado": "alterado", "saida": "token[REDACTED]"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p85", "limpeza": "ledger.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "telemetry.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "m_p85", "limpeza": "ledger.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B02", "resultado": "alterado", "saida": "senha: [REDACTED] depois"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B08", "resultado": "alterado", "saida": "token = [REDACTED]"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p85", "limpeza": "cli.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B08", "resultado": "intacto", "saida": "token = self.auth.verify(request)"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p85", "limpeza": "storage.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B08", "resultado": "alterado", "saida": "token=[REDACTED_SECRET]"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p85", "limpeza": "telemetry.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B08", "resultado": "alterado", "saida": "token[REDACTED]"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p85", "limpeza": "ledger.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "telemetry.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "a2_p85", "limpeza": "ledger.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B02", "resultado": "alterado", "saida": "senha: [REDACTED] depois"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B08", "resultado": "alterado", "saida": "token = [REDACTED]"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p85", "limpeza": "cli.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B08", "resultado": "intacto", "saida": "token = self.auth.verify(request)"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p85", "limpeza": "storage.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B08", "resultado": "alterado", "saida": "token=[REDACTED_SECRET]"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p85", "limpeza": "telemetry.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B08", "resultado": "alterado", "saida": "token[REDACTED]"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p85", "limpeza": "ledger.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "telemetry.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "mi_p85", "limpeza": "ledger.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B02", "resultado": "alterado", "saida": "senha: [REDACTED] depois"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B08", "resultado": "alterado", "saida": "token = [REDACTED]"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full85", "limpeza": "cli.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B08", "resultado": "intacto", "saida": "token = self.auth.verify(request)"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full85", "limpeza": "storage.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B08", "resultado": "alterado", "saida": "token=[REDACTED_SECRET]"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full85", "limpeza": "telemetry.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B08", "resultado": "alterado", "saida": "token[REDACTED]"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full85", "limpeza": "ledger.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "telemetry.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "mint_full85", "limpeza": "ledger.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B02", "resultado": "alterado", "saida": "senha: [REDACTED] depois"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B08", "resultado": "alterado", "saida": "token = [REDACTED]"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full85", "limpeza": "cli.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B08", "resultado": "intacto", "saida": "token = self.auth.verify(request)"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full85", "limpeza": "storage.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B08", "resultado": "alterado", "saida": "token=[REDACTED_SECRET]"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B08", "resultado": "alterado", "saida": "token[REDACTED]"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "telemetry.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "a2int53_full85", "limpeza": "ledger.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B02", "resultado": "alterado", "saida": "senha: [REDACTED] depois"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B08", "resultado": "alterado", "saida": "token = [REDACTED]"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full85", "limpeza": "cli.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S16_url", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B08", "resultado": "intacto", "saida": "token = self.auth.verify(request)"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full85", "limpeza": "storage.scrub", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B08", "resultado": "alterado", "saida": "token=[REDACTED_SECRET]"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S16_url", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B01", "resultado": "intacto", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B02", "resultado": "intacto", "saida": "senha: trocar depois"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B03", "resultado": "intacto", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B04", "resultado": "intacto", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B05", "resultado": "intacto", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B06", "resultado": "intacto", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B07", "resultado": "intacto", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B08", "resultado": "alterado", "saida": "token[REDACTED]"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B09", "resultado": "intacto", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.text", "item": "B10", "resultado": "intacto", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "telemetry.dict", "item": "B10", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S01_sk", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S02_ghp", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S03_github_pat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S04_glpat", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S05_akia", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S06_aws_secret_env", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S07_aiza", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S08_slack", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S09_bearer", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S10_basic", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S11_env_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S12_json_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S13_json_pw_space", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S14_yaml_pw", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S15_senha", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S16_url", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S17_pem", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S18_jwt", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S19_stripe", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S20_openrouter", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S21_gh_token_hdr", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S22_cookie", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S23_client_secret", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S24_gocspx", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S25_npm", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S26_hf", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S27_json_private_key", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S28_quoted_spaces", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S29_slack_webhook", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "S30_api_key_json", "resultado": "removido"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B01", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B02", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B03", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B04", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B05", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B06", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B07", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B08", "resultado": "alterado"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B09", "resultado": "intacto"}
+{"arvore": "miintf54_full85", "limpeza": "ledger.dict", "item": "B10", "resultado": "intacto"}

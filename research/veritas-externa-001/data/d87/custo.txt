@@ -1,0 +1,2 @@
+m_p86 7.32 us por chamada
+m_p87 14.03 us por chamada

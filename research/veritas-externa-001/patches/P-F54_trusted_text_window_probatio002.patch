@@ -1,0 +1,50 @@
+--- a/src/ai_coordinator/knowledge.py	2026-12-16 22:12:29.423639442 +0000
++++ b/src/ai_coordinator/knowledge.py	2026-12-17 02:30:43.260682877 +0000
+@@ -718,6 +718,7 @@
+         include_speculative: bool = False,
+         limit: int = 20,
+         trust: Optional[str] = None,
++        _trust_prefilter: bool = False,
+     ) -> List[Dict[str, Any]]:
+         """Filter access in SQL before lexical scoring and context compatibility.
+ 
+@@ -765,6 +766,13 @@
+         elif not include_speculative:
+             clauses.append("nature != ?")
+             params.append(KnowledgeNature.SPECULATIVE_DRAFT)
++        if _trust_prefilter:
++            # P-F54 (VERITAS EXTERNA 001): so entradas que podem passar em _trust_verdict
++            clauses.append("state NOT IN (" + ",".join("?" for _ in self._INACTIVE_STATES) + ")")
++            params.extend(self._INACTIVE_STATES)
++            clauses.append("evidence_level IN (" + ",".join("?" for _ in KnowledgeTrust.TRUSTED_EVIDENCE) + ")")
++            params.extend(KnowledgeTrust.TRUSTED_EVIDENCE)
++            clauses.append("id IN (SELECT entry_id FROM knowledge_validity WHERE invalidated_at IS NULL)")
+         if evidence_levels:
+             clauses.append("evidence_level IN (" + ",".join("?" for _ in evidence_levels) + ")")
+             params.extend(evidence_levels)
+@@ -1114,6 +1122,16 @@
+         """
+         candidates = self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
+                                include_speculative=True, limit=100, trust=KnowledgeTrust.LEGACY)
++        extra_ids: set = set()
++        if fact_key is None or not hasattr(self, "_candidates_by_fact"):
++            # P-F54 (VERITAS EXTERNA 001): a janela de 100 acima pode estar cheia de entradas que nunca serao
++            # confiaveis (qualquer agente as escreve). Acrescenta as que podem ser; withheld segue so da janela.
++            seen = {r["id"] for r in candidates}
++            extra = [r for r in self.find(principal, query=query, project_id=project_id, kinds=kinds, context=context,
++                                          include_speculative=True, limit=100, trust=KnowledgeTrust.LEGACY,
++                                          _trust_prefilter=True) if r["id"] not in seen]
++            extra_ids = {r["id"] for r in extra}
++            candidates = candidates + extra
+         facts = self._rows_by_entry("knowledge_facts", [r["id"] for r in candidates])
+         if fact_kind is not None or fact_key is not None:
+             keep = []
+@@ -1130,7 +1148,7 @@
+             verdict = self._trust_verdict(rec, now, current_sources, validity.get(rec["id"]))
+             if verdict == "trusted":
+                 trusted.append(rec)
+-            else:
++            elif rec["id"] not in extra_ids:
+                 withheld[verdict] = withheld.get(verdict, 0) + 1
+         # contradictions are judged among trusted entries only; unverified noise cannot block truth
+         groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}

@@ -1,0 +1,27 @@
+{"case": "R1_supervisor_so_P1", "modo_gravado": "verified", "p2_visiveis_antes": 4, "p2_visiveis_depois": 0, "switched": true, "tree": "mi", "vanish_ratio_visto": 0.0, "would_vanish_real": 4, "would_vanish_visto": 0}
+{"case": "R2_controle_supervisor_P1_P2", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "mi", "vanish_ratio_visto": 0.8, "would_vanish_real": 4, "would_vanish_visto": 4}
+{"case": "R3_limite_nan", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "mi", "vanish_ratio": 0.8}
+{"case": "R3_limite_neg", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "mi", "vanish_ratio": 0.8}
+{"case": "R3_limite_texto", "detalhe_log": null, "erro": "TypeError", "modo_gravado": "investigation", "tree": "mi"}
+{"case": "R3_limite_bool_true", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "mi", "vanish_ratio": 0.8}
+{"case": "R3_limite_acima_de_1", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "mi", "vanish_ratio": 0.8}
+{"case": "R3_limite_controle_0", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "mi", "vanish_ratio": 0.8}
+{"case": "R4_privada_humano", "humano_ve_investigation": 1, "humano_ve_verified": 0, "revisada": true, "supervisor_conta": 4, "total_ativas_supervisor": 5, "tree": "mi"}
+{"case": "R1_supervisor_so_P1", "modo_gravado": "verified", "p2_visiveis_antes": 4, "p2_visiveis_depois": 0, "switched": true, "tree": "miintf54_full101", "vanish_ratio_visto": 0.0, "would_vanish_real": 4, "would_vanish_visto": 0}
+{"case": "R2_controle_supervisor_P1_P2", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "miintf54_full101", "vanish_ratio_visto": 0.8, "would_vanish_real": 4, "would_vanish_visto": 4}
+{"case": "R3_limite_nan", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "miintf54_full101", "vanish_ratio": 0.8}
+{"case": "R3_limite_neg", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "miintf54_full101", "vanish_ratio": 0.8}
+{"case": "R3_limite_texto", "detalhe_log": null, "erro": "TypeError", "modo_gravado": "investigation", "tree": "miintf54_full101"}
+{"case": "R3_limite_bool_true", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "miintf54_full101", "vanish_ratio": 0.8}
+{"case": "R3_limite_acima_de_1", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "miintf54_full101", "vanish_ratio": 0.8}
+{"case": "R3_limite_controle_0", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "miintf54_full101", "vanish_ratio": 0.8}
+{"case": "R4_privada_humano", "humano_ve_investigation": 1, "humano_ve_verified": 0, "revisada": true, "supervisor_conta": 4, "total_ativas_supervisor": 5, "tree": "miintf54_full101"}
+{"case": "R1_supervisor_so_P1", "modo_gravado": "verified", "p2_visiveis_antes": 4, "p2_visiveis_depois": 0, "switched": true, "tree": "mi_p101", "vanish_ratio_visto": 0.0, "would_vanish_real": 4, "would_vanish_visto": 0}
+{"case": "R2_controle_supervisor_P1_P2", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "mi_p101", "vanish_ratio_visto": 0.8, "would_vanish_real": 4, "would_vanish_visto": 4}
+{"case": "R3_limite_nan", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "mi_p101", "vanish_ratio": 0.8}
+{"case": "R3_limite_neg", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "mi_p101", "vanish_ratio": 0.8}
+{"case": "R3_limite_texto", "detalhe_log": null, "erro": "TypeError", "modo_gravado": "investigation", "tree": "mi_p101"}
+{"case": "R3_limite_bool_true", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "mi_p101", "vanish_ratio": 0.8}
+{"case": "R3_limite_acima_de_1", "detalhe_log": {"current": "verified", "forced": false, "previous": null, "vanish_ratio": 0.8, "would_vanish": 4}, "modo_gravado": "verified", "switched": true, "tree": "mi_p101", "vanish_ratio": 0.8}
+{"case": "R3_limite_controle_0", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "mi_p101", "vanish_ratio": 0.8}
+{"case": "R4_privada_humano", "humano_ve_investigation": 1, "humano_ve_verified": 0, "revisada": true, "supervisor_conta": 4, "total_ativas_supervisor": 5, "tree": "mi_p101"}

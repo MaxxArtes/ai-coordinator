@@ -1,0 +1,130 @@
+{
+ "tree": "/home/claude/mint",
+ "tools": {
+  "bootstrap_project": {
+   "isError": false,
+   "text": {
+    "bytes": 2512,
+    "tok_bytes4": 628,
+    "tok_pieces": 639
+   },
+   "text_compact": {
+    "bytes": 2512,
+    "tok_bytes4": 628,
+    "tok_pieces": 639
+   },
+   "structured": {
+    "bytes": 2512,
+    "tok_bytes4": 628,
+    "tok_pieces": 639
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "list_active_tasks": {
+   "isError": false,
+   "text": {
+    "bytes": 1870,
+    "tok_bytes4": 467,
+    "tok_pieces": 487
+   },
+   "text_compact": {
+    "bytes": 1870,
+    "tok_bytes4": 467,
+    "tok_pieces": 487
+   },
+   "structured": {
+    "bytes": 1881,
+    "tok_bytes4": 470,
+    "tok_pieces": 489
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "resume_task": {
+   "isError": false,
+   "text": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 445
+   },
+   "text_compact": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 445
+   },
+   "structured": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 445
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "list_routes": {
+   "isError": false,
+   "text": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "text_compact": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "structured": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "plan_worker": {
+   "isError": false,
+   "text": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "text_compact": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "structured": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "save_checkpoint": {
+   "isError": false,
+   "text": {
+    "bytes": 2698,
+    "tok_bytes4": 674,
+    "tok_pieces": 440
+   },
+   "text_compact": {
+    "bytes": 2698,
+    "tok_bytes4": 674,
+    "tok_pieces": 440
+   },
+   "structured": {
+    "bytes": 2698,
+    "tok_bytes4": 674,
+    "tok_pieces": 440
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  }
+ },
+ "total_pieces": {
+  "text": 2707,
+  "text_compact": 2707,
+  "structured": 2709
+ }
+}

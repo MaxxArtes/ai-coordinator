@@ -1,0 +1,124 @@
+FF.FFFFF.F.F                                                             [100%]
+=================================== FAILURES ===================================
+__________ TestU101WorkerUsage.test_01_opencode_invalid_cost_dropped ___________
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_01_opencode_invalid_cost_dropped>
+
+    def test_01_opencode_invalid_cost_dropped(self):
+        for cost in (float("nan"), float("inf"), -5.0):
+            u = runtime.usage("opencode", step(cost))
+>           self.assertNotIn("cost", u)
+E           AssertionError: 'cost' unexpectedly found in {'total_tokens': 10, 'cost': nan, 'finish_reason': 'stop'}
+
+tests/test_u101_worker_usage.py:33: AssertionError
+_________ TestU101WorkerUsage.test_02_opencode_invalid_tokens_dropped __________
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_02_opencode_invalid_tokens_dropped>
+
+    def test_02_opencode_invalid_tokens_dropped(self):
+        for tokens in (True, -1000, float("nan")):
+            u = runtime.usage("opencode", step(0.01, tokens))
+>           self.assertNotIn("total_tokens", u)
+E           AssertionError: 'total_tokens' unexpectedly found in {'total_tokens': 1, 'cost': 0.01, 'finish_reason': 'stop'}
+
+tests/test_u101_worker_usage.py:39: AssertionError
+___________ TestU101WorkerUsage.test_04_claude_invalid_cost_dropped ____________
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_04_claude_invalid_cost_dropped>
+
+    def test_04_claude_invalid_cost_dropped(self):
+        for cost in (float("nan"), -3):
+            u = runtime.usage("claude", json.dumps({"result": "ok", "usage": {"total_tokens": 10, "cost": cost}}))
+>           self.assertNotIn("cost", u)
+E           AssertionError: 'cost' unexpectedly found in {'total_tokens': 10, 'cost': nan}
+
+tests/test_u101_worker_usage.py:50: AssertionError
+___ TestU101WorkerUsage.test_05_aggregate_ignores_invalid_and_marks_partial ____
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_05_aggregate_ignores_invalid_and_marks_partial>
+
+    def test_05_aggregate_ignores_invalid_and_marks_partial(self):
+        a = runtime.aggregate_usage([{"usage": {"total_tokens": 5, "cost": float("nan")}},
+                                     {"usage": {"total_tokens": 5, "cost": 0.001}}])
+>       self.assertEqual(a["cost"], 0.001)
+E       AssertionError: nan != 0.001
+
+tests/test_u101_worker_usage.py:57: AssertionError
+________ TestU101WorkerUsage.test_06_report_negative_cost_does_not_win _________
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_06_report_negative_cost_does_not_win>
+
+    def test_06_report_negative_cost_does_not_win(self):
+        order, _ = report_first([row("honesto/x", 0.01), row("negativo/y", -1.0)])
+>       self.assertEqual(order[0], "honesto/x")
+E       AssertionError: 'negativo/y' != 'honesto/x'
+E       - negativo/y
+E       + honesto/x
+
+tests/test_u101_worker_usage.py:66: AssertionError
+_________ TestU101WorkerUsage.test_07_report_nan_cost_does_not_reorder _________
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_07_report_nan_cost_does_not_reorder>
+
+    def test_07_report_nan_cost_does_not_reorder(self):
+        for rows in ([row("caro/z", 0.05), row("nan/y", float("nan")), row("barato/x", 0.01)],
+                     [row("nan/y", float("nan")), row("caro/z", 0.05), row("barato/x", 0.01)]):
+            order, lines = report_first(rows)
+>           self.assertEqual(order, ["barato/x", "caro/z", "nan/y"])
+E           AssertionError: Lists differ: ['caro/z', 'nan/y', 'barato/x'] != ['barato/x', 'caro/z', 'nan/y']
+E           
+E           First differing element 0:
+E           'caro/z'
+E           'barato/x'
+E           
+E           - ['caro/z', 'nan/y', 'barato/x']
+E           + ['barato/x', 'caro/z', 'nan/y']
+
+tests/test_u101_worker_usage.py:72: AssertionError
+___ TestU101WorkerUsage.test_08_report_negative_time_and_bool_tokens_ignored ___
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_08_report_negative_time_and_bool_tokens_ignored>
+
+    def test_08_report_negative_time_and_bool_tokens_ignored(self):
+        order, lines = report_first([row("honesto/x", 0.01, el=2.0), row("tempo/y", 0.01, el=-50.0)])
+>       self.assertEqual(order[0], "honesto/x")
+E       AssertionError: 'tempo/y' != 'honesto/x'
+E       - tempo/y
+E       + honesto/x
+
+tests/test_u101_worker_usage.py:77: AssertionError
+_ TestU101WorkerUsage.test_10_json_output_rejects_nan_infinity_and_duplicates __
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_10_json_output_rejects_nan_infinity_and_duplicates>
+
+    def test_10_json_output_rejects_nan_infinity_and_duplicates(self):
+        for body in ('{"nota": NaN}', '{"limite": Infinity}', '{"x": -Infinity}', '{"aprovado": true, "aprovado": false}',
+                     '{"a": {"b": 1, "b": 2}}'):
+>           with self.assertRaises(ValueError) as ctx:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ValueError not raised
+
+tests/test_u101_worker_usage.py:89: AssertionError
+__________ TestU101WorkerUsage.test_12_claude_invalid_tokens_dropped ___________
+
+self = <test_u101_worker_usage.TestU101WorkerUsage testMethod=test_12_claude_invalid_tokens_dropped>
+
+    def test_12_claude_invalid_tokens_dropped(self):
+        for tokens in (float("nan"), -1, True):
+            u = runtime.usage("claude", json.dumps({"result": "ok", "usage": {"total_tokens": tokens, "input_tokens": -5,
+                                                                                "output_tokens": 7, "cost": 0.01}}))
+>           self.assertNotIn("total_tokens", u)
+E           AssertionError: 'total_tokens' unexpectedly found in {'total_tokens': nan, 'input_tokens': -5, 'output_tokens': 7, 'cost': 0.01}
+
+tests/test_u101_worker_usage.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_01_opencode_invalid_cost_dropped
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_02_opencode_invalid_tokens_dropped
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_04_claude_invalid_cost_dropped
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_05_aggregate_ignores_invalid_and_marks_partial
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_06_report_negative_cost_does_not_win
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_07_report_nan_cost_does_not_reorder
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_08_report_negative_time_and_bool_tokens_ignored
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_10_json_output_rejects_nan_infinity_and_duplicates
+FAILED tests/test_u101_worker_usage.py::TestU101WorkerUsage::test_12_claude_invalid_tokens_dropped
+9 failed, 3 passed in 0.28s

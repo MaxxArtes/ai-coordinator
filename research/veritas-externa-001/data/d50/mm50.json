@@ -1,0 +1,130 @@
+{
+ "tree": "/home/claude/mm50",
+ "tools": {
+  "bootstrap_project": {
+   "isError": false,
+   "text": {
+    "bytes": 2094,
+    "tok_bytes4": 523,
+    "tok_pieces": 538
+   },
+   "text_compact": {
+    "bytes": 2094,
+    "tok_bytes4": 523,
+    "tok_pieces": 538
+   },
+   "structured": {
+    "bytes": 2094,
+    "tok_bytes4": 523,
+    "tok_pieces": 538
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "list_active_tasks": {
+   "isError": false,
+   "text": {
+    "bytes": 1870,
+    "tok_bytes4": 467,
+    "tok_pieces": 485
+   },
+   "text_compact": {
+    "bytes": 1870,
+    "tok_bytes4": 467,
+    "tok_pieces": 485
+   },
+   "structured": {
+    "bytes": 1881,
+    "tok_bytes4": 470,
+    "tok_pieces": 487
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "resume_task": {
+   "isError": false,
+   "text": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 447
+   },
+   "text_compact": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 447
+   },
+   "structured": {
+    "bytes": 2724,
+    "tok_bytes4": 681,
+    "tok_pieces": 447
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "list_routes": {
+   "isError": false,
+   "text": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "text_compact": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "structured": {
+    "bytes": 1841,
+    "tok_bytes4": 460,
+    "tok_pieces": 481
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "plan_worker": {
+   "isError": false,
+   "text": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "text_compact": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "structured": {
+    "bytes": 1087,
+    "tok_bytes4": 271,
+    "tok_pieces": 215
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  },
+  "save_checkpoint": {
+   "isError": false,
+   "text": {
+    "bytes": 2698,
+    "tok_bytes4": 674,
+    "tok_pieces": 442
+   },
+   "text_compact": {
+    "bytes": 2698,
+    "tok_bytes4": 674,
+    "tok_pieces": 442
+   },
+   "structured": {
+    "bytes": 2698,
+    "tok_bytes4": 674,
+    "tok_pieces": 442
+   },
+   "structured_duplicates_text": true,
+   "text_is_indented": false
+  }
+ },
+ "total_pieces": {
+  "text": 2608,
+  "text_compact": 2608,
+  "structured": 2610
+ }
+}

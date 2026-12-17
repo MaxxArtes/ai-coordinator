@@ -1,0 +1,105 @@
+diff -ruN -x '*.orig' -x __pycache__ -x '*.pyc' mint57/src/ai_coordinator/storage.py mint571/src/ai_coordinator/storage.py
+--- mint57/src/ai_coordinator/storage.py	2026-12-17 03:38:46.650173689 +0000
++++ mint571/src/ai_coordinator/storage.py	2026-12-17 04:05:01.276620763 +0000
+@@ -496,6 +496,82 @@
+     return any(k in text for k in ("malformed", "could not decode", "not a database", "corrupt", "file is not a database"))
+ 
+ 
++def _as_integrity_error(exc: BaseException, db_path: Any) -> Optional["StoreIntegrityError"]:
++    """Devolve o StoreIntegrityError equivalente quando a excecao descreve dano no arquivo; senao None.
++
++    Restricao violada (IntegrityError), banco travado ou sem espaco e erro de programacao seguem como estao."""
++    if isinstance(exc, StoreIntegrityError):
++        return None
++    if isinstance(exc, (sqlite3.IntegrityError, sqlite3.ProgrammingError, sqlite3.InterfaceError)):
++        return None
++    if isinstance(exc, sqlite3.OperationalError):
++        damaged = _looks_damaged(exc)
++    elif isinstance(exc, sqlite3.DatabaseError):
++        damaged = type(exc) is sqlite3.DatabaseError or _looks_damaged(exc)
++    elif isinstance(exc, UnicodeDecodeError):
++        damaged = True
++    else:
++        damaged = False
++    if not damaged:
++        return None
++    return StoreIntegrityError(Path(db_path), f"{type(exc).__name__}: {str(exc)[:80]}")
++
++
++class _GuardedCursor(sqlite3.Cursor):
++    """Cursor que troca erro de dano por StoreIntegrityError em execute e em cada leitura de linhas."""
++
++    def _wrap(self, fn: Any, *args: Any) -> Any:
++        try:
++            return fn(*args)
++        except (sqlite3.DatabaseError, UnicodeDecodeError) as exc:
++            err = _as_integrity_error(exc, self.connection.db_path)
++            if err is None:
++                raise
++            raise err from exc
++
++    def execute(self, *args: Any) -> "_GuardedCursor":
++        return self._wrap(super().execute, *args)
++
++    def executemany(self, *args: Any) -> "_GuardedCursor":
++        return self._wrap(super().executemany, *args)
++
++    def executescript(self, *args: Any) -> "_GuardedCursor":
++        return self._wrap(super().executescript, *args)
++
++    def fetchone(self) -> Any:
++        return self._wrap(super().fetchone)
++
++    def fetchmany(self, *args: Any) -> Any:
++        return self._wrap(super().fetchmany, *args)
++
++    def fetchall(self) -> Any:
++        return self._wrap(super().fetchall)
++
++    def __iter__(self) -> "_GuardedCursor":
++        return self
++
++    def __next__(self) -> Any:
++        return self._wrap(super().__next__)
++
++
++class _GuardedConnection(sqlite3.Connection):
++    """Conexao do Store. Connection.execute nao passa por Connection.cursor, entao os tres atalhos sao refeitos aqui."""
++
++    db_path: Path = Path("coordination.sqlite")
++
++    def cursor(self, factory: Any = _GuardedCursor) -> Any:  # type: ignore[override]
++        return super().cursor(factory)
++
++    def execute(self, *args: Any) -> Any:  # type: ignore[override]
++        return self.cursor().execute(*args)
++
++    def executemany(self, *args: Any) -> Any:  # type: ignore[override]
++        return self.cursor().executemany(*args)
++
++    def executescript(self, *args: Any) -> Any:  # type: ignore[override]
++        return self.cursor().executescript(*args)
++
++
+ class StoreIntegrityError(sqlite3.DatabaseError):
+     """O banco de coordenacao esta danificado. Um tipo so para todo dano detectado, com instrucao de recuperacao.
+ 
+@@ -526,7 +602,8 @@
+         self.root.mkdir(parents=True, exist_ok=True)
+         self._lock = threading.RLock()
+         self._db_path = self.root / "coordination.sqlite"
+-        self.db = sqlite3.connect(self._db_path, timeout=20.0, check_same_thread=False)
++        self.db = sqlite3.connect(self._db_path, timeout=20.0, check_same_thread=False, factory=_GuardedConnection)
++        self.db.db_path = self._db_path
+         self.db.row_factory = sqlite3.Row
+         try:
+             self.db.execute("PRAGMA journal_mode=WAL")
+@@ -1292,6 +1369,8 @@
+         ident = validate_id(ident)
+         try:
+             row = self.db.execute("SELECT * FROM tasks WHERE id=?", (ident,)).fetchone()
++        except StoreIntegrityError as exc:
++            raise StoreIntegrityError(self._db_path, exc.detail, task_id=ident) from exc
+         except sqlite3.OperationalError as exc:
+             if not _looks_damaged(exc):
+                 raise

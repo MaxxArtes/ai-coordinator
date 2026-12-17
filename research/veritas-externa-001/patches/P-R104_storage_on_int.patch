@@ -1,0 +1,14 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 09:23:21.538761239 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 10:11:06.541447179 +0000
+@@ -176,9 +176,10 @@
+     (re.compile(r"(?i)\b(?:AIza[a-z0-9_-]{30,}|gh[pousr]_[a-z0-9]{30,})\b"), '[REDACTED_SECRET]', ("aiza", "gh")),
+     (re.compile(r"\b(?:glpat-[A-Za-z0-9_.-]{20,}|(?:w2a|gw)-[0-9a-f]{64})\b"), '[REDACTED_SECRET]', ("glpat-", "w2a-", "gw-")),
+     (re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"), '[REDACTED_SECRET]', ("akia", "asia")),
++    # P-R104: no maximo 8 partes antes e 8 depois (tempo linear; DUET-104).
+     # Chave com prefixo/sufixo (DB_PASSWORD, aws_secret_access_key). Valor sem aspas que termina em "(" e uma
+     # chamada de codigo (token = self.x.verify(...)) e fica como esta; ver _redact_key_value para frases.
+-    (re.compile(r"(?i)\b((?:[a-z0-9]+[_-])*(?:senha|password|passwd|pwd|secret|api[_-]?key|token)(?:[_-][a-z0-9]+)*)"
++    (re.compile(r"(?i)\b((?:[a-z0-9]+[_-]){0,8}(?:senha|password|passwd|pwd|secret|api[_-]?key|token)(?:[_-][a-z0-9]+){0,8})"
+                 r"(\s*[=:]\s*)(\\?['\"])?([^\s'\"\\(),]{4,}+)(?!\()"),
+      lambda m: _redact_key_value(m), ("senha", "passw", "pwd", "secret", "api", "token")),
+     (re.compile(r"(://[^:/@\s\"\\]+:)[^@\s\"\\]+@"), r"\1[REDACTED_SECRET]@", ("://",)),

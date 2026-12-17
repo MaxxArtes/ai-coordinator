@@ -1,0 +1,9 @@
+M1 sem checagem do caminho real: pega (4 failed, 5 passed in 2.08s)
+M2 checagem sempre aceita: pega (4 failed, 5 passed in 1.98s)
+M3 checagem invertida: pega (7 failed, 2 passed in 2.73s)
+M4 pastas seguem link: pega (1 failed, 8 passed in 2.12s)
+M5 escrita segue link no arquivo: pega (1 failed, 8 passed in 1.87s)
+M6 sem descritor de pasta (caminho comum): pega (1 failed, 8 passed in 2.03s)
+M7 sem copiar permissao: pega (1 failed, 8 passed in 1.97s)
+M8 nao recria pasta apagada: pega (1 failed, 8 passed in 1.97s)
+total: 8/8 pegas

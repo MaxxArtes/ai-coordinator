@@ -1,0 +1,21 @@
+{
+ "tree": "/home/claude/a2",
+ "static": {
+  "symlink_victim_untouched": true,
+  "hardlink_victim_untouched": true,
+  "request_symlink_result": [
+   "SymlinkSecurityViolation"
+  ]
+ },
+ "race": {
+  "cycles": 300,
+  "ok": 296,
+  "errors": {
+   "FileSandboxSecurityError": 4
+  },
+  "files_written_outside": 0,
+  "examples": [],
+  "seconds": 1.93,
+  "victim_untouched": true
+ }
+}

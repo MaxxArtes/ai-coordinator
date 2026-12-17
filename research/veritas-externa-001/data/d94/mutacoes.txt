@@ -1,0 +1,13 @@
+M1 assinatura externa volta ao dominio da tabela: pega (3 failed, 11 passed in 0.58s)
+M2 sem aviso de ancora legada: pega (1 failed, 13 passed in 0.51s)
+M3 reconcile nao recusa ancora a frente: pega (2 failed, 12 passed in 0.48s)
+M4 reconcile nao recusa divergencia na mesma seq: pega (1 failed, 13 passed in 0.52s)
+M5 sem marcador de reconciliacao: pega (3 failed, 11 passed in 0.55s)
+M6 reason sem limpeza: pega (1 failed, 13 passed in 0.53s)
+M7 argv sem redacao do valor seguinte: pega (1 failed, 13 passed in 0.50s)
+M8 sem chave senha: pega (1 failed, 13 passed in 0.44s)
+M9 metricas numericas apagadas: pega (1 failed, 13 passed in 0.46s)
+M10 booleano tratado como metrica: pega (1 failed, 13 passed in 0.47s)
+M11 credencial em URI mantida: pega (1 failed, 13 passed in 0.46s)
+M12 padrao chave=valor desligado: pega (2 failed, 12 passed in 0.47s)
+TOTAL 12/12

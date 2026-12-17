@@ -1,0 +1,914 @@
+.....................................................................ss. [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+..................................................s...ss................ [ 21%]
+...................................................F.FFFF.....F......... [ 27%]
+........................................................................ [ 32%]
+..............s...............................................ss........ [ 38%]
+..............F.....F.............s........ss..............s...... [ 43%]
+........s..................ss.......s................................... [ 48%]
+...............s...............s................ss...................... [ 54%]
+.........................................s.......................s...... [ 59%]
+...............s...........................s............................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+.........................................s....................s.s....sss [ 81%]
+s..ss..........s........................................................ [ 87%]
+........................................................................ [ 92%]
+...........s.........................................................s.. [ 97%]
+........sssssssssssssssssss                                              [100%]
+=================================== FAILURES ===================================
+_ TestPhase4C1PilotPreflight.test_07_authorization_manifest_validation_and_divergence _
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+>           res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+scripts/prepare_pilot_text_call.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight testMethod=test_07_authorization_manifest_validation_and_divergence>
+
+    def test_07_authorization_manifest_validation_and_divergence(self) -> None:
+        """Ajuste 6 & 7: Validação de manifesto externo e rejeição de divergências (modelo, commit, orçamento, validade)."""
+>       head_commit = resolve_current_commit()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+
+../mh59/tests/test_phase4c1_pilot_preflight.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+            res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            commit = res.stdout.strip()
+            if commit and re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+            raise ValueError(f"Formato de hash de commit inválido retornado pelo git: '{commit}'")
+        except Exception as e:
+>           raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+E           RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+scripts/prepare_pilot_text_call.py:155: RuntimeError
+__ TestPhase4C1PilotPreflight.test_09_single_attempt_guarantee_on_http_error ___
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+>           res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+scripts/prepare_pilot_text_call.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight testMethod=test_09_single_attempt_guarantee_on_http_error>
+
+    def test_09_single_attempt_guarantee_on_http_error(self) -> None:
+        """Ajuste 5 & 7: Garantia de exatamente 1 tentativa em erros HTTP 429 ou 503 (zero retries)."""
+        mock_client = MagicMock(spec=OfficialOpenRouterCatalogClient)
+        mock_client.fetch_catalog.return_value = self.official_snapshot
+    
+        mock_verifier = MagicMock(spec=OpenRouterAccountVerifier)
+        mock_verifier.verify_key_limits.return_value = {
+            "status": "OK",
+            "limit": 0.0,
+            "limit_is_zero": True,
+            "usage": 0.0,
+            "is_free_tier": True,
+        }
+    
+        # Simulate HTTP 429 Too Many Requests response
+        mock_http_resp = MagicMock()
+        mock_http_resp.getcode.return_value = 429
+        mock_http_resp.status = 429
+        mock_http_resp.headers = {"Content-Type": "application/json", "Retry-After": "60"}
+        mock_http_resp.read.return_value = json.dumps({
+            "error": {"message": "Rate limit reached", "code": 429}
+        }).encode("utf-8")
+    
+        mock_cm = MagicMock()
+        mock_cm.__enter__.return_value = mock_http_resp
+    
+        registry = FreeModelRegistry(require_trusted_source=True)
+        registry.load_authenticated_snapshot(self.official_snapshot)
+        guard = FreeCostGuard(registry)
+        limiter = SlidingWindowRateLimiter(sqlite_path=self.db_path)
+        ledger = AvailabilityLedger(storage_path=self.ledger_path, require_durable=True)
+    
+        mock_opener = MagicMock()
+        mock_opener.open.return_value = mock_cm
+    
+        mock_transport = OpenRouterHttpTransport(
+            cost_guard=guard,
+            rate_limiter=limiter,
+            ledger=ledger,
+            api_key="sk-or-v1-fake-live-key",
+            live_network_enabled=True,
+            opener=mock_opener,
+        )
+    
+>       manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../mh59/tests/test_phase4c1_pilot_preflight.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../mh59/tests/test_phase4c1_pilot_preflight.py:116: in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+            res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            commit = res.stdout.strip()
+            if commit and re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+            raise ValueError(f"Formato de hash de commit inválido retornado pelo git: '{commit}'")
+        except Exception as e:
+>           raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+E           RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+scripts/prepare_pilot_text_call.py:155: RuntimeError
+__ TestPhase4C1PilotPreflight.test_10_e2e_simulated_live_execution_full_flow ___
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+>           res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+scripts/prepare_pilot_text_call.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight testMethod=test_10_e2e_simulated_live_execution_full_flow>
+
+    def test_10_e2e_simulated_live_execution_full_flow(self) -> None:
+        """Ajuste 4: Teste E2E integralmente simulado do caminho --live cobrindo catálogo, gates, quota, ledger e resultado."""
+        mock_client = MagicMock(spec=OfficialOpenRouterCatalogClient)
+        mock_client.fetch_catalog.return_value = self.official_snapshot
+    
+        mock_verifier = MagicMock(spec=OpenRouterAccountVerifier)
+        mock_verifier.verify_key_limits.return_value = {
+            "status": "OK",
+            "limit": 0.0,
+            "limit_is_zero": True,
+            "usage": 0.0,
+            "is_free_tier": True,
+        }
+    
+        mock_http_resp = MagicMock()
+        mock_http_resp.getcode.return_value = 200
+        mock_http_resp.headers = {"Content-Type": "application/json"}
+        mock_http_resp.read.return_value = json.dumps({
+            "id": "gen-mock-live-12345",
+            "model": "meta-llama/llama-3.2-3b-instruct:free",
+            "choices": [{"message": {"role": "assistant", "content": "Classified: POSITIVE"}}],
+            "usage": {"prompt_tokens": 14, "completion_tokens": 4, "total_tokens": 18},
+        }).encode("utf-8")
+        mock_cm = MagicMock()
+        mock_cm.__enter__.return_value = mock_http_resp
+    
+        registry = FreeModelRegistry(require_trusted_source=True)
+        registry.load_authenticated_snapshot(self.official_snapshot)
+        guard = FreeCostGuard(registry)
+        limiter = SlidingWindowRateLimiter(sqlite_path=self.db_path)
+        ledger = AvailabilityLedger(storage_path=self.ledger_path, require_durable=True)
+    
+        mock_opener = MagicMock()
+        mock_opener.open.return_value = mock_cm
+    
+        mock_transport = OpenRouterHttpTransport(
+            cost_guard=guard,
+            rate_limiter=limiter,
+            ledger=ledger,
+            api_key="sk-or-v1-fake-live-key",
+            live_network_enabled=True,
+            opener=mock_opener,
+        )
+    
+>       manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../mh59/tests/test_phase4c1_pilot_preflight.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../mh59/tests/test_phase4c1_pilot_preflight.py:116: in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+            res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            commit = res.stdout.strip()
+            if commit and re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+            raise ValueError(f"Formato de hash de commit inválido retornado pelo git: '{commit}'")
+        except Exception as e:
+>           raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+E           RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+scripts/prepare_pilot_text_call.py:155: RuntimeError
+_ TestPhase4C1PilotPreflight.test_11_e2e_simulated_live_blocked_if_spend_cap_unverified _
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+>           res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+scripts/prepare_pilot_text_call.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight testMethod=test_11_e2e_simulated_live_blocked_if_spend_cap_unverified>
+
+    def test_11_e2e_simulated_live_blocked_if_spend_cap_unverified(self) -> None:
+        """Ajuste 4: Se o Spend Cap estiver PENDING (não confirmado), o caminho live é BLOQUEADO antes da inferência."""
+        mock_client = MagicMock(spec=OfficialOpenRouterCatalogClient)
+        mock_client.fetch_catalog.return_value = self.official_snapshot
+    
+        registry = FreeModelRegistry(require_trusted_source=True)
+        registry.load_authenticated_snapshot(self.official_snapshot)
+        guard = FreeCostGuard(registry)
+        limiter = SlidingWindowRateLimiter(sqlite_path=self.db_path)
+        ledger = AvailabilityLedger(storage_path=self.ledger_path, require_durable=True)
+    
+        mock_transport = OpenRouterHttpTransport(
+            cost_guard=guard,
+            rate_limiter=limiter,
+            ledger=ledger,
+            api_key="sk-or-v1-fake-live-key",
+            live_network_enabled=True,
+        )
+    
+>       manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../mh59/tests/test_phase4c1_pilot_preflight.py:509: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../mh59/tests/test_phase4c1_pilot_preflight.py:116: in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+            res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            commit = res.stdout.strip()
+            if commit and re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+            raise ValueError(f"Formato de hash de commit inválido retornado pelo git: '{commit}'")
+        except Exception as e:
+>           raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+E           RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+scripts/prepare_pilot_text_call.py:155: RuntimeError
+_ TestPhase4C1PilotPreflight.test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified _
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+>           res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+scripts/prepare_pilot_text_call.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight testMethod=test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified>
+
+    def test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified(self) -> None:
+        """Ajuste 4: Se recarga automática estiver PENDING (não confirmada), o caminho live é BLOQUEADO antes da inferência."""
+        mock_client = MagicMock(spec=OfficialOpenRouterCatalogClient)
+        mock_client.fetch_catalog.return_value = self.official_snapshot
+    
+        registry = FreeModelRegistry(require_trusted_source=True)
+        registry.load_authenticated_snapshot(self.official_snapshot)
+        guard = FreeCostGuard(registry)
+        limiter = SlidingWindowRateLimiter(sqlite_path=self.db_path)
+        ledger = AvailabilityLedger(storage_path=self.ledger_path, require_durable=True)
+    
+        mock_transport = OpenRouterHttpTransport(
+            cost_guard=guard,
+            rate_limiter=limiter,
+            ledger=ledger,
+            api_key="sk-or-v1-fake-live-key",
+            live_network_enabled=True,
+        )
+    
+>       manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../mh59/tests/test_phase4c1_pilot_preflight.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../mh59/tests/test_phase4c1_pilot_preflight.py:116: in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+            res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            commit = res.stdout.strip()
+            if commit and re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+            raise ValueError(f"Formato de hash de commit inválido retornado pelo git: '{commit}'")
+        except Exception as e:
+>           raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+E           RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+scripts/prepare_pilot_text_call.py:155: RuntimeError
+_ TestPhase4C1PilotPreflight.test_18_execute_live_pilot_blocks_without_custom_transport _
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+>           res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+scripts/prepare_pilot_text_call.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_phase4c1_pilot_preflight.TestPhase4C1PilotPreflight testMethod=test_18_execute_live_pilot_blocks_without_custom_transport>
+
+    def test_18_execute_live_pilot_blocks_without_custom_transport(self) -> None:
+        """Governança Fail-Closed: execute_live_pilot com custom_transport=None deve abortar fail-closed antes de consultas externas ou banco."""
+>       manifest_file = self._create_valid_manifest_file("meta-llama/llama-3.2-3b-instruct:free")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../mh59/tests/test_phase4c1_pilot_preflight.py:702: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../mh59/tests/test_phase4c1_pilot_preflight.py:116: in _create_valid_manifest_file
+    "code_commit": resolve_current_commit(),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def resolve_current_commit() -> str:
+        """Resolve current Git commit hash strictly from repository. Fails closed if unavailable."""
+        try:
+            res = subprocess.run(
+                ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            commit = res.stdout.strip()
+            if commit and re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+            raise ValueError(f"Formato de hash de commit inválido retornado pelo git: '{commit}'")
+        except Exception as e:
+>           raise RuntimeError(f"Impossível resolver commit atual via 'git rev-parse HEAD': {e}") from e
+E           RuntimeError: Impossível resolver commit atual via 'git rev-parse HEAD': Command '['git', '-C', '/home/claude/mh601', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+scripts/prepare_pilot_text_call.py:155: RuntimeError
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+../mh59/tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+../mh59/tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_07_authorization_manifest_validation_and_divergence
+FAILED tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_09_single_attempt_guarantee_on_http_error
+FAILED tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_10_e2e_simulated_live_execution_full_flow
+FAILED tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_11_e2e_simulated_live_blocked_if_spend_cap_unverified
+FAILED tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_12_e2e_simulated_live_blocked_if_auto_recharge_unverified
+FAILED tests/test_phase4c1_pilot_preflight.py::TestPhase4C1PilotPreflight::test_18_execute_live_pilot_blocks_without_custom_transport
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+8 failed, 1254 passed, 55 skipped, 6 subtests passed in 71.63s (0:01:11)

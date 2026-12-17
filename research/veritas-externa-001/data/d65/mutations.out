@@ -1,0 +1,8 @@
+Z1_sem_devolucao_no_erro PEGA | 2 failed, 6 passed in 0.96s
+Z2_sem_devolucao_no_sucesso PEGA | 1 failed, 7 passed in 1.08s
+Z3_devolve_sempre PEGA | 3 failed, 5 passed in 1.07s
+Z4_registro_ilegivel_nao_conta PEGA | 1 failed, 7 passed in 1.07s
+Z5_contagem_negativa PEGA | 1 failed, 7 passed in 1.10s
+Z6_devolve_sem_limite PEGA | 1 failed, 7 passed in 1.12s
+Z7_guarda_nao_devolve_corpo PEGA | 3 failed, 5 passed in 1.11s
+7/7 pegas

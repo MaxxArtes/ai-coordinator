@@ -1,0 +1,138 @@
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -20,6 +20,34 @@
+ import uuid
+ 
+ from .process import safe_process_alive, ProcessSupervisor
++import functools as _functools
++
++
++@_functools.lru_cache(maxsize=1)
++def host_identity() -> str:
++    """Onde um PID gravado faz sentido: boot do kernel + namespace de PIDs (Linux) ou nome do host.
++
++    Dois agentes podem usar a mesma pasta de dados a partir de contêineres, WSL ou outra máquina.
++    Um PID só pode ser consultado no mesmo kernel e no mesmo namespace de PIDs em que foi gravado.
++    """
++    parts = []
++    try:
++        parts.append(Path("/proc/sys/kernel/random/boot_id").read_text(encoding="ascii").strip())
++    except OSError:
++        pass
++    try:
++        parts.append(os.readlink("/proc/self/ns/pid"))
++    except (OSError, AttributeError):
++        pass
++    if not parts:
++        import socket
++        parts.append("host:" + socket.gethostname())
++    return "|".join(parts)
++
++
++def _run_is_foreign(row: Dict[str, Any]) -> bool:
++    owner_host = row.get("owner_host")
++    return bool(owner_host) and owner_host != host_identity()
+ from .mission import (
+     FlightBudget,
+     FlightPlan,
+@@ -643,6 +671,7 @@
+             revision INTEGER DEFAULT 1,
+             observed_at TEXT,
+             last_heartbeat TEXT,
++            owner_host TEXT,
+             exit_code INTEGER,
+             cancel_requested_at TEXT
+           );
+@@ -941,6 +970,7 @@
+             "revision": "INTEGER DEFAULT 1",
+             "observed_at": "TEXT",
+             "last_heartbeat": "TEXT",
++            "owner_host": "TEXT",
+             "exit_code": "INTEGER",
+             "cancel_requested_at": "TEXT",
+         }
+@@ -1234,11 +1264,14 @@
+             self.mission_control.check_clearance(ident)
+ 
+             # Check if any run is currently active for this task
+-            placeholders = ",".join("?" for _ in ACTIVE_RUN_STATES)
++            blocking = ACTIVE_RUN_STATES | UNCERTAIN_RUN_STATES
++            placeholders = ",".join("?" for _ in blocking)
+             active_runs = self.db.execute(
+                 f"SELECT * FROM runs WHERE task_id=? AND status IN ({placeholders})",
+-                [ident] + list(ACTIVE_RUN_STATES)
++                [ident] + list(blocking)
+             ).fetchall()
++            if any(r["status"] in UNCERTAIN_RUN_STATES for r in active_runs):
++                raise ValueError("Worker com identidade incerta; confirme que o processo acabou e use recover antes de repetir")
+             if active_runs:
+                 raise ValueError("Worker em execucao; consulte resume antes de repetir")
+ 
+@@ -1263,10 +1296,10 @@
+             self.db.execute(
+                 """INSERT INTO runs(
+                     id, task_id, category, status, started, attempts, input_path,
+-                    owner_pid, owner_create_time, revision, last_heartbeat
+-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)""",
++                    owner_pid, owner_create_time, revision, last_heartbeat, owner_host
++                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)""",
+                 (run_id, ident, category, RunState.RESERVED, stamp, "[]", str(inp),
+-                 owner_pid, owner_create_time, stamp)
++                 owner_pid, owner_create_time, stamp, host_identity())
+             )
+             self._record_event(run_id, ident, None, RunState.RESERVED, 1, "reserve", f"Reserved by owner PID {owner_pid}")
+             return run_id, folder, max_calls - used
+@@ -1497,6 +1530,10 @@
+                 proc_pid = r.get("pid")
+                 proc_create_time = r.get("process_create_time")
+ 
++                if _run_is_foreign(r):
++                    # PID gravado em outro host ou namespace: consultar aqui daria "morto" por engano
++                    continue
++
+                 # 1. Owner check
+                 owner_alive = False
+                 if owner_pid and owner_pid > 0:
+@@ -1596,14 +1633,20 @@
+ 
+         return reconciled
+ 
+-    def recover(self, task: str, run: str) -> Dict[str, Any]:
++    def recover(self, task: str, run: str, allow_foreign: bool = False) -> Dict[str, Any]:
+         self.task(task)
+         with self.transaction():
+             row = self.db.execute("SELECT * FROM runs WHERE id=? AND task_id=?", (validate_id(run), task)).fetchone()
+-            if not row or row["status"] not in ACTIVE_RUN_STATES:
++            if not row or row["status"] not in (ACTIVE_RUN_STATES | UNCERTAIN_RUN_STATES):
+                 raise ValueError("Execucao pendente nao encontrada")
+             row_dict = dict(row)
+-            if safe_process_alive(row_dict.get("owner_pid"), row_dict.get("owner_create_time")) or safe_process_alive(row_dict.get("pid"), row_dict.get("process_create_time")):
++            foreign = _run_is_foreign(row_dict)
++            if foreign and not allow_foreign:
++                raise ValueError(
++                    "Execucao iniciada em outro host ou namespace de processos; recupere a partir de la, "
++                    "ou confirme que o processo acabou e repita com --foreign"
++                )
++            if not foreign and (safe_process_alive(row_dict.get("owner_pid"), row_dict.get("owner_create_time")) or safe_process_alive(row_dict.get("pid"), row_dict.get("process_create_time"))):
+                 raise ValueError("Processo ainda existe; nao recuperar nem repetir")
+             return self.transition_run(
+                 run,
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -794,6 +794,7 @@
+     w.add_argument('--response-format', choices=['text','json','python','code'])
+     w.add_argument('--exclude-client', action='append', default=[])
+     rc = sub.add_parser("recover"); rc.add_argument("--task", required=True); rc.add_argument("--run", required=True)
++    rc.add_argument("--foreign", action="store_true", help="execucao iniciada em outro host/namespace; use so depois de confirmar que o processo acabou")
+     canc = sub.add_parser("cancel"); canc.add_argument("--task", required=True); canc.add_argument("--run", required=True)
+     la = sub.add_parser("launch"); la.add_argument("--client", required=True, choices=["codex", "claude", "opencode", "agy"]); la.add_argument("--project", required=True); la.add_argument("--task"); la.add_argument("--model")
+     dr = sub.add_parser("dag-revision"); dr.add_argument("--task", required=True); dr.add_argument("--set"); dr.add_argument("--summary"); dr.add_argument("--parent-revision", type=int); dr.add_argument("--show", action="store_true"); dr.add_argument("--revision", type=int); dr.add_argument("--history", action="store_true")
+@@ -961,7 +962,7 @@
+         elif args.command == "checkpoint":
+             emit(store.checkpoint(args.task, args.revision, read_json(args.file), args.status))
+         elif args.command == "recover":
+-            emit(store.recover(args.task, args.run))
++            emit(store.recover(args.task, args.run, allow_foreign=args.foreign))
+         elif args.command == "cancel":
+             emit(store.request_cancel(args.run))
+         elif args.command == 'export':

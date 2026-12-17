@@ -1,0 +1,43 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 05:16:01.068360829 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 05:26:13.368526839 +0000
+@@ -3199,6 +3199,9 @@
+         """Prepare resource compensation, checking authorization for irreversible actions.
+ 
+         P-D41: para recurso EXTERNAL, toma o arrendamento do recurso; se outro dono o tem, recusa."""
++        if authorized and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            # P-L72: a autorizacao para compensacao irreversivel nao pode ser declarada pelo proprio worker.
++            raise HumanWorkspaceAccessDenied("Worker nao pode autorizar compensacao de recurso protegido")
+         from . import external_reconcile as _xr
+         with self.transaction():
+             row = self.db.execute(
+@@ -3218,6 +3221,9 @@
+         """Execute compensation step idempotently and with third-party modification guards.
+ 
+         P-D41: para recurso EXTERNAL, recusa se outro dono tem o arrendamento vigente."""
++        if authorized and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            # P-L72: a autorizacao para compensacao irreversivel nao pode ser declarada pelo proprio worker.
++            raise HumanWorkspaceAccessDenied("Worker nao pode autorizar compensacao de recurso protegido")
+         from . import external_reconcile as _xr
+         me = owner or _xr.default_owner()
+         with self.transaction():
+@@ -3231,8 +3237,19 @@
+             return rec
+ 
+     def retain_resource(self, resource_id: str) -> ResourceRecord:
+-        """Mark a resource as retained for future revisions without compensation."""
++        """Mark a resource as retained for future revisions without compensation.
++
++        P-L72: reter resolve um recurso aplicado ou incerto e e decisao do coordenador, nao do worker;
++        recurso ja compensado ou em compensacao nao volta a 'retained'.
++        """
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode reter recurso")
+         with self.transaction():
++            row = self.db.execute("SELECT status FROM resource_ledger WHERE id=?", (resource_id,)).fetchone()
++            if row is not None:
++                st = row["status"]
++                if st not in (ResourceState.APPLIED, ResourceState.RETAINED, ResourceState.UNCERTAIN):
++                    raise ValueError(f"Recurso em estado '{st}' nao pode ser retido")
+             return self.resource_ledger.retain_resource(resource_id=resource_id)
+ 
+     def list_resources(

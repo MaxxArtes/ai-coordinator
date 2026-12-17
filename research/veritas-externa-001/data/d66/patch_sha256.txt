@@ -1,0 +1,2 @@
+d0b850f67242948eaced90e9cbba69acada8a4ecdf6319142aee8567dcb30f26  /home/claude/vx/research/veritas-externa-001/patches/P-H66_activation.patch
+621a7c6a3fe60cd34a447a1011f8a6bec9acb61538805aefa16301b5db0e6f25  /home/claude/vx/research/veritas-externa-001/patches/P-H66_tests.patch

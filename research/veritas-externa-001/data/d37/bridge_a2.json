@@ -1,0 +1,84 @@
+{
+ "tree": "/home/claude/a2",
+ "opener_rc": 0,
+ "opener_err": "",
+ "sem_sessao": {
+  "tools": 8,
+  "bridge_status": "ausente",
+  "workspace_read_lines": "ausente"
+ },
+ "sessao_inexistente": {
+  "tools": 13,
+  "calls": [
+   {
+    "tool": "bridge_status",
+    "args": {},
+    "isError": true,
+    "chars": 34,
+    "code_visivel": null,
+    "text": "Error executing tool bridge_status"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "../fora.txt",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 41,
+    "code_visivel": null,
+    "text": "Error executing tool workspace_read_lines"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "mod.py",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 41,
+    "code_visivel": null,
+    "text": "Error executing tool workspace_read_lines"
+   }
+  ]
+ },
+ "sessao_real": {
+  "tools": 13,
+  "calls": [
+   {
+    "tool": "bridge_status",
+    "args": {},
+    "isError": false,
+    "chars": 1000,
+    "code_visivel": null,
+    "text": "{\n  \"contract\": \"ai-coordinator-bridge/1\",\n  \"session_id\": \"4040bfe2be8d43f1ac1967bffd5705a0\",\n  \"task_id\": \"a29e62d39b8a4f2b\",\n  \"revision\": 1,\n  \"task_revisio"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "../fora.txt",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 41,
+    "code_visivel": null,
+    "text": "Error executing tool workspace_read_lines"
+   },
+   {
+    "tool": "workspace_read_lines",
+    "args": {
+     "path": "mod.py",
+     "start_line": 1,
+     "end_line": 1
+    },
+    "isError": true,
+    "chars": 41,
+    "code_visivel": null,
+    "text": "Error executing tool workspace_read_lines"
+   }
+  ]
+ }
+}

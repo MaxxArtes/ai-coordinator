@@ -1,0 +1,144 @@
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "m"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "m"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "m"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "m"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "m"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "m"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "m"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "m"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "m"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "m"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "m"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "m"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.23, "arvore": "m"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.54, "arvore": "m"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "a2"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "a2"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "a2"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "a2"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "a2"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "a2"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "a2"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "a2"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "a2"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "a2"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.26, "arvore": "a2"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.57, "arvore": "a2"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "mi"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "mi"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mi"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "mi"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "mi"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "mi"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "mi"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mi"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "mi"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "mi"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "mi"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "mi"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.24, "arvore": "mi"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.8, "arvore": "mi"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "mint_full98"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "mint_full98"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mint_full98"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "mint_full98"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "mint_full98"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "mint_full98"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "mint_full98"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mint_full98"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "mint_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mint_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mint_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "mint_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "mint_full98"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "mint_full98"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.24, "arvore": "mint_full98"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.54, "arvore": "mint_full98"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "a2int53_full98"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "a2int53_full98"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2int53_full98"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "a2int53_full98"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "a2int53_full98"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "a2int53_full98"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "a2int53_full98"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2int53_full98"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "a2int53_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2int53_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2int53_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "a2int53_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "a2int53_full98"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "a2int53_full98"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.25, "arvore": "a2int53_full98"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.41, "arvore": "a2int53_full98"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "miintf54_full98"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "miintf54_full98"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "miintf54_full98"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "miintf54_full98"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "miintf54_full98"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "miintf54_full98"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "miintf54_full98"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "miintf54_full98"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "miintf54_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "miintf54_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "miintf54_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "miintf54_full98"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "miintf54_full98"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "miintf54_full98"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.23, "arvore": "miintf54_full98"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.41, "arvore": "miintf54_full98"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "m_p98"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "m_p98"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "m_p98"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "m_p98"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "m_p98"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "m_p98"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "m_p98"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "m_p98"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "m_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "m_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "m_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "m_p98"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "m_p98"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.24, "arvore": "m_p98"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.57, "arvore": "m_p98"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "a2_p98"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "a2_p98"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2_p98"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "a2_p98"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "a2_p98"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "a2_p98"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "a2_p98"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "a2_p98"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "a2_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "a2_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "a2_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "a2_p98"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "a2_p98"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.23, "arvore": "a2_p98"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.62, "arvore": "a2_p98"}
+{"caso": "R1_duplicado_pula_prerequisito", "aceito": true, "nos_guardados": {"a": ["a", "Pular backup", "completed"], "b": ["b", "Migrar banco", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["b"], "nos_enviados": 3, "arvore": "mi_p98"}
+{"caso": "R1_duplicado_some_passo", "aceito": true, "nos_guardados": {"a": ["a", "Assinar contrato", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "nos_enviados": 2, "arvore": "mi_p98"}
+{"caso": "R0_base_valida", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mi_p98"}
+{"caso": "R1_proposta_duplicada", "aceito": true, "nos_enviados": 3, "nos_guardados": {"a": ["A", "pending"], "x": ["Publicar", "completed"]}, "arvore": "mi_p98"}
+{"caso": "R2_chave_diferente_do_id", "aceito": true, "nos_guardados": {"b": ["b", "B", "pending"], "zzz": ["zzz", "A", "pending"]}, "arestas": [["a", "b"]], "revalida": false, "revalida_erro": "DagValidationError", "prontos_erro": "KeyError", "arvore": "mi_p98"}
+{"caso": "R3_status_maiusculo", "aceito": true, "nos_guardados": {"a": ["a", "A", "Pending"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "mi_p98"}
+{"caso": "R3_status_inventado", "aceito": true, "nos_guardados": {"a": ["a", "A", "feito"]}, "arestas": [], "revalida": true, "prontos": [], "arvore": "mi_p98"}
+{"caso": "R3_titulo_vazio", "aceito": true, "nos_guardados": {"a": ["a", "", "pending"]}, "arestas": [], "revalida": true, "prontos": ["a"], "arvore": "mi_p98"}
+{"caso": "R3_controle_valido", "aceito": true, "nos_guardados": {"a": ["a", "A", "pending"], "b": ["b", "B", "pending"]}, "arestas": [["a", "b"]], "revalida": true, "prontos": ["a"], "arvore": "mi_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 500, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 990, "resultado": "CycleDetectedError", "traz_caminho": true, "arvore": "mi_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 1200, "resultado": "RecursionError", "arvore": "mi_p98"}
+{"caso": "R4_ciclo_longo", "tamanho": 5000, "resultado": "RecursionError", "arvore": "mi_p98"}
+{"caso": "R4_ciclo_longo_via_store", "tamanho": 1200, "resultado": "RecursionError", "arvore": "mi_p98"}
+{"caso": "R5_muitas_raizes", "tamanho": 50000, "segundos": 0.23, "arvore": "mi_p98"}
+{"caso": "R5_muitas_raizes", "tamanho": 200000, "segundos": 3.47, "arvore": "mi_p98"}

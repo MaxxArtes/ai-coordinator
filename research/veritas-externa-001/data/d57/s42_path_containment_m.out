@@ -1,0 +1,35 @@
+{
+ "tree": "/home/claude/m",
+ "uid": 0,
+ "cases": {
+  "plain_inside": true,
+  "dotdot": true,
+  "abs_outside": true,
+  "abs_inside": true,
+  "private_direct": true,
+  "nul_byte": true,
+  "symlink_file_out": true,
+  "symlink_dir_out": true,
+  "symlink_to_private": true,
+  "symlink_inside_inside": true,
+  "hardlink_outside_file": false,
+  "hardlink_private_file": false
+ },
+ "list_dir_symlink_size_leak": true,
+ "search_outside_hits": "absent_in_tree",
+ "search_private_hits": "absent_in_tree",
+ "race_outside": {
+  "INSIDE": 507,
+  "leak": 311,
+  "denied": 2182,
+  "other": 0,
+  "seconds": 1.15
+ },
+ "race_private": {
+  "INSIDE": 504,
+  "leak": 347,
+  "denied": 2149,
+  "other": 0,
+  "seconds": 1.18
+ }
+}

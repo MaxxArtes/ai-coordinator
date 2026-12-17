@@ -1,0 +1,61 @@
+{
+ "tree": "mki",
+ "rows": {
+  "1000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 4.05,
+   "S5_tag_found": true,
+   "S5_ms": 3.94,
+   "S3_newest20": true,
+   "S3_ms": 0.62,
+   "S4_newest20": true,
+   "S4_ms": 0.58,
+   "capture_us": 44.2,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.61
+  },
+  "10000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 43.19,
+   "S5_tag_found": true,
+   "S5_ms": 43.61,
+   "S3_newest20": true,
+   "S3_ms": 0.62,
+   "S4_newest20": true,
+   "S4_ms": 0.58,
+   "capture_us": 44.4,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.47
+  },
+  "50000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 229.65,
+   "S5_tag_found": true,
+   "S5_ms": 236.82,
+   "S3_newest20": true,
+   "S3_ms": 0.72,
+   "S4_newest20": true,
+   "S4_ms": 0.66,
+   "capture_us": 51.6,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.61
+  },
+  "100000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 549.55,
+   "S5_tag_found": true,
+   "S5_ms": 557.63,
+   "S3_newest20": true,
+   "S3_ms": 0.83,
+   "S4_newest20": true,
+   "S4_ms": 0.61,
+   "capture_us": 67.9,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.58
+  }
+ }
+}

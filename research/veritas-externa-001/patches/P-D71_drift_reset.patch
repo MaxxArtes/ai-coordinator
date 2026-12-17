@@ -1,0 +1,33 @@
+--- a/src/ai_coordinator/mission.py	2026-12-17 05:20:50.209815093 +0000
++++ b/src/ai_coordinator/mission.py	2026-12-17 05:20:50.211482882 +0000
+@@ -405,11 +405,30 @@
+             return
+         step_count = row["step_count"] or 0
+         new_drift = DriftStatus.NOMINAL
++        # P-D71: um checkpoint do proprio worker limpa o silencio de radio, mas nao o bloqueio por acesso fora
++        # dos caminhos autorizados registrado desde o ultimo checkpoint; esse so o coordenador resolve.
++        if row["drift_status"] == DriftStatus.BLOCKED and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            last_cp = self.db.execute(
++                "SELECT COALESCE(MAX(rowid), 0) FROM telemetry_events WHERE task_id=? AND event_type='checkpoint_recorded'",
++                (task_id,)
++            ).fetchone()[0]
++            violated = self.db.execute(
++                "SELECT 1 FROM telemetry_events WHERE task_id=? AND event_type=? AND rowid>? LIMIT 1",
++                (task_id, DeviationType.PATH_VIOLATION, last_cp)
++            ).fetchone()
++            if violated:
++                new_drift = DriftStatus.BLOCKED
+ 
+         self.db.execute(
+             "UPDATE tasks SET uncheckpointed_steps=0, drift_status=?, updated=? WHERE id=?",
+             (new_drift, now(), task_id)
+         )
++        if new_drift == DriftStatus.BLOCKED:
++            self._log_telemetry(
++                task_id, step_count, 0, "checkpoint_recorded_still_blocked", "warning",
++                "Checkpoint do worker nao limpa desvio de rota; resolucao cabe ao coordenador"
++            )
++            return
+         self._log_telemetry(
+             task_id, step_count, 0, "checkpoint_recorded", "info", "Radio silence cleared by progress checkpoint"
+         )

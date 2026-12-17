@@ -1,0 +1,13 @@
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -958,7 +958,9 @@
+     foc_show.add_argument("--session-token-file", default=argparse.SUPPRESS, help="Path to human session token file")
+     return p
+ 
+-_CLI_HANDLED_ERRORS = (ValueError, OSError, sqlite3.Error, KeyError, HumanWorkspaceError)
++# P-Z90 (D90-4): erros de plano (ciclo, no inexistente, proposta nao aprovada) tambem saem como JSON.
++from .dag import DagError as _DagErrorZ90  # noqa: E402
++_CLI_HANDLED_ERRORS = (ValueError, OSError, sqlite3.Error, KeyError, HumanWorkspaceError, _DagErrorZ90)
+ 
+ 
+ def main():

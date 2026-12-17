@@ -1,0 +1,233 @@
+{
+ "tree": "/home/claude/m",
+ "subcommands": 30,
+ "with_summary": 3,
+ "options": 126,
+ "options_with_text": 16,
+ "per_command": {
+  "new": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 0
+  },
+  "context": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "bootstrap": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "resume": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "checkpoint": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 1
+  },
+  "flight-plan": {
+   "has_summary": false,
+   "options": 3,
+   "options_with_text": 0
+  },
+  "landing-check": {
+   "has_summary": false,
+   "options": 5,
+   "options_with_text": 1
+  },
+  "step": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 0
+  },
+  "plan": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "availability": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "run": {
+   "has_summary": false,
+   "options": 6,
+   "options_with_text": 2
+  },
+  "recover": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "cancel": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "launch": {
+   "has_summary": false,
+   "options": 4,
+   "options_with_text": 1
+  },
+  "dag-revision": {
+   "has_summary": false,
+   "options": 7,
+   "options_with_text": 0
+  },
+  "dag-proposal": {
+   "has_summary": false,
+   "options": 11,
+   "options_with_text": 1
+  },
+  "trajectory-predict": {
+   "has_summary": false,
+   "options": 5,
+   "options_with_text": 0
+  },
+  "trajectory-history": {
+   "has_summary": false,
+   "options": 3,
+   "options_with_text": 0
+  },
+  "invariant-check": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "resource-ledger": {
+   "has_summary": false,
+   "options": 3,
+   "options_with_text": 0
+  },
+  "resource-reconcile": {
+   "has_summary": false,
+   "options": 1,
+   "options_with_text": 0
+  },
+  "experience": {
+   "has_summary": false,
+   "options": 13,
+   "options_with_text": 6
+  },
+  "insight": {
+   "has_summary": false,
+   "options": 19,
+   "options_with_text": 4
+  },
+  "route-reconstruct": {
+   "has_summary": false,
+   "options": 9,
+   "options_with_text": 0
+  },
+  "routes": {
+   "has_summary": false,
+   "options": 0,
+   "options_with_text": 0
+  },
+  "scope": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "export": {
+   "has_summary": false,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "benchmark": {
+   "has_summary": true,
+   "options": 7,
+   "options_with_text": 0
+  },
+  "benchmark-report": {
+   "has_summary": true,
+   "options": 2,
+   "options_with_text": 0
+  },
+  "focus": {
+   "has_summary": true,
+   "options": 0,
+   "options_with_text": 0
+  }
+ },
+ "errors": {
+  "resume_unknown_id": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "checkpoint_stale_revision": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "checkpoint_invalid_json": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "checkpoint_unknown_field": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "checkpoint_missing_file": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "bootstrap_missing_project": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "new_empty_goal": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 210,
+   "first_line": "<frozen runpy>:130: RuntimeWarning: 'ai_coordinator.cli' found in sys.modules after import of package 'ai_coordinator', but prior to execution of 'ai_coordinato",
+   "has_next_action": false,
+   "lang": "en"
+  },
+  "unknown_command": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 1339,
+   "first_line": "ai-coordinator: error: argument command: invalid choice: 'resum' (choose from 'new', 'context', 'bootstrap', 'resume', 'checkpoint', 'flight-plan', 'landing-che",
+   "has_next_action": true,
+   "lang": "en"
+  },
+  "missing_required": {
+   "exit": 2,
+   "traceback": false,
+   "chars": 486,
+   "first_line": "ai-coordinator checkpoint: error: the following arguments are required: --revision, --file",
+   "has_next_action": true,
+   "lang": "en"
+  }
+ }
+}

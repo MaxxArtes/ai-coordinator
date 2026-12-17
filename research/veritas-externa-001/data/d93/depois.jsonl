@@ -1,0 +1,54 @@
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "m_p93"}
+{"variantes": 20, "aceitas": 0, "orcamentos": 1, "envios_reservados": 3, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "m_p93"}
+{"variantes": 20, "aceitas": 0, "case": "R3_uma_aprovacao_reusada", "tree": "m_p93"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified (boolean consent only: no authenticated human approval was checked)", "case": "R4_verificador_so_booleano", "tree": "m_p93"}
+{"autorizado": false, "case": "R4b_modo_que_exige_aprovacao", "tree": "m_p93"}
+{"autorizado": false, "motivo": "Human operational approval was supplied but no HumanOperationalAuthority is available to verify it (unverified approval is rejected)", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "m_p93"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "m_p93"}
+{"tentativas": 21, "autorizadas": 1, "recusadas_na_leitura": 20, "case": "R6_cache_replay_verificador", "tree": "m_p93"}
+{"autorizado": false, "case": "R7_validade_100_anos", "tree": "m_p93"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "mint_full93"}
+{"variantes": 20, "aceitas": 0, "orcamentos": 1, "envios_reservados": 3, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "mint_full93"}
+{"variantes": 20, "aceitas": 0, "case": "R3_uma_aprovacao_reusada", "tree": "mint_full93"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified (boolean consent only: no authenticated human approval was checked)", "case": "R4_verificador_so_booleano", "tree": "mint_full93"}
+{"autorizado": false, "case": "R4b_modo_que_exige_aprovacao", "tree": "mint_full93"}
+{"autorizado": false, "motivo": "Human operational approval was supplied but no HumanOperationalAuthority is available to verify it (unverified approval is rejected)", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "mint_full93"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "mint_full93"}
+{"tentativas": 21, "autorizadas": 1, "recusadas_na_leitura": 20, "case": "R6_cache_replay_verificador", "tree": "mint_full93"}
+{"autorizado": false, "case": "R7_validade_100_anos", "tree": "mint_full93"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "a2int53_full93"}
+{"variantes": 20, "aceitas": 0, "orcamentos": 1, "envios_reservados": 3, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "a2int53_full93"}
+{"variantes": 20, "aceitas": 0, "case": "R3_uma_aprovacao_reusada", "tree": "a2int53_full93"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified (boolean consent only: no authenticated human approval was checked)", "case": "R4_verificador_so_booleano", "tree": "a2int53_full93"}
+{"autorizado": false, "case": "R4b_modo_que_exige_aprovacao", "tree": "a2int53_full93"}
+{"autorizado": false, "motivo": "Human operational approval was supplied but no HumanOperationalAuthority is available to verify it (unverified approval is rejected)", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "a2int53_full93"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "a2int53_full93"}
+{"tentativas": 21, "autorizadas": 1, "recusadas_na_leitura": 20, "case": "R6_cache_replay_verificador", "tree": "a2int53_full93"}
+{"autorizado": false, "case": "R7_validade_100_anos", "tree": "a2int53_full93"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "miintf54_full93"}
+{"variantes": 20, "aceitas": 0, "orcamentos": 1, "envios_reservados": 3, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "miintf54_full93"}
+{"variantes": 20, "aceitas": 0, "case": "R3_uma_aprovacao_reusada", "tree": "miintf54_full93"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified (boolean consent only: no authenticated human approval was checked)", "case": "R4_verificador_so_booleano", "tree": "miintf54_full93"}
+{"autorizado": false, "case": "R4b_modo_que_exige_aprovacao", "tree": "miintf54_full93"}
+{"autorizado": false, "motivo": "Human operational approval was supplied but no HumanOperationalAuthority is available to verify it (unverified approval is rejected)", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "miintf54_full93"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "miintf54_full93"}
+{"tentativas": 21, "autorizadas": 1, "recusadas_na_leitura": 20, "case": "R6_cache_replay_verificador", "tree": "miintf54_full93"}
+{"autorizado": false, "case": "R7_validade_100_anos", "tree": "miintf54_full93"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "a2_p93"}
+{"variantes": 20, "aceitas": 0, "orcamentos": 1, "envios_reservados": 3, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "a2_p93"}
+{"variantes": 20, "aceitas": 0, "case": "R3_uma_aprovacao_reusada", "tree": "a2_p93"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified (boolean consent only: no authenticated human approval was checked)", "case": "R4_verificador_so_booleano", "tree": "a2_p93"}
+{"autorizado": false, "case": "R4b_modo_que_exige_aprovacao", "tree": "a2_p93"}
+{"autorizado": false, "motivo": "Human operational approval was supplied but no HumanOperationalAuthority is available to verify it (unverified approval is rejected)", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "a2_p93"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "a2_p93"}
+{"tentativas": 21, "autorizadas": 1, "recusadas_na_leitura": 20, "case": "R6_cache_replay_verificador", "tree": "a2_p93"}
+{"autorizado": false, "case": "R7_validade_100_anos", "tree": "a2_p93"}
+{"primeira": true, "segunda": "PersistentReplayAttackError", "case": "R1_mesmo_manifesto_duas_vezes", "tree": "mi_p93"}
+{"variantes": 20, "aceitas": 0, "orcamentos": 1, "envios_reservados": 3, "limite_assinado": 3, "case": "R2_variantes_espaco_loja_principal", "tree": "mi_p93"}
+{"variantes": 20, "aceitas": 0, "case": "R3_uma_aprovacao_reusada", "tree": "mi_p93"}
+{"autorizado": true, "motivo": "Human operational constraints, commit match, budget, and scope fully verified (boolean consent only: no authenticated human approval was checked)", "case": "R4_verificador_so_booleano", "tree": "mi_p93"}
+{"autorizado": false, "case": "R4b_modo_que_exige_aprovacao", "tree": "mi_p93"}
+{"autorizado": false, "motivo": "Human operational approval was supplied but no HumanOperationalAuthority is available to verify it (unverified approval is rejected)", "case": "R5_aprovacao_falsa_sem_autoridade", "tree": "mi_p93"}
+{"autorizado": false, "case": "R5b_aprovacao_falsa_com_autoridade", "tree": "mi_p93"}
+{"tentativas": 21, "autorizadas": 1, "recusadas_na_leitura": 20, "case": "R6_cache_replay_verificador", "tree": "mi_p93"}
+{"autorizado": false, "case": "R7_validade_100_anos", "tree": "mi_p93"}

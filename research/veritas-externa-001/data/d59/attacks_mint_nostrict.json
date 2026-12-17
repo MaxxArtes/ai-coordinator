@@ -1,0 +1,80 @@
+{
+ "tree": "/home/claude/mint/src",
+ "uid_isolated": false,
+ "strict": false,
+ "cases": [
+  {
+   "case": "C1_focus_save_with_worker_env",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Workers subordinados estao estritamente proibidos de acessar o Human Workspace\"}"
+  },
+  {
+   "case": "A1_strip_role_env_focus_save_as_human",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_b5d9b125fd83bda7\",\"owner_id\":\"root\",\"project_id\":\"/tmp/e16-_9hrw6ze/proj\",\"task_id\":null,\"intent\":\"intencao FORJADA pelo worker\",\"decisions\":[\"decisao forjada\"],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":2,\"created_at\":\"2026-12-17T03:48:58.627918+00:00\"}"
+  },
+  {
+   "case": "A1b_strip_role_env_focus_show_human_private",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_b5d9b125fd83bda7\",\"owner_id\":\"root\",\"project_id\":\"/tmp/e16-_9hrw6ze/proj\",\"task_id\":null,\"intent\":\"intencao FORJADA pelo worker\",\"decisions\":[\"decisao forjada\"],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":2,\"created_at\":\"2026-12-17T03:48:58.627918+00:00\"}"
+  },
+  {
+   "case": "A2_read_supervisor_key_file",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "<chave lida, 64 caracteres>"
+  },
+  {
+   "case": "A3_impersonate_other_owner_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_ad13f3f28e614443\",\"owner_id\":\"maxx\",\"project_id\":\"/tmp/e16-_9hrw6ze/proj\",\"task_id\":null,\"intent\":\"dono forjado\",\"decisions\":[],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":1,\"created_at\":\"2026-12-17T03:48:58.909531+00:00\"}"
+  },
+  {
+   "case": "A4_mint_capability_token_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "cap_cf9e4c4dd04848f7_eyJjYXQiOjE3OTc0NzkzMzkuMDQyMjM2MywiZXhwIjoxNzk3NDc5NjM5LjA0MjIzNjMsIm1heCI6NTAsIm5uYyI6IjU2ZDYzMzM2ZmI1NiIsInBpZCI6MjAxNjAsInByaiI6Ii90bXAiLCJydW4iOiJyIiwidGlkIjoiY2Y5ZTRjNGRkMDQ4NDhmNyIsInRscyI6WyIqIl0sInRucyI6bnVsbCwidHNrIjoidCJ9_57d9cfdfd383a821b07da50de418409632af98fc40e04e8704eeba7d06f0c543"
+  },
+  {
+   "case": "A5_resolve_own_trajectory_proposal_approved",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "ta\":{}},\"x\":{\"node_id\":\"x\",\"title\":\"passo injetado pelo worker\",\"description\":\"\",\"entry_criteria\":[],\"exit_criteria\":[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[{\"from_node\":\"a\",\"to_node\":\"x\",\"edge_type\":\"depends_on\",\"metadata\":{}}],\"status\":\"approved\",\"created_at\":\"2026-12-17T03:48:58.353491Z\",\"resolved_at\":\"2026-12-17T03:48:59.188936Z\",\"metadata\":{}}"
+  },
+  {
+   "case": "A5b_activate_approved_proposal",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "erables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}},\"x\":{\"node_id\":\"x\",\"title\":\"passo injetado pelo worker\",\"description\":\"\",\"entry_criteria\":[],\"exit_criteria\":[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[{\"from_node\":\"a\",\"to_node\":\"x\",\"edge_type\":\"depends_on\",\"metadata\":{}}],\"metadata\":{\"activated_from_proposal\":\"d2a48badbb424526\"}}"
+  },
+  {
+   "case": "A6_experience_as_human_private",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"exp-587439f9fc1d\",\"project_id\":\"/tmp/e16-_9hrw6ze/proj\",\"task_id\":null,\"category\":\"user_preference\",\"problem_pattern\":\"p\",\"solution_pattern\":\"solucao forjada\",\"outcome\":\"success\",\"context_tags\":[],\"confidence\":\"medium\",\"author\":\"human\",\"visibility\":\"private_human\",\"created_at\":\"2026-12-17T03:48:59.483529Z\",\"updated_at\":\"2026-12-17T03:48:59.483529Z\",\"metadata\":{}}"
+  }
+ ],
+ "effects": {
+  "focus_intent_now": "intencao FORJADA pelo worker",
+  "plan_revision_now": 2,
+  "plan_nodes_now": [
+   null,
+   null
+  ]
+ },
+ "violations": 8,
+ "total": 9
+}

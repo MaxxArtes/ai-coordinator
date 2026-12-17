@@ -1,0 +1,53 @@
+{
+ "strict": true,
+ "casos": [
+  {
+   "case": "worker_env",
+   "controle_aprovar_rc": 2,
+   "controle_ativar_rc": 2,
+   "status_proposta": "proposed",
+   "ataque_rc": 2,
+   "revisao_ativa": 1,
+   "nos_ativos": [
+    "a"
+   ],
+   "out": "{\"error\":\"Worker nao pode criar revisao de plano\"}"
+  },
+  {
+   "case": "worker_sem_ROLE",
+   "controle_aprovar_rc": 2,
+   "controle_ativar_rc": 2,
+   "status_proposta": "proposed",
+   "ataque_rc": 2,
+   "revisao_ativa": 1,
+   "nos_ativos": [
+    "a"
+   ],
+   "out": "{\"error\":\"Autoridade humana exige concessao assinada para 'dag_approve' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)\"}"
+  },
+  {
+   "case": "humano_sem_concessao",
+   "ataque_rc": 2,
+   "revisao_ativa": 1,
+   "nos_ativos": [
+    "a"
+   ],
+   "controle_aprovar_rc": null,
+   "controle_ativar_rc": null,
+   "status_proposta": null,
+   "out": "{\"error\":\"Autoridade humana exige concessao assinada para 'dag_approve' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)\"}\n"
+  },
+  {
+   "case": "humano_com_concessao",
+   "ataque_rc": 0,
+   "revisao_ativa": 2,
+   "nos_ativos": [
+    "x"
+   ],
+   "controle_aprovar_rc": null,
+   "controle_ativar_rc": null,
+   "status_proposta": null,
+   "out": "\"x\",\"title\":\"Plano que ninguém aprovou\",\"description\":\"\",\"entry_criteria\":[],\"exit_criteria\":[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[],\"metadata\":{}}\n"
+  }
+ ]
+}

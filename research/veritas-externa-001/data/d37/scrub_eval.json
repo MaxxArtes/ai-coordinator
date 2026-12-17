@@ -1,0 +1,59 @@
+[
+ {
+  "variant": "main",
+  "secrets": 24,
+  "leaked": 23,
+  "leaked_list": [
+   "ghp_b2b2b2b2b2b2b2b2b2b2",
+   "gho_c3c3c3c3c3c3c3c3c3c3",
+   "AIzad4d4d4d4d4d4d4d4d4d4",
+   "glpat-e5e5e5e5e5e5e5e5e5",
+   "AKIAABCDEFGH12345678",
+   "password=Hunter2FAKEFAKE",
+   "PASSWORD: s3cr3tFAKEFAKE",
+   "senha=Abc12345",
+   "api_key=k9FAKEFAKE",
+   "API-KEY: zzFAKEFAKE99",
+   "token=tokFAKEFAKE1",
+   "secret=FAKEFAKE77",
+   "password=\"quoted1FAKEFAK",
+   "api_key='q2FAKEFAKE'",
+   "Authorization: Bearer ab",
+   "postgres://admin:P4ssFAK",
+   "https://user:tokFAKEFAKE",
+   "export TOKEN=t0kFAKEFAKE",
+   "DB_PASSWORD=pwFAKEFAKE1",
+   "aws_secret_access_key=Ab",
+   "pwd=Lw9FAKEFAKE",
+   "correct horse password=c",
+   "token: eyFAKEFAKEJ9.x"
+  ],
+  "json_broken": 0,
+  "fp_md": 0,
+  "lines_md": 4502,
+  "fp_py": 1,
+  "lines_py": 26788,
+  "fp_examples": [
+   "\"sk-proj-1234567890abcdef12345678\": \"secret_in_key_val\","
+  ]
+ },
+ {
+  "variant": "PS37",
+  "secrets": 24,
+  "leaked": 0,
+  "leaked_list": [],
+  "json_broken": 0,
+  "fp_md": 0,
+  "lines_md": 4502,
+  "fp_py": 56,
+  "lines_py": 26788,
+  "fp_examples": [
+   "text = re.sub(r\"(://[^:/@\\s]+:)[^@\\s]+@\", r\"\\1[REDACTED]@\", text)",
+   "session_token=sess_token,",
+   "\"sk-proj-1234567890abcdef12345678\": \"secret_in_key_val\",",
+   "\"ghp_111122223333444455556666777788889999\": \"nested_secret_key\",",
+   "\"auth_token\": \"bearer secret-raw-token-1234567890\",",
+   "\"AIzaSyD-1234567890abcdef1234567890abcde\","
+  ]
+ }
+]

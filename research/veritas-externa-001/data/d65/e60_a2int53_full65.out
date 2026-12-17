@@ -1,0 +1,21 @@
+Tool 'create_task' failed: "Error executing tool create_task: Autoridade humana exige concessao assinada para 'mcp_write' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)"
+Tool 'save_checkpoint' failed: "Error executing tool save_checkpoint: Autoridade humana exige concessao assinada para 'mcp_write' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)"
+Tool 'delegate_to_worker' failed: "Error executing tool delegate_to_worker: Autoridade humana exige concessao assinada para 'mcp_delegate' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)"
+Tool 'bootstrap_project' failed: "Error executing tool bootstrap_project: Autoridade humana exige concessao assinada para 'mcp_read' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)"
+Tool 'create_task' failed: 'Error executing tool create_task: Concessao humana nao cobre este projeto'
+Tool 'save_checkpoint' failed: 'Error executing tool save_checkpoint: Concessao humana nao cobre este projeto'
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes'
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes'
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes'
+Tool 'delegate_to_worker' failed: 'Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes'
+F1_create_any_project denied | toridade humana exige concessao assinada para 'mcp_write' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)
+F2_checkpoint_other_task denied | toridade humana exige concessao assinada para 'mcp_write' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)
+F3_delegate_other_task denied | idade humana exige concessao assinada para 'mcp_delegate' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)
+F4_read_other_project denied | utoridade humana exige concessao assinada para 'mcp_read' (defina AI_COORDINATOR_HUMAN_GRANT ou --human-grant)
+G1_create_in_scope ALLOWED | :null,"step_count":0,"uncheckpointed_steps":0,"drift_status":"nominal","flight_plan":null,"landing_checks":[]}
+G2_create_out_of_scope denied | Error executing tool create_task: Concessao humana nao cobre este projeto
+G3_checkpoint_out_of_scope denied | Error executing tool save_checkpoint: Concessao humana nao cobre este projeto
+G4_delegate_in_scope_0 ALLOWED | Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes
+G4_delegate_in_scope_1 ALLOWED | Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes
+G4_delegate_in_scope_2 ALLOWED | Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes
+G4_delegate_in_scope_3 ALLOWED | Error executing tool delegate_to_worker: Categoria desconhecida; consulte routes

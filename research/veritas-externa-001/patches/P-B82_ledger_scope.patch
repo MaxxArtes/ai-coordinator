@@ -1,0 +1,62 @@
+diff -ruN b82a/src/ai_coordinator/resource_ledger.py b82b/src/ai_coordinator/resource_ledger.py
+--- a/src/ai_coordinator/resource_ledger.py	2026-12-17 06:20:28.939597579 +0000
++++ b/src/ai_coordinator/resource_ledger.py	2026-12-17 06:20:28.941474928 +0000
+@@ -254,6 +254,13 @@
+         if metadata is None:
+             metadata = {}
+         if resource_type == ResourceType.FILE and action in (ResourceAction.MODIFY, ResourceAction.DELETE):
++            # P-B82 (D82-2): pre_hash informado pelo chamador precisa conferir com o arquivo em disco.
++            if captured_pre_hash is not None and os.path.isfile(canonical_id):
++                actual_pre = compute_sha256(canonical_id)
++                if actual_pre.lower() != str(captured_pre_hash).strip().lower():
++                    raise ResourceLedgerError(
++                        f"pre_hash informado para '{canonical_id}' nao confere com o arquivo em disco"
++                    )
+             if captured_pre_hash is None and os.path.isfile(canonical_id):
+                 try:
+                     captured_pre_hash = compute_sha256(canonical_id)
+@@ -532,6 +539,20 @@
+             elif rec.action == ResourceAction.MODIFY:
+                 backup_path = rec.metadata.get("backup_path") if rec.metadata else None
+                 backup_content = rec.metadata.get("backup_content") if rec.metadata else None
++                # P-B82 (D82-2): conferir a copia de seguranca com o hash original ANTES de escrever no arquivo.
++                if rec.pre_hash:
++                    if backup_path and os.path.isfile(backup_path):
++                        src_hash = compute_sha256(backup_path)
++                    elif backup_content is not None:
++                        raw = backup_content if isinstance(backup_content, bytes) else str(backup_content).encode("utf-8")
++                        src_hash = hashlib.sha256(raw).hexdigest()
++                    else:
++                        src_hash = None
++                    if src_hash is not None and src_hash.lower() != rec.pre_hash.strip().lower():
++                        raise ResourceConflictError(
++                            f"Copia de seguranca de '{rec.canonical_id}' nao confere com o hash original "
++                            f"'{rec.pre_hash}'; nada foi escrito."
++                        )
+                 if backup_path and os.path.isfile(backup_path):
+                     try:
+                         shutil.copy2(backup_path, rec.canonical_id)
+diff -ruN b82a/src/ai_coordinator/storage.py b82b/src/ai_coordinator/storage.py
+--- a/src/ai_coordinator/storage.py	2026-12-17 06:20:28.943092852 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 06:20:28.944597417 +0000
+@@ -3187,7 +3187,19 @@
+         requires_authorization: bool = False,
+         metadata: Optional[Dict[str, Any]] = None,
+     ) -> ResourceRecord:
+-        """Phase 1: Record intent prior to executing any mutation or external action."""
++        """Phase 1: Record intent prior to executing any mutation or external action.
++
++        P-B82 (D82-1): com plano de voo, recurso de arquivo fora dos caminhos autorizados e recusado, porque a
++        compensacao do coordenador apagaria ou sobrescreveria esse arquivo."""
++        if str(resource_type) == ResourceType.FILE:
++            from .mission import is_path_allowed as _ipa_b82
++            fp = self.mission_control.get_flight_plan(task_id)
++            if fp is not None:
++                prow = self.db.execute("SELECT project FROM tasks WHERE id=?", (task_id,)).fetchone()
++                if not _ipa_b82(raw_id, fp.allowed_paths, base=(prow["project"] if prow else None)):
++                    raise UnauthorizedPathError(
++                        f"Recurso de arquivo fora dos caminhos autorizados do plano de voo: {raw_id}"
++                    )
+         with self.transaction():
+             return self.resource_ledger.record_intent(
+                 task_id=task_id,

@@ -1,0 +1,47 @@
+{
+ "arm": "ctl_no_sig",
+ "seed": 3,
+ "seconds": 8.0,
+ "integrity": "ok",
+ "wrong_served": 3,
+ "wrong_oracle": 0,
+ "wrong_attest": 3,
+ "known_oracle": 98,
+ "known_attest": 18,
+ "reads_known": 116,
+ "reads_unknown": 579,
+ "honest_proposals_ok": 689,
+ "honest_proposals_rej": 0,
+ "honest_verifies_ok": 323,
+ "forger_accepted": 28,
+ "forger_rejected": 204,
+ "forger_db_direct_ok": 0,
+ "forger_db_direct_blocked": 58,
+ "compromised_sup_accepted": 48,
+ "compromised_sup_rejected": 51,
+ "gateway": {
+  "accepted": 1245,
+  "rej_sig": 0,
+  "rej_role": 58,
+  "rej_replay": 116,
+  "rej_oracle": 226,
+  "rej_other": 0,
+  "mac_withheld": 0
+ },
+ "lat_write_p50_ms": [
+  33.26260300002559,
+  33.85637899998528,
+  33.82234299999709
+ ],
+ "lat_read_p50_ms": [
+  18.092359000092983,
+  17.464570000015556,
+  17.879755999956615
+ ],
+ "lat_read_p95_ms": [
+  31.698794000021735,
+  31.48009500000626,
+  31.162186000074144
+ ],
+ "errors": []
+}

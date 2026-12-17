@@ -1,0 +1,120 @@
+--- a/src/ai_coordinator/reconstruction.py
++++ b/src/ai_coordinator/reconstruction.py
+@@ -53,6 +53,8 @@
+     topological_order: List[str]
+     diff_summary: str
+     warnings: List[str] = field(default_factory=list)
++    # P-Z90 (D90-1): nos antigos cujas dependencias diretas mudaram (inclui os religados atras da rota nova).
++    rewired_node_ids: List[str] = field(default_factory=list)
+ 
+     def to_dict(self) -> Dict[str, Any]:
+         return asdict(self)
+@@ -154,6 +156,11 @@
+     rep_node_ids = set()
+     for rep_node in replacement_nodes:
+         rep_node.validate()
++        # P-Z90 (D90-2): no novo chega pendente; concluido ou pulado liberaria o que vem depois sem trabalho feito.
++        if rep_node.status != "pending":
++            raise DagValidationError(
++                f"No de substituicao '{rep_node.node_id}' deve chegar com status 'pending' (recebido '{rep_node.status}')"
++            )
+         if rep_node.node_id in new_nodes:
+             raise DagValidationError(
+                 f"Colisao de identificador: no de substituicao '{rep_node.node_id}' ja existe no plano"
+@@ -162,9 +169,9 @@
+         rep_node_ids.add(rep_node.node_id)
+ 
+     # 3. Determine entry and exit nodes of the replacement subgraph
+-    rep_edges: List[PlanEdge] = replacement_edges or []
+-    # If no replacement edges provided and multiple replacement nodes, connect them in a linear sequence
+-    if not rep_edges and len(replacement_nodes) > 1:
++    # P-Z90 (D90-3): lista vazia explicita quer dizer nos em paralelo; so a ausencia vira cadeia.
++    rep_edges: List[PlanEdge] = list(replacement_edges) if replacement_edges is not None else []
++    if replacement_edges is None and len(replacement_nodes) > 1:
+         rep_edges = [
+             PlanEdge(from_node=replacement_nodes[i].node_id, to_node=replacement_nodes[i + 1].node_id)
+             for i in range(len(replacement_nodes) - 1)
+@@ -191,8 +198,16 @@
+         new_edges.append(PlanEdge.from_dict(edge.to_dict()))
+ 
+     # Add internal replacement edges
++    extra_links: List[str] = []
+     for e in rep_edges:
+         e.validate()
++        # P-Z90 (D90-2): aresta de substituicao precisa tocar um no novo.
++        if e.from_node not in rep_node_ids and e.to_node not in rep_node_ids:
++            raise DagValidationError(
++                f"Aresta de substituicao '{e.from_node}' -> '{e.to_node}' liga dois nos que ja existiam; use uma revisao do plano"
++            )
++        if e.from_node not in rep_node_ids or e.to_node not in rep_node_ids:
++            extra_links.append(f"{e.from_node}->{e.to_node}")
+         new_edges.append(PlanEdge.from_dict(e.to_dict()))
+ 
+     # Wire upstream predecessors to entry nodes of replacement
+@@ -205,6 +220,13 @@
+         for rec_node in reconnection_points:
+             new_edges.append(PlanEdge(from_node=exit_node, to_node=rec_node))
+ 
++    # P-Z90 (D90-1): os sucessores naturais do no com falha nao perdem a dependencia quando o ponto de reconexao
++    # escolhido e outro; continuam esperando a rota nova.
++    preserved_successors = [n for n in natural_reconnections if n not in reconnection_points]
++    for exit_node in exit_nodes:
++        for succ in preserved_successors:
++            new_edges.append(PlanEdge(from_node=exit_node, to_node=succ))
++
+     # Deduplicate edges preserving insertion order
+     seen_edge_keys: Set[Tuple[str, str]] = set()
+     deduped_edges: List[PlanEdge] = []
+@@ -226,6 +248,12 @@
+         f"Dependencias a montante [{', '.join(upstream) or 'nenhuma'}] religadas as entradas [{', '.join(entry_nodes)}]. "
+         f"Ponto de reconexao estabelecido em [{rec_names}]."
+     )
++    if preserved_successors:
++        diff_summary += (
++            f" Sucessores do no com falha mantidos atras da rota nova: [{', '.join(preserved_successors)}]."
++        )
++    if extra_links:
++        diff_summary += f" Arestas da rota nova com nos existentes: [{', '.join(extra_links)}]."
+ 
+     return new_nodes, new_edges, diff_summary, reconnection_points
+ 
+@@ -278,8 +306,21 @@
+         upstream = calculate_upstream_prerequisites(base_rev, failed_node_id)
+         rep_ids = [n.node_id for n in rep_nodes]
+         unaffected = [nid for nid in new_nodes if nid not in rep_ids]
++        # P-Z90 (D90-1): mostrar quem teve as dependencias diretas mudadas.
++        def _preds(edges):
++            out: Dict[str, Set[str]] = {}
++            for e in edges:
++                out.setdefault(e.to_node, set()).add(e.from_node)
++            return out
++        _old_p, _new_p = _preds(base_rev.edges), _preds(new_edges)
++        rewired = sorted(nid for nid in unaffected if _old_p.get(nid, set()) != _new_p.get(nid, set()))
+ 
+         warnings: List[str] = []
++        _failed = base_rev.nodes.get(failed_node_id)
++        if _failed is not None and _failed.status == "completed":
++            warnings.append(
++                f"Atencao: o no substituido '{failed_node_id}' ja estava concluido; a rota nova refaz esse trabalho."
++            )
+ 
+         # Check resource ledger for uncertain resources
+         try:
+@@ -327,6 +368,7 @@
+             topological_order=topological_order,
+             diff_summary=diff_summary,
+             warnings=warnings,
++            rewired_node_ids=rewired,
+         )
+ 
+     def propose_alternative_route(
+@@ -374,7 +416,8 @@
+             reconnection_node_id=reconnection_node_id,
+         )
+ 
+-        final_diff = diff_summary or auto_diff
++        # P-Z90 (D90-1): o resumo de quem propoe nao substitui o automatico, que diz o que muda de fato.
++        final_diff = f"{diff_summary} || Resumo automatico: {auto_diff}" if diff_summary else auto_diff
+         meta = dict(metadata or {})
+         meta["failed_node_id"] = failed_node_id
+         meta["reconnection_points"] = recon_points

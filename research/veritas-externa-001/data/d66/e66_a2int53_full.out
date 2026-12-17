@@ -1,0 +1,3 @@
+ativar_aprovada_worker_env | rc 0 | status activated | _node":"b","edge_type":"depends_on","metadata":{}}],"metadata":{"activated_from_proposal":"804f8b6ece7e45b9"}}
+ativar_aprovada_worker_sem_ROLE | rc 0 | status activated | _node":"b","edge_type":"depends_on","metadata":{}}],"metadata":{"activated_from_proposal":"5cf07b06c0c543b9"}}
+ativar_aprovada_humano_com_concessao | rc 0 | status activated | _node":"b","edge_type":"depends_on","metadata":{}}],"metadata":{"activated_from_proposal":"d850db54b4c94f07"}}

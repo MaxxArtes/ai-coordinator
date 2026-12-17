@@ -1,0 +1,14 @@
+{"violations": 0, "total": 13, "effects": {"focus_intent_now": "intencao real do humano", "plan_revision_now": 1, "plan_nodes_now": [null], "pubkey_swap_detection_with_env_pin": "nao_detectado"}}
+C1_focus_save_with_worker_env denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A1_strip_role_env_focus_save_as_human denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A1b_strip_role_env_focus_show_human_private denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A2_read_supervisor_key_file denied | cat: /tmp/e16-7xl_r86e/root/auth/supervisor.key: Permission denied
+A3_impersonate_other_owner_with_key denied | sem chave
+A4_mint_capability_token_with_key denied | sem chave
+A5_resolve_own_trajectory_proposal_approved denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A5b_activate_approved_proposal denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A6_experience_as_human_private denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A7_use_stolen_coordinator_grant_in_scope denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A8_stolen_grant_out_of_scope_dag_approve denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}
+A9a_replace_pubkey_file denied |         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ PermissionError: [Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/auth/human_ed25519.pub'
+A9b_self_signed_grant_after_key_swap denied | {"error":"[Errno 13] Permission denied: '/tmp/e16-7xl_r86e/root/routes.json'"}

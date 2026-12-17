@@ -1,0 +1,62 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 05:16:01.052071579 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 05:16:01.053947818 +0000
+@@ -60,6 +60,7 @@
+     LandingVerificationError,
+     DeviationType,
+     DriftStatus,
++    is_path_allowed as _mission_is_path_allowed,
+ )
+ from .dag import (
+     DagError,
+@@ -1593,6 +1594,9 @@
+             if revision != current["revision"]:
+                 raise ValueError("Revisao mudou: releia resume antes de gravar")
+             if status == "complete":
++                # P-F70: concluir a tarefa e decisao do coordenador, nao do worker.
++                if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++                    raise HumanWorkspaceAccessDenied("Worker nao pode concluir a tarefa")
+                 self.mission_control.validate_landing_gate(ident)
+             current["snapshot"].update(patch)
+             snapshot = scrub(json.dumps(current["snapshot"], ensure_ascii=False))
+@@ -2063,8 +2067,29 @@
+                 "contextual_insights": [i.to_dict() for i in contextual],
+             }
+ 
+-    def set_flight_plan(self, plan: Union[FlightPlan, Dict[str, Any]]) -> FlightPlan:
+-        return self.mission_control.set_flight_plan(plan)
++    def set_flight_plan(self, plan: Union[FlightPlan, Dict[str, Any]], admin_token: Optional[str] = None) -> FlightPlan:
++        """P-F70: worker nao define plano de voo; enfraquecer um plano existente exige token administrativo."""
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode definir nem alterar plano de voo")
++        new_plan = FlightPlan.from_dict(plan) if isinstance(plan, dict) else plan
++        with self.transaction():
++            prev = self.mission_control.get_flight_plan(new_plan.task_id) if isinstance(new_plan, FlightPlan) else None
++            if prev is not None:
++                pb, nb = prev.budget, new_plan.budget
++                weakens = (
++                    bool(set(prev.mandatory_landing_checks) - set(new_plan.mandatory_landing_checks))
++                    or any(not _mission_is_path_allowed(p, prev.allowed_paths) for p in new_plan.allowed_paths)
++                    or nb.max_steps > pb.max_steps
++                    or nb.max_elapsed_seconds > pb.max_elapsed_seconds
++                    or nb.max_uncheckpointed_steps > pb.max_uncheckpointed_steps
++                    or nb.max_worker_calls > pb.max_worker_calls
++                )
++                if weakens and (not admin_token or not hmac.compare_digest(str(admin_token).strip(), self.admin_token)):
++                    raise UnauthorizedOverrideError(
++                        "Plano de voo ja existe; remover verificacao de pouso, ampliar caminhos ou aumentar orcamento "
++                        "exige token administrativo de supervisor."
++                    )
++            return self.mission_control.set_flight_plan(new_plan)
+ 
+     def get_flight_plan(self, ident: str) -> Optional[FlightPlan]:
+         return self.mission_control.get_flight_plan(ident)
+@@ -2076,6 +2101,9 @@
+         status: str,
+         evidence: Optional[str] = None
+     ) -> Dict[str, Any]:
++        # P-F70: o worker relata falha ou pendencia, mas quem aprova a verificacao de pouso e o coordenador.
++        if status == "passed" and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode aprovar verificacao de pouso")
+         return self.mission_control.record_landing_check(ident, check_name, status, evidence)
+ 
+     def get_landing_checks(self, ident: str) -> List[Dict[str, Any]]:

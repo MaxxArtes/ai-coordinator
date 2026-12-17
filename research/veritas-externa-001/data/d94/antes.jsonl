@@ -1,0 +1,63 @@
+{"integridade_ok": false, "n_erros": 1, "arvore": "m", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "m", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "m", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "m", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "m", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "m", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "m", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "a2", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "a2", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "a2", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "a2", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "a2", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "a2", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "a2", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "mi", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "mi", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "mi", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "mi", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "mi", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "mi", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "mi", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "mint_full93", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "mint_full93", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "mint_full93", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "mint_full93", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "mint_full93", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "mint_full93", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "mint_full93", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "a2int53_full93", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "a2int53_full93", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "a2int53_full93", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "a2int53_full93", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "a2int53_full93", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "a2int53_full93", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "a2int53_full93", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "miintf54_full93", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "miintf54_full93", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "miintf54_full93", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "miintf54_full93", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "miintf54_full93", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "miintf54_full93", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "miintf54_full93", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "m_p93", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "m_p93", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "m_p93", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "m_p93", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "m_p93", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "m_p93", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "m_p93", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "a2_p93", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "a2_p93", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "a2_p93", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "a2_p93", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "a2_p93", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "a2_p93", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "a2_p93", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "mi_p93", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": true, "n_erros": 0, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "mi_p93", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "mi_p93", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 0, "arvore": "mi_p93", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "mi_p93", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 9, "quais": ["argv_api_token", "chave_cookie", "chave_passwd", "chave_senha", "cmdline_password", "error_sk", "reason_bearer", "texto_password_eq", "uri_senha"], "arvore": "mi_p93", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 5, "quais": ["details.author", "details.keyboard_layout", "limits.native_output_tokens", "resource_usage.tokens_in", "resource_usage.tokens_out"], "arvore": "mi_p93", "caso": "R6_metricas_apagadas"}

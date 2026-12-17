@@ -1,0 +1,135 @@
+{"tree": "m", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "m", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "m", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "m", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "m", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "m", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "m", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "m", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "m", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "m", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "m", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "m", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "m", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "m", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "m", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "a2", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "a2", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "a2", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "a2", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "a2", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "a2", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "a2", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "a2", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "a2", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "a2", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "a2", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "a2", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "a2", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "a2", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "a2", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "mi", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "mi", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "mi", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "mi", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "mi", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "mi", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "mi", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "mi", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "mi", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "mi", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "mi", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "mi", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.0}
+{"tree": "mi", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.0}
+{"tree": "mi", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": 0.0}
+{"tree": "mi", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 0.0}
+{"tree": "mint_full103", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.002}
+{"tree": "mint_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.117}
+{"tree": "mint_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.878}
+{"tree": "mint_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "mint_full103", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.118}
+{"tree": "mint_full103", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "mint_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.155}
+{"tree": "mint_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 1.309}
+{"tree": "mint_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "mint_full103", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.713}
+{"tree": "mint_full103", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "mint_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.088}
+{"tree": "mint_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.962}
+{"tree": "mint_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "mint_full103", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.092}
+{"tree": "a2int53_full103", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.002}
+{"tree": "a2int53_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.098}
+{"tree": "a2int53_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.858}
+{"tree": "a2int53_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "a2int53_full103", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.179}
+{"tree": "a2int53_full103", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "a2int53_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.168}
+{"tree": "a2int53_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 1.304}
+{"tree": "a2int53_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "a2int53_full103", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.71}
+{"tree": "a2int53_full103", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "a2int53_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.115}
+{"tree": "a2int53_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.805}
+{"tree": "a2int53_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "a2int53_full103", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.121}
+{"tree": "miintf54_full103", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.002}
+{"tree": "miintf54_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.124}
+{"tree": "miintf54_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.902}
+{"tree": "miintf54_full103", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "miintf54_full103", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.126}
+{"tree": "miintf54_full103", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "miintf54_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.193}
+{"tree": "miintf54_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 1.713}
+{"tree": "miintf54_full103", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "miintf54_full103", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.784}
+{"tree": "miintf54_full103", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "miintf54_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.122}
+{"tree": "miintf54_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.865}
+{"tree": "miintf54_full103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "miintf54_full103", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.305}
+{"tree": "m_p103", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "m_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.111}
+{"tree": "m_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 1.015}
+{"tree": "m_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "m_p103", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.369}
+{"tree": "m_p103", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "m_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.115}
+{"tree": "m_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.976}
+{"tree": "m_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "m_p103", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.078}
+{"tree": "m_p103", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "m_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.114}
+{"tree": "m_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 1.009}
+{"tree": "m_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "m_p103", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.127}
+{"tree": "a2_p103", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "a2_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.152}
+{"tree": "a2_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.947}
+{"tree": "a2_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "a2_p103", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.133}
+{"tree": "a2_p103", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "a2_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.118}
+{"tree": "a2_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.911}
+{"tree": "a2_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "a2_p103", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.258}
+{"tree": "a2_p103", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "a2_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.126}
+{"tree": "a2_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.892}
+{"tree": "a2_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "a2_p103", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.062}
+{"tree": "mi_p103", "ponto": "cli.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "mi_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.176}
+{"tree": "mi_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.923}
+{"tree": "mi_p103", "ponto": "cli.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "mi_p103", "ponto": "cli.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.023}
+{"tree": "mi_p103", "ponto": "storage.scrub", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.0}
+{"tree": "mi_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.115}
+{"tree": "mi_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.886}
+{"tree": "mi_p103", "ponto": "storage.scrub", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "mi_p103", "ponto": "storage.scrub", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.086}
+{"tree": "mi_p103", "ponto": "knowledge.capture", "texto": "controle", "n": 800, "caracteres": 9600, "segundos": 0.001}
+{"tree": "mi_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 100, "caracteres": 602, "segundos": 0.089}
+{"tree": "mi_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 200, "caracteres": 1202, "segundos": 0.901}
+{"tree": "mi_p103", "ponto": "knowledge.capture", "texto": "cadeia", "n": 800, "caracteres": 4802, "segundos": null, "estourou_limite_s": 10.0}
+{"tree": "mi_p103", "ponto": "knowledge.capture", "texto": "cadeia_sub", "n": 200, "caracteres": 1602, "segundos": 1.047}

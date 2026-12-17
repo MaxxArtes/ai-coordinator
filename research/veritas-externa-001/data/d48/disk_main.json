@@ -1,0 +1,1768 @@
+{
+ "tree": "/home/claude/m",
+ "first_open": [
+  {
+   "free_bytes": 307200,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 311296,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 315392,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 319488,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 323584,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 327680,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 331776,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 335872,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 339968,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 344064,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 348160,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 352256,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 356352,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 360448,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 364544,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 368640,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 372736,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 376832,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 380928,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 385024,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 389120,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 393216,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 397312,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 401408,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 405504,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 409600,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 413696,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 417792,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 421888,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 425984,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 430080,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 434176,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 438272,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 442368,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 446464,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 450560,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 454656,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 458752,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 462848,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 466944,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 471040,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 475136,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 479232,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 483328,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 487424,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 491520,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 495616,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 499712,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 503808,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 507904,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 512000,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 516096,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 520192,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 524288,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 528384,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 532480,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 536576,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 540672,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 544768,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 548864,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 552960,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 557056,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 561152,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 565248,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 569344,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 573440,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 577536,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 581632,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 585728,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 589824,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 593920,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 598016,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 602112,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 606208,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 610304,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 614400,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 618496,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 622592,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 626688,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 630784,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 634880,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 638976,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": null
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 643072,
+   "full": {
+    "open": "error",
+    "error": "OSError: [Errno 9] Bad file descriptor",
+    "files": {
+     "supervisor.secret": 0
+    }
+   },
+   "after_freeing": {
+    "open": "error",
+    "error": "FileExistsError: [Errno 17] File exists: '/tmp/s48mnt/root/auth/supervisor.secret'",
+    "files": {
+     "supervisor.secret": 0
+    }
+   }
+  },
+  {
+   "free_bytes": 647168,
+   "full": {
+    "open": "error",
+    "error": "OSError: [Errno 9] Bad file descriptor",
+    "files": {
+     "supervisor.key": 0,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "error",
+    "error": "ValueError: supervisor_key obrigatoria para assinatura da trilha de auditoria",
+    "files": {
+     "supervisor.key": 0,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 651264,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 655360,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 659456,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 663552,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 667648,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 671744,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 675840,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 679936,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 684032,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 688128,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 692224,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 696320,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 700416,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 704512,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 708608,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  },
+  {
+   "free_bytes": 712704,
+   "full": {
+    "open": "error",
+    "error": "OperationalError: database or disk is full",
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   },
+   "after_freeing": {
+    "open": "ok",
+    "secret_len": 32,
+    "key_len": 64,
+    "files": {
+     "supervisor.key": 64,
+     "supervisor.secret": 32
+    }
+   }
+  }
+ ],
+ "checkpoint": {
+  "full": {
+   "rev_before": 1,
+   "checkpoint_0": "OperationalError: database or disk is full",
+   "checkpoint_1": "OperationalError: database or disk is full",
+   "checkpoint_2": "OperationalError: database or disk is full",
+   "rev_same_conn_full": 1,
+   "checkpoint_after_freeing_same_conn": "ok",
+   "rev_reopen": 2,
+   "snapshot_summary_reopen": "depois de liberar",
+   "integrity_check": "ok"
+  }
+ }
+}

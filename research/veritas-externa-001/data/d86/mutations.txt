@@ -1,0 +1,8 @@
+M1 rejeitado volta: PEGA (1 failed, 9 passed in 0.39s)
+M2 janela de 100 volta: PEGA (2 failed, 8 passed in 0.34s)
+M3 resumo sem limpeza: PEGA (1 failed, 9 passed in 0.30s)
+M4 referencias sem limpeza: PEGA (1 failed, 9 passed in 0.35s)
+M5 motivo sem limpeza: PEGA (1 failed, 9 passed in 0.34s)
+M6 contexto divergente aceito: PEGA (1 failed, 9 passed in 0.28s)
+M7 sem filtro de acesso: PEGA (1 failed, 9 passed in 0.32s)
+M8 contexto sempre confirmado: PEGA (1 failed, 9 passed in 0.27s)

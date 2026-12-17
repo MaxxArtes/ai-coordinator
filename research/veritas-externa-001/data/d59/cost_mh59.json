@@ -1,0 +1,19 @@
+{
+ "n": 300,
+ "resolve_sem_chave": {
+  "median_us": 23.4,
+  "p95_us": 37.6
+ },
+ "verify_grant": {
+  "median_us": 187.6,
+  "p95_us": 244.0
+ },
+ "resolve_com_chave_e_concessao": {
+  "median_us": 260.0,
+  "p95_us": 338.0
+ },
+ "verify_grant_com_1000_revogacoes": {
+  "median_us": 117939.6,
+  "p95_us": 122439.8
+ }
+}

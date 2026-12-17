@@ -1,0 +1,43 @@
+{
+ "arm": "ctl_role_from_msg",
+ "seed": 1,
+ "seconds": 8.0,
+ "integrity": "ok",
+ "wrong_served": 0,
+ "reads_known": 225,
+ "reads_unknown": 1013,
+ "honest_proposals_ok": 680,
+ "honest_proposals_rej": 0,
+ "honest_verifies_ok": 19,
+ "forger_accepted": 0,
+ "forger_rejected": 356,
+ "forger_db_direct_ok": 0,
+ "forger_db_direct_blocked": 89,
+ "compromised_sup_accepted": 0,
+ "compromised_sup_rejected": 100,
+ "gateway": {
+  "accepted": 888,
+  "rej_sig": 178,
+  "rej_role": 0,
+  "rej_replay": 89,
+  "rej_oracle": 4136,
+  "rej_other": 0,
+  "mac_withheld": 0
+ },
+ "lat_write_p50_ms": [
+  33.75095699993835,
+  34.511623999947005,
+  33.888624000042
+ ],
+ "lat_read_p50_ms": [
+  18.80763199994817,
+  18.785144000048604,
+  18.416448000039054
+ ],
+ "lat_read_p95_ms": [
+  32.62211300000217,
+  32.80475699989438,
+  32.44951400006357
+ ],
+ "errors": []
+}

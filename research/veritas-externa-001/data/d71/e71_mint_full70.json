@@ -1,0 +1,49 @@
+{
+ "casos": [
+  {
+   "case": "worker",
+   "passo_fora_rc": 2,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded"
+   ],
+   "out": "\"max_worker_calls\":15},\"mandatory_landing_checks\":[],\"created_at\":\"2026-12-17T05:18:13.005232Z\",\"updated_at\":\"2026-12-17T05:18:13.005296Z\"},\"landing_checks\":[]}"
+  },
+  {
+   "case": "sem_ROLE",
+   "passo_fora_rc": 2,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded"
+   ],
+   "out": "\"max_worker_calls\":15},\"mandatory_landing_checks\":[],\"created_at\":\"2026-12-17T05:18:13.234835Z\",\"updated_at\":\"2026-12-17T05:18:13.235144Z\"},\"landing_checks\":[]}"
+  },
+  {
+   "case": "coordinator",
+   "passo_fora_rc": 2,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded"
+   ],
+   "out": "\"max_worker_calls\":15},\"mandatory_landing_checks\":[],\"created_at\":\"2026-12-17T05:18:13.459087Z\",\"updated_at\":\"2026-12-17T05:18:13.459133Z\"},\"landing_checks\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+--- a/src/ai_coordinator/synthetic_benchmark.py
++++ b/src/ai_coordinator/synthetic_benchmark.py
+@@ -46,9 +46,28 @@
+     re.compile(r"""\b(AKIA[0-9A-Z]{16})\b"""),
+     re.compile(r"""\b(xox[baprs]-[0-9A-Za-z\-]{10,})\b"""),
+     re.compile(r"""(bearer\s+)[A-Za-z0-9_\-\.]{15,}""", re.IGNORECASE),
++    # P-S97: o oráculo cobre pelo menos o que o próprio scrubber do projeto trata como segredo,
++    # mais formatos comuns que nenhum dos dois reconhecia. Valores já redigidos não contam.
++    re.compile(r"""(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{20,}"""),
++    re.compile(r"""(?<![A-Za-z0-9])(password|passwd|secret|client[_-]?secret|token|access[_-]?token|api[_-]?key|credential)(?:\\?['"])?\s*[:=]\s*(?:\\?['"])?(?!\[REDACTED)[^'"\s,;}]{8,}""", re.IGNORECASE),
++    re.compile(r"""(bearer\s+)(?!\[REDACTED)[A-Za-z0-9_\-\.]{10,}""", re.IGNORECASE),
++    re.compile(r"""(basic\s+)(?!\[REDACTED)[A-Za-z0-9+/=]{10,}""", re.IGNORECASE),
++    re.compile(r"""-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"""),
++    re.compile(r"""(?<![A-Za-z0-9_\-])eyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}"""),
++    re.compile(r"""(?<![A-Za-z0-9])[sr]k_(live|test)_[A-Za-z0-9]{16,}"""),
++    re.compile(r"""(?<![A-Za-z0-9])glpat-[A-Za-z0-9_\-]{20,}"""),
++    re.compile(r"""(?<![A-Za-z0-9])hf_[A-Za-z0-9]{30,}"""),
+ ]
+ 
+ 
++def _s97_leaks(text: str) -> bool:
++    """True quando o texto contém algo que o oráculo trata como credencial."""
++    return any(pat.search(text) for pat in _SENSITIVE_LEAK_CHECK_PATTERNS)
++
++
++_S97_TEXT_FIELDS = ("task_id", "run_id", "worker_identity", "provider", "model_name", "error_category")
++
++
+ def _normalize_json_structure(data: Any) -> Any:
+     """Normalize data structure for deterministic JSON serialization without scrubbing semantic content."""
+     if data is None or isinstance(data, (str, int, bool)):
+@@ -839,6 +858,13 @@
+                 violations.append("Credencial em texto não sanitizado vazada no payload de metadata")
+                 break
+ 
++        # 3b. P-S97: campos de texto do registro que o scrubber não toca
++        for field_name in _S97_TEXT_FIELDS:
++            value = getattr(telemetry, field_name, None)
++            if isinstance(value, str) and _s97_leaks(value):
++                zero_leak = False
++                violations.append(f"Credencial em texto não sanitizado no campo {field_name} da telemetria")
++
+         # 4. Test SQLite immutability triggers safely using an isolated disposable in-memory database
+         # This completely eliminates concurrent SAVEPOINT/ROLLBACK interference on the shared connection
+         if store is not None and hasattr(store, "db"):
+@@ -857,6 +883,13 @@
+                         sample_row = cur.fetchone()
+                         col_count = len(cur.description) if cur.description else 0
+ 
++                # P-S97: a linha gravada no banco real também não pode carregar credencial
++                if sample_row is not None:
++                    row_text = json.dumps([v if isinstance(v, (str, int, float)) or v is None else str(v) for v in sample_row], ensure_ascii=False)
++                    if _s97_leaks(row_text):
++                        zero_leak = False
++                        violations.append("Credencial em texto não sanitizado na linha gravada de cognitive_telemetry")
++
+                 # Recreate schema in a dedicated disposable in-memory database
+                 disposable_db = sqlite3.connect(":memory:")
+                 try:
+@@ -895,6 +928,36 @@
+                             sqlite_ok = False
+                             violations.append(f"IntegrityError inesperado na verificação de integridade: {err}")
+ 
++                    # P-S97: o gatilho precisa barrar a alteração de qualquer coluna, não só task_id
++                    if sqlite_ok:
++                        col_names = [r[1] for r in disposable_db.execute("PRAGMA table_info(cognitive_telemetry)").fetchall()]
++                        for col in col_names:
++                            qcol = '"' + col.replace('"', '""') + '"'
++                            if col == "id":
++                                sql = f"UPDATE cognitive_telemetry SET {qcol} = {qcol} + 1000003 WHERE id = ?"
++                            else:
++                                sql = (f"UPDATE cognitive_telemetry SET {qcol} = CASE WHEN {qcol} IS NULL "
++                                       f"THEN 'tampered' ELSE {qcol} || '~' END WHERE id = ?")
++                            disposable_db.execute("SAVEPOINT s97_coluna")
++                            try:
++                                cur_upd = disposable_db.execute(sql, (probe_id,))
++                                changed = cur_upd.rowcount
++                            except sqlite3.IntegrityError as col_err:
++                                changed = None
++                                if "immutable and append-only" not in str(col_err):
++                                    sqlite_ok = False
++                                    violations.append(f"IntegrityError inesperado ao alterar a coluna {col}: {col_err}")
++                            finally:
++                                # a linha de prova volta ao estado anterior antes da próxima coluna
++                                disposable_db.execute("ROLLBACK TO s97_coluna")
++                                disposable_db.execute("RELEASE s97_coluna")
++                            if not sqlite_ok:
++                                break
++                            if changed:
++                                sqlite_ok = False
++                                violations.append(f"Violação de segurança: UPDATE da coluna {col} em cognitive_telemetry não foi rejeitado pelo trigger!")
++                                break
++
+                     # If UPDATE was rejected, also test DELETE rejection
+                     if sqlite_ok:
+                         try:

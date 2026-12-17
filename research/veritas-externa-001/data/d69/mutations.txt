@@ -1,0 +1,31 @@
+{
+ "Y1_sem_bloqueio_worker": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.32s"
+ },
+ "Y2_sem_concessao": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.27s"
+ },
+ "Y3_sem_regra_de_invariante": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.26s"
+ },
+ "Y4_qualquer_token": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.25s"
+ },
+ "Y5_ativacao_pelo_caminho_publico": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.32s"
+ },
+ "Y6_sempre_tratar_como_troca": {
+  "pego": true,
+  "saida": "1 failed, 7 passed in 0.35s"
+ },
+ "Y7_cli_sem_concessao": {
+  "pego": false,
+  "saida": "8 passed in 0.25s"
+ }
+}
+pegas: 6 de 7

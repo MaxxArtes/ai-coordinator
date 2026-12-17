@@ -1,0 +1,672 @@
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mint_full88", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mint_full88", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token"}
+{"arvore": "mint_full88", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)"}
+{"arvore": "mint_full88", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]"}
+{"arvore": "mint_full88", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\"\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\""}
+{"arvore": "mint_full88", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "mint_full88", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "mint_full88", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)"}
+{"arvore": "mint_full88", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta.\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta."}
+{"arvore": "mint_full88", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "mint_full88", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "mint_full88", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.053, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 70000, "segundos": 0.052, "resposta": "igual", "previa": 72109, "disco": 72109, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 70000, "segundos": 0.052, "resposta": "igual", "previa": 69632, "disco": 70000, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 200000, "segundos": 0.056, "resposta": "igual", "previa": 126968, "disco": 205933, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 200000, "segundos": 0.064, "resposta": "igual", "previa": 69632, "disco": 200000, "truncado": false}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 2000000, "segundos": 0.282, "resposta": "igual", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 1999999, "segundos": 0.528, "resposta": "igual", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": null, "segundos": 1.828, "resposta": "falha_explicita", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "mint_full88", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": null, "segundos": 1.638, "resposta": "falha_explicita", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2int53_full88", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\"\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\""}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta.\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta."}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "a2int53_full88", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 70000, "segundos": 0.054, "resposta": "igual", "previa": 65536, "disco": 72109, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 70000, "segundos": 0.052, "resposta": "igual", "previa": 65536, "disco": 70000, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 200000, "segundos": 0.059, "resposta": "igual", "previa": 65536, "disco": 205933, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 200000, "segundos": 0.057, "resposta": "igual", "previa": 65536, "disco": 200000, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 2000000, "segundos": 0.276, "resposta": "igual", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 1999999, "segundos": 0.431, "resposta": "igual", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": null, "segundos": 2.015, "resposta": "falha_explicita", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2int53_full88", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": null, "segundos": 1.321, "resposta": "falha_explicita", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "miintf54_full88", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\"\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\""}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta.\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta."}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "miintf54_full88", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.055, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.053, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 70000, "segundos": 0.052, "resposta": "igual", "previa": 72109, "disco": 72109, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 70000, "segundos": 0.054, "resposta": "igual", "previa": 69632, "disco": 70000, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 200000, "segundos": 0.055, "resposta": "igual", "previa": 126968, "disco": 205933, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 200000, "segundos": 0.063, "resposta": "igual", "previa": 69632, "disco": 200000, "truncado": false}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 2000000, "segundos": 0.285, "resposta": "igual", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 1999999, "segundos": 0.52, "resposta": "igual", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": null, "segundos": 1.364, "resposta": "falha_explicita", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "miintf54_full88", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": null, "segundos": 1.732, "resposta": "falha_explicita", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p88", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "m_p88", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "m_p88", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token"}
+{"arvore": "m_p88", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)"}
+{"arvore": "m_p88", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]"}
+{"arvore": "m_p88", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\"\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\""}
+{"arvore": "m_p88", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "m_p88", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "m_p88", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)"}
+{"arvore": "m_p88", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta.\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta."}
+{"arvore": "m_p88", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "m_p88", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "m_p88", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "m_p88", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.057, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.056, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 70000, "segundos": 0.054, "resposta": "igual", "previa": 72109, "disco": 72109, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 70000, "segundos": 0.055, "resposta": "igual", "previa": 69632, "disco": 70000, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 200000, "segundos": 0.057, "resposta": "igual", "previa": 126968, "disco": 205933, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 200000, "segundos": 0.119, "resposta": "igual", "previa": 69632, "disco": 200000, "truncado": false}
+{"arvore": "m_p88", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 2000000, "segundos": 0.339, "resposta": "igual", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "m_p88", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 1999999, "segundos": 0.315, "resposta": "igual", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "m_p88", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": null, "segundos": 1.841, "resposta": "falha_explicita", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "m_p88", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": null, "segundos": 1.089, "resposta": "falha_explicita", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "a2_p88", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "a2_p88", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token"}
+{"arvore": "a2_p88", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)"}
+{"arvore": "a2_p88", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]"}
+{"arvore": "a2_p88", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\"\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\""}
+{"arvore": "a2_p88", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "a2_p88", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "a2_p88", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)"}
+{"arvore": "a2_p88", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta.\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta."}
+{"arvore": "a2_p88", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "a2_p88", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "a2_p88", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.058, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.055, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.056, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 70000, "segundos": 0.063, "resposta": "igual", "previa": 65536, "disco": 72109, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 70000, "segundos": 0.061, "resposta": "igual", "previa": 65536, "disco": 70000, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 200000, "segundos": 0.067, "resposta": "igual", "previa": 65536, "disco": 205933, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 200000, "segundos": 0.059, "resposta": "igual", "previa": 65536, "disco": 200000, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 2000000, "segundos": 0.335, "resposta": "igual", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 1999999, "segundos": 0.384, "resposta": "igual", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": null, "segundos": 1.333, "resposta": "falha_explicita", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "a2_p88", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": null, "segundos": 1.336, "resposta": "falha_explicita", "previa": 65536, "disco": 1048576, "truncado": true}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 4096, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S01_sk", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S02_ghp", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S03_github_pat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S04_glpat", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S05_akia", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S06_aws_secret_env", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S07_aiza", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S08_slack", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S09_bearer", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S10_basic", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S11_env_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S12_json_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S13_json_pw_space", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S14_yaml_pw", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S15_senha", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S16_url", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S17_pem", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S18_jwt", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S19_stripe", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S20_openrouter", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S21_gh_token_hdr", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S22_cookie", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S23_client_secret", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S24_gocspx", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S25_npm", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S26_hf", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S27_json_private_key", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S28_quoted_spaces", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S29_slack_webhook", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "S30_api_key_json", "disco": "removido", "previa": "removido"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B01", "frase": "intacta", "saida": "token budget: 4000 por tarefa"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B02", "frase": "alterada", "saida": "[REDACTED] depois"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B03", "frase": "intacta", "saida": "o ponto-chave e a ordem dos passos"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B04", "frase": "intacta", "saida": "password reset flow implementado em auth.py"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B05", "frase": "intacta", "saida": "commit 3f2a9c1b7e5d4a6f8b0c2e4d6a8b0c2e4d6a8b0c revisado"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B06", "frase": "intacta", "saida": "id 9b2e7c1a-4f3d-4e8a-9c1b-2d3e4f5a6b7c"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B07", "frase": "intacta", "saida": "Bearer of bad news: o teste falhou"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B08", "frase": "alterada", "saida": "[REDACTED]"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B09", "frase": "intacta", "saida": "secret_santa_list.md atualizado"}
+{"arvore": "mi_p88", "e": "E1", "bloco": 7, "item": "B10", "frase": "intacta", "saida": "api_key rotation planejada para sexta"}
+{"arvore": "mi_p88", "e": "E2", "item": "C1", "cliente": "claude", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C1", "cliente": "agy", "resposta": "igual", "obtida": "token = self.auth.verify(request)\nreturn token"}
+{"arvore": "mi_p88", "e": "E2", "item": "C2", "cliente": "claude", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C2", "cliente": "agy", "resposta": "igual", "obtida": "def login(password: str) -> bool:\n    return check(password)"}
+{"arvore": "mi_p88", "e": "E2", "item": "C3", "cliente": "claude", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C3", "cliente": "agy", "resposta": "igual", "obtida": "api_key = os.environ[\"API_KEY\"]"}
+{"arvore": "mi_p88", "e": "E2", "item": "C4", "cliente": "claude", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\"\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C4", "cliente": "agy", "resposta": "igual", "obtida": "DATABASE_URL = f\"postgresql://app:{senha_do_cofre}@db:5432/app\""}
+{"arvore": "mi_p88", "e": "E2", "item": "C5", "cliente": "claude", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C5", "cliente": "agy", "resposta": "igual", "obtida": "secret: ${{ secrets.DEPLOY_KEY }}"}
+{"arvore": "mi_p88", "e": "E2", "item": "C6", "cliente": "claude", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C6", "cliente": "agy", "resposta": "igual", "obtida": "log.info(\"token: %s\", mascarar(tok))"}
+{"arvore": "mi_p88", "e": "E2", "item": "C7", "cliente": "claude", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C7", "cliente": "agy", "resposta": "igual", "obtida": "pw = \"password=hunter22\\\"x\"\nprint(pw)"}
+{"arvore": "mi_p88", "e": "E2", "item": "C8", "cliente": "claude", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta.\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C8", "cliente": "agy", "resposta": "igual", "obtida": "Para trocar a senha: abra Configurações > Conta."}
+{"arvore": "mi_p88", "e": "E2", "item": "C9", "cliente": "claude", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C9", "cliente": "agy", "resposta": "igual", "obtida": "x = 1\nfor i in range(10):\n    x += i"}
+{"arvore": "mi_p88", "e": "E2", "item": "C10", "cliente": "claude", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;\n"}
+{"arvore": "mi_p88", "e": "E2", "item": "C10", "cliente": "agy", "resposta": "igual", "obtida": "SELECT token, secret FROM sessoes WHERE id = :id;"}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 10000, "cliente": "claude", "recebida": 10000, "segundos": 0.056, "resposta": "igual", "previa": 10345, "disco": 10345, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 10000, "cliente": "agy", "recebida": 10000, "segundos": 0.052, "resposta": "igual", "previa": 10000, "disco": 10000, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 60000, "cliente": "claude", "recebida": 60000, "segundos": 0.052, "resposta": "igual", "previa": 61815, "disco": 61815, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 60000, "cliente": "agy", "recebida": 60000, "segundos": 0.057, "resposta": "igual", "previa": 60000, "disco": 60000, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 70000, "cliente": "claude", "recebida": 70000, "segundos": 0.059, "resposta": "igual", "previa": 72109, "disco": 72109, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 70000, "cliente": "agy", "recebida": 70000, "segundos": 0.059, "resposta": "igual", "previa": 69632, "disco": 70000, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 200000, "cliente": "claude", "recebida": 200000, "segundos": 0.11, "resposta": "igual", "previa": 126968, "disco": 205933, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 200000, "cliente": "agy", "recebida": 200000, "segundos": 0.112, "resposta": "igual", "previa": 69632, "disco": 200000, "truncado": false}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 2000000, "cliente": "claude", "recebida": 2000000, "segundos": 0.446, "resposta": "igual", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 2000000, "cliente": "agy", "recebida": 1999999, "segundos": 0.385, "resposta": "igual", "previa": 69632, "disco": 1048618, "truncado": true}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 9000000, "cliente": "claude", "recebida": null, "segundos": 1.485, "resposta": "falha_explicita", "previa": 126968, "disco": 1048625, "truncado": true}
+{"arvore": "mi_p88", "e": "E3", "tamanho": 9000000, "cliente": "agy", "recebida": null, "segundos": 1.434, "resposta": "falha_explicita", "previa": 69632, "disco": 1048618, "truncado": true}

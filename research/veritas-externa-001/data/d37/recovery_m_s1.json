@@ -1,0 +1,16 @@
+{
+ "tree": "/home/claude/m",
+ "seed": 1,
+ "informed": {
+  "saved": 42,
+  "lost": 38,
+  "calls": 160,
+  "wasted": 76
+ },
+ "blind": {
+  "saved": 69,
+  "lost": 11,
+  "calls": 278,
+  "wasted": 140
+ }
+}

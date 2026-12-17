@@ -1,0 +1,33 @@
+{
+ "tree": "mkf_final",
+ "rows": {
+  "10000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 0.08,
+   "S5_tag_found": true,
+   "S5_ms": 0.06,
+   "S3_newest20": true,
+   "S3_ms": 0.76,
+   "S4_newest20": true,
+   "S4_ms": 0.59,
+   "capture_us": 84.9,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.83
+  },
+  "100000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 0.11,
+   "S5_tag_found": true,
+   "S5_ms": 0.09,
+   "S3_newest20": true,
+   "S3_ms": 0.76,
+   "S4_newest20": true,
+   "S4_ms": 0.59,
+   "capture_us": 110.7,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.71
+  }
+ }
+}

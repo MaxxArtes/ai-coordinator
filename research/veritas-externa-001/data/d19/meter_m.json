@@ -1,0 +1,165 @@
+{
+ "claude_json_result": {
+  "meter": {
+   "client": "claude",
+   "source": "reported",
+   "input_uncached": 800,
+   "cache_write": 23100,
+   "cache_read": 315400,
+   "output": 5000,
+   "reasoning": null,
+   "cost_usd": 0.0,
+   "bytes_in": 24000,
+   "bytes_out": 2000,
+   "est_in": 6000,
+   "est_out": 500,
+   "notes": [],
+   "processed_input": 339300
+  },
+  "current": {
+   "raw": {
+    "input_tokens": 800,
+    "cache_creation_input_tokens": 23100,
+    "cache_read_input_tokens": 315400,
+    "output_tokens": 5000
+   },
+   "accounting_status": "partial",
+   "trajectory_tokens": 5800
+  },
+  "current_vs_processed_pct": 1.7
+ },
+ "claude_stream_interrupted": {
+  "meter": {
+   "client": "claude",
+   "source": "reported",
+   "input_uncached": 480,
+   "cache_write": 15900,
+   "cache_read": 132000,
+   "output": 3000,
+   "reasoning": null,
+   "cost_usd": null,
+   "bytes_in": 24000,
+   "bytes_out": 2000,
+   "est_in": 6000,
+   "est_out": 500,
+   "notes": [
+    "sem objeto result: soma das mensagens (execu\u00e7\u00e3o interrompida)"
+   ],
+   "processed_input": 148380
+  },
+  "current": {
+   "raw": {},
+   "accounting_status": "unavailable",
+   "trajectory_tokens": null
+  },
+  "current_vs_processed_pct": null
+ },
+ "claude_stream_full": {
+  "meter": {
+   "client": "claude",
+   "source": "reported",
+   "input_uncached": 800,
+   "cache_write": 23100,
+   "cache_read": 315400,
+   "output": 5000,
+   "reasoning": null,
+   "cost_usd": 0.0,
+   "bytes_in": 24000,
+   "bytes_out": 2000,
+   "est_in": 6000,
+   "est_out": 500,
+   "notes": [],
+   "processed_input": 339300
+  },
+  "current": {
+   "raw": {
+    "input_tokens": 800,
+    "cache_creation_input_tokens": 23100,
+    "cache_read_input_tokens": 315400,
+    "output_tokens": 5000
+   },
+   "accounting_status": "partial",
+   "trajectory_tokens": 5800
+  },
+  "current_vs_processed_pct": 1.7
+ },
+ "codex_no_json(current launcher)": {
+  "meter": {
+   "client": "codex",
+   "source": "estimated",
+   "input_uncached": null,
+   "cache_write": null,
+   "cache_read": null,
+   "output": null,
+   "reasoning": null,
+   "cost_usd": null,
+   "bytes_in": 24000,
+   "bytes_out": 2000,
+   "est_in": 6000,
+   "est_out": 500,
+   "notes": [
+    "codex sem --json: nenhum uso dispon\u00edvel",
+    "sem uso relatado: s\u00f3 bytes e estimativa chars/4"
+   ],
+   "processed_input": null
+  },
+  "current": {
+   "raw": {},
+   "accounting_status": "unavailable",
+   "trajectory_tokens": null
+  },
+  "current_vs_processed_pct": null
+ },
+ "codex_json": {
+  "meter": {
+   "client": "codex",
+   "source": "reported",
+   "input_uncached": 10000,
+   "cache_write": null,
+   "cache_read": 50000,
+   "output": 1500,
+   "reasoning": null,
+   "cost_usd": null,
+   "bytes_in": 24000,
+   "bytes_out": 2000,
+   "est_in": 6000,
+   "est_out": 500,
+   "notes": [],
+   "processed_input": 60000
+  },
+  "current": {
+   "raw": {},
+   "accounting_status": "unavailable",
+   "trajectory_tokens": null
+  },
+  "current_vs_processed_pct": null
+ },
+ "opencode_steps": {
+  "meter": {
+   "client": "opencode",
+   "source": "reported",
+   "input_uncached": 2400,
+   "cache_write": 800,
+   "cache_read": 16000,
+   "output": 800,
+   "reasoning": null,
+   "cost_usd": 0.0,
+   "bytes_in": 24000,
+   "bytes_out": 2000,
+   "est_in": 6000,
+   "est_out": 500,
+   "notes": [],
+   "processed_input": 19200
+  },
+  "current": {
+   "raw": {
+    "total_tokens": 20000,
+    "cost": 0.0,
+    "finish_reason": "stop"
+   },
+   "accounting_status": "complete",
+   "trajectory_tokens": 20000
+  },
+  "current_vs_processed_pct": 100.0
+ }
+}

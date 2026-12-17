@@ -1,0 +1,225 @@
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "m"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "m"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "m"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "m"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "m"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "m"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "m"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "m"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "a2"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "a2"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "a2"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "a2"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "a2"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "a2"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "a2"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "a2"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "mi"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "mi"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "mi"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "mi"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "mi"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "mi"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "mi"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "mi"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "mint_full97"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "mint_full97"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "mint_full97"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "mint_full97"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "mint_full97"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "mint_full97"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "mint_full97"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "mint_full97"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "a2int53_full97"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "a2int53_full97"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "a2int53_full97"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "a2int53_full97"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "a2int53_full97"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "a2int53_full97"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "a2int53_full97"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "a2int53_full97"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "miintf54_full97"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "miintf54_full97"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "miintf54_full97"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "miintf54_full97"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "miintf54_full97"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "miintf54_full97"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "miintf54_full97"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "miintf54_full97"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "m_p97"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "m_p97"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "m_p97"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "m_p97"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "m_p97"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "m_p97"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "m_p97"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "m_p97"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "a2_p97"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "a2_p97"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "a2_p97"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "a2_p97"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "a2_p97"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "a2_p97"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "a2_p97"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "a2_p97"}
+{"caso": "R1_custo_total", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_custo_total", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_custo_total", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_custo_total", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R1_custo_total", "valor": "acima_do_teto", "guardado": 5.0, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R1_custo_componente", "valor": "nan", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_custo_componente", "valor": "menos_inf", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_custo_componente", "valor": "negativo_5", "guardado": 0.001, "proveniencia": "measured", "cost_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_custo_componente", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R1_custo_componente", "valor": "acima_do_teto", "guardado": 5.001, "proveniencia": "measured", "cost_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R1_duracao", "valor": "nan", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_duracao", "valor": "menos_inf", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_duracao", "valor": "negativo_5", "guardado": 0.0, "proveniencia": "measured", "duracao_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R1_duracao", "valor": "mais_inf", "guardado": "inf", "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R1_duracao", "valor": "acima_do_teto", "guardado": 5000.0, "proveniencia": "measured", "duracao_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R1_json_nan", "guardado": 0.0, "proveniencia": "measured", "arvore": "mi_p97"}
+{"caso": "R2_tokens", "variante": "total_10_partes_1M", "total_guardado": 10, "tokens_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R2_tokens", "variante": "total_negativo", "total_guardado": 0, "tokens_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R2_tokens", "variante": "controle_total_coerente", "total_guardado": 1000000, "tokens_ok": false, "efficiency_success": false, "arvore": "mi_p97"}
+{"caso": "R2_tokens", "variante": "controle_sem_total", "total_guardado": 200, "tokens_ok": true, "efficiency_success": true, "arvore": "mi_p97"}
+{"caso": "R3_saida_nao_json", "saida": "set", "terminou": false, "excecao": "TypeError", "arvore": "mi_p97"}
+{"caso": "R3_saida_nao_json", "saida": "bytes", "terminou": false, "excecao": "TypeError", "arvore": "mi_p97"}
+{"caso": "R3_saida_nao_json", "saida": "objeto", "terminou": false, "excecao": "TypeError", "arvore": "mi_p97"}
+{"caso": "R3_saida_nao_json", "saida": "tupla_controle", "terminou": true, "functional_success": false, "tokens_saida": 1, "arvore": "mi_p97"}
+{"caso": "R3_saida_nao_json", "saida": "dict_controle", "terminou": true, "functional_success": false, "tokens_saida": 2, "arvore": "mi_p97"}

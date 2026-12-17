@@ -1,0 +1,84 @@
+--- a/src/ai_coordinator/storage.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-16 23:50:18.678999865 +0000
+@@ -313,6 +313,31 @@
+ }
+ 
+ 
++def _lcp(a: str, b: str) -> int:
++    n = min(len(a), len(b)); i = 0
++    while i < n and a[i] == b[i]:
++        i += 1
++    return i
++
++
++def _unique_cut(goal: str, ordered: Sequence[str], base: int = 80) -> str:
++    """P-C29.1: corta o objetivo em ``base`` caracteres, mas estende o corte até ele deixar de ser começo de outro
++    objetivo ativo. Um corte ambíguo levava o agente a gravar na tarefa errada (DUET-033). ``ordered`` é a lista
++    ordenada dos objetivos ativos; basta olhar os vizinhos de ``goal`` nela. Sem corte único menor que o objetivo
++    inteiro, devolve o objetivo inteiro."""
++    if len(goal) <= base:
++        return goal
++    import bisect
++    lo = bisect.bisect_left(ordered, goal); hi = bisect.bisect_right(ordered, goal)
++    need = 0
++    if lo > 0:
++        need = max(need, _lcp(goal, ordered[lo - 1]))
++    if hi < len(ordered):
++        need = max(need, _lcp(goal, ordered[hi]))
++    cut = max(base, need + 1)
++    return goal if cut >= len(goal) else goal[:cut] + "..."
++
++
+ class Store:
+     """Atomic SQLite state persistence with optimistic revision fencing and conservative reconciliation."""
+ 
+@@ -1191,6 +1216,22 @@
+         )
+         return [dict(row) for row in rows]
+ 
++    def context_overflow(self, project: Union[str, Path], shown: int = 8, cap: int = 50) -> Dict[str, Any]:
++        """P-C29 (VERITAS EXTERNA 001): active tasks that context() leaves out, so a new session can still find them.
++
++        Returns the total of active tasks and, past the first ``shown`` (same order as context()), up to ``cap``
++        compact entries (id, goal cut at 80 characters, updated). ``omitted_beyond_cap`` counts the rest."""
++        proj = project_path(project)
++        total = self.db.execute("SELECT COUNT(*) FROM tasks WHERE project=? AND status='active'", (proj,)).fetchone()[0]
++        rows = self.db.execute(
++            "SELECT id,goal,updated FROM tasks WHERE project=? AND status='active' ORDER BY updated DESC LIMIT ? OFFSET ?",
++            (proj, cap, shown),
++        ).fetchall()
++        ordered = sorted(r["goal"] for r in self.db.execute(
++            "SELECT goal FROM tasks WHERE project=? AND status='active'", (proj,)).fetchall())
++        omitted = [{"id": r["id"], "goal": _unique_cut(r["goal"], ordered), "updated": r["updated"]} for r in rows]
++        return {"total": total, "omitted": omitted, "omitted_beyond_cap": max(0, total - shown - len(omitted))}
++
+     def checkpoint(self, ident: str, revision: int, patch: Dict[str, Any], status: Optional[str] = None) -> Dict[str, Any]:
+         if not isinstance(patch, dict) or set(patch) - FIELDS:
+             raise ValueError("Checkpoint possui campos desconhecidos")
+--- a/src/ai_coordinator/cli.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/cli.py	2026-12-16 23:30:46.558353450 +0000
+@@ -679,12 +679,23 @@
+     for task in active:
+         if len(task["goal"]) > 300:
+             task["goal"] = task["goal"][:300] + "..."
+-    return {
++    out = {
+         "protocol": str(store.root / "COORDINATOR.md"),
+         "installation_context": None,
+         "project": project, "active_tasks": active,
+         "next_step": "Use resume apenas para a tarefa correspondente ao pedido; crie uma se o trabalho for novo."
+     }
++    # P-C29: context() shows at most 8 active tasks; say how many exist and list the rest compactly, so a
++    # session does not take a hidden task for new work and duplicate it. Keys appear only when tasks are hidden.
++    overflow = store.context_overflow(project, shown=len(active))
++    if overflow["total"] > len(active):
++        out["active_tasks_total"] = overflow["total"]
++        out["active_tasks_omitted"] = overflow["omitted"]
++        if overflow["omitted_beyond_cap"]:
++            out["active_tasks_omitted_beyond_cap"] = overflow["omitted_beyond_cap"]
++        out["next_step"] = ("Use resume apenas para a tarefa correspondente ao pedido (veja tambem active_tasks_omitted); "
++                            "crie uma se o trabalho for novo.")
++    return out
+ 
+ 
+ def _verified_same_directory(a: str | os.PathLike[str], b: str | os.PathLike[str]) -> bool:

@@ -1,0 +1,8 @@
+{
+ "M1_sem_fallback_submodulo": "morto",
+ "M2_opcional_vira_ImportError": "morto",
+ "M3_sem_dir": "morto",
+ "M4_privado_tenta_submodulo": "sobreviveu",
+ "M5_ansioso_de_volta": "morto",
+ "M6_sem_cache_globals": "morto"
+}

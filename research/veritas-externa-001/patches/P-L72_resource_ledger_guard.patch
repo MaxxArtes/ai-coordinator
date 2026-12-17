@@ -1,0 +1,40 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 05:23:09.578814821 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 05:23:09.580552261 +0000
+@@ -3191,6 +3191,9 @@
+         authorized: bool = False,
+     ) -> ResourceRecord:
+         """Prepare resource compensation, checking authorization for irreversible actions."""
++        if authorized and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            # P-L72: a autorizacao para compensacao irreversivel nao pode ser declarada pelo proprio worker.
++            raise HumanWorkspaceAccessDenied("Worker nao pode autorizar compensacao de recurso protegido")
+         with self.transaction():
+             return self.resource_ledger.prepare_compensation(resource_id=resource_id, authorized=authorized)
+ 
+@@ -3200,12 +3203,26 @@
+         authorized: bool = False,
+     ) -> ResourceRecord:
+         """Execute compensation step idempotently and with third-party modification guards."""
++        if authorized and os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            # P-L72: a autorizacao para compensacao irreversivel nao pode ser declarada pelo proprio worker.
++            raise HumanWorkspaceAccessDenied("Worker nao pode autorizar compensacao de recurso protegido")
+         with self.transaction():
+             return self.resource_ledger.apply_compensation_step(resource_id=resource_id, authorized=authorized)
+ 
+     def retain_resource(self, resource_id: str) -> ResourceRecord:
+-        """Mark a resource as retained for future revisions without compensation."""
++        """Mark a resource as retained for future revisions without compensation.
++
++        P-L72: reter resolve um recurso aplicado ou incerto e e decisao do coordenador, nao do worker;
++        recurso ja compensado ou em compensacao nao volta a 'retained'.
++        """
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode reter recurso")
+         with self.transaction():
++            row = self.db.execute("SELECT status FROM resource_ledger WHERE id=?", (resource_id,)).fetchone()
++            if row is not None:
++                st = row["status"]
++                if st not in (ResourceState.APPLIED, ResourceState.RETAINED, ResourceState.UNCERTAIN):
++                    raise ValueError(f"Recurso em estado '{st}' nao pode ser retido")
+             return self.resource_ledger.retain_resource(resource_id=resource_id)
+ 
+     def list_resources(

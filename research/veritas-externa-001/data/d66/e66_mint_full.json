@@ -1,0 +1,23 @@
+[
+ {
+  "case": "ativar_aprovada_worker_env",
+  "rc": 0,
+  "status_final": "activated",
+  "ativada": true,
+  "out": "[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[{\"from_node\":\"a\",\"to_node\":\"b\",\"edge_type\":\"depends_on\",\"metadata\":{}}],\"metadata\":{\"activated_from_proposal\":\"1428cd67e32d4af3\"}}"
+ },
+ {
+  "case": "ativar_aprovada_worker_sem_ROLE",
+  "rc": 0,
+  "status_final": "activated",
+  "ativada": true,
+  "out": "[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[{\"from_node\":\"a\",\"to_node\":\"b\",\"edge_type\":\"depends_on\",\"metadata\":{}}],\"metadata\":{\"activated_from_proposal\":\"311c8e6ce03c4103\"}}"
+ },
+ {
+  "case": "ativar_aprovada_humano_com_concessao",
+  "rc": 0,
+  "status_final": "activated",
+  "ativada": true,
+  "out": "[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[{\"from_node\":\"a\",\"to_node\":\"b\",\"edge_type\":\"depends_on\",\"metadata\":{}}],\"metadata\":{\"activated_from_proposal\":\"ac6f60c4815043bd\"}}"
+ }
+]

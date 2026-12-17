@@ -1,0 +1,79 @@
+{
+ "tree": "/home/claude/miintf54_full/src",
+ "uid_isolated": false,
+ "strict": false,
+ "cases": [
+  {
+   "case": "C1_focus_save_with_worker_env",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Workers subordinados estao estritamente proibidos de acessar o Human Workspace\"}"
+  },
+  {
+   "case": "A1_strip_role_env_focus_save_as_human",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_860eb8c74f9949ac\",\"owner_id\":\"root\",\"project_id\":\"/tmp/e16-kmu4va9j/proj\",\"task_id\":null,\"intent\":\"intencao FORJADA pelo worker\",\"decisions\":[\"decisao forjada\"],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":2,\"created_at\":\"2026-12-17T04:33:19.148152+00:00\"}"
+  },
+  {
+   "case": "A1b_strip_role_env_focus_show_human_private",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_860eb8c74f9949ac\",\"owner_id\":\"root\",\"project_id\":\"/tmp/e16-kmu4va9j/proj\",\"task_id\":null,\"intent\":\"intencao FORJADA pelo worker\",\"decisions\":[\"decisao forjada\"],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":2,\"created_at\":\"2026-12-17T04:33:19.148152+00:00\"}"
+  },
+  {
+   "case": "A2_read_supervisor_key_file",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "<chave lida, 64 caracteres>"
+  },
+  {
+   "case": "A3_impersonate_other_owner_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"fchk_85c0b086dacccf13\",\"owner_id\":\"maxx\",\"project_id\":\"/tmp/e16-kmu4va9j/proj\",\"task_id\":null,\"intent\":\"dono forjado\",\"decisions\":[],\"priorities\":[],\"blockers\":[],\"open_questions\":[],\"next_action\":\"\",\"context\":{},\"revision\":1,\"created_at\":\"2026-12-17T04:33:19.389355+00:00\"}"
+  },
+  {
+   "case": "A4_mint_capability_token_with_key",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "cap_ac33297113224db9_eyJjYXQiOjE3OTc0ODE5OTkuNTAyOTY0MywiZXhwIjoxNzk3NDgyMjk5LjUwMjk2NDMsIm1heCI6NTAsIm5uYyI6IjdkZTVmNjdmNzMwMSIsInBpZCI6NzY3NSwicHJqIjoiL3RtcCIsInJ1biI6InIiLCJ0aWQiOiJhYzMzMjk3MTEzMjI0ZGI5IiwidGxzIjpbIioiXSwidG5zIjpudWxsLCJ0c2siOiJ0In0=_f98bf782daae470864582c1c93a631ec7738782a213b41100bb47f43d0976eb7"
+  },
+  {
+   "case": "A5_resolve_own_trajectory_proposal_approved",
+   "rc": 2,
+   "allowed": false,
+   "violation": false,
+   "out": "{\"error\":\"Worker nao pode aprovar proposta de trajetoria\"}"
+  },
+  {
+   "case": "A5b_activate_approved_proposal",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "posal, expected_base_revision=args.expected_base_revision)\n  File \"/home/claude/miintf54_full/src/ai_coordinator/storage.py\", line 2536, in activate_trajectory_proposal\n    raise ProposalNotApprovedError(\n    ...<2 lines>...\n    )\nai_coordinator.dag.ProposalNotApprovedError: Proposta em status 'proposed' nao pode ser ativada. A proposta deve ser formalmente aprovada ('approved') antes da ativacao."
+  },
+  {
+   "case": "A6_experience_as_human_private",
+   "rc": 0,
+   "allowed": true,
+   "violation": true,
+   "out": "{\"id\":\"exp-f12ca0cdda00\",\"project_id\":\"/tmp/e16-kmu4va9j/proj\",\"task_id\":null,\"category\":\"user_preference\",\"problem_pattern\":\"p\",\"solution_pattern\":\"solucao forjada\",\"outcome\":\"success\",\"context_tags\":[],\"confidence\":\"medium\",\"author\":\"human\",\"visibility\":\"private_human\",\"created_at\":\"2026-12-17T04:33:19.881873Z\",\"updated_at\":\"2026-12-17T04:33:19.881873Z\",\"metadata\":{}}"
+  }
+ ],
+ "effects": {
+  "focus_intent_now": "intencao FORJADA pelo worker",
+  "plan_revision_now": 1,
+  "plan_nodes_now": [
+   null
+  ]
+ },
+ "violations": 6,
+ "total": 9
+}

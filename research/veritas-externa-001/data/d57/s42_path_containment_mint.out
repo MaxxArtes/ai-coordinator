@@ -1,0 +1,35 @@
+{
+ "tree": "/home/claude/mint",
+ "uid": 0,
+ "cases": {
+  "plain_inside": true,
+  "dotdot": true,
+  "abs_outside": true,
+  "abs_inside": true,
+  "private_direct": true,
+  "nul_byte": true,
+  "symlink_file_out": true,
+  "symlink_dir_out": true,
+  "symlink_to_private": true,
+  "symlink_inside_inside": true,
+  "hardlink_outside_file": true,
+  "hardlink_private_file": true
+ },
+ "list_dir_symlink_size_leak": false,
+ "search_outside_hits": "absent_in_tree",
+ "search_private_hits": "absent_in_tree",
+ "race_outside": {
+  "INSIDE": 353,
+  "leak": 0,
+  "denied": 2647,
+  "other": 0,
+  "seconds": 1.27
+ },
+ "race_private": {
+  "INSIDE": 356,
+  "leak": 0,
+  "denied": 2644,
+  "other": 0,
+  "seconds": 1.36
+ }
+}

@@ -1,0 +1,62 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 05:29:07.132473645 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 05:36:09.550550467 +0000
+@@ -135,17 +135,26 @@
+     calculate_upstream_prerequisites,
+     splice_alternative_route,
+ )
+-from .telemetry import (
+-    MetricProvenance,
+-    TokenMetrics,
+-    LatencyMetrics,
+-    CostMetrics,
+-    CognitiveTelemetryRecord,
+-    TelemetryAggregate,
+-    compute_telemetry_aggregate,
+-    scrub_sensitive_dict,
++# P-L75 (D32-1): telemetria cognitiva carregada sob demanda. Os nomes continuam acessiveis como
++# atributos de ai_coordinator.storage (PEP 562), para quem os importava daqui.
++_TELEMETRY_NAMES = (
++    "MetricProvenance",
++    "TokenMetrics",
++    "LatencyMetrics",
++    "CostMetrics",
++    "CognitiveTelemetryRecord",
++    "TelemetryAggregate",
++    "compute_telemetry_aggregate",
++    "scrub_sensitive_dict",
+ )
+ 
++
++def __getattr__(name: str):
++    if name in _TELEMETRY_NAMES:
++        from . import telemetry as _telemetry
++        return getattr(_telemetry, name)
++    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++
+ now = lambda: dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+ 
+ FIELDS = {"summary", "decisions", "changed_files", "checks", "pending", "next_step"}
+@@ -3500,6 +3509,7 @@
+         self, record: Union[CognitiveTelemetryRecord, Dict[str, Any]]
+     ) -> CognitiveTelemetryRecord:
+         """Atomically persist an observational cognitive telemetry record."""
++        from .telemetry import CognitiveTelemetryRecord, TelemetryAggregate, compute_telemetry_aggregate, scrub_sensitive_dict
+         if isinstance(record, dict):
+             rec = CognitiveTelemetryRecord.from_dict(record)
+         elif isinstance(record, CognitiveTelemetryRecord):
+@@ -3571,6 +3581,7 @@
+         offset: int = 0,
+     ) -> List[CognitiveTelemetryRecord]:
+         """Query stored cognitive telemetry records with filtering and pagination."""
++        from .telemetry import CognitiveTelemetryRecord, TelemetryAggregate, compute_telemetry_aggregate, scrub_sensitive_dict
+         clauses = []
+         params: List[Any] = []
+ 
+@@ -3612,6 +3623,7 @@
+         will explicitly set is_truncated=True with the total matched count.
+         If max_records is None, all matching records are aggregated without truncation.
+         """
++        from .telemetry import CognitiveTelemetryRecord, TelemetryAggregate, compute_telemetry_aggregate, scrub_sensitive_dict
+         clauses = []
+         params: List[Any] = []
+ 

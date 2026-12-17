@@ -1,0 +1,34 @@
+{
+ "M1_sem_estado": {
+  "killed": true,
+  "tail": "1 failed, 9 passed in 0.25s"
+ },
+ "M2_sem_evidencia": {
+  "killed": true,
+  "tail": "1 failed, 9 passed in 0.25s"
+ },
+ "M3_sem_vinculo": {
+  "killed": true,
+  "tail": "2 failed, 8 passed in 0.24s"
+ },
+ "M4_aceita_invalidado": {
+  "killed": true,
+  "tail": "1 failed, 9 passed in 0.25s"
+ },
+ "M5_sem_acrescimo": {
+  "killed": true,
+  "tail": "6 failed, 4 passed in 0.27s"
+ },
+ "M7_withheld_conta_acrescimo": {
+  "killed": true,
+  "tail": "1 failed, 9 passed in 0.24s"
+ },
+ "M8_so_com_chave": {
+  "killed": true,
+  "tail": "6 failed, 4 passed in 0.27s"
+ },
+ "M6_filtro_ligado_por_padrao": {
+  "killed": true,
+  "tail": "2 failed, 8 passed in 0.23s"
+ }
+}

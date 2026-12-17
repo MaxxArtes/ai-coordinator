@@ -1,0 +1,82 @@
+{
+ "summary": {
+  "usos_gastos": 3,
+  "runs": 1,
+  "runs_com_worker_iniciado": 0,
+  "casos": [
+   [
+    "D1_entrada_vazia",
+    "erro",
+    false,
+    "Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres"
+   ],
+   [
+    "D2_todos_clientes_excluidos",
+    "ok",
+    false,
+    "[],\"next_step\":\"Verifique disponibilidade dos clientes; nao remova bloqueios sem validar\"}"
+   ],
+   [
+    "D3_entrada_longa",
+    "erro",
+    false,
+    "Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres"
+   ],
+   [
+    "D4_entrada_vazia_de_novo",
+    "erro",
+    true,
+    "or executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'"
+   ],
+   [
+    "D5_clientes_excluidos_de_novo",
+    "erro",
+    true,
+    "or executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'"
+   ]
+  ]
+ },
+ "raw": [
+  {
+   "case": "D1_entrada_vazia",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres",
+   "data": null
+  },
+  {
+   "case": "D2_todos_clientes_excluidos",
+   "tool": "delegate_to_worker",
+   "ok": true,
+   "out": "{\"task_id\":\"d80502a7acd24a3a\",\"run_id\":\"788daaf8431a47b0\",\"status\":\"failed\",\"attempts\":[],\"next_step\":\"Verifique disponibilidade dos clientes; nao remova bloqueios sem validar\"}",
+   "data": {
+    "task_id": "d80502a7acd24a3a",
+    "run_id": "788daaf8431a47b0",
+    "status": "failed",
+    "attempts": [],
+    "next_step": "Verifique disponibilidade dos clientes; nao remova bloqueios sem validar"
+   }
+  },
+  {
+   "case": "D3_entrada_longa",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Entrada deve ter 1 a 8000 caracteres",
+   "data": null
+  },
+  {
+   "case": "D4_entrada_vazia_de_novo",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'",
+   "data": null
+  },
+  {
+   "case": "D5_clientes_excluidos_de_novo",
+   "tool": "delegate_to_worker",
+   "ok": false,
+   "out": "Error executing tool delegate_to_worker: Concessao humana esgotou os 3 usos de 'mcp_delegate'",
+   "data": null
+  }
+ ]
+}

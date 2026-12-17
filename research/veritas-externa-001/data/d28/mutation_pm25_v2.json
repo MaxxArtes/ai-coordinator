@@ -1,0 +1,8 @@
+{
+ "M1_no_permission_clause": "killed | 2 failed, 6 passed in 3.13s",
+ "M2_no_project_filter": "killed | 1 failed, 7 passed in 2.94s",
+ "M3_oldest_first": "killed | 1 failed, 7 passed in 2.93s",
+ "M4_ignore_fact_kind": "survived | 8 passed in 2.83s",
+ "M5_old_window_back": "killed | 1 failed, 7 passed in 3.25s",
+ "M6_drop_context_filter": "killed | 1 failed, 7 passed in 2.87s"
+}

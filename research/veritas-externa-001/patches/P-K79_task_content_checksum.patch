@@ -1,0 +1,71 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 06:01:32.776741365 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 06:01:32.781863140 +0000
+@@ -605,6 +605,16 @@
+     return mode if mode in ("quick", "full", "off") else "quick"
+ 
+ 
++def _task_content_sha256(goal: str, snapshot_text: str) -> str:
++    """P-K79: soma do objetivo e do snapshot exatamente como gravados. Detecta dano silencioso
++    (byte trocado que continua texto valido); nao e assinatura: quem escreve no banco pode recalcular."""
++    h = hashlib.sha256()
++    h.update(goal.encode("utf-8", "surrogatepass"))
++    h.update(b"\x00")
++    h.update(snapshot_text.encode("utf-8", "surrogatepass"))
++    return h.hexdigest()
++
++
+ class Store:
+     """Atomic SQLite state persistence with optimistic revision fencing and conservative reconciliation."""
+ 
+@@ -1314,6 +1324,7 @@
+             "step_count": "INTEGER DEFAULT 0",
+             "uncheckpointed_steps": "INTEGER DEFAULT 0",
+             "drift_status": "TEXT DEFAULT 'nominal'",
++            "content_sha256": "TEXT",  # P-K79; NULL nas tarefas antigas ate o proximo checkpoint
+         }
+         for col, col_type in needed_task_columns.items():
+             if col not in task_columns:
+@@ -1419,6 +1430,14 @@
+         if not row:
+             raise ValueError("Tarefa nao encontrada")
+         value = dict(row)
++        expected = value.pop("content_sha256", None)
++        if expected is not None:
++            try:
++                actual = _task_content_sha256(value["goal"], value["snapshot"])
++            except (AttributeError, TypeError, UnicodeError) as exc:
++                raise StoreIntegrityError(self._db_path, f"conteudo ilegivel: {type(exc).__name__}", task_id=ident) from exc
++            if not hmac.compare_digest(actual, expected):
++                raise StoreIntegrityError(self._db_path, "objetivo ou snapshot nao confere com a soma gravada", task_id=ident)
+         try:
+             value["snapshot"] = json.loads(value["snapshot"])
+         except (ValueError, TypeError) as exc:
+@@ -1538,11 +1557,14 @@
+             "pending": [],
+             "next_step": "",
+         }
++        clean_goal = scrub(goal)
++        snapshot_text = json.dumps(snapshot)
+         with self.transaction():
+             self.db.execute(
+-                "INSERT INTO tasks (id,project,goal,status,revision,snapshot,created,updated,ai_memory_workstream_id,step_count,uncheckpointed_steps,drift_status) VALUES (?,?,?,?,?,?,?,?,?,0,0,'nominal')",
+-                (ident, project_path(project), scrub(goal), status, 1,
+-                 json.dumps(snapshot), stamp, stamp, linked_workstream),
++                "INSERT INTO tasks (id,project,goal,status,revision,snapshot,created,updated,ai_memory_workstream_id,step_count,uncheckpointed_steps,drift_status,content_sha256) VALUES (?,?,?,?,?,?,?,?,?,0,0,'nominal',?)",
++                (ident, project_path(project), clean_goal, status, 1,
++                 snapshot_text, stamp, stamp, linked_workstream,
++                 _task_content_sha256(clean_goal, snapshot_text)),
+             )
+             if flight_plan:
+                 if isinstance(flight_plan, dict):
+@@ -1612,8 +1634,8 @@
+             if len(snapshot) > 12000:
+                 raise ValueError("Checkpoint excede 12000 caracteres; resuma e referencie arquivos")
+             self.db.execute(
+-                "UPDATE tasks SET snapshot=?,revision=revision+1,status=?,updated=? WHERE id=?",
+-                (snapshot, status or current["status"], now(), ident)
++                "UPDATE tasks SET snapshot=?,revision=revision+1,status=?,updated=?,content_sha256=? WHERE id=?",
++                (snapshot, status or current["status"], now(), _task_content_sha256(current["goal"], snapshot), ident)
+             )
+             self.mission_control.on_checkpoint_recorded(ident)
+             updated_task = self.task(ident)

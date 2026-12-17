@@ -1,0 +1,67 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 05:11:48.165897288 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 05:11:48.167878354 +0000
+@@ -2108,6 +2108,44 @@
+         summary: str,
+         parent_revision: Optional[int] = None,
+         metadata: Optional[Dict[str, Any]] = None,
++        human_grant: Optional[Any] = None,
++        admin_token: Optional[str] = None,
++    ) -> PlanRevision:
++        """Create a plan revision; replacing an active plan follows the same rules as activating a proposal."""
++        # P-R69 (D69-1): trocar o plano ativo direto nao pode ser um atalho em volta de aprovacao e invariantes.
++        if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++            raise HumanWorkspaceAccessDenied("Worker nao pode criar revisao de plano")
++        task_id = validate_id(task_id)
++        active = self.db.execute(
++            "SELECT 1 FROM plan_revisions WHERE task_id=? AND status='active' LIMIT 1", (task_id,)
++        ).fetchone()
++        if active is not None:
++            task_row = self.db.execute("SELECT project FROM tasks WHERE id=?", (task_id,)).fetchone()
++            self._require_human_grant(
++                _human_authority.OP_DAG_APPROVE,
++                project=(task_row["project"] if task_row else None),
++                grant=human_grant,
++            )
++            has_required = self.db.execute(
++                "SELECT 1 FROM invariants WHERE task_id=? AND required=1 LIMIT 1", (task_id,)
++            ).fetchone()
++            if has_required is not None and (
++                not admin_token or not hmac.compare_digest(str(admin_token).strip(), self.admin_token)
++            ):
++                raise UnauthorizedOverrideError(
++                    "Troca direta do plano ativo de tarefa com invariantes obrigatorios exige token administrativo; "
++                    "use proposta aprovada e ativacao (dag-proposal)."
++                )
++        return self._create_plan_revision(task_id, nodes, edges, summary, parent_revision=parent_revision, metadata=metadata)
++
++    def _create_plan_revision(
++        self,
++        task_id: str,
++        nodes: Union[List[PlanNode], List[Dict[str, Any]], Dict[str, Any]],
++        edges: Union[List[PlanEdge], List[Dict[str, Any]]],
++        summary: str,
++        parent_revision: Optional[int] = None,
++        metadata: Optional[Dict[str, Any]] = None,
+     ) -> PlanRevision:
+         """Atomically create an immutable plan revision after validating DAG integrity."""
+         task_id = validate_id(task_id)
+@@ -2681,7 +2719,7 @@
+                             )
+ 
+             # 6. Create the new immutable plan revision
+-            new_rev = self.create_plan_revision(
++            new_rev = self._create_plan_revision(
+                 task_id=task_id,
+                 nodes=list(proposal.nodes.values()),
+                 edges=proposal.edges,
+--- a/src/ai_coordinator/cli.py	2026-12-17 05:11:48.169708493 +0000
++++ b/src/ai_coordinator/cli.py	2026-12-17 05:11:48.171697857 +0000
+@@ -1062,7 +1062,7 @@
+                 nodes = rev_data.get("nodes", {})
+                 edges = rev_data.get("edges", [])
+                 summary = args.summary or rev_data.get("summary", "Revisao criada via CLI")
+-                rev = store.create_plan_revision(args.task, nodes, edges, summary, parent_revision=args.parent_revision)
++                rev = store.create_plan_revision(args.task, nodes, edges, summary, parent_revision=args.parent_revision, human_grant=getattr(args, "human_grant", None))
+                 emit(rev.to_dict())
+             elif getattr(args, "history", False):
+                 emit(store.list_plan_revisions(args.task))

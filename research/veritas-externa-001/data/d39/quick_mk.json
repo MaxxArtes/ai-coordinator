@@ -1,0 +1,57 @@
+{
+ "tree": "mk",
+ "rows": {
+  "100": {
+   "S1_rare_old_found": true,
+   "S1_ms": 1.05,
+   "S5_tag_found": true,
+   "S5_ms": 1.04,
+   "S3_newest20": true,
+   "S3_ms": 1.15,
+   "S4_newest20": true,
+   "S4_ms": 1.13,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 1.13
+  },
+  "1000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 10.76,
+   "S5_tag_found": true,
+   "S5_ms": 10.7,
+   "S3_newest20": true,
+   "S3_ms": 12.64,
+   "S4_newest20": true,
+   "S4_ms": 10.28,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 12.34
+  },
+  "1001": {
+   "S1_rare_old_found": true,
+   "S1_ms": 11.54,
+   "S5_tag_found": true,
+   "S5_ms": 10.8,
+   "S3_newest20": true,
+   "S3_ms": 11.94,
+   "S4_newest20": true,
+   "S4_ms": 11.86,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 11.23
+  },
+  "3000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 41.15,
+   "S5_tag_found": true,
+   "S5_ms": 39.31,
+   "S3_newest20": true,
+   "S3_ms": 16.17,
+   "S4_newest20": true,
+   "S4_ms": 15.93,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 16.15
+  }
+ }
+}

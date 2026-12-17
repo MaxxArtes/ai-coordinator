@@ -1,0 +1,46 @@
+{
+ "tree": "/home/claude/mm",
+ "handshake_ms": 819.6,
+ "tools": 8,
+ "tools_bytes": 4759,
+ "flow_p50_ms": 19.4,
+ "flow_p95_ms": 21.42,
+ "errors": {
+  "resume_unknown": {
+   "isError": true,
+   "chars": 55,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool resume_task: Tarefa nao encontrada"
+  },
+  "stale_revision": {
+   "isError": true,
+   "chars": 82,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool save_checkpoint: Revisao mudou: releia resume antes de gravar"
+  },
+  "unknown_field": {
+   "isError": true,
+   "chars": 76,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool save_checkpoint: Checkpoint possui campos desconhecidos"
+  },
+  "bad_project": {
+   "isError": true,
+   "chars": 71,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool bootstrap_project: Diretorio do projeto nao existe"
+  },
+  "secret_in_summary_too_long": {
+   "isError": true,
+   "chars": 88,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool save_checkpoint: Resumo/proximo passo: texto de ate 5000 caracteres"
+  }
+ },
+ "stored_secret_scrubbed": false
+}

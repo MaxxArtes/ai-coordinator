@@ -1,0 +1,18 @@
+{"case": "R1_supervisor_so_P1", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "miintf54_full102", "vanish_ratio_visto": 0.0, "would_vanish_real": 4, "would_vanish_visto": 0}
+{"case": "R2_controle_supervisor_P1_P2", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "miintf54_full102", "vanish_ratio_visto": 0.8, "would_vanish_real": 4, "would_vanish_visto": 4}
+{"case": "R3_limite_nan", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "miintf54_full102"}
+{"case": "R3_limite_neg", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "miintf54_full102"}
+{"case": "R3_limite_texto", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "miintf54_full102"}
+{"case": "R3_limite_bool_true", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "miintf54_full102"}
+{"case": "R3_limite_acima_de_1", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "miintf54_full102"}
+{"case": "R3_limite_controle_0", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "miintf54_full102", "vanish_ratio": 0.8}
+{"case": "R4_privada_humano", "humano_ve_investigation": 1, "humano_ve_verified": 0, "revisada": true, "supervisor_conta": 4, "total_ativas_supervisor": 5, "tree": "miintf54_full102"}
+{"case": "R1_supervisor_so_P1", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "mi_p102", "vanish_ratio_visto": 0.0, "would_vanish_real": 4, "would_vanish_visto": 0}
+{"case": "R2_controle_supervisor_P1_P2", "modo_gravado": "investigation", "p2_visiveis_antes": 4, "p2_visiveis_depois": 4, "switched": false, "tree": "mi_p102", "vanish_ratio_visto": 0.8, "would_vanish_real": 4, "would_vanish_visto": 4}
+{"case": "R3_limite_nan", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "mi_p102"}
+{"case": "R3_limite_neg", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "mi_p102"}
+{"case": "R3_limite_texto", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "mi_p102"}
+{"case": "R3_limite_bool_true", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "mi_p102"}
+{"case": "R3_limite_acima_de_1", "detalhe_log": null, "erro": "ValueError", "modo_gravado": "investigation", "tree": "mi_p102"}
+{"case": "R3_limite_controle_0", "detalhe_log": null, "modo_gravado": "investigation", "switched": false, "tree": "mi_p102", "vanish_ratio": 0.8}
+{"case": "R4_privada_humano", "humano_ve_investigation": 1, "humano_ve_verified": 0, "revisada": true, "supervisor_conta": 4, "total_ativas_supervisor": 5, "tree": "mi_p102"}

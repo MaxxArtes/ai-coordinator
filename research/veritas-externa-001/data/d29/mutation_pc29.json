@@ -1,0 +1,8 @@
+{
+ "M1_offset_zero": "killed | 1 failed, 5 passed in 0.40s",
+ "M2_no_cap": "killed | 1 failed, 5 passed in 0.39s",
+ "M3_count_all_status": "killed | 1 failed, 5 passed in 0.41s",
+ "M4_no_goal_cut": "killed | 1 failed, 5 passed in 0.39s",
+ "M5_keys_always": "killed | 2 failed, 4 passed in 0.39s",
+ "M6_no_beyond_cap": "killed | 1 failed, 5 passed in 0.40s"
+}

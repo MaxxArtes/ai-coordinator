@@ -1,0 +1,91 @@
+--- a/src/ai_coordinator/resource_ledger.py	2026-12-17 06:35:44.296407623 +0000
++++ b/src/ai_coordinator/resource_ledger.py	2026-12-17 06:35:44.298214180 +0000
+@@ -205,6 +205,17 @@
+         os.close(fd)
+ 
+ 
++def _ensure_private_dir(d: Path) -> None:
++    """P-S84 (D84-2): a pasta de copias guarda arquivos inteiros, inclusive com segredos; so o dono le."""
++    d.mkdir(parents=True, exist_ok=True, mode=0o700)
++    if os.name == "posix":
++        try:
++            if os.stat(d).st_uid == os.getuid():
++                os.chmod(d, 0o700)
++        except OSError:
++            pass
++
++
+ @dataclass
+ class ResourceRecord:
+     id: str
+@@ -343,6 +354,22 @@
+                     captured_pre_hash = compute_sha256(canonical_id)
+                 except Exception:
+                     captured_pre_hash = None
++            # P-S84 (D84-1): a copia informada como texto vira arquivo de copia; nos metadados a limpeza de
++            # segredos a mutilava (a compensacao gravava o texto com [REDACTED] ou ficava impossivel).
++            if (action == ResourceAction.MODIFY and self.backup_dir and "backup_content" in metadata
++                    and "backup_path" not in metadata):
++                bc = metadata.pop("backup_content")
++                raw_bc = bc if isinstance(bc, bytes) else str(bc).encode("utf-8")
++                try:
++                    _ensure_private_dir(self.backup_dir)
++                    b_file = self.backup_dir / f"bak_{task_id}_{uuid.uuid4().hex}.bak"
++                    bfd = os.open(str(b_file), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++                    with os.fdopen(bfd, "wb") as bf:
++                        bf.write(raw_bc)
++                    metadata["backup_path"] = str(b_file)
++                    metadata["backup_from_content"] = True
++                except Exception as exc:
++                    raise ResourceLedgerError(f"Falha ao guardar a copia informada de '{canonical_id}': {exc}")
+             if action == ResourceAction.MODIFY and os.path.isfile(canonical_id):
+                 if "backup_path" not in metadata and "backup_content" not in metadata:
+                     if not self.backup_dir:
+@@ -351,7 +378,7 @@
+                             "Operacao abortada para garantir compensabilidade."
+                         )
+                     try:
+-                        self.backup_dir.mkdir(parents=True, exist_ok=True)
++                        _ensure_private_dir(self.backup_dir)
+                         b_file = self.backup_dir / f"bak_{task_id}_{idempotency_key}_{uuid.uuid4().hex[:8]}.bak"
+                         shutil.copy2(canonical_id, b_file)
+                         if not os.path.isfile(b_file) or (captured_pre_hash and compute_sha256(b_file) != captured_pre_hash):
+@@ -640,7 +667,8 @@
+                         )
+                 if backup_path and os.path.isfile(backup_path):
+                     try:
+-                        _write_nofollow(rec.canonical_id, Path(backup_path).read_bytes(), like=backup_path)
++                        _like = None if (rec.metadata or {}).get("backup_from_content") else backup_path
++                        _write_nofollow(rec.canonical_id, Path(backup_path).read_bytes(), like=_like)
+                     except ResourceConflictError:
+                         raise
+                     except Exception as exc:
+@@ -672,6 +700,8 @@
+             "UPDATE resource_ledger SET status=?, updated_at=? WHERE id=?",
+             (ResourceState.COMPENSATED, stamp, resource_id),
+         )
++        # P-S84 (D84-2): a copia que o proprio livro criou nao serve mais depois da compensacao.
++        self._discard_own_backup(rec)
+ 
+         self._record_event(
+             resource_id=resource_id,
+@@ -687,6 +717,19 @@
+             self.db.execute("SELECT * FROM resource_ledger WHERE id=?", (resource_id,)).fetchone()
+         )
+ 
++    def _discard_own_backup(self, rec: "ResourceRecord") -> None:
++        bp = (rec.metadata or {}).get("backup_path")
++        if not bp or not self.backup_dir:
++            return
++        try:
++            bdir = os.path.realpath(str(self.backup_dir))
++            if os.path.dirname(os.path.realpath(bp)) == bdir and os.path.basename(bp).startswith("bak_"):
++                os.unlink(bp)
++        except FileNotFoundError:
++            pass
++        except Exception:
++            pass
++
+     # Convenience aliases
+     compensate = apply_compensation_step
+     reconcile_uncertain = reconcile_resources

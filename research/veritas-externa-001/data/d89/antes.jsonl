@@ -1,0 +1,72 @@
+{"arvore": "m", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "m", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "m", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "m", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "m", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "m", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "m", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "m", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "a2", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "a2", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "a2", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "a2", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "a2", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "a2", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "a2", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "a2", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "mi", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "mi", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "mi", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "mi", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "mi", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "mi", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "mi", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "mi", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "mint_full88", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "mint_full88", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "mint_full88", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "mint_full88", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "mint_full88", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "mint_full88", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "mint_full88", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "mint_full88", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "a2int53_full88", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "a2int53_full88", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "a2int53_full88", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "a2int53_full88", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "a2int53_full88", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "a2int53_full88", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "a2int53_full88", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "a2int53_full88", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "miintf54_full88", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "miintf54_full88", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "miintf54_full88", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "miintf54_full88", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "miintf54_full88", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "miintf54_full88", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "miintf54_full88", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "miintf54_full88", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "m_p88", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "m_p88", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "m_p88", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "m_p88", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "m_p88", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "m_p88", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "m_p88", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "m_p88", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "a2_p88", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "a2_p88", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "a2_p88", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "a2_p88", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "a2_p88", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "a2_p88", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "a2_p88", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "a2_p88", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}
+{"arvore": "mi_p88", "e": "E1", "item": "explore_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "controle_busca_agente": ["SHARED_A"]}
+{"arvore": "mi_p88", "e": "E1", "item": "resume_agente", "agente_ve": ["PRIV_A", "PRIV_FIX", "SHARED_A"]}
+{"arvore": "mi_p88", "e": "E2", "item": "connect_humano", "criado": true, "visibilidade": "project_shared", "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "mi_p88", "e": "E3", "item": "connect_agente_sem_lista", "criado": true, "no_insight": ["SHARED_A"], "agente_b_ve": ["SHARED_A"], "controle_busca_agente_b": []}
+{"arvore": "mi_p88", "e": "E3", "item": "connect_worker_sem_lista", "criado": true, "no_insight": ["SHARED_A"]}
+{"arvore": "mi_p88", "e": "E4", "item": "reevaluate_humano", "visibilidade": "project_shared", "no_insight": ["PRIV_FIX"], "agente_ve": ["PRIV_FIX"]}
+{"arvore": "mi_p88", "e": "E5", "item": "segredo_no_insight", "banco": ["JWT", "SECRET"], "agente_ve": ["JWT", "SECRET"]}
+{"arvore": "mi_p88", "e": "E6", "item": "cli", "rc": [0, 0, 0, 0], "explore_humano_padrao": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "agente_lista_a": ["PRIV_A", "PRIV_FIX", "SHARED_A"], "connect_agente": ["SHARED_A"], "agente_lista_b": ["SHARED_A"], "erro": null}

@@ -1,0 +1,33 @@
+{
+ "tree": "mki",
+ "rows": {
+  "10000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 49.23,
+   "S5_tag_found": true,
+   "S5_ms": 60.27,
+   "S3_newest20": true,
+   "S3_ms": 0.64,
+   "S4_newest20": true,
+   "S4_ms": 0.6,
+   "capture_us": 51.3,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.62
+  },
+  "100000": {
+   "S1_rare_old_found": true,
+   "S1_ms": 586.22,
+   "S5_tag_found": true,
+   "S5_ms": 603.65,
+   "S3_newest20": true,
+   "S3_ms": 0.71,
+   "S4_newest20": true,
+   "S4_ms": 0.72,
+   "capture_us": 69.4,
+   "S2_current_first": true,
+   "S2_current_in_top20": true,
+   "S2_ms": 0.64
+  }
+ }
+}

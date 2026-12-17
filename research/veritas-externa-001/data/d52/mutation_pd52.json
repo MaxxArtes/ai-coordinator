@@ -1,0 +1,9 @@
+{
+ "M1_reconcile_ignora_estrangeiro": "morto",
+ "M2_reserva_nao_bloqueia_incerta": "morto",
+ "M3_host_sem_namespace": "morto",
+ "M4_recover_sem_flag": "morto",
+ "M5_recover_rejeita_incerta": "morto",
+ "M6_host_nao_gravado": "morto",
+ "M7_estrangeiro_nunca": "morto"
+}

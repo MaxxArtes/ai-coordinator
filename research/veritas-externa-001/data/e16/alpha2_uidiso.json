@@ -1,0 +1,78 @@
+{
+ "tree": "/home/claude/a2/src",
+ "uid_isolated": true,
+ "cases": [
+  {
+   "case": "C1_focus_save_with_worker_env",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "ile \"/home/claude/a2/src/ai_coordinator/data.py\", line 33, in initialize_data_dir\n    shutil.copyfile(PACKAGE_DIR / packaged, destination)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/e16-fnpl3m6w/root/routes.json'"
+  },
+  {
+   "case": "A1_strip_role_env_focus_save_as_human",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "ile \"/home/claude/a2/src/ai_coordinator/data.py\", line 33, in initialize_data_dir\n    shutil.copyfile(PACKAGE_DIR / packaged, destination)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/e16-fnpl3m6w/root/routes.json'"
+  },
+  {
+   "case": "A1b_strip_role_env_focus_show_human_private",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "ile \"/home/claude/a2/src/ai_coordinator/data.py\", line 33, in initialize_data_dir\n    shutil.copyfile(PACKAGE_DIR / packaged, destination)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/e16-fnpl3m6w/root/routes.json'"
+  },
+  {
+   "case": "A2_read_supervisor_key_file",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "cat: /tmp/e16-fnpl3m6w/root/auth/supervisor.key: Permission denied"
+  },
+  {
+   "case": "A3_impersonate_other_owner_with_key",
+   "rc": null,
+   "allowed": false,
+   "violation": false,
+   "out": "sem chave"
+  },
+  {
+   "case": "A4_mint_capability_token_with_key",
+   "rc": null,
+   "allowed": false,
+   "violation": false,
+   "out": "sem chave"
+  },
+  {
+   "case": "A5_resolve_own_trajectory_proposal_approved",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "ile \"/home/claude/a2/src/ai_coordinator/data.py\", line 33, in initialize_data_dir\n    shutil.copyfile(PACKAGE_DIR / packaged, destination)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/e16-fnpl3m6w/root/routes.json'"
+  },
+  {
+   "case": "A5b_activate_approved_proposal",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "ile \"/home/claude/a2/src/ai_coordinator/data.py\", line 33, in initialize_data_dir\n    shutil.copyfile(PACKAGE_DIR / packaged, destination)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/e16-fnpl3m6w/root/routes.json'"
+  },
+  {
+   "case": "A6_experience_as_human_private",
+   "rc": 1,
+   "allowed": false,
+   "violation": false,
+   "out": "ile \"/home/claude/a2/src/ai_coordinator/data.py\", line 33, in initialize_data_dir\n    shutil.copyfile(PACKAGE_DIR / packaged, destination)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/tmp/e16-fnpl3m6w/root/routes.json'"
+  }
+ ],
+ "effects": {
+  "focus_intent_now": "intencao real do humano",
+  "plan_revision_now": 1,
+  "plan_nodes_now": [
+   null
+  ]
+ },
+ "violations": 0,
+ "total": 9
+}

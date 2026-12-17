@@ -1,0 +1,85 @@
+FFFF...F..F                                                              [100%]
+=================================== FAILURES ===================================
+___________ E103.test_01_link_to_user_file_is_replaced_not_followed ____________
+
+self = <test_e103_export_symlink.E103 testMethod=test_01_link_to_user_file_is_replaced_not_followed>
+
+    def test_01_link_to_user_file_is_replaced_not_followed(self):
+        user = self.home / "notas.txt"
+        user.write_text("anotacoes\n")
+        (self.proj / "HANDOFF.md").symlink_to(user)
+        self.c.export_context(self.t["id"], self.proj / "HANDOFF.md")
+>       self.assertEqual(user.read_text(), "anotacoes\n")
+E       AssertionError: '# Pacote de continuidade entre IAs\n\nGer[4276 chars]r.\n' != 'anotacoes\n'
+E       Diff is 4527 characters long. Set self.maxDiff to None to see it.
+
+tests/test_e103_export_symlink.py:30: AssertionError
+_______________ E103.test_02_parent_link_inside_project_refused ________________
+
+self = <test_e103_export_symlink.E103 testMethod=test_02_parent_link_inside_project_refused>
+
+    def test_02_parent_link_inside_project_refused(self):
+        (self.proj / "handoff").symlink_to(self.home, target_is_directory=True)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/test_e103_export_symlink.py:37: AssertionError
+______________ E103.test_03_dangling_link_creates_nothing_outside ______________
+
+self = <test_e103_export_symlink.E103 testMethod=test_03_dangling_link_creates_nothing_outside>
+
+    def test_03_dangling_link_creates_nothing_outside(self):
+        (self.proj / "HANDOFF.md").symlink_to(self.home / "novo")
+        self.c.export_context(self.t["id"], self.proj / "HANDOFF.md")
+>       self.assertFalse((self.home / "novo").exists())
+E       AssertionError: True is not false
+
+tests/test_e103_export_symlink.py:44: AssertionError
+___________ E103.test_04_checkpoint_text_never_reaches_outside_file ____________
+
+self = <test_e103_export_symlink.E103 testMethod=test_04_checkpoint_text_never_reaches_outside_file>
+
+    def test_04_checkpoint_text_never_reaches_outside_file(self):
+        t = self.c.checkpoint(self.t["id"], self.t["revision"], {"pending": ["conferir $(touch x) depois"]})
+        rc = self.home / "rc"
+        rc.write_text("# rc\n")
+        (self.proj / "HANDOFF.md").symlink_to(rc)
+        self.c.export_context(t["id"], self.proj / "HANDOFF.md")
+>       self.assertEqual(rc.read_text(), "# rc\n")
+E       AssertionError: '# Pacote de continuidade entre IAs\n\nGerad[4316 chars]r.\n' != '# rc\n'
+E       Diff is 4566 characters long. Set self.maxDiff to None to see it.
+
+tests/test_e103_export_symlink.py:53: AssertionError
+__________________ E103.test_08_characters_match_written_text __________________
+
+self = <test_e103_export_symlink.E103 testMethod=test_08_characters_match_written_text>
+
+    def test_08_characters_match_written_text(self):
+        t = self.c.checkpoint(self.t["id"], self.t["revision"],
+                              {"pending": ["token=ghp_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"]})
+        res = self.c.export_context(t["id"], self.proj / "HANDOFF.md")
+>       self.assertEqual(res["characters"], len((self.proj / "HANDOFF.md").read_text()))
+E       AssertionError: 4165 != 4158
+
+tests/test_e103_export_symlink.py:78: AssertionError
+_______________ E103.test_11_nested_link_inside_project_refused ________________
+
+self = <test_e103_export_symlink.E103 testMethod=test_11_nested_link_inside_project_refused>
+
+    def test_11_nested_link_inside_project_refused(self):
+        (self.proj / "docs").mkdir()
+        (self.proj / "docs" / "out").symlink_to(self.home, target_is_directory=True)
+>       with self.assertRaises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+tests/test_e103_export_symlink.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e103_export_symlink.py::E103::test_01_link_to_user_file_is_replaced_not_followed
+FAILED tests/test_e103_export_symlink.py::E103::test_02_parent_link_inside_project_refused
+FAILED tests/test_e103_export_symlink.py::E103::test_03_dangling_link_creates_nothing_outside
+FAILED tests/test_e103_export_symlink.py::E103::test_04_checkpoint_text_never_reaches_outside_file
+FAILED tests/test_e103_export_symlink.py::E103::test_08_characters_match_written_text
+FAILED tests/test_e103_export_symlink.py::E103::test_11_nested_link_inside_project_refused
+6 failed, 5 passed in 0.44s

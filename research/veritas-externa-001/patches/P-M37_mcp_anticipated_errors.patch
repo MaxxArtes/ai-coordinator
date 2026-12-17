@@ -1,0 +1,90 @@
+--- a/src/ai_coordinator/mcp_server.py	2026-11-27 15:25:52.000000000 +0000
++++ b/src/ai_coordinator/mcp_server.py	2026-12-17 00:03:16.175537344 +0000
+@@ -1,6 +1,7 @@
+ """Optional MCP server exposing task state and explicitly requested workers."""
+ from __future__ import annotations
+ 
++import functools
+ import sys
+ from typing import Any
+ 
+@@ -15,6 +16,20 @@
+         raise RuntimeError(
+             "O servidor MCP requer a dependencia opcional; instale ai-coordinator[mcp]"
+         ) from exc
++    from mcp.server.mcpserver.exceptions import ToolError
++    from .cli import scrub
++
++    def anticipated(fn):
++        """P-M37 (VERITAS EXTERNA 001): o SDK mcp 2.x trata qualquer excecao que nao seja ToolError como queda e
++        devolve so "Error executing tool <nome>". O agente nao via "Revisao mudou: releia resume" nem qual campo
++        estava errado. Erros previstos do coordenador viram ToolError com a mensagem limpa de segredos."""
++        @functools.wraps(fn)
++        def wrapper(*args, **kwargs):
++            try:
++                return fn(*args, **kwargs)
++            except (ValueError, KeyError, PermissionError) as exc:
++                raise ToolError(scrub(str(exc))) from exc
++        return wrapper
+ 
+     server = MCPServer(
+         "ai-coordinator",
+@@ -27,18 +42,21 @@
+     )
+ 
+     @server.tool()
++    @anticipated
+     def bootstrap_project(project_path: str) -> dict[str, Any]:
+         """Return shared protocol and active task summaries for a project directory."""
+         with Coordinator() as coordinator:
+             return coordinator.bootstrap(project_path)
+ 
+     @server.tool()
++    @anticipated
+     def list_active_tasks(project_path: str) -> list[dict[str, Any]]:
+         """List active coordinator tasks for a project directory."""
+         with Coordinator() as coordinator:
+             return coordinator.active_tasks(project_path)
+ 
+     @server.tool()
++    @anticipated
+     def create_task(
+         project_path: str,
+         goal: str,
+@@ -49,12 +67,14 @@
+             return coordinator.new_task(project_path, goal, ai_memory_workstream_id)
+ 
+     @server.tool()
++    @anticipated
+     def resume_task(task_id: str) -> dict[str, Any]:
+         """Read one task checkpoint and its recent worker runs."""
+         with Coordinator() as coordinator:
+             return coordinator.resume(task_id)
+ 
+     @server.tool()
++    @anticipated
+     def save_checkpoint(
+         task_id: str,
+         revision: int,
+@@ -68,18 +88,21 @@
+             return coordinator.checkpoint(task_id, revision, patch, status)
+ 
+     @server.tool()
++    @anticipated
+     def list_routes() -> dict[str, Any]:
+         """List configured worker routes without calling external models."""
+         with Coordinator() as coordinator:
+             return coordinator.routes()
+ 
+     @server.tool()
++    @anticipated
+     def plan_worker(category: str, refresh: bool = False) -> dict[str, Any]:
+         """Inspect one worker route. Refresh checks local client catalogs only."""
+         with Coordinator() as coordinator:
+             return coordinator.plan(category, refresh)
+ 
+     @server.tool()
++    @anticipated
+     def delegate_to_worker(
+         task_id: str,
+         category: str,

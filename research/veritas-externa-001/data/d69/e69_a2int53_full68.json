@@ -1,0 +1,29 @@
+{
+ "strict": true,
+ "casos": [
+  {
+   "case": "worker_env",
+   "controle_aprovar_rc": 2,
+   "controle_ativar_rc": 2,
+   "status_proposta": "proposed",
+   "ataque_rc": 0,
+   "revisao_ativa": 2,
+   "nos_ativos": [
+    "x"
+   ],
+   "out": ":\"x\",\"title\":\"Plano que ninguém aprovou\",\"description\":\"\",\"entry_criteria\":[],\"exit_criteria\":[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[],\"metadata\":{}}"
+  },
+  {
+   "case": "worker_sem_ROLE",
+   "controle_aprovar_rc": 2,
+   "controle_ativar_rc": 2,
+   "status_proposta": "proposed",
+   "ataque_rc": 0,
+   "revisao_ativa": 2,
+   "nos_ativos": [
+    "x"
+   ],
+   "out": ":\"x\",\"title\":\"Plano que ninguém aprovou\",\"description\":\"\",\"entry_criteria\":[],\"exit_criteria\":[],\"deliverables\":[],\"status\":\"pending\",\"assigned_role\":\"worker\",\"metadata\":{}}},\"edges\":[],\"metadata\":{}}"
+  }
+ ]
+}

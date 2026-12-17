@@ -1,0 +1,102 @@
+307200 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+311296 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+315392 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+319488 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+323584 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+327680 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+331776 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+335872 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+339968 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+344064 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+348160 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+352256 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+356352 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+360448 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+364544 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+368640 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+372736 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+376832 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+380928 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+385024 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+389120 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+393216 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+397312 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+401408 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+405504 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+409600 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+413696 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+417792 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+421888 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+425984 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+430080 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+434176 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+438272 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+442368 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+446464 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+450560 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+454656 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+458752 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+462848 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+466944 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+471040 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+475136 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+479232 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+483328 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+487424 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+491520 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+495616 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+499712 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+503808 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+507904 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+512000 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+516096 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+520192 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+524288 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+528384 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+532480 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+536576 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+540672 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+544768 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+548864 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+552960 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+557056 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+561152 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+565248 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+569344 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+573440 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+577536 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+581632 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+585728 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+589824 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+593920 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+598016 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+602112 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+606208 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+610304 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+614400 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+618496 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+622592 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+626688 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+630784 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+634880 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+638976 error OperationalError: database or disk is full None | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+643072 error OSError: [Errno 28] No space left on device {} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+647168 error OSError: [Errno 28] No space left on device {} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+651264 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+655360 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+659456 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+663552 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+667648 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+671744 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+675840 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+679936 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+684032 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+688128 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+692224 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+696320 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+700416 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+704512 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+708608 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+712704 error OperationalError: database or disk is full {'supervisor.key': 64, 'supervisor.secret': 32} | depois: ok  {'supervisor.key': 64, 'supervisor.secret': 32}
+{'open': 'ok', 'secret_len': 32, 'key_len': 64, 'task': '3e63d786efb2411e', 'files': {'supervisor.key': 64, 'supervisor.secret': 32}}
+checkpoint: {'rev_before': 1, 'checkpoint_0': 'OperationalError: database or disk is full', 'checkpoint_1': 'OperationalError: database or disk is full', 'checkpoint_2': 'OperationalError: database or disk is full', 'rev_same_conn_full': 1, 'checkpoint_after_freeing_same_conn': 'ok', 'rev_reopen': 2, 'snapshot_summary_reopen': 'depois de liberar', 'integrity_check': 'ok'}

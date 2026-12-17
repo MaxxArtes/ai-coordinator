@@ -1,0 +1,30 @@
+[
+ {
+  "target_mb": 1,
+  "file_mb": 1.4,
+  "off_ms": 1.6,
+  "quick_ms": 2.4,
+  "full_ms": 2.5
+ },
+ {
+  "target_mb": 10,
+  "file_mb": 10.6,
+  "off_ms": 1.5,
+  "quick_ms": 7.2,
+  "full_ms": 9.2
+ },
+ {
+  "target_mb": 100,
+  "file_mb": 102.7,
+  "off_ms": 2.1,
+  "quick_ms": 58.3,
+  "full_ms": 85.0
+ },
+ {
+  "target_mb": 300,
+  "file_mb": 307.5,
+  "off_ms": 1.7,
+  "quick_ms": 172.3,
+  "full_ms": 250.1
+ }
+]

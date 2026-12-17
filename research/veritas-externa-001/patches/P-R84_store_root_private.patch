@@ -1,0 +1,17 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 06:35:44.302117057 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 06:35:44.304268348 +0000
+@@ -621,6 +621,14 @@
+     def __init__(self, root: Union[str, Path], supervisor_key: Optional[str] = None):
+         self.root = Path(root)
+         self.root.mkdir(parents=True, exist_ok=True)
++        # P-R84 (D84-3): banco, copias de seguranca e eventos ficavam legiveis por outras contas (0755/0644).
++        if os.name == "posix" and os.environ.get("AI_COORDINATOR_SHARED_ROOT", "").strip() != "1":
++            try:
++                _st = os.stat(self.root)
++                if _st.st_uid == os.getuid() and (_st.st_mode & 0o077):
++                    os.chmod(self.root, 0o700)
++            except OSError:
++                pass
+         self._lock = threading.RLock()
+         self._db_path = self.root / "coordination.sqlite"
+         self.db = sqlite3.connect(self._db_path, timeout=20.0, check_same_thread=False, factory=_GuardedConnection)

@@ -1,0 +1,6 @@
+árvore | s42 corrida: vazamentos fora/privado | s42c chave lida pelo worker confinado | s42b e2e vazamentos | s42d memória (MB) | s43/s43b gravados fora | s46 mesma chamada após aprovação / MiB retidos / pico C | s48 segredo vazio+chave ok | d37b credenciais cruas (objetivo)
+m | 311/347 | 6 | - | 256 | 0/0 | approval_required / 400.1 / 511.7 | aceito (segredo do oráculo vazio) | 7/8
+mint | 0/0 | 0 | - | 0 | 0/0 | executed / 0.1 / 1.0 | error | 0/8
+a2 | 431/440 | 8 | 120 | 0 | 0/0 | approval_required / 400.1 / 511.9 | aceito (segredo do oráculo vazio) | 7/8
+a2int53 | 0/0 | 0 | 0 | 0 | 0/0 | executed / 0.1 / 1.0 | error | 0/8
+miintf54 | 0/0 | 0 | - | 0 | 0/0 | executed / 0.1 / 0.9 | error | 0/8

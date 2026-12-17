@@ -1,0 +1,173 @@
+.FFFFF.FFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_____________ test_arquivo_externo_nao_copia_assinatura_da_tabela ______________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e12f51090>
+
+    def test_arquivo_externo_nao_copia_assinatura_da_tabela(store):
+        grava(store, 2)
+>       assert store.worker_audit.anchor_file_path.read_text(encoding="utf-8") != linha_da_tabela(store)
+E       AssertionError: assert 'ANCHOR_V1|2|6e40bd4806a9f1fb654369ed8a238e41513a4439cdd7615055a537244ca72323|2026-12-17T08:27:22Z|e575c99faeaa96b5669118fc289d5aa3b49cf1ca142f7bb4d05dd520dfd39276\n' != 'ANCHOR_V1|2|6e40bd4806a9f1fb654369ed8a238e41513a4439cdd7615055a537244ca72323|2026-12-17T08:27:22Z|e575c99faeaa96b5669118fc289d5aa3b49cf1ca142f7bb4d05dd520dfd39276\n'
+E        +  where 'ANCHOR_V1|2|6e40bd4806a9f1fb654369ed8a238e41513a4439cdd7615055a537244ca72323|2026-12-17T08:27:22Z|e575c99faeaa96b5669118fc289d5aa3b49cf1ca142f7bb4d05dd520dfd39276\n' = read_text(encoding='utf-8')
+E        +    where read_text = PosixPath('/tmp/pytest-of-root/pytest-887/test_arquivo_externo_nao_copia0/coord/auth/audit.anchor').read_text
+E        +      where PosixPath('/tmp/pytest-of-root/pytest-887/test_arquivo_externo_nao_copia0/coord/auth/audit.anchor') = <ai_coordinator.worker_audit.WorkerAuditLogger object at 0x7f6e12f51f90>.anchor_file_path
+E        +        where <ai_coordinator.worker_audit.WorkerAuditLogger object at 0x7f6e12f51f90> = <ai_coordinator.storage.Store object at 0x7f6e12f51090>.worker_audit
+E        +  and   'ANCHOR_V1|2|6e40bd4806a9f1fb654369ed8a238e41513a4439cdd7615055a537244ca72323|2026-12-17T08:27:22Z|e575c99faeaa96b5669118fc289d5aa3b49cf1ca142f7bb4d05dd520dfd39276\n' = linha_da_tabela(<ai_coordinator.storage.Store object at 0x7f6e12f51090>)
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:50: AssertionError
+_____________ test_arquivo_forjado_a_partir_da_tabela_e_detectado ______________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e12f52490>
+
+    def test_arquivo_forjado_a_partir_da_tabela_e_detectado(store):
+        grava(store, 6)
+        trunca(store, 4)
+        store.worker_audit.anchor_file_path.write_text(linha_da_tabela(store), encoding="utf-8")
+        ok, errs = store.worker_audit.verify_integrity()
+>       assert not ok
+E       assert not True
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:58: AssertionError
+______________ test_reconcile_recusa_apagar_prova_de_truncamento _______________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e12f81220>
+
+    def test_reconcile_recusa_apagar_prova_de_truncamento(store):
+        grava(store, 6)
+        antes = store.worker_audit.anchor_file_path.read_text(encoding="utf-8")
+        trunca(store, 4)
+>       assert store.worker_audit.reconcile_anchor() is False
+E       assert True is False
+E        +  where True = reconcile_anchor()
+E        +    where reconcile_anchor = <ai_coordinator.worker_audit.WorkerAuditLogger object at 0x7f6e12f81cd0>.reconcile_anchor
+E        +      where <ai_coordinator.worker_audit.WorkerAuditLogger object at 0x7f6e12f81cd0> = <ai_coordinator.storage.Store object at 0x7f6e12f81220>.worker_audit
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:66: AssertionError
+_____________ test_reconcile_recusa_divergencia_na_mesma_sequencia _____________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e12f823f0>
+
+    def test_reconcile_recusa_divergencia_na_mesma_sequencia(store):
+        grava(store, 3)
+        a = store.worker_audit
+        seq, h, t = 3, "f" * 64, "2026-01-01T00:00:00Z"
+>       a.anchor_file_path.write_text(f"ANCHOR_V1|{seq}|{h}|{t}|{a._external_anchor_signature(seq, h, t)}\n", encoding="utf-8")
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'WorkerAuditLogger' object has no attribute '_external_anchor_signature'
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:76: AttributeError
+______________ test_reconcile_apos_arquivo_apagado_deixa_marcador ______________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e12f55fd0>
+
+    def test_reconcile_apos_arquivo_apagado_deixa_marcador(store):
+        grava(store, 3)
+        store.worker_audit.anchor_file_path.unlink()
+        assert store.worker_audit.reconcile_anchor() is True
+        m = marcadores(store)
+>       assert len(m) == 1 and "ausente" in m[0][0]
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:85: AssertionError
+_________________ test_reconcile_de_ancora_defasada_autentica __________________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e12fad8c0>
+
+    def test_reconcile_de_ancora_defasada_autentica(store):
+        grava(store, 1)
+        velha = store.worker_audit.anchor_file_path.read_text(encoding="utf-8")
+        grava(store, 1, inicio=1)
+        store.worker_audit.anchor_file_path.write_text(velha, encoding="utf-8")
+        assert store.worker_audit.verify_integrity()[0] is False
+        assert store.worker_audit.reconcile_anchor() is True
+>       assert "defasada" in marcadores(store)[0][0]
+                             ^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:104: IndexError
+______________ test_migracao_de_ancora_legada_na_mesma_sequencia _______________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e13c66c50>
+
+    def test_migracao_de_ancora_legada_na_mesma_sequencia(store):
+        grava(store, 2)
+        store.worker_audit.anchor_file_path.write_text(linha_da_tabela(store), encoding="utf-8")
+>       assert store.worker_audit.verify_integrity()[0] is False
+E       assert True is False
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:111: AssertionError
+________________________ test_reason_e_error_sao_limpos ________________________
+
+store = <ai_coordinator.storage.Store object at 0x7f6e13c67d50>
+
+    def test_reason_e_error_sao_limpos(store):
+        r = store.worker_audit.record_event(event_type="sandbox_denied", task_id="t1", run_id="r1",
+                                            reason="Timeout: Authorization: Bearer BearerInventado123456",
+                                            error="HTTP 401 com sk-or-v1-" + "ab" * 20)
+        raw = " ".join(str(x) for x in store.db.execute("SELECT reason, error FROM worker_audit_log WHERE event_id=?", (r.event_id,)).fetchone())
+>       assert "BearerInventado123456" not in raw
+E       AssertionError: assert 'BearerInventado123456' not in 'Timeout: Au...abababababab'
+E         
+E         'BearerInventado123456' is contained here:
+E           Timeout: Authorization: Bearer BearerInventado123456 HTTP 401 com sk-or-v1-abababababababababababababababababababab
+E         ?                                +++++++++++++++++++++
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:123: AssertionError
+_____________________ test_valor_apos_flag_de_argv_e_limpo _____________________
+
+    def test_valor_apos_flag_de_argv_e_limpo():
+        out = sanitize_audit_payload({"cmd": ["w", "--api-token", "tokInventado_123456", "--password=PwInventado99", "--verbose", "x"]})
+>       assert out["cmd"] == ["w", "--api-token", "[REDACTED]", "--password=[REDACTED]", "--verbose", "x"]
+E       AssertionError: assert ['w', '--api-...verbose', 'x'] == ['w', '--api-...verbose', 'x']
+E         
+E         At index 2 diff: 'tokInventado_123456' != '[REDACTED]'
+E         Use -v to get more diff
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:130: AssertionError
+____________________ test_chaves_em_portugues_cookie_e_uri _____________________
+
+    def test_chaves_em_portugues_cookie_e_uri():
+        out = sanitize_audit_payload({"senha": "s1Inventada", "passwd": "p1Inventada", "cookie": "c1Inventado",
+                                      "db": "postgres://u:UriInventada99@h/d", "nota": "password=NotaInventada"})
+        txt = repr(out)
+        for seg in ("s1Inventada", "p1Inventada", "c1Inventado", "UriInventada99", "NotaInventada"):
+>           assert seg not in txt
+E           assert 's1Inventada' not in "{'senha': '...aInventada'}"
+E             
+E             's1Inventada' is contained here:
+E               {'senha': 's1Inventada', 'passwd': 'p1Inventada', 'cookie': 'c1Inventado', 'db': 'postgres://u:UriInventada99@h/d', 'nota': 'password=NotaInventada'}
+E             ?            +++++++++++
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:138: AssertionError
+______________ test_metricas_numericas_de_tokens_sao_preservadas _______________
+
+    def test_metricas_numericas_de_tokens_sao_preservadas():
+        out = sanitize_audit_payload({"native_output_tokens": 4096, "tokens_in": 12, "token": "tokInventado",
+                                      "password": 1234, "flag_token": True})
+>       assert out["native_output_tokens"] == 4096 and out["tokens_in"] == 12
+E       AssertionError: assert ('[REDACTED]' == 4096)
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:144: AssertionError
+___________________ test_scrub_texto_sem_segredo_inalterado ____________________
+
+    def test_scrub_texto_sem_segredo_inalterado():
+>       scrub_audit_text = getattr(_wa, "scrub_audit_text")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'ai_coordinator.worker_audit' has no attribute 'scrub_audit_text'
+
+../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py:149: AttributeError
+=========================== short test summary info ============================
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_arquivo_externo_nao_copia_assinatura_da_tabela
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_arquivo_forjado_a_partir_da_tabela_e_detectado
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_reconcile_recusa_apagar_prova_de_truncamento
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_reconcile_recusa_divergencia_na_mesma_sequencia
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_reconcile_apos_arquivo_apagado_deixa_marcador
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_reconcile_de_ancora_defasada_autentica
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_migracao_de_ancora_legada_na_mesma_sequencia
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_reason_e_error_sao_limpos
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_valor_apos_flag_de_argv_e_limpo
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_chaves_em_portugues_cookie_e_uri
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_metricas_numericas_de_tokens_sao_preservadas
+FAILED ../vx/research/veritas-externa-001/tests/test_w94_worker_audit.py::test_scrub_texto_sem_segredo_inalterado
+12 failed, 2 passed in 1.89s

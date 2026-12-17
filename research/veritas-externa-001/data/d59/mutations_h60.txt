@@ -1,0 +1,8 @@
+N1_sem_guarda_create | 3 failed, 2 passed in 1.47s
+N2_tarefa_sem_projeto | 2 failed, 3 passed in 0.90s
+N3_sem_consumo | 1 failed, 4 passed in 0.94s
+N4_delegar_como_escrita | 1 failed, 4 passed in 1.18s
+N5_limite_mais_um | 1 failed, 4 passed in 1.04s
+N6_sem_guarda_leitura | 1 failed, 4 passed in 1.22s
+26 passed in 1.80s
+N7_consumo_antes_da_validacao (P-H60.1) | 1 failed, 4 passed in 1.40s

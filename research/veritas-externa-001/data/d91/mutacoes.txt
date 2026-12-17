@@ -1,0 +1,8 @@
+PEGA | sem recusa do worker | 4 failed, 6 passed in 0.51s
+PEGA | variavel de papel errada | 4 failed, 6 passed in 0.59s
+PEGA | problema sem limpeza | 1 failed, 9 passed in 0.54s
+PEGA | solucao sem limpeza | 1 failed, 9 passed in 0.52s
+PEGA | tags sem limpeza | 1 failed, 9 passed in 0.57s
+PEGA | erro fora de ValueError | 3 failed, 7 passed in 0.71s
+PEGA | sem portao global no modo estrito | 1 failed, 9 passed in 0.79s
+total: 7/7 mutacoes pegas

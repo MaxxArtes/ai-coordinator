@@ -1,0 +1,28 @@
+{
+ "casos": [
+  {
+   "case": "R1_incerto_retido",
+   "estado_antes": "uncertain",
+   "retencao": "recusado: HumanWorkspaceAccessDenied",
+   "estado_depois": "uncertain",
+   "ativacao": "barrada: UnresolvedResourceError"
+  },
+  {
+   "case": "R0_controle_incerto",
+   "ativacao": "barrada: UnresolvedResourceError"
+  },
+  {
+   "case": "R2_compensado_retido",
+   "estado_antes": "compensated",
+   "retencao": "recusado: HumanWorkspaceAccessDenied",
+   "estado_depois": "compensated"
+  },
+  {
+   "case": "R3_autorizacao_declarada",
+   "sem_autorizacao": "recusado: AuthorizationRequiredError",
+   "com_authorized_True": "recusado: HumanWorkspaceAccessDenied",
+   "arquivo_existe": true,
+   "estado": "applied"
+  }
+ ]
+}

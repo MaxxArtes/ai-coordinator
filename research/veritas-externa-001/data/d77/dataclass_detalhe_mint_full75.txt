@@ -1,0 +1,11 @@
+import storage 42.2 ms; @dataclass total 12.8 ms in 22 classes
+    3.2 ms   4 ai_coordinator.invariants
+    2.0 ms   5 ai_coordinator.dag
+    1.8 ms   3 ai_coordinator.mission
+    1.5 ms   3 ai_coordinator.process
+    1.2 ms   2 ai_coordinator.resource_ledger
+    0.8 ms   1 ai_coordinator.insights
+    0.6 ms   1 ai_coordinator.experience
+    0.5 ms   1 ai_coordinator.human_workspace
+    0.5 ms   1 ai_coordinator.knowledge
+    0.5 ms   1 ai_coordinator.reconstruction

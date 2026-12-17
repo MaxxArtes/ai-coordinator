@@ -1,0 +1,6 @@
+M1 sem limite antes da palavra-chave: MORTA (3 failed, 9 passed in 16.02s)
+M2 sem limite depois da palavra-chave: MORTA (3 failed, 9 passed in 15.96s)
+M3 limite antes curto demais (2): MORTA (2 failed, 10 passed in 2.19s)
+M4 nada depois da palavra-chave: MORTA (1 failed, 11 passed in 1.77s)
+M5 partes de tamanho fixo (ate 8 letras): MORTA (1 failed, 11 passed in 3.05s)
+total: 5/5 mortas

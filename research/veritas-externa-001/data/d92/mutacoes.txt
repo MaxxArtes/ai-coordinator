@@ -1,0 +1,11 @@
+pasta atual volta a ser consultada: PEGA (1 failed, 8 passed in 0.87s)
+expoente livre: PEGA (1 failed, 8 passed in 0.83s)
+expoente livre também na verificação: PEGA (1 failed, 8 passed in 0.93s)
+qualquer chave vira oficial: PEGA (1 failed, 8 passed in 0.75s)
+--require-signature sem efeito: PEGA (2 failed, 7 passed in 0.81s)
+sem alerta: PEGA (1 failed, 8 passed in 0.86s)
+sem comparar fingerprint: PEGA (1 failed, 8 passed in 0.88s)
+sem limite de tamanho: PEGA (1 failed, 8 passed in 0.84s)
+documentação sem exigir assinatura: PEGA (1 failed, 8 passed in 0.86s)
+pino errado: PEGA (3 failed, 6 passed in 2.22s)
+total: 10/10

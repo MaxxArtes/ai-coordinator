@@ -1,0 +1,207 @@
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.44, "arvore": "m"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 3.5, "busca_ms": 5.17, "arvore": "m"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 16.3, "busca_ms": 1.82, "arvore": "m"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 16.5, "busca_ms": 7.06, "arvore": "m"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 19.5, "busca_ms": 7.38, "arvore": "m"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 168.8, "busca_ms": 46.45, "arvore": "m"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.22, "arvore": "m"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 3.1, "busca_ms": 0.96, "arvore": "m"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 11.0, "busca_ms": 6.04, "arvore": "m"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 11.5, "busca_ms": 2.5, "arvore": "m"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 18.9, "busca_ms": 6.22, "arvore": "m"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 175.6, "busca_ms": 42.94, "arvore": "m"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "m"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "m"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "m"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "m"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "m"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "m"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.33, "arvore": "a2"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 6.2, "busca_ms": 5.3, "arvore": "a2"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 9.8, "busca_ms": 1.48, "arvore": "a2"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 11.2, "busca_ms": 6.68, "arvore": "a2"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 19.0, "busca_ms": 6.75, "arvore": "a2"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 148.9, "busca_ms": 39.7, "arvore": "a2"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.21, "arvore": "a2"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 2.6, "busca_ms": 0.82, "arvore": "a2"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 5.2, "busca_ms": 5.51, "arvore": "a2"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 7.2, "busca_ms": 14.18, "arvore": "a2"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 20.6, "busca_ms": 2.38, "arvore": "a2"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 184.7, "busca_ms": 34.7, "arvore": "a2"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.76, "arvore": "mi"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 3.3, "busca_ms": 9.31, "arvore": "mi"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 16.1, "busca_ms": 3.26, "arvore": "mi"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 11.1, "busca_ms": 6.44, "arvore": "mi"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 27.0, "busca_ms": 11.57, "arvore": "mi"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 186.6, "busca_ms": 43.13, "arvore": "mi"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.39, "arvore": "mi"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 3.6, "busca_ms": 5.47, "arvore": "mi"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 11.5, "busca_ms": 6.33, "arvore": "mi"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 12.5, "busca_ms": 6.88, "arvore": "mi"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 18.7, "busca_ms": 7.8, "arvore": "mi"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 169.2, "busca_ms": 57.26, "arvore": "mi"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.6, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 9.5, "busca_ms": 1.15, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 22.1, "busca_ms": 6.29, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 19.2, "busca_ms": 6.03, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 48.7, "busca_ms": 2.54, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 370.0, "busca_ms": 14.66, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.3, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 7.4, "busca_ms": 1.17, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 24.2, "busca_ms": 6.28, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 24.6, "busca_ms": 6.43, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 51.6, "busca_ms": 11.48, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 270.9, "busca_ms": 5.78, "arvore": "mint_full85"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mint_full85"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mint_full85"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mint_full85"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mint_full85"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mint_full85"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mint_full85"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mint_full85"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mint_full85"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mint_full85"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mint_full85"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mint_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.52, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 10.3, "busca_ms": 9.63, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 22.8, "busca_ms": 2.96, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 23.3, "busca_ms": 6.98, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 36.1, "busca_ms": 2.98, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 289.0, "busca_ms": 21.67, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.31, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 9.6, "busca_ms": 5.25, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 27.3, "busca_ms": 10.22, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 27.7, "busca_ms": 10.01, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 41.5, "busca_ms": 6.17, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 276.9, "busca_ms": 9.28, "arvore": "a2int53_full85"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2int53_full85"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2int53_full85"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2int53_full85"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2int53_full85"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2int53_full85"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2int53_full85"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2int53_full85"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2int53_full85"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2int53_full85"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2int53_full85"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2int53_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 1.06, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 12.9, "busca_ms": 5.7, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 26.1, "busca_ms": 7.4, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 30.8, "busca_ms": 2.38, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 37.0, "busca_ms": 3.31, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 293.1, "busca_ms": 14.26, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.33, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 9.2, "busca_ms": 1.18, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 17.8, "busca_ms": 2.03, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 17.0, "busca_ms": 7.18, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 26.1, "busca_ms": 6.94, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 254.1, "busca_ms": 13.48, "arvore": "miintf54_full85"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "miintf54_full85"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "miintf54_full85"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "miintf54_full85"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "miintf54_full85"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "miintf54_full85"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "miintf54_full85"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "miintf54_full85"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "miintf54_full85"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "miintf54_full85"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "miintf54_full85"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "miintf54_full85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.34, "arvore": "m_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 12.7, "busca_ms": 1.04, "arvore": "m_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 24.7, "busca_ms": 1.75, "arvore": "m_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 24.9, "busca_ms": 2.48, "arvore": "m_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 24.8, "busca_ms": 6.69, "arvore": "m_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 174.7, "busca_ms": 64.72, "arvore": "m_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.25, "arvore": "m_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 12.7, "busca_ms": 0.95, "arvore": "m_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 16.8, "busca_ms": 1.48, "arvore": "m_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 13.7, "busca_ms": 6.03, "arvore": "m_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 24.1, "busca_ms": 2.07, "arvore": "m_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 175.0, "busca_ms": 32.39, "arvore": "m_p85"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m_p85"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m_p85"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m_p85"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m_p85"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "m_p85"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "m_p85"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "m_p85"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "m_p85"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "m_p85"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "m_p85"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "m_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.39, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 9.0, "busca_ms": 1.06, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 15.6, "busca_ms": 6.19, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 14.5, "busca_ms": 7.47, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 28.0, "busca_ms": 6.86, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 234.3, "busca_ms": 46.55, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.3, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 4.5, "busca_ms": 9.25, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 18.1, "busca_ms": 5.81, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 17.7, "busca_ms": 2.14, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 28.9, "busca_ms": 2.54, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 214.9, "busca_ms": 49.02, "arvore": "a2_p85"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2_p85"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2_p85"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2_p85"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2_p85"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "a2_p85"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2_p85"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2_p85"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2_p85"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2_p85"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2_p85"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "a2_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.93, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 6.2, "busca_ms": 6.48, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 20.1, "busca_ms": 3.15, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 100, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 15.7, "busca_ms": 6.54, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 150, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 28.4, "busca_ms": 7.12, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "mesma_relevancia", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 234.6, "busca_ms": 37.38, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 0, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 0.0, "busca_ms": 0.25, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 50, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 3.8, "busca_ms": 0.98, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 99, "recusas": 0, "achou": true, "n_res": 1, "gravar_ms": 11.6, "busca_ms": 5.88, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 100, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 13.6, "busca_ms": 2.01, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 150, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 19.0, "busca_ms": 6.51, "arvore": "mi_p85"}
+{"exp": "E1", "variante": "relevancia_maior", "n": 1000, "recusas": 0, "achou": false, "n_res": 0, "gravar_ms": 176.0, "busca_ms": 14.78, "arvore": "mi_p85"}
+{"exp": "E2", "acao": "nenhuma", "erro": null, "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi_p85"}
+{"exp": "E2", "acao": "rejeitar_entrada", "erro": null, "estado": "rejected", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi_p85"}
+{"exp": "E2", "acao": "arquivar_entrada_humano", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi_p85"}
+{"exp": "E2", "acao": "arquivar_entrada_agente", "erro": null, "estado": "archived", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi_p85"}
+{"exp": "E2", "acao": "rever_de_novo", "erro": "KnowledgeConflict", "estado": "captured", "ainda_servido": true, "nivel": "human_reviewed", "arvore": "mi_p85"}
+{"exp": "E3", "segredo": "S1", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi_p85"}
+{"exp": "E3", "segredo": "S1", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi_p85"}
+{"exp": "E3", "segredo": "S2", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi_p85"}
+{"exp": "E3", "segredo": "S2", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi_p85"}
+{"exp": "E3", "segredo": "S3", "campo": "summary", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi_p85"}
+{"exp": "E3", "segredo": "S3", "campo": "evidence_ref", "outro_agente_ve": true, "banco_cru": true, "arvore": "mi_p85"}

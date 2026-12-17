@@ -1,0 +1,93 @@
+{
+ "tree": "/home/claude/m",
+ "task_id_found": true,
+ "steps": [
+  {
+   "cmd": "bootstrap --project /tmp/w47_hqvqlzky/proj",
+   "rc": 0,
+   "chars": 260,
+   "approx_tokens": 65,
+   "head": "{\n  \"protocol\": \"/tmp/w47_hqvqlzky/root/COORDINATOR.md\",\n  \"installation_context\": null,\n  \"project\": \"/tmp/w47_hqvqlzky/proj\",\n  \"active_tasks\": [],\n  \"next_step\": \"Use resume apenas para a tarefa correspondente ao pedido; crie uma se o trabalho for novo.\"\n}\n"
+  },
+  {
+   "cmd": "new --project /tmp/w47_hqvqlzky/proj --goal corrigir o teste de login",
+   "rc": 0,
+   "chars": 564,
+   "approx_tokens": 141,
+   "head": "{\n  \"id\": \"6675d18cc8534a6c\",\n  \"project\": \"/tmp/w47_hqvqlzky/proj\",\n  \"goal\": \"corrigir o teste de login\",\n  \"status\": \"active\",\n  \"revision\": 1,\n  \"snapshot\": {\n    \"summary\": \"\",\n    \"decisions\": [],\n    \"changed_files\": [],\n    \"checks\": [],\n    \"pending\": [],\n    \"next_step\": \"\"\n  },\n  \"created\": \"2026-12-17T01:34:48.556679Z\",\n  \"updated\": \"2026-12-17T01:34:48.556679Z\",\n  \"ai_memory_workstrea"
+  },
+  {
+   "cmd": "resume --task 6675d18cc8534a6c",
+   "rc": 0,
+   "chars": 674,
+   "approx_tokens": 168,
+   "head": "{\n  \"task\": {\n    \"id\": \"6675d18cc8534a6c\",\n    \"project\": \"/tmp/w47_hqvqlzky/proj\",\n    \"goal\": \"corrigir o teste de login\",\n    \"status\": \"active\",\n    \"revision\": 1,\n    \"snapshot\": {\n      \"summary\": \"\",\n      \"decisions\": [],\n      \"changed_files\": [],\n      \"checks\": [],\n      \"pending\": [],\n      \"next_step\": \"\"\n    },\n    \"created\": \"2026-12-17T01:34:48.556679Z\",\n    \"updated\": \"2026-12-17"
+  },
+  {
+   "cmd": "checkpoint --task 6675d18cc8534a6c --revision 1 --file /tmp/w47_hqvqlzky/cp.json",
+   "rc": 1,
+   "chars": 711,
+   "approx_tokens": 177,
+   "head": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/claude/m/src/ai_coordinator/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/claude/m/src/ai_coordinator/cli.py\", line 962, in main\n    emit(store.checkpoint(args.task, args.revision, read_j",
+   "guess": [
+    "progress"
+   ]
+  },
+  {
+   "cmd": "checkpoint --task 6675d18cc8534a6c --revision 1 --file /tmp/w47_hqvqlzky/cp.json",
+   "rc": 1,
+   "chars": 711,
+   "approx_tokens": 177,
+   "head": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/claude/m/src/ai_coordinator/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/claude/m/src/ai_coordinator/cli.py\", line 962, in main\n    emit(store.checkpoint(args.task, args.revision, read_j",
+   "guess": [
+    "notes"
+   ]
+  },
+  {
+   "cmd": "checkpoint --task 6675d18cc8534a6c --revision 1 --file /tmp/w47_hqvqlzky/cp.json",
+   "rc": 0,
+   "chars": 590,
+   "approx_tokens": 147,
+   "head": "{\n  \"id\": \"6675d18cc8534a6c\",\n  \"project\": \"/tmp/w47_hqvqlzky/proj\",\n  \"goal\": \"corrigir o teste de login\",\n  \"status\": \"active\",\n  \"revision\": 2,\n  \"snapshot\": {\n    \"summary\": \"li o teste e achei a causa\",\n    \"decisions\": [],\n    \"changed_files\": [],\n    \"checks\": [],\n    \"pending\": [],\n    \"next_step\": \"\"\n  },\n  \"created\": \"2026-12-17T01:34:48.556679Z\",\n  \"updated\": \"2026-12-17T01:34:49.258186",
+   "guess": [
+    "summary"
+   ]
+  },
+  {
+   "cmd": "checkpoint --help",
+   "rc": 0,
+   "chars": 338,
+   "approx_tokens": 84,
+   "head": "usage: ai-coordinator checkpoint [-h] --task TASK --revision REVISION\n                                 --file FILE\n                                 [--status {active,complete,blocked}]\n\noptions:\n  -h, --help            show this help message and exit\n  --task TASK\n  --revision REVISION\n  --file FILE\n  --status {active,complete,blocked}\n"
+  },
+  {
+   "cmd": "plan --category codigo",
+   "rc": 1,
+   "chars": 458,
+   "approx_tokens": 114,
+   "head": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/claude/m/src/ai_coordinator/__main__.py\", line 4, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/claude/m/src/ai_coordinator/cli.py\", line 908, in main\n    raise ValueError(\"Categoria desconhecida; consulte rou"
+  },
+  {
+   "cmd": "plan --help",
+   "rc": 0,
+   "chars": 163,
+   "approx_tokens": 40,
+   "head": "usage: ai-coordinator plan [-h] --category CATEGORY [--refresh]\n\noptions:\n  -h, --help           show this help message and exit\n  --category CATEGORY\n  --refresh\n"
+  },
+  {
+   "cmd": "bootstrap --project /tmp/w47_hqvqlzky/proj",
+   "rc": 0,
+   "chars": 483,
+   "approx_tokens": 120,
+   "head": "{\n  \"protocol\": \"/tmp/w47_hqvqlzky/root/COORDINATOR.md\",\n  \"installation_context\": null,\n  \"project\": \"/tmp/w47_hqvqlzky/proj\",\n  \"active_tasks\": [\n    {\n      \"id\": \"6675d18cc8534a6c\",\n      \"goal\": \"corrigir o teste de login\",\n      \"status\": \"active\",\n      \"revision\": 2,\n      \"updated\": \"2026-12-17T01:34:49.258186Z\",\n      \"ai_memory_workstream_id\": null\n    }\n  ],\n  \"next_step\": \"Use resume "
+  },
+  {
+   "cmd": "--help",
+   "rc": 0,
+   "chars": 1861,
+   "approx_tokens": 465,
+   "head": "usage: ai-coordinator [-h] [--version] [--root ROOT]\n                      [--supervisor-key SUPERVISOR_KEY]\n                      [--supervisor-key-file SUPERVISOR_KEY_FILE]\n                      [--session-token SESSION_TOKEN]\n                      [--session-token-file SESSION_TOKEN_FILE]\n                      {new,context,bootstrap,resume,checkpoint,flight-plan,landing-check,step,plan,availabi"
+  }
+ ],
+ "checkpoint_guesses_until_success": 6
+}

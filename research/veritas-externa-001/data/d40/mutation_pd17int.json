@@ -1,0 +1,9 @@
+{
+ "M1_no_lease_check": "killed",
+ "M2_no_verify_first": "killed",
+ "M3_always_resend": "killed",
+ "M4_no_fence_on_commit": "killed",
+ "M5_confirm_any_state": "killed",
+ "M6_intent_on_complete": "killed",
+ "M7_shared_default_owner": "killed"
+}

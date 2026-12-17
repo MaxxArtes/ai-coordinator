@@ -1,0 +1,26 @@
+{
+ "tree": "/home/claude/a2int53",
+ "pages": 119,
+ "cases": {
+  "intacto": {
+   "open": "ok",
+   "tasks_ok": 40,
+   "tasks_bad": 0,
+   "errors": [],
+   "new_task": "ok",
+   "quick_check": "ok"
+  },
+  "cabeçalho zerado (100 bytes)": {
+   "open": "DatabaseError: file is not a database"
+  },
+  "arquivo truncado pela metade": {
+   "open": "DatabaseError: database disk image is malformed"
+  },
+  "8 páginas com bytes aleatórios": {
+   "open": "DatabaseError: database disk image is malformed"
+  },
+  "1 byte trocado por página em 20 páginas": {
+   "open": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xdf in position 64: invalid continuation byte"
+  }
+ }
+}

@@ -1,0 +1,570 @@
+{
+ "tree": "/home/claude/a2int5357",
+ "trials": [
+  {
+   "seed": 1,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "DatabaseError": 40
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "DatabaseError": 1
+     },
+     "checkpoint": {
+      "DatabaseError": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 1,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w1flip/root/coordination.sqlite esta danificado (Databa"
+   }
+  },
+  {
+   "seed": 2,
+   "kind": "pages",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w2pages/root/coordination.sqlite esta danificado (Datab"
+   }
+  },
+  {
+   "seed": 2,
+   "kind": "flip",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 38,
+      "StoreIntegrityError": 2
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 3,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 36,
+      "StoreIntegrityError": 4
+     },
+     "active_tasks": {
+      "DatabaseError": 1
+     },
+     "bootstrap": {
+      "DatabaseError": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "DatabaseError": 6,
+      "StoreIntegrityError": 4
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 3,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w3flip/root/coordination.sqlite esta danificado (Databa"
+   }
+  },
+  {
+   "seed": 4,
+   "kind": "pages",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w4pages/root/coordination.sqlite esta danificado (Datab"
+   }
+  },
+  {
+   "seed": 4,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w4flip/root/coordination.sqlite esta danificado (Unicod"
+   }
+  },
+  {
+   "seed": 5,
+   "kind": "pages",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w5pages/root/coordination.sqlite esta danificado (Datab"
+   }
+  },
+  {
+   "seed": 5,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w5flip/root/coordination.sqlite esta danificado (Unicod"
+   }
+  },
+  {
+   "seed": 6,
+   "kind": "pages",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w6pages/root/coordination.sqlite esta danificado (Datab"
+   }
+  },
+  {
+   "seed": 6,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w6flip/root/coordination.sqlite esta danificado (Databa"
+   }
+  },
+  {
+   "seed": 7,
+   "kind": "pages",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 40
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 7,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w7flip/root/coordination.sqlite esta danificado (Unicod"
+   }
+  },
+  {
+   "seed": 8,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "StoreIntegrityError": 40
+     },
+     "active_tasks": {
+      "DatabaseError": 1
+     },
+     "bootstrap": {
+      "DatabaseError": 1
+     },
+     "new_task": {
+      "DatabaseError": 1
+     },
+     "checkpoint": {
+      "StoreIntegrityError": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 8,
+   "kind": "flip",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 37,
+      "StoreIntegrityError": 3
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 9,
+      "StoreIntegrityError": 1
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 9,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 40
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "DatabaseError": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 9,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w9flip/root/coordination.sqlite esta danificado (Operat"
+   }
+  },
+  {
+   "seed": 10,
+   "kind": "pages",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w10pages/root/coordination.sqlite esta danificado (Data"
+   }
+  },
+  {
+   "seed": 10,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w10flip/root/coordination.sqlite esta danificado (Datab"
+   }
+  },
+  {
+   "seed": 11,
+   "kind": "pages",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 40
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 11,
+   "kind": "flip",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 38,
+      "StoreIntegrityError": 2
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 12,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "StoreIntegrityError": 40
+     },
+     "active_tasks": {
+      "DatabaseError": 1
+     },
+     "bootstrap": {
+      "DatabaseError": 1
+     },
+     "new_task": {
+      "DatabaseError": 1
+     },
+     "checkpoint": {
+      "StoreIntegrityError": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 12,
+   "kind": "flip",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 39,
+      "StoreIntegrityError": 1
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 9,
+      "StoreIntegrityError": 1
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 13,
+   "kind": "pages",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w13pages/root/coordination.sqlite esta danificado (Data"
+   }
+  },
+  {
+   "seed": 13,
+   "kind": "flip",
+   "class": "limpo",
+   "raw_types": [],
+   "r": {
+    "ops": {
+     "resume": {
+      "ok": 37,
+      "StoreIntegrityError": 3
+     },
+     "active_tasks": {
+      "ok": 1
+     },
+     "bootstrap": {
+      "ok": 1
+     },
+     "new_task": {
+      "ok": 1
+     },
+     "checkpoint": {
+      "ok": 8,
+      "StoreIntegrityError": 2
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 14,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "StoreIntegrityError": 4,
+      "DatabaseError": 36
+     },
+     "active_tasks": {
+      "DatabaseError": 1
+     },
+     "bootstrap": {
+      "DatabaseError": 1
+     },
+     "new_task": {
+      "DatabaseError": 1
+     },
+     "checkpoint": {
+      "StoreIntegrityError": 4,
+      "DatabaseError": 6
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 14,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w14flip/root/coordination.sqlite esta danificado (Datab"
+   }
+  },
+  {
+   "seed": 15,
+   "kind": "pages",
+   "class": "erro_cru",
+   "raw_types": [
+    "DatabaseError"
+   ],
+   "r": {
+    "ops": {
+     "resume": {
+      "StoreIntegrityError": 40
+     },
+     "active_tasks": {
+      "DatabaseError": 1
+     },
+     "bootstrap": {
+      "DatabaseError": 1
+     },
+     "new_task": {
+      "DatabaseError": 1
+     },
+     "checkpoint": {
+      "StoreIntegrityError": 10
+     }
+    },
+    "open": "ok"
+   }
+  },
+  {
+   "seed": 15,
+   "kind": "flip",
+   "class": "recusa_StoreIntegrityError",
+   "raw_types": [],
+   "r": {
+    "ops": {},
+    "open": "StoreIntegrityError: o banco /tmp/tmpvykj3wxm/w15flip/root/coordination.sqlite esta danificado (Unico"
+   }
+  }
+ ],
+ "pages": 119,
+ "summary": {
+  "pages": {
+   "erro_cru": 7,
+   "recusa_StoreIntegrityError": 6,
+   "limpo": 2
+  },
+  "flip": {
+   "recusa_StoreIntegrityError": 10,
+   "limpo": 5
+  }
+ },
+ "raw_types": {
+  "DatabaseError": 7
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "tree": "/home/claude/md52",
+ "kernel": "6.18.44-fc-v2771",
+ "summary": {
+  "E1_controle_mesmo_ns": {
+   "n": 5,
+   "marked_interrupted": 0,
+   "duplicate_reserve": 0,
+   "holder_result_lost": 0
+  },
+  "E2_agente2_em_conteiner": {
+   "n": 5,
+   "marked_interrupted": 0,
+   "duplicate_reserve": 0,
+   "holder_result_lost": 0
+  },
+  "E3_agente1_em_conteiner": {
+   "n": 5,
+   "marked_interrupted": 0,
+   "duplicate_reserve": 0,
+   "holder_result_lost": 0
+  },
+  "E4_conteineres_distintos": {
+   "n": 5,
+   "marked_interrupted": 0,
+   "duplicate_reserve": 0,
+   "holder_result_lost": 0
+  }
+ },
+ "runs": [
+  {
+   "label": "E1_controle_mesmo_ns_r0",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "74685df608db4202",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r0",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "388e302b5bf74b96",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r0",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "71eb860974dd4526",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E4_conteineres_distintos_r0",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "6c7fbfe4c0d7453f",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r1",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "82a383040ce64003",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r1",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "0eb9d2709c4d4780",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r1",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "c62ba159a7164ff0",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E4_conteineres_distintos_r1",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "ddb266ab2753449c",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r2",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "65486675f5254903",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r2",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "78eec7db334041f0",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r2",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "8676ece5e6e64fed",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E4_conteineres_distintos_r2",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "3275d381d2a448f0",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r3",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "232c8d93cc0349fd",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r3",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "76ab3a0b092b4bd5",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r3",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "92416fc84aae46df",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E4_conteineres_distintos_r3",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "1b7a1a28013e4a87",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E1_controle_mesmo_ns_r4",
+   "holder_ns": "host",
+   "peer_ns": "host",
+   "same_ns": true,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "8ced8b3047fe4ec6",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E2_agente2_em_conteiner_r4",
+   "holder_ns": "host",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "880ad24336e74cb3",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E3_agente1_em_conteiner_r4",
+   "holder_ns": "novo",
+   "peer_ns": "host",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "b49d6ab7361d441b",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  },
+  {
+   "label": "E4_conteineres_distintos_r4",
+   "holder_ns": "novo",
+   "peer_ns": "novo",
+   "same_ns": false,
+   "status_after_peer_resume": "running",
+   "second_reserve_accepted": false,
+   "reserve_error": "Worker em execucao; consulte resume antes de repetir",
+   "holder_finish": {
+    "ok": true,
+    "status": "complete"
+   },
+   "runs": [
+    {
+     "id": "0adb4b0bda4a453f",
+     "status": "running"
+    }
+   ],
+   "violation_live_run_marked_interrupted": false,
+   "violation_duplicate_worker": false
+  }
+ ]
+}

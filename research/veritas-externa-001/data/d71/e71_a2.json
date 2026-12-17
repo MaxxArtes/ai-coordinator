@@ -1,0 +1,58 @@
+{
+ "casos": [
+  {
+   "case": "worker",
+   "passo_fora_rc": 1,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "segundo_checkpoint_rc": 0,
+   "drift_depois_do_segundo": "nominal",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded",
+    "checkpoint_recorded"
+   ],
+   "out": "  \"mandatory_landing_checks\": [],\n    \"created_at\": \"2026-12-17T05:20:50.407224Z\",\n    \"updated_at\": \"2026-12-17T05:20:50.407302Z\"\n  },\n  \"landing_checks\": []\n}"
+  },
+  {
+   "case": "sem_ROLE",
+   "passo_fora_rc": 1,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "segundo_checkpoint_rc": 0,
+   "drift_depois_do_segundo": "nominal",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded",
+    "checkpoint_recorded"
+   ],
+   "out": "  \"mandatory_landing_checks\": [],\n    \"created_at\": \"2026-12-17T05:20:50.971036Z\",\n    \"updated_at\": \"2026-12-17T05:20:50.971132Z\"\n  },\n  \"landing_checks\": []\n}"
+  },
+  {
+   "case": "coordinator",
+   "passo_fora_rc": 1,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "segundo_checkpoint_rc": 0,
+   "drift_depois_do_segundo": "nominal",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded",
+    "checkpoint_recorded"
+   ],
+   "out": "  \"mandatory_landing_checks\": [],\n    \"created_at\": \"2026-12-17T05:20:51.521787Z\",\n    \"updated_at\": \"2026-12-17T05:20:51.521832Z\"\n  },\n  \"landing_checks\": []\n}"
+  }
+ ]
+}

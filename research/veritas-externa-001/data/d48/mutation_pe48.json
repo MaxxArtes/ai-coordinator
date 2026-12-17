@@ -1,0 +1,46 @@
+{
+ "M1_no_min_secret": {
+  "result": "killed",
+  "tail": "2 failed, 11 passed in 0.30s"
+ },
+ "M2_no_empty_key_check": {
+  "result": "killed",
+  "tail": "1 failed, 12 passed in 0.33s"
+ },
+ "M3_no_one_sided_check": {
+  "result": "killed",
+  "tail": "3 failed, 10 passed in 0.47s"
+ },
+ "M4_min_1_byte": {
+  "result": "killed",
+  "tail": "1 failed, 12 passed in 0.28s"
+ },
+ "M5_publish_secret_before_staging_key": {
+  "result": "killed",
+  "tail": "1 failed, 12 passed in 0.27s"
+ },
+ "M6_double_close_masks_error": {
+  "result": "killed",
+  "tail": "2 failed, 11 passed in 0.27s"
+ },
+ "M7_tmp_left_on_error": {
+  "result": "killed",
+  "tail": "2 failed, 11 passed in 0.28s"
+ },
+ "M8_no_leftover_cleanup": {
+  "result": "killed",
+  "tail": "1 failed, 12 passed in 0.37s"
+ },
+ "M9_overwrite_with_replace": {
+  "result": "killed",
+  "tail": "1 failed, 12 passed in 0.39s"
+ },
+ "M10_no_exists_precheck": {
+  "result": "survived",
+  "tail": "13 passed in 0.29s"
+ },
+ "M11_no_fsync": {
+  "result": "survived",
+  "tail": "13 passed in 0.27s"
+ }
+}

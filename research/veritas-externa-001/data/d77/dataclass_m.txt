@@ -1,0 +1,5 @@
+import storage 107.4 ms; @dataclass total 39.7 ms in 62 classes
+import storage 117.2 ms; @dataclass total 43.8 ms in 62 classes
+import storage 124.7 ms; @dataclass total 44.5 ms in 62 classes
+import storage 147.6 ms; @dataclass total 49.7 ms in 62 classes
+import storage 115.6 ms; @dataclass total 43.2 ms in 62 classes

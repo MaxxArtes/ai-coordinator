@@ -1,0 +1,102 @@
+diff --git a/src/ai_coordinator/cli.py b/src/ai_coordinator/cli.py
+index 2418f9e..b539711 100644
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -118,7 +118,7 @@ def worker_args(config, candidate, final_path, prompt):
+     client, model = candidate["client"], candidate["model"]
+     cmd = launcher(config, client)
+     if client == "codex":
+-        cmd += ["exec", "--model", model, "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral", "--color", "never", "-c", 'approval_policy="never"', "-c", 'mcp_servers.ai-memory.enabled=false', "-c", "features.memories=false", "-c", "project_doc_max_bytes=0", "-c", f'model_reasoning_effort="{candidate.get("effort", "low")}"', "--output-last-message", str(final_path), "-"]
++        cmd += ["exec", "--model", model, "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral", "--color", "never", "-c", 'approval_policy="never"', "-c", 'mcp_servers.ai-memory.enabled=false', "-c", "features.memories=false", "-c", "project_doc_max_bytes=0", "-c", f'model_reasoning_effort="{candidate.get("effort", "low")}"', "--json", "--output-last-message", str(final_path), "-"]
+         return cmd, prompt
+     if client in ("openrouter", "chatgptweb", "geminiweb"):
+         return cmd + ["--model", model, "--max-tokens", str(candidate.get("max_tokens", 1400))], prompt
+diff --git a/src/ai_coordinator/runtime.py b/src/ai_coordinator/runtime.py
+index 98e7cfc..8cc7dc7 100644
+--- a/src/ai_coordinator/runtime.py
++++ b/src/ai_coordinator/runtime.py
+@@ -169,6 +169,37 @@ def usage(client, stdout):
+             if isinstance(part.get('cost'),(int,float)):
+                 result['cost']=result.get('cost',0)+part['cost']
+             result['finish_reason']=part.get('reason')
++            cache=tokens.get('cache') or {}
++            for src,dst in (('input','input_tokens'),('output','output_tokens'),('reasoning','reasoning_tokens')):
++                if isinstance(tokens.get(src),(int,float)):
++                    result[dst]=result.get(dst,0)+tokens[src]
++            for src,dst in (('read','cache_read_input_tokens'),('write','cache_creation_input_tokens')):
++                if isinstance(cache.get(src),(int,float)):
++                    result[dst]=result.get(dst,0)+cache[src]
++        elif client=='codex' and obj.get('type')=='turn.completed' and isinstance(obj.get('usage'),dict):
++            u=obj['usage']
++            for k in ('input_tokens','cached_input_tokens','output_tokens','reasoning_output_tokens'):
++                if isinstance(u.get(k),(int,float)):
++                    result[k]=result.get(k,0)+u[k]
++        if client=='claude' and isinstance(obj.get('total_cost_usd'),(int,float)):
++            result['cost']=obj['total_cost_usd']
++    return _normalize_usage(client,result)
++
++def _normalize_usage(client,result):
++    """P-T19: total_tokens conforme o contrato de cada provedor e contexto processado separado.
++    Anthropic: input_tokens nao inclui cache. OpenAI/codex: input_tokens inclui cached_input_tokens."""
++    if not result:
++        return result
++    num=lambda k:result.get(k) if isinstance(result.get(k),(int,float)) else 0
++    if client=='codex' and 'input_tokens' in result:
++        result['cache_read_input_tokens']=num('cached_input_tokens')
++        result['processed_input_tokens']=num('input_tokens')
++        result.setdefault('total_tokens',num('input_tokens')+num('output_tokens'))
++    elif 'input_tokens' in result or 'cache_read_input_tokens' in result:
++        processed=num('input_tokens')+num('cache_read_input_tokens')+num('cache_creation_input_tokens')
++        result['processed_input_tokens']=processed
++        result.setdefault('total_tokens',processed+num('output_tokens'))
++    result['usage_source']='reported'
+     return result
+ 
+ def aggregate_usage(attempts):
+diff --git a/tests/test_pt19_usage_accounting.py b/tests/test_pt19_usage_accounting.py
+new file mode 100644
+index 0000000..ab87699
+--- /dev/null
++++ b/tests/test_pt19_usage_accounting.py
+@@ -0,0 +1,41 @@
++"""P-T19 (VERITAS EXTERNA 001 / DUET-019): contabilidade de tokens com cache e codex."""
++import json, unittest
++from ai_coordinator import runtime
++
++
++class UsageAccounting(unittest.TestCase):
++    def test_claude_cache_counted_and_cost_kept(self):
++        line = json.dumps({"type": "result", "total_cost_usd": 0.12, "usage": {"input_tokens": 40,
++            "cache_creation_input_tokens": 900, "cache_read_input_tokens": 9000, "output_tokens": 250}})
++        u = runtime.usage("claude", line)
++        self.assertEqual(u["processed_input_tokens"], 9940)
++        self.assertEqual(u["total_tokens"], 10190)
++        self.assertEqual(u["cost"], 0.12)
++        self.assertEqual(runtime.aggregate_usage([{"usage": u}])["accounting_status"], "complete")
++
++    def test_codex_json_events_summed_without_double_counting_cache(self):
++        ev = "\n".join(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 1000, "cached_input_tokens": 800,
++                                   "output_tokens": 50}}) for _ in range(3))
++        u = runtime.usage("codex", ev)
++        self.assertEqual(u["total_tokens"], 3150)
++        self.assertEqual(u["cache_read_input_tokens"], 2400)
++        self.assertEqual(u["processed_input_tokens"], 3000)
++
++    def test_opencode_total_preserved(self):
++        st = json.dumps({"type": "step_finish", "part": {"tokens": {"total": 500, "input": 60, "output": 20,
++                         "cache": {"read": 400, "write": 20}}, "cost": 0.0, "reason": "stop"}})
++        u = runtime.usage("opencode", st)
++        self.assertEqual(u["total_tokens"], 500)
++        self.assertEqual(u["processed_input_tokens"], 480)
++
++    def test_no_usage_stays_empty(self):
++        self.assertEqual(runtime.usage("codex", "texto"), {})
++
++    def test_codex_launcher_requests_json_events(self):
++        import inspect
++        from ai_coordinator import cli
++        self.assertIn('"--json"', inspect.getsource(cli))
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,107 @@
+--- a/src/ai_coordinator/runtime.py
++++ b/src/ai_coordinator/runtime.py
+@@ -2,6 +2,7 @@
+ import ast
+ import datetime as dt
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+@@ -145,6 +146,34 @@
+         text='Erro do provedor; consulte logs sanitizados da execucao.'
+     return f'Worker exit={returncode}: {text}',retry_after
+ 
++def _u101_valid(value):
++    """P-U101: custo, tokens e tempo informados só valem como número finito e não negativo (bool não conta)."""
++    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
++
++
++def _u101_clean(result):
++    """P-U101: tira do uso informado pelo worker os campos de custo e tokens que não são números válidos."""
++    if not isinstance(result, dict):
++        return {}
++    for key in list(result):
++        if (key == "cost" or key.endswith("tokens") or key.endswith("_usd")) and not _u101_valid(result[key]):
++            del result[key]
++    return result
++
++
++def _u101_reject_constant(name):
++    raise ValueError(f"constante JSON nao padrao: {name}")
++
++
++def _u101_pairs(pairs):
++    seen = {}
++    for key, value in pairs:
++        if key in seen:
++            raise ValueError(f"chave JSON repetida: {key}")
++        seen[key] = value
++    return seen
++
++
+ def usage(client, stdout):
+     result={}
+     for line in stdout.splitlines():
+@@ -164,13 +193,21 @@
+         elif client=='opencode' and obj.get('type')=='step_finish':
+             part=obj.get('part') or {}
+             tokens=part.get('tokens') or {}
+-            if isinstance(tokens.get('total'),(int,float)):
++            if _u101_valid(tokens.get('total')):
+                 result['total_tokens']=result.get('total_tokens',0)+tokens['total']
+-            if isinstance(part.get('cost'),(int,float)):
++            if _u101_valid(part.get('cost')):
+                 result['cost']=result.get('cost',0)+part['cost']
+             result['finish_reason']=part.get('reason')
+     return result
+ 
++_u101_usage_raw = usage
++
++
++def usage(client, stdout):
++    """P-U101: uso informado pelo worker, sem custo ou tokens inválidos."""
++    return _u101_clean(_u101_usage_raw(client, stdout))
++
++
+ def aggregate_usage(attempts):
+     values=[a.get('usage') or {} for a in attempts]
+     reported=sum(bool(v) for v in values)
+@@ -183,7 +220,7 @@
+             'accounted_attempts':accounted,'attempts':len(attempts),'accounting_status':status,
+             'complete_accounting':complete}
+     for key in ('total_tokens','cost','input_tokens','output_tokens'):
+-        numbers=[v[key] for v in values if isinstance(v.get(key),(int,float))]
++        numbers=[v[key] for v in values if _u101_valid(v.get(key))]
+         if numbers: result[key]=sum(numbers)
+     if values:
+         for key in ('finish_reason','actual_model'):
+@@ -204,7 +241,7 @@
+     cleaned=outer.group(1).strip() if outer else fenced[0].strip() if len(fenced)==1 else body.strip()
+     if fmt=='json':
+         try:
+-            obj=json.loads(cleaned)
++            obj=json.loads(cleaned,parse_constant=_u101_reject_constant,object_pairs_hook=_u101_pairs)
+         except (ValueError,TypeError) as exc:
+             raise ValueError('Invalid output: JSON invalido') from exc
+         required=candidate.get('required_keys') or []
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -620,14 +620,14 @@
+         item["runs"] += 1
+         if score is not None:
+             item["scores"].append(float(score))
+-        if isinstance(row.get("elapsed_seconds"), (int, float)) and not isinstance(row.get("elapsed_seconds"), bool):
++        if runtime._u101_valid(row.get("elapsed_seconds")):
+             item["times"].append(float(row["elapsed_seconds"]))
+         usage_data = row.get("usage") or {}
+         if not isinstance(usage_data, dict):
+             raise ValueError("usage deve ser um objeto em cada linha de avaliacao")
+-        if isinstance(usage_data.get("total_tokens"), (int, float)):
++        if runtime._u101_valid(usage_data.get("total_tokens")):
+             item["tokens"] += usage_data["total_tokens"]
+-        if isinstance(usage_data.get("cost"), (int, float)):
++        if runtime._u101_valid(usage_data.get("cost")):
+             item["cost"] += usage_data["cost"]
+             item["cost_known"] = True
+     ordered = sorted(

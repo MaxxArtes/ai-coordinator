@@ -1,0 +1,381 @@
+{
+ "tree": "/home/claude/miintf54_full79",
+ "trials": [
+  {
+   "seed": 1,
+   "task_index": 5,
+   "field": "decisao",
+   "offset": 489039,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "d802f9ef5146484f"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 2,
+   "task_index": 36,
+   "field": "decisao",
+   "offset": 515806,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "4b31b1bf484d4afd"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 3,
+   "task_index": 10,
+   "field": "objetivo",
+   "offset": 494833,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "e9584ac4443d491e"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 4,
+   "task_index": 10,
+   "field": "objetivo",
+   "offset": 494812,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "e9584ac4443d491e"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 5,
+   "task_index": 26,
+   "field": "passo",
+   "offset": 496003,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "e6b7760d4e764870"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 6,
+   "task_index": 33,
+   "field": "decisao",
+   "offset": 500884,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "703aeb2756f6453b"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 7,
+   "task_index": 13,
+   "field": "decisao",
+   "offset": 493557,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "3b6adf6c986b4c99"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 8,
+   "task_index": 9,
+   "field": "decisao",
+   "offset": 495341,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "8497253d043f4f3f"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 9,
+   "task_index": 19,
+   "field": "decisao",
+   "offset": 499004,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "bb9a6f6fbdfa4db8"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 10,
+   "task_index": 24,
+   "field": "passo",
+   "offset": 496868,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "fdcaecee2512421c"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 11,
+   "task_index": 19,
+   "field": "objetivo",
+   "offset": 498927,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "bb9a6f6fbdfa4db8"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 12,
+   "task_index": 20,
+   "field": "objetivo",
+   "offset": 498463,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "047f5a3f0cf84cc6"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 13,
+   "task_index": 11,
+   "field": "objetivo",
+   "offset": 494368,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "9b96659d8f1b4793"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 14,
+   "task_index": 4,
+   "field": "passo",
+   "offset": 489611,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "ca2a6185d8a3473c"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 15,
+   "task_index": 8,
+   "field": "decisao",
+   "offset": 487685,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "b2c237edfa4e4222"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 16,
+   "task_index": 15,
+   "field": "passo",
+   "offset": 492810,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "d15a9195c82e44f4"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 17,
+   "task_index": 22,
+   "field": "objetivo",
+   "offset": 497588,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "a76f9a8a73cd4c3b"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 18,
+   "task_index": 7,
+   "field": "decisao",
+   "offset": 488131,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "098f53118df44134"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 19,
+   "task_index": 28,
+   "field": "decisao",
+   "offset": 503075,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "87959c61dd404f09"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 20,
+   "task_index": 38,
+   "field": "passo",
+   "offset": 515081,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "2c9c0f85bb36455d"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 21,
+   "task_index": 7,
+   "field": "objetivo",
+   "offset": 488067,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "098f53118df44134"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 22,
+   "task_index": 38,
+   "field": "decisao",
+   "offset": 514923,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "2c9c0f85bb36455d"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 23,
+   "task_index": 39,
+   "field": "passo",
+   "offset": 514604,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "538903c01f944c74"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 24,
+   "task_index": 30,
+   "field": "passo",
+   "offset": 502324,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "af82925b96a749b8"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 25,
+   "task_index": 16,
+   "field": "objetivo",
+   "offset": 492129,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "420c54e87b5f41c2"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 26,
+   "task_index": 31,
+   "field": "decisao",
+   "offset": 501751,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "0d48b52e896c4419"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 27,
+   "task_index": 27,
+   "field": "decisao",
+   "offset": 503539,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "74b66218d41e455b"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 28,
+   "task_index": 4,
+   "field": "decisao",
+   "offset": 489488,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "ca2a6185d8a3473c"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 29,
+   "task_index": 23,
+   "field": "passo",
+   "offset": 497313,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "cccf5fb0cd0f42ae"
+   ],
+   "outros": []
+  },
+  {
+   "seed": 30,
+   "task_index": 23,
+   "field": "objetivo",
+   "offset": 497135,
+   "classe": "detectado",
+   "mudou": 0,
+   "detectou": [
+    "cccf5fb0cd0f42ae"
+   ],
+   "outros": []
+  }
+ ],
+ "has_hash_column": true,
+ "occurrences": 120,
+ "summary": {
+  "detectado": 30
+ },
+ "por_campo": {
+  "objetivo": {
+   "detectado": 9
+  },
+  "passo": {
+   "detectado": 8
+  },
+  "decisao": {
+   "detectado": 13
+  }
+ }
+}

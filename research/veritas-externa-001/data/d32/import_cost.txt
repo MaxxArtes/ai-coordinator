@@ -1,0 +1,10 @@
+# DUET-032 custo de importação a frio (melhor de 5, python3 -P, host da nuvem), 2026-12-16 23:47Z
+tree module best_s ai_coordinator_modules_loaded
+main knowledge 0.121 38
+main storage 0.123 38
+main cli 0.120 38
+main mcp_server 0.130 39
+a2lazy(alpha.2+P-E22) knowledge 0.029 3
+a2lazy storage 0.067 14
+a2lazy cli 0.071 19
+a2lazy mcp_server 0.075 21

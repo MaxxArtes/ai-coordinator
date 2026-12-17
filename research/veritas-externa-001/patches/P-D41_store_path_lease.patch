@@ -1,0 +1,112 @@
+diff -ru -x __pycache__ md/src/ai_coordinator/external_reconcile.py md41/src/ai_coordinator/external_reconcile.py
+--- a/src/ai_coordinator/external_reconcile.py	2026-12-17 00:43:12.017799643 +0000
++++ b/src/ai_coordinator/external_reconcile.py	2026-12-17 00:48:46.428217924 +0000
+@@ -45,6 +45,41 @@
+         db.commit()
+ 
+ 
++def default_owner() -> str:
++    return f"{os.getpid()}:{threading.get_ident()}"
++
++
++def store_path_acquire(db, resource_id: str, owner: str, lease_s: float, clock: Callable[[], float] = time.time) -> bool:
++    """P-D41: arrendamento para o caminho de duas etapas do Store. Exige transação com trava aberta."""
++    db.execute(_LEASE_DDL)
++    row = db.execute(
++        "SELECT owner, token, expires_at FROM external_compensation_lease WHERE resource_id=?", (resource_id,)
++    ).fetchone()
++    now = clock()
++    if row and row[2] > now and row[0] != owner:
++        return False
++    db.execute(
++        "INSERT INTO external_compensation_lease(resource_id, owner, token, expires_at, sent_at) VALUES(?,?,?,?,NULL) "
++        "ON CONFLICT(resource_id) DO UPDATE SET owner=excluded.owner, token=token+1, expires_at=excluded.expires_at",
++        (resource_id, owner, 1, now + lease_s),
++    )
++    return True
++
++
++def store_path_held_by_other(db, resource_id: str, owner: str, clock: Callable[[], float] = time.time) -> bool:
++    db.execute(_LEASE_DDL)
++    row = db.execute(
++        "SELECT owner, expires_at FROM external_compensation_lease WHERE resource_id=?", (resource_id,)
++    ).fetchone()
++    return bool(row and row[1] > clock() and row[0] != owner)
++
++
++def store_path_release(db, resource_id: str, owner: str) -> None:
++    db.execute(
++        "UPDATE external_compensation_lease SET expires_at=0 WHERE resource_id=? AND owner=?", (resource_id, owner)
++    )
++
++
+ def enabled(env: Optional[Dict[str, str]] = None) -> bool:
+     return (env if env is not None else os.environ).get(ENV_FLAG, "0") == "1"
+ 
+@@ -93,7 +128,7 @@
+     Devolve LEASE_BUSY se outro dono tem o arrendamento e FENCED_OUT se a ficha foi tomada.
+     Sem owner, o dono é este processo e esta thread."""
+     if owner is None:
+-        owner = f"{os.getpid()}:{threading.get_ident()}"
++        owner = default_owner()
+     db = ledger.db
+     with _immediate(db):
+         db.execute(_LEASE_DDL)
+diff -ru -x __pycache__ md/src/ai_coordinator/storage.py md41/src/ai_coordinator/storage.py
+--- a/src/ai_coordinator/storage.py	2026-12-16 22:12:29.423672519 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 00:48:52.848086263 +0000
+@@ -66,6 +66,7 @@
+     ResourceAction,
+     ResourceLedger,
+     UnresolvedResourceError,
++    ResourceLedgerError,
+ )
+ from .experience import (
+     ExperienceRecord,
+@@ -2647,19 +2648,42 @@
+         self,
+         resource_id: str,
+         authorized: bool = False,
++        owner: Optional[str] = None,
++        lease_s: float = 30.0,
+     ) -> ResourceRecord:
+-        """Prepare resource compensation, checking authorization for irreversible actions."""
++        """Prepare resource compensation, checking authorization for irreversible actions.
++
++        P-D41: para recurso EXTERNAL, toma o arrendamento do recurso; se outro dono o tem, recusa."""
++        from . import external_reconcile as _xr
+         with self.transaction():
++            row = self.db.execute(
++                "SELECT resource_type, status FROM resource_ledger WHERE id=?", (resource_id,)
++            ).fetchone()
++            if row and row[0] == ResourceType.EXTERNAL and row[1] != ResourceState.COMPENSATED:
++                if not _xr.store_path_acquire(self.db, resource_id, owner or _xr.default_owner(), lease_s):
++                    raise ResourceLedgerError(f"Recurso {resource_id}: compensacao em andamento por outro dono")
+             return self.resource_ledger.prepare_compensation(resource_id=resource_id, authorized=authorized)
+ 
+     def apply_resource_compensation_step(
+         self,
+         resource_id: str,
+         authorized: bool = False,
++        owner: Optional[str] = None,
+     ) -> ResourceRecord:
+-        """Execute compensation step idempotently and with third-party modification guards."""
+-        with self.transaction():
+-            return self.resource_ledger.apply_compensation_step(resource_id=resource_id, authorized=authorized)
++        """Execute compensation step idempotently and with third-party modification guards.
++
++        P-D41: para recurso EXTERNAL, recusa se outro dono tem o arrendamento vigente."""
++        from . import external_reconcile as _xr
++        me = owner or _xr.default_owner()
++        with self.transaction():
++            row = self.db.execute("SELECT resource_type FROM resource_ledger WHERE id=?", (resource_id,)).fetchone()
++            external = bool(row and row[0] == ResourceType.EXTERNAL)
++            if external and _xr.store_path_held_by_other(self.db, resource_id, me):
++                raise ResourceLedgerError(f"Recurso {resource_id}: compensacao em andamento por outro dono")
++            rec = self.resource_ledger.apply_compensation_step(resource_id=resource_id, authorized=authorized)
++            if external:
++                _xr.store_path_release(self.db, resource_id, me)
++            return rec
+ 
+     def retain_resource(self, resource_id: str) -> ResourceRecord:
+         """Mark a resource as retained for future revisions without compensation."""

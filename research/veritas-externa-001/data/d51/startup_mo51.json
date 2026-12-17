@@ -1,0 +1,163 @@
+{
+ "tree": "/home/claude/mo51",
+ "python": "3.13.18",
+ "N": 20,
+ "import_cli_ms_median": 75.74,
+ "pkg_modules_loaded": 19,
+ "mods": [
+  "ai_coordinator",
+  "ai_coordinator.availability",
+  "ai_coordinator.cli",
+  "ai_coordinator.contracts",
+  "ai_coordinator.dag",
+  "ai_coordinator.data",
+  "ai_coordinator.experience",
+  "ai_coordinator.human_workspace",
+  "ai_coordinator.insights",
+  "ai_coordinator.invariants",
+  "ai_coordinator.knowledge",
+  "ai_coordinator.knowledge_learning",
+  "ai_coordinator.mission",
+  "ai_coordinator.process",
+  "ai_coordinator.reconstruction",
+  "ai_coordinator.resource_ledger",
+  "ai_coordinator.runtime",
+  "ai_coordinator.storage",
+  "ai_coordinator.telemetry"
+ ],
+ "heavy_loaded": [
+  "sqlite3",
+  "tomllib",
+  "subprocess"
+ ],
+ "python_bare_ms_median": 13.6,
+ "cli_help_wall_ms_median": 107.7,
+ "cli_help_rc": 0,
+ "importtime_top_cumulative_us": [
+  {
+   "cum_us": 79525,
+   "self_us": 1007,
+   "mod": "ai_coordinator.cli"
+  },
+  {
+   "cum_us": 36286,
+   "self_us": 1245,
+   "mod": "ai_coordinator.storage"
+  },
+  {
+   "cum_us": 11404,
+   "self_us": 7696,
+   "mod": "ai_coordinator.telemetry"
+  },
+  {
+   "cum_us": 8208,
+   "self_us": 1042,
+   "mod": "argparse"
+  },
+  {
+   "cum_us": 6735,
+   "self_us": 952,
+   "mod": "ai_coordinator.contracts"
+  },
+  {
+   "cum_us": 6383,
+   "self_us": 517,
+   "mod": "re"
+  },
+  {
+   "cum_us": 6023,
+   "self_us": 160,
+   "mod": "tomllib"
+  },
+  {
+   "cum_us": 5863,
+   "self_us": 1493,
+   "mod": "tomllib._parser"
+  },
+  {
+   "cum_us": 5783,
+   "self_us": 702,
+   "mod": "dataclasses"
+  },
+  {
+   "cum_us": 5172,
+   "self_us": 5172,
+   "mod": "ai_coordinator.process"
+  },
+  {
+   "cum_us": 4874,
+   "self_us": 2362,
+   "mod": "inspect"
+  },
+  {
+   "cum_us": 4299,
+   "self_us": 794,
+   "mod": "subprocess"
+  },
+  {
+   "cum_us": 4261,
+   "self_us": 1249,
+   "mod": "enum"
+  },
+  {
+   "cum_us": 4205,
+   "self_us": 1169,
+   "mod": "site"
+  },
+  {
+   "cum_us": 3926,
+   "self_us": 150,
+   "mod": "pathlib"
+  },
+  {
+   "cum_us": 3897,
+   "self_us": 437,
+   "mod": "tempfile"
+  },
+  {
+   "cum_us": 3708,
+   "self_us": 1956,
+   "mod": "logging"
+  },
+  {
+   "cum_us": 3665,
+   "self_us": 3665,
+   "mod": "ai_coordinator.invariants"
+  },
+  {
+   "cum_us": 2687,
+   "self_us": 538,
+   "mod": "functools"
+  },
+  {
+   "cum_us": 2594,
+   "self_us": 2533,
+   "mod": "typing"
+  },
+  {
+   "cum_us": 2457,
+   "self_us": 2457,
+   "mod": "ai_coordinator.knowledge"
+  },
+  {
+   "cum_us": 2408,
+   "self_us": 2408,
+   "mod": "ai_coordinator.dag"
+  },
+  {
+   "cum_us": 2249,
+   "self_us": 259,
+   "mod": "hashlib"
+  },
+  {
+   "cum_us": 2138,
+   "self_us": 2138,
+   "mod": "ai_coordinator.resource_ledger"
+  },
+  {
+   "cum_us": 2098,
+   "self_us": 1229,
+   "mod": "collections"
+  }
+ ]
+}

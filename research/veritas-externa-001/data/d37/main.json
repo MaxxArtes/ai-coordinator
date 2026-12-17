@@ -1,0 +1,46 @@
+{
+ "tree": "/home/claude/m",
+ "handshake_ms": 717.5,
+ "tools": 8,
+ "tools_bytes": 4759,
+ "flow_p50_ms": 19.69,
+ "flow_p95_ms": 22.33,
+ "errors": {
+  "resume_unknown": {
+   "isError": true,
+   "chars": 32,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool resume_task"
+  },
+  "stale_revision": {
+   "isError": true,
+   "chars": 36,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool save_checkpoint"
+  },
+  "unknown_field": {
+   "isError": true,
+   "chars": 36,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool save_checkpoint"
+  },
+  "bad_project": {
+   "isError": true,
+   "chars": 38,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool bootstrap_project"
+  },
+  "secret_in_summary_too_long": {
+   "isError": true,
+   "chars": 36,
+   "traceback": false,
+   "leaks_secret": false,
+   "text": "Error executing tool save_checkpoint"
+  }
+ },
+ "stored_secret_scrubbed": false
+}

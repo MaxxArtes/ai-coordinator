@@ -1,0 +1,50 @@
+....................................................................sss. [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+..................................................s...ss................ [ 21%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+..............s...............................................ss........ [ 38%]
+..............F.....F.............s........ss..............s...... [ 43%]
+........s..................ss.......s................................... [ 48%]
+...............s...............s................ss...................... [ 54%]
+.........................................s.......................s...... [ 59%]
+...............s...........................s............................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+.........................................s....................s.s....sss [ 81%]
+s..ss..........s........................................................ [ 87%]
+........................................................................ [ 92%]
+...........s....................................................s....... [ 98%]
+...sssssssssssssssssss                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+../mi/tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+../mi/tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+2 failed, 1254 passed, 56 skipped, 6 subtests passed in 68.41s (0:01:08)

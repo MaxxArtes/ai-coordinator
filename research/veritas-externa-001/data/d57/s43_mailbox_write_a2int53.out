@@ -1,0 +1,19 @@
+{
+ "tree": "/home/claude/a2int53",
+ "static": {
+  "symlink_victim_untouched": true,
+  "hardlink_victim_untouched": true,
+  "request_symlink_result": [
+   "SymlinkSecurityViolation"
+  ]
+ },
+ "race": {
+  "cycles": 300,
+  "ok": 300,
+  "errors": {},
+  "files_written_outside": 0,
+  "examples": [],
+  "seconds": 2.09,
+  "victim_untouched": true
+ }
+}

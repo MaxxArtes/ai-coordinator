@@ -1,0 +1,25 @@
+{
+ "seed": 2,
+ "killed": 8,
+ "integrity": "ok",
+ "revision_before": 3423,
+ "write_after_ok": true,
+ "exitcodes": [
+  -9,
+  -9,
+  -9,
+  -9,
+  -9,
+  -9,
+  -9,
+  -9,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

@@ -1,0 +1,650 @@
+{
+ "summary": {
+  "orders": 21,
+  "all_applied": 16,
+  "identical": 16,
+  "failing_patches": {
+   "P-D41_store_path_lease.patch": 5
+  }
+ },
+ "trials": [
+  {
+   "order": [
+    "P-D41_store_path_lease.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-T49_compact_output.patch",
+    "P-E48_credentials_main.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-S42_main_variant.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "T50",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-A1_plus_P-A1.1_combined.patch"
+   ],
+   "failed": [
+    [
+     "P-D41_store_path_lease.patch",
+     [
+      "1 out of 2 hunks FAILED"
+     ]
+    ]
+   ],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": false,
+   "diff_files": [
+    "src/ai_coordinator/external_reconcile.py",
+    "src/ai_coordinator/storage.py"
+   ]
+  },
+  {
+   "order": [
+    "P-S37_storage_scrub.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-T19_usage_accounting.patch",
+    "P-E48_credentials_main.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "T50",
+    "P-M25_fact_key_retrieval.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-S42_main_variant.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D41_store_path_lease.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T49_compact_output.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-S42_main_variant.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-E48_credentials_main.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "T50",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-D41_store_path_lease.patch",
+    "P-T49_compact_output.patch",
+    "P-D52_foreign_runs_main.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-D52_foreign_runs_main.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-S37_storage_scrub.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-T49_compact_output.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-E48_credentials_main.patch",
+    "P-S42_main_variant.patch",
+    "T50",
+    "P-M25_fact_key_retrieval.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-T19_usage_accounting.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-D41_store_path_lease.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-S37_storage_scrub.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-E48_credentials_main.patch",
+    "P-D41_store_path_lease.patch",
+    "T50",
+    "P-M25_fact_key_retrieval.patch",
+    "P-S42_main_variant.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-T49_compact_output.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-C29_plus_C29.1_combined.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-S37_storage_scrub.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-D52_foreign_runs_main.patch",
+    "T50",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-D41_store_path_lease.patch",
+    "P-T49_compact_output.patch",
+    "P-E48_credentials_main.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-S42_main_variant.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch"
+   ],
+   "failed": [
+    [
+     "P-D41_store_path_lease.patch",
+     [
+      "1 out of 2 hunks FAILED"
+     ]
+    ]
+   ],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": false,
+   "diff_files": [
+    "src/ai_coordinator/external_reconcile.py",
+    "src/ai_coordinator/storage.py"
+   ]
+  },
+  {
+   "order": [
+    "P-D17_integrated_external_compensation.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-T19_usage_accounting.patch",
+    "P-T49_compact_output.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-E48_credentials_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-D41_store_path_lease.patch",
+    "P-S37_storage_scrub.patch",
+    "P-S42_main_variant.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "T50"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-O51_lazy_init_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-T49_compact_output.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "T50",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D41_store_path_lease.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-S42_main_variant.patch",
+    "P-E48_credentials_main.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-U34_cli_entry_errors.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-S37_storage_scrub.patch",
+    "T50",
+    "P-S42_main_variant.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D41_store_path_lease.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-E48_credentials_main.patch",
+    "P-T49_compact_output.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M25_fact_key_retrieval.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-D41_store_path_lease.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-T19_usage_accounting.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-E48_credentials_main.patch",
+    "P-T49_compact_output.patch",
+    "P-S42_main_variant.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-S37_storage_scrub.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-U34_cli_entry_errors.patch",
+    "T50",
+    "P-O51_lazy_init_main.patch"
+   ],
+   "failed": [
+    [
+     "P-D41_store_path_lease.patch",
+     [
+      "1 out of 2 hunks FAILED"
+     ]
+    ]
+   ],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": false,
+   "diff_files": [
+    "src/ai_coordinator/external_reconcile.py",
+    "src/ai_coordinator/storage.py"
+   ]
+  },
+  {
+   "order": [
+    "P-D52_foreign_runs_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-S42_main_variant.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-T49_compact_output.patch",
+    "P-S37_storage_scrub.patch",
+    "P-D41_store_path_lease.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-E48_credentials_main.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "T50"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-S37_storage_scrub.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-E48_credentials_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-S42_main_variant.patch",
+    "P-D41_store_path_lease.patch",
+    "P-T49_compact_output.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "T50",
+    "P-M39_P-M45_on_PROBATIO002.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-U47_checkpoint_guidance.patch",
+    "P-D41_store_path_lease.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-S37_storage_scrub.patch",
+    "P-T49_compact_output.patch",
+    "P-S42_main_variant.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-E48_credentials_main.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-D52_foreign_runs_main.patch",
+    "T50",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-M25_fact_key_retrieval.patch"
+   ],
+   "failed": [
+    [
+     "P-D41_store_path_lease.patch",
+     [
+      "1 out of 2 hunks FAILED"
+     ]
+    ]
+   ],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": false,
+   "diff_files": [
+    "src/ai_coordinator/external_reconcile.py",
+    "src/ai_coordinator/storage.py"
+   ]
+  },
+  {
+   "order": [
+    "P-S42_main_variant.patch",
+    "P-E48_credentials_main.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-S37_storage_scrub.patch",
+    "P-T49_compact_output.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "T50",
+    "P-D41_store_path_lease.patch",
+    "P-A1_plus_P-A1.1_combined.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T49_compact_output.patch",
+    "P-S42_main_variant.patch",
+    "P-E48_credentials_main.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "T50",
+    "P-U34_cli_entry_errors.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-D41_store_path_lease.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-M25_fact_key_retrieval.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-T49_compact_output.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-D41_store_path_lease.patch",
+    "P-S42_main_variant.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-S37_storage_scrub.patch",
+    "P-E48_credentials_main.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-T19_usage_accounting.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "T50",
+    "P-O51_lazy_init_main.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-S37_storage_scrub.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-T49_compact_output.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-E48_credentials_main.patch",
+    "P-U34_cli_entry_errors.patch",
+    "T50",
+    "P-S42_main_variant.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-D41_store_path_lease.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-D52_foreign_runs_main.patch"
+   ],
+   "failed": [
+    [
+     "P-D41_store_path_lease.patch",
+     [
+      "1 out of 2 hunks FAILED"
+     ]
+    ]
+   ],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": false,
+   "diff_files": [
+    "src/ai_coordinator/external_reconcile.py",
+    "src/ai_coordinator/storage.py"
+   ]
+  },
+  {
+   "order": [
+    "P-T49_compact_output.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-D41_store_path_lease.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-T19_usage_accounting.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-S37_storage_scrub.patch",
+    "P-U34_cli_entry_errors.patch",
+    "T50",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-E48_credentials_main.patch",
+    "P-S42_main_variant.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-E48_credentials_main.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-T49_compact_output.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-S37_storage_scrub.patch",
+    "P-T19_usage_accounting.patch",
+    "T50",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-S42_main_variant.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D41_store_path_lease.patch",
+    "P-U34_cli_entry_errors.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-E48_credentials_main.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-S37_storage_scrub.patch",
+    "T50",
+    "P-U34_cli_entry_errors.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-O51_lazy_init_main.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-S42_main_variant.patch",
+    "P-T49_compact_output.patch",
+    "P-D41_store_path_lease.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-O51_lazy_init_main.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-S37_storage_scrub.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-U34_cli_entry_errors.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "T50",
+    "P-T49_compact_output.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-S42_main_variant.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-D41_store_path_lease.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-M25_fact_key_retrieval.patch",
+    "P-E48_credentials_main.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  }
+ ]
+}

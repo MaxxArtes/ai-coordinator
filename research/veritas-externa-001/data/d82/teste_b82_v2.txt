@@ -1,0 +1,8 @@
+mint_full82: 9 passed in 0.28s
+a2int53_full82: 9 passed in 0.30s
+miintf54_full82: 9 passed in 0.42s
+m_p82: 9 passed in 0.30s
+a2_p82: 9 passed in 0.27s
+mi_p82: 9 passed in 0.32s
+mint_full81: 4 failed, 5 passed in 0.34s
+m_p81: 4 failed, 5 passed in 0.37s

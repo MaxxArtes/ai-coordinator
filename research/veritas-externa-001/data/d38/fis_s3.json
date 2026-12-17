@@ -1,0 +1,52 @@
+{
+ "mode": "fis",
+ "seed": 3,
+ "none": {
+  "heavy_max_wait": 8999.7,
+  "heavy_unstarted": 3,
+  "heavies": 12,
+  "light_p95_wait": 920.4,
+  "lights_started": 553,
+  "lights": 553,
+  "idle_cpu_ms": 43,
+  "heavy_real_ms_p50": 201.4,
+  "light_real_ms_p50": 61.2,
+  "reserve_events": 0
+ },
+ "hol1000": {
+  "heavy_max_wait": 3520.2,
+  "heavy_unstarted": 1,
+  "heavies": 12,
+  "light_p95_wait": 1672.5,
+  "lights_started": 553,
+  "lights": 553,
+  "idle_cpu_ms": 292,
+  "heavy_real_ms_p50": 201.3,
+  "light_real_ms_p50": 61.3,
+  "reserve_events": 10250
+ },
+ "age500": {
+  "heavy_max_wait": 1192.3,
+  "heavy_unstarted": 0,
+  "heavies": 12,
+  "light_p95_wait": 2257.2,
+  "lights_started": 545,
+  "lights": 553,
+  "idle_cpu_ms": 470,
+  "heavy_real_ms_p50": 201.5,
+  "light_real_ms_p50": 61.4,
+  "reserve_events": 219
+ },
+ "age1000": {
+  "heavy_max_wait": 1248.4,
+  "heavy_unstarted": 0,
+  "heavies": 12,
+  "light_p95_wait": 2079.5,
+  "lights_started": 546,
+  "lights": 553,
+  "idle_cpu_ms": 414,
+  "heavy_real_ms_p50": 201.4,
+  "light_real_ms_p50": 61.4,
+  "reserve_events": 173
+ }
+}

@@ -1,0 +1,15 @@
+--- a/src/ai_coordinator/secret_scrub.py	2026-12-17 06:51:44.398515319 +0000
++++ b/src/ai_coordinator/secret_scrub.py	2026-12-17 10:05:23.922661624 +0000
+@@ -11,8 +11,10 @@
+ import re
+ from typing import Any
+ 
+-_KEY = (r"(?:[a-z0-9]+[_-])*(?:senha|password|passwd|pwd|secret|api[_-]?key|x-api-key|token|authtoken|"
+-        r"client[_-]?secret|private[_-]?key|access[_-]?key|authorization|cookie|set-cookie)(?:[_-][a-z0-9]+)*")
++# P-R104: no maximo 8 partes antes e 8 depois da palavra-chave; sem limite, um nome encadeado sem segredo
++# ("token-token-...=(") leva tempo cubico no tamanho do texto (DUET-104).
++_KEY = (r"(?:[a-z0-9]+[_-]){0,8}(?:senha|password|passwd|pwd|secret|api[_-]?key|x-api-key|token|authtoken|"
++        r"client[_-]?secret|private[_-]?key|access[_-]?key|authorization|cookie|set-cookie)(?:[_-][a-z0-9]+){0,8}")
+ 
+ _PREFIXED = re.compile(
+     r"\b(?:sk-[A-Za-z0-9_-]{20,}|sk_(?:live|test)_[A-Za-z0-9]{16,}|rk_(?:live|test)_[A-Za-z0-9]{16,}"

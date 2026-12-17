@@ -1,0 +1,26 @@
+{
+ "/home/claude/a2int53": {
+  "python_vazio": 15.9,
+  "context": 149.3,
+  "resume": 154.8,
+  "new": 151.8
+ },
+ "/home/claude/a2int53e63": {
+  "python_vazio": 15.7,
+  "context": 117.9,
+  "resume": 122.1,
+  "new": 126.2
+ },
+ "/home/claude/miintf54": {
+  "python_vazio": 14.7,
+  "context": 147.3,
+  "resume": 147.6,
+  "new": 151.2
+ },
+ "/home/claude/miintf54e63": {
+  "python_vazio": 15.2,
+  "context": 126.1,
+  "resume": 124.2,
+  "new": 123.9
+ }
+}

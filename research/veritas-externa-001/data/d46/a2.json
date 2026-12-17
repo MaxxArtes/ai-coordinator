@@ -1,0 +1,41 @@
+{
+ "tree": "/home/claude/a2",
+ "A_cycles": {
+  "new_approval_requested": 10
+ },
+ "A_pending_entries": {
+  "total": 20,
+  "approved": 10,
+  "pending": 10
+ },
+ "A_reapprove_same_id": true,
+ "A_approve_unknown": false,
+ "A_entries_have_expiry": false,
+ "A2_guarded_tool": {
+  "other_params_after_approval": "approval_required",
+  "other_run_after_approval": "approval_required",
+  "same_call_after_approval": "approval_required",
+  "replay_same_call": "approval_required",
+  "handler_ran_times": 0,
+  "flood_60_distinct_calls": {
+   "approval_required": 60
+  },
+  "pending_after_flood": 64
+ },
+ "B_large_params": {
+  "payload_mib_each": 8,
+  "calls": 50,
+  "approval_requests_stored": 50,
+  "other": {},
+  "retained_mib": 400.1,
+  "limit_bytes": 65536
+ },
+ "C_mailbox_big_request": {
+  "file_mib": 256,
+  "disk_kib": 4,
+  "peak_rss_growth_mib": 511.8,
+  "outcome": [
+   "JSONDecodeError"
+  ]
+ }
+}

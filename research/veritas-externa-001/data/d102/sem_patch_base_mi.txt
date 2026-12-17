@@ -1,0 +1,81 @@
+test_01_project_outside_supervisor_scope_blocks_switch (__main__.N102.test_01_project_outside_supervisor_scope_blocks_switch) ... FAIL
+test_02_global_count_exposes_no_unreadable_ids (__main__.N102.test_02_global_count_exposes_no_unreadable_ids) ... ok
+test_03_nothing_vanishes_switch_happens (__main__.N102.test_03_nothing_vanishes_switch_happens) ... ok
+test_04_private_human_entry_counts (__main__.N102.test_04_private_human_entry_counts) ... FAIL
+test_05_nan_threshold_refused (__main__.N102.test_05_nan_threshold_refused) ... FAIL
+test_06_bool_threshold_refused (__main__.N102.test_06_bool_threshold_refused) ... FAIL
+test_07_out_of_range_and_text_refused (__main__.N102.test_07_out_of_range_and_text_refused) ... FAIL
+test_08_threshold_one_allows (__main__.N102.test_08_threshold_one_allows) ... ok
+test_09_force_logs_global_counts (__main__.N102.test_09_force_logs_global_counts) ... FAIL
+test_10_partial_threshold_uses_global_ratio (__main__.N102.test_10_partial_threshold_uses_global_ratio) ... /home/claude/mi/src/ai_coordinator/knowledge.py:319: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f54fc917790>
+  self.db.execute(stmt)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/mi/src/ai_coordinator/knowledge.py:319: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f54fc9176a0>
+  self.db.execute(stmt)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/mi/src/ai_coordinator/knowledge.py:319: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f54fc917c40>
+  self.db.execute(stmt)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_11_speculative_drafts_do_not_dilute_ratio (__main__.N102.test_11_speculative_drafts_do_not_dilute_ratio) ... FAIL
+
+======================================================================
+FAIL: test_01_project_outside_supervisor_scope_blocks_switch (__main__.N102.test_01_project_outside_supervisor_scope_blocks_switch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 44, in test_01_project_outside_supervisor_scope_blocks_switch
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_04_private_human_entry_counts (__main__.N102.test_04_private_human_entry_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 62, in test_04_private_human_entry_counts
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_05_nan_threshold_refused (__main__.N102.test_05_nan_threshold_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 67, in test_05_nan_threshold_refused
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_06_bool_threshold_refused (__main__.N102.test_06_bool_threshold_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 72, in test_06_bool_threshold_refused
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_07_out_of_range_and_text_refused (__main__.N102.test_07_out_of_range_and_text_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 77, in test_07_out_of_range_and_text_refused
+AssertionError: ValueError not raised : -0.1
+
+======================================================================
+FAIL: test_09_force_logs_global_counts (__main__.N102.test_09_force_logs_global_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 92, in test_09_force_logs_global_counts
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_10_partial_threshold_uses_global_ratio (__main__.N102.test_10_partial_threshold_uses_global_ratio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 102, in test_10_partial_threshold_uses_global_ratio
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_11_speculative_drafts_do_not_dilute_ratio (__main__.N102.test_11_speculative_drafts_do_not_dilute_ratio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 113, in test_11_speculative_drafts_do_not_dilute_ratio
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.026s
+
+FAILED (failures=8)

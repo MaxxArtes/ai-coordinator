@@ -1,0 +1,19 @@
+{
+ "tree": "m",
+ "rows": {
+  "100000": {
+   "S1_rare_old_found": false,
+   "S1_ms": 139.36,
+   "S5_tag_found": false,
+   "S5_ms": 141.51,
+   "S3_newest20": false,
+   "S3_ms": 145.53,
+   "S4_newest20": false,
+   "S4_ms": 133.26,
+   "capture_us": 55.0,
+   "S2_current_first": false,
+   "S2_current_in_top20": false,
+   "S2_ms": 162.76
+  }
+ }
+}

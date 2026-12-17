@@ -1,0 +1,2 @@
+072babf0f3d872a044c17bc9aa56a885c7a68e04d2bb81a8de0f7c3f03b1441b  /home/claude/vx/research/veritas-externa-001/patches/P-H65_refund.patch
+1f7877d014897bbb38167ccb2390ead043285827fb2fffe4d37f24e41dd967ac  /home/claude/vx/research/veritas-externa-001/patches/P-H65_tests.patch

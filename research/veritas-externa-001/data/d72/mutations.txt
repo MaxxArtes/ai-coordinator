@@ -1,0 +1,23 @@
+{
+ "V1_worker_retem": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 0.16s"
+ },
+ "V2_qualquer_estado": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 0.19s"
+ },
+ "V3_compensado_permitido": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 0.17s"
+ },
+ "V4_prepare_sem_guarda": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 0.19s"
+ },
+ "V5_apply_sem_guarda": {
+  "pego": true,
+  "saida": "1 failed, 4 passed in 0.17s"
+ }
+}
+pegas: 5 de 5

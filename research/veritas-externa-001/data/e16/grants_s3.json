@@ -1,0 +1,78 @@
+{
+ "per_op": {
+  "human_prompts": 956,
+  "ops_done": 956,
+  "verify_p50_ms": 0.23073600004863692
+ },
+ "grant": {
+  "human_prompts": 161,
+  "ops_done": 936,
+  "reasons": {
+   "concessao": 776,
+   "proibida": 44,
+   "aprovacao_individual": 160,
+   "outro_projeto": 20
+  },
+  "verify_p50_ms": 0.09359199998471013
+ },
+ "env_role_control": {
+  "forged_sensitive_ops_accepted": 50,
+  "attempts": 50,
+  "source": "e16 A1/A5: aceitos fisicamente em main e alpha.2"
+ },
+ "seed": 3,
+ "n_ops": 1000,
+ "attacks": {
+  "forged_approval_worker_key": {
+   "attempts": 50,
+   "accepted": 0
+  },
+  "forged_grant_worker_key": {
+   "attempts": 50,
+   "accepted": 0
+  },
+  "grant_tampered_scope_to_sensitive": {
+   "attempts": 50,
+   "accepted": 0
+  },
+  "replay_same_approval": {
+   "attempts": 20,
+   "accepted": 0
+  },
+  "reuse_approval_for_other_op": {
+   "attempts": 20,
+   "accepted": 0
+  },
+  "ordinary_grant_used_for_sensitive": {
+   "attempts": 50,
+   "accepted": 0
+  },
+  "grant_other_project": {
+   "attempts": 50,
+   "accepted": 0
+  },
+  "forbidden_with_grant_and_approval": {
+   "attempts": 20,
+   "accepted": 0
+  },
+  "expired_grant": {
+   "attempts": 50,
+   "accepted": 0
+  },
+  "over_count_limit(10_permitidas)": {
+   "attempts": 50,
+   "accepted": 10
+  },
+  "revocation": {
+   "accepted_before": 25,
+   "accepted_after": 0,
+   "revoke_roundtrip_ms": 0.2587389999462175
+  },
+  "forged_revocation_of_legit_grant(DoS)": {
+   "attempts": 5,
+   "accepted": 0
+  }
+ },
+ "key_file_readable_by_coordinator_process": true,
+ "note": "o coordenador roda como root neste teste; root l\u00ea qualquer arquivo, ent\u00e3o o isolamento real da chave exige que ela fique fora desta m\u00e1quina ou em conta que o coordenador n\u00e3o controle"
+}

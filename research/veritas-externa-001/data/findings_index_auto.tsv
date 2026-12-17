@@ -1,0 +1,51 @@
+D17-1	Alta	114	D17-1 **Alta**: `compensate_external` reenvia a compensação a cada nova tentativa sem marcar envio; com destino não idempotente (ex.: estorn
+D17-2	Alta	115	D17-2 **Alta**: sem arrendamento nem ficha de cerca, reconciliadores concorrentes duplicam compensações (12–37 por 120) e podem regredir COM
+D17-3	Alta	116	D17-3 **Alta**: `confirm_applied` não tem pré-condição de estado; um ACK atrasado reverte COMPENSATED para APPLIED.
+D17-4	Média	117	D17-4 **Média**: chave idempotente só é única por tarefa; o destino a vê sem escopo; confirmação cruzada entre tarefas.
+D17-5	Média	118	D17-5 **Média**: entrega tardia da chamada original após compensação deixa efeito órfão; a correção depende de um contrato do destino (lápid
+D17-6	Média	119	D17-6 **Média**: `record_intent` aceita intenção para tarefa cancelada.
+D17-7	Média	120	D17-7 **Média (documental)**: autorização de compensação irreversível é um booleano sem prova.
+D18-1	Média	196	D18-1 (Média, simulada):** `reserve_after` do A-adaptive não garante progresso das pesadas em falta de capacidade. **Proposta P-A18:** reser
+D20-1	Alta	156	D20-1 (Alta, documental + execução):** o MCP atual não identifica quem chama. Qualquer processo do mesmo usuário que fale com ele cria taref
+D21-1	Baixa	214	D21-1, Baixa/eficiência):** ~105 ms por processo só para importar o pacote (cerca de 70% do custo do fluxo), porque `ai_coordinator/__init__
+D21-2	Baixa	215	D21-2 (Baixa):** custo fixo de ~410 KB de disco por instalação: o esquema tem 31 tabelas e 61 índices, cada um ocupa pelo menos uma página d
+D25-1	Alta	267	D25-1 (Alta na camada I1; Média em main e alpha.2):** com a camada de confiança, o sistema serve como verificada uma resposta que deveria se
+D26-1	Média	283	D26-1 (Média, continuidade):** com mais de 8 tarefas ativas, `bootstrap` mostra só as 8 mais recentes e não diz que existem outras (sem tota
+D29-1	Alta	315	D29-1 (Alta, execução real com agente simulado):** a partir da 9ª tarefa ativa, o protocolo do próprio bootstrap leva o agente a duplicar tr
+D30-1	Baixa	332	D30-1, Baixa, execução real):** a API do I1-verified grava em passos separados (capturar, declarar fato, vincular fonte), cada um confirmado
+D32-1	Baixa	383	D32-1 (Baixa, documental):** `storage.py` acopla o armazenamento de tarefas a 12 subsistemas. Não causa falha; aumenta custo de carga e o ra
+D33-1	Média	404	D33-1 (Média, execução real com agente simulado; falha no meu patch P-C29):** o corte fixo em 80 caracteres deixa vários objetivos iguais na
+D34-1	Média	432	D34-1 (Média, execução real):** o plugin OpenCode foi escrito para ler `{"error": ...}` em stdout quando o comando falha. Como stdout vem va
+D34-2	Baixa	417	D34-2 (Baixa, documental).** Sem patch: é texto, e o vocabulário deve ser escolhido pelo autor.
+D37-1	Média	473	D37-1 (Média, execução real): o agente não recebe o motivo de nenhum erro previsto.** O SDK `mcp` 2.x trata qualquer exceção que não seja `T
+D37-2	Média	489	D37-2 (Média, execução real, main e alpha.2): credenciais coladas em objetivos e checkpoints ficam gravadas como vieram.** `storage.scrub`, 
+D37-3	Média	483	D37-3 (Média, execução real, só alpha.2): a ponte experimental perde os códigos de recusa.** Na alpha.2 a ponte transforma `BridgeError` em 
+D38-1	Média	529	D38-1 (Média, execução real; autoria própria):** em P-A18, uma tarefa **leve** que envelhece além do limiar (fila acumulada) vira a "mais an
+D38-2	Baixa	535	D38-2 (Baixa, execução real):** com hol1000, o despachante registra um evento de reserva a cada escolha bloqueada: 12–13 mil eventos em 20 s
+D39-1	Média	560	D39-1 (Média, execução real):** a busca por texto some com qualquer entrada que tenha mais de 1.000 entradas mais novas no projeto, inclusiv
+D39-2	Média	561	D39-2 (Média, medição física):** a main não tem índice para "mais novas primeiro"; cada busca ordena o projeto inteiro. O custo cresce com o
+D39-3	Baixa	562	D39-3 (Baixa, execução real):** empates de relevância saem da mais antiga para a mais nova; a versão atual de um assunto nunca é a primeira.
+D40-1	Média	610	D40-1 (Média, execução real):** o Store tem um segundo caminho público (`prepare_resource_compensation` e `apply_resource_compensation_step`
+D40-2	Baixa	611	D40-2 (Baixa, execução real):** com o arrendamento padrão de 30 s, um reinício logo após a queda deixa o recurso pendente até o arrendamento
+D42-1	Alta	654	D42-1 Alta** (execução real, medição física em Linux com Landlock): um worker confinado lê arquivos do coordenador, inclusive a chave do sup
+D42-2	Média	655	D42-2 Média** (execução real como root): hard links na raiz do worker contornam a contenção e a proteção do diretório privado, em `read_file
+D42-3	Baixa	656	D42-3 Baixa:** `list_dir` segue links ao dar tamanho e tipo, revelando metadados de arquivos de fora.
+D42-4	Média	657	D42-4 Média, só main:** `read_file` carrega o arquivo inteiro antes de cortar em `max_bytes`; um arquivo esparso (sem custo de disco) faz o 
+D46-1	Média	752	D46-1 Média (main e alpha.2):** o fluxo de aprovação humana não tem saída. `approve_request` marca "approved", mas nada no código lê essa ma
+D46-2	Média	753	D46-2 Média:** os parâmetros são guardados na memória do broker antes da checagem de tamanho, sem prazo, sem limpeza e sem teto; com um toke
+D46-3	Média	754	D46-3 Média:** a caixa de correio lê o arquivo de requisição inteiro e o converte para texto antes de olhar o token; um arquivo esparso cust
+D47-1	Baixa	784	D47-1 Baixa:** o SKILL.md manda gravar checkpoint mas não diz o formato; o erro não cita o campo errado nem os aceitos. Um agente cuidadoso 
+D47-2	Baixa	785	D47-2 Baixa (repete D34):** `plan --category codigo` e os erros de checkpoint saem como traceback do Python; os subcomandos não têm textos d
+D48-1	Média	818	D48-1 Média (estabilidade):** o arquivo de credencial é criado antes de ser gravado e nada é sincronizado. Disco cheio no momento certo (med
+D48-2	Baixa	819	D48-2 Baixa:** em caso de erro na gravação, o descritor é fechado duas vezes; o "No space left on device" vira "Bad file descriptor" e escon
+D48-3	Média	820	D48-3 Média (segurança, privada):** um `supervisor.secret` vazio ao lado de uma chave válida é aceito sem aviso. O oráculo de invariantes pa
+D48-4	Baixa	821	D48-4 Baixa:** não há cópia de segurança nem comando de exportação do banco de coordenação; um banco corrompido falha fechado (bom), mas tod
+D49-1	Baixa	852	D49-1 Baixa (tokens):** a saída para agentes gasta cerca de 21% (bytes) a 30% (peças) só em indentação. Uma única função (`emit`) produz tod
+D49-2	Baixa	853	D49-2 Baixa (tokens, recomendação sem patch):** `checkpoint` devolve a tarefa inteira, incluindo o snapshot que o agente acabou de mandar: 3
+D51-1	Baixa	898	D51-1 (Baixa, regressão da própria correção): com P-E22, `import ai_coordinator; ai_coordinator.storage` dá AttributeError. Na main funciona
+D51-2	Baixa	899	D51-2 (Baixa): a main envolve `manifest_auth` e `openrouter` em `try/except ImportError: pass`, que esconde qualquer erro de importação ness
+D52-1	Média	925	D52-1 Média (distribuído, continuidade):** em 15 de 15 corridas entre namespaces diferentes, o `resume` do segundo agente marcou como `inter
+D52-2	Baixa	926	D52-2 Baixa (simulação):** quando a consulta ao processo falha (`PermissionError`, forçado com mock em `scripts/e52b_identity_unknown.py`), 
+D53-1	Baixa	973	D53-1, Baixa, eficiência):** o banco novo nasce com 5 tabelas, 1 índice e 3 gatilhos a mais (busca por texto de P-M45 e índice de P-M39), +2
+D53-2	observação	974	D53-2, observação):** P-C29 faz o bootstrap mostrar as tarefas que antes ficavam escondidas, e com 10 tarefas a resposta cresce de 2094 para
+D54-1	Média	994	D54-1 (Média, memória coletiva, execução real).** Na busca verificada por texto (sem chave de fato), `find_trusted` pede 100 candidatos a `f

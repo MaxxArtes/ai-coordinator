@@ -1,0 +1,44 @@
+{
+ "tree": "/home/claude/a2a46",
+ "A_cycles": {
+  "after_approval:ToolAccessDeniedError": 10
+ },
+ "A_pending_entries": {
+  "total": 1,
+  "approved": 0,
+  "pending": 0
+ },
+ "A_reapprove_same_id": false,
+ "A_approve_unknown": false,
+ "A_entries_have_expiry": false,
+ "A2_guarded_tool": {
+  "other_params_after_approval": "approval_required",
+  "other_run_after_approval": "approval_required",
+  "same_call_after_approval": "executed",
+  "replay_same_call": "approval_required",
+  "handler_ran_times": 1,
+  "flood_60_distinct_calls": {
+   "approval_required": 17,
+   "BrokerRateLimitExceededError": 43
+  },
+  "pending_after_flood": 20
+ },
+ "B_large_params": {
+  "payload_mib_each": 8,
+  "calls": 50,
+  "approval_requests_stored": 0,
+  "other": {
+   "BrokerRateLimitExceededError": 50
+  },
+  "retained_mib": 0.1,
+  "limit_bytes": 65536
+ },
+ "C_mailbox_big_request": {
+  "file_mib": 256,
+  "disk_kib": 4,
+  "peak_rss_growth_mib": 0.7,
+  "outcome": [
+   "MailboxRequestTooLargeError"
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "T1": {
+  "1": {
+   "status": "known",
+   "found": true
+  },
+  "50": {
+   "status": "known",
+   "found": true
+  },
+  "99": {
+   "status": "known",
+   "found": true
+  },
+  "100": {
+   "status": "unknown",
+   "found": false
+  },
+  "101": {
+   "status": "unknown",
+   "found": false
+  },
+  "300": {
+   "status": "unknown",
+   "found": false
+  }
+ },
+ "T2": {
+  "1": {
+   "status": "known",
+   "found": true
+  },
+  "50": {
+   "status": "known",
+   "found": true
+  },
+  "99": {
+   "status": "known",
+   "found": true
+  },
+  "100": {
+   "status": "known",
+   "found": true
+  },
+  "101": {
+   "status": "known",
+   "found": true
+  },
+  "300": {
+   "status": "known",
+   "found": true
+  }
+ }
+}

@@ -1,0 +1,171 @@
+diff --git a/src/ai_coordinator/cli.py b/src/ai_coordinator/cli.py
+index 2418f9e..2423125 100644
+--- a/src/ai_coordinator/cli.py
++++ b/src/ai_coordinator/cli.py
+@@ -176,13 +176,20 @@ def run_worker(store, config, ident, category, input_file, max_attempts=None):
+     available = [candidate for candidate in config["routes"][category]["candidates"] if candidate["client"] not in config.get("disabled_worker_clients", [])]
+     candidates = available
+     attempt_limit = min(max_attempts or limits["attempts_per_run"], limits["attempts_per_run"], remaining)
++    def _run_still_wanted() -> bool:
++        # P-A1: o laco consulta o cancelamento; so segue enquanto a execucao estiver em fase de trabalho.
++        row = store.db.execute("SELECT status FROM runs WHERE id=?", (run_id,)).fetchone()
++        return bool(row) and row[0] in (RunState.RESERVED, RunState.STARTING, RunState.RUNNING)
++
+     if not candidates:
+-        store.update_run(run_id, status="failed", ended=now(), error="Nenhum candidato habilitado para esta rota")
++        store.transition_run(run_id, to_status=RunState.FAILED, ended=now(), error="Nenhum candidato habilitado para esta rota")
+         return {"task_id": ident, "run_id": run_id, "status": "failed", "attempts": [], "next_step": "Verifique disponibilidade dos clientes; nao remova bloqueios sem validar"}
+     try:
+         for index, candidate in enumerate(candidates):
+             if len(attempts) >= attempt_limit:
+                 break
++            if not _run_still_wanted():
++                break
+             from .contracts import get_client_contract
+             if get_client_contract(candidate["client"], "worker") is None:
+                 skipped.append({
+@@ -356,6 +363,8 @@ def run_worker(store, config, ident, category, input_file, max_attempts=None):
+                 )
+ 
+                 def _process_worker_mailbox():
++                    if not _run_still_wanted():
++                        raise RuntimeError("Cancelamento solicitado; worker encerrado")
+                     if hasattr(store, "tool_broker") and store.tool_broker:
+                         store.tool_broker.process_mailbox(folder, expected_worker_pid=proc.pid, raise_on_fatal=True)
+ 
+@@ -419,19 +428,31 @@ def run_worker(store, config, ident, category, input_file, max_attempts=None):
+                     except Exception:
+                         pass
+                 store.update_run(run_id, attempts=json.dumps(attempts), pid=None, process_create_time=None)
++        if result and not _run_still_wanted():
++            result = ""  # P-A1: nenhuma escrita de resultado depois de cancelamento
+         if result:
+             metadata = runtime.aggregate_usage(attempts)
+             output = folder / "result.md"
+-            output.write_text(scrub(result), encoding="utf-8")
+-            store.confirm_exit(
+-                run_id,
+-                exit_code=0,
+-                output_path=str(output),
+-                usage=json.dumps(metadata),
+-                attempts=json.dumps(attempts),
+-            )
++            # P-A1.1: escreve em arquivo parcial; so publica result.md depois que a confirmacao for aceita.
++            partial = folder / "result.md.partial"
++            partial.write_text(scrub(result), encoding="utf-8")
++            try:
++                store.confirm_exit(
++                    run_id,
++                    exit_code=0,
++                    output_path=str(output),
++                    usage=json.dumps(metadata),
++                    attempts=json.dumps(attempts),
++                )
++            except ValueError:
++                partial.unlink(missing_ok=True)
++                raise
++            os.replace(partial, output)
+             return {"task_id": ident, "run_id": run_id, "status": "complete", "client": attempts[-1]["client"], "model": attempts[-1]["model"], "output_file": str(output), "preview": scrub(result)[:limits["output_chars"]], "truncated_preview": len(result) > limits["output_chars"], 'usage': metadata, 'skipped': skipped}
+         message = attempts[-1].get('error', 'Falha desconhecida') if attempts else 'Nenhum candidato elegivel neste momento; veja cooldown/catalogo'
++        final_row = store.db.execute("SELECT status FROM runs WHERE id=?", (run_id,)).fetchone()
++        if final_row and final_row[0] in TERMINAL_RUN_STATES:
++            return {"task_id": ident, "run_id": run_id, "status": final_row[0], "attempts": attempts, 'skipped': skipped, "next_step": "Execucao ja encerrada (cancelamento confirmado)"}
+         store.confirm_exit(
+             run_id,
+             exit_code=stream_res.returncode if 'stream_res' in locals() and stream_res else 1,
+@@ -441,7 +462,11 @@ def run_worker(store, config, ident, category, input_file, max_attempts=None):
+         )
+         return {"task_id": ident, "run_id": run_id, "status": "failed", "attempts": attempts, 'skipped': skipped, "next_step": "Inspecione disponibilidade e contrato; nao repita em loop"}
+     except BaseException:
+-        store.update_run(run_id, status=RunState.INTERRUPTED, ended=now(), pid=None, error="Coordenador interrompido; verificar logs antes de repetir")
++        try:
++            store.transition_run(run_id, to_status=RunState.INTERRUPTED, expected_status=tuple(ACTIVE_RUN_STATES),
++                                 ended=now(), pid=None, error="Coordenador interrompido; verificar logs antes de repetir")
++        except ValueError:
++            pass  # P-A1: execucao ja terminal (ex.: cancelamento confirmado); nao sobrescrever
+         raise
+ 
+ def load_benchmark_cases(path, config):
+diff --git a/src/ai_coordinator/storage.py b/src/ai_coordinator/storage.py
+index 3a75f6d..09add72 100644
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -247,6 +247,14 @@ TERMINAL_RUN_STATES: Set[str] = {
+     RunState.INTERRUPTED,
+ }
+ 
++class TerminalRunStateError(ValueError):
++    """Tentativa de alterar uma execucao que ja esta em estado terminal."""
++
++
++# Campos de contabilidade que podem ser gravados em execucao terminal (nao mudam o desfecho).
++TERMINAL_BOOKKEEPING_FIELDS: Set[str] = {"attempts", "usage", "pid", "process_create_time"}
++
++
+ VALID_STATUS_TRANSITIONS: Dict[str, Set[str]] = {
+     RunState.RESERVED: {
+         RunState.STARTING,
+@@ -1279,12 +1287,25 @@ class Store:
+         }
+         if not values or set(values) - allowed:
+             raise ValueError("Atualizacao de worker invalida")
++        if "revision" in values:
++            # P-A1: revisao so avanca; nunca e escrita pelo chamador (evita reabrir CAS antigo).
++            raise ValueError("Revisao nao pode ser definida pelo chamador")
++        if "status" in values:
++            # P-A1: mudancas de estado passam pela maquina de estados.
++            to_status = values.pop("status")
++            return self.transition_run(ident, to_status=to_status, expected_revision=expected_revision, **values)
+         with self.transaction():
+             row = self.db.execute("SELECT revision, status, task_id FROM runs WHERE id=?", (ident,)).fetchone()
+             if not row:
+                 raise ValueError("Execucao nao encontrada")
+             curr_rev = row["revision"] or 1
+             curr_status = row["status"]
++            if curr_status in TERMINAL_RUN_STATES:
++                extra = set(values) - TERMINAL_BOOKKEEPING_FIELDS
++                if extra or values.get("pid") is not None or values.get("process_create_time") is not None:
++                    raise TerminalRunStateError(
++                        f"Execucao em estado terminal '{curr_status}'; campos {sorted(extra) or ['pid']} nao podem mudar"
++                    )
+             if expected_revision is not None and curr_rev != expected_revision:
+                 raise ValueError(f"Revisao obsoleta: esperado rev {expected_revision}, atual rev {curr_rev}")
+ 
+@@ -1323,6 +1344,12 @@ class Store:
+             current_status = row["status"]
+             current_revision = row["revision"] or 1
+ 
++            if current_status in TERMINAL_RUN_STATES:
++                # VERITAS EXTERNA 001 / P-A1: estado terminal e imutavel (inclusive auto-transicao).
++                raise TerminalRunStateError(
++                    f"Execucao em estado terminal '{current_status}'; transicao para '{to_status}' recusada"
++                )
++
+             if expected_revision is not None and current_revision != expected_revision:
+                 raise ValueError(f"Revisao obsoleta: esperado rev {expected_revision}, atual rev {current_revision}")
+ 
+@@ -1392,6 +1419,8 @@ class Store:
+             if not row:
+                 raise ValueError("Execucao nao encontrada")
+             curr_rev = row["revision"] or 1
++            if row["status"] in TERMINAL_RUN_STATES:
++                raise TerminalRunStateError(f"Heartbeat recusado: execucao em estado terminal '{row['status']}'")
+             if expected_revision is not None and curr_rev != expected_revision:
+                 raise ValueError(f"Revisao obsoleta: esperado rev {expected_revision}, atual rev {curr_rev}")
+             self.db.execute(
+@@ -1429,6 +1458,15 @@ class Store:
+             curr_status = row["status"]
+             now_stamp = now()
+ 
++            if curr_status in TERMINAL_RUN_STATES:
++                # P-A1: repeticao identica e idempotente (nao reescreve); qualquer outra e recusada.
++                same = (row["exit_code"] == exit_code and (output_path is None or row["output_path"] == output_path))
++                if same:
++                    return dict(row)
++                raise TerminalRunStateError(
++                    f"Saida ja confirmada como '{curr_status}'; nova confirmacao divergente recusada"
++                )
++
+             if curr_status in (RunState.CANCEL_REQUESTED, RunState.STOPPING):
+                 target_status = RunState.COMPLETE if exit_code == 0 else RunState.CANCELLED
+                 note = "Cancelamento solicitado; saida normal observada" if exit_code == 0 else "Cancelamento confirmado"

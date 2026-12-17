@@ -1,0 +1,86 @@
+{
+ "summary": {
+  "orders": 2,
+  "all_applied": 1,
+  "identical": 1,
+  "failing_patches": {
+   "P-M37_mcp_anticipated_errors.patch": 1,
+   "P-D41_store_path_lease.patch": 1
+  }
+ },
+ "trials": [
+  {
+   "order": [
+    "P-M25_fact_key_retrieval.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-D41_store_path_lease.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-S37_storage_scrub.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-S42_main_variant.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-E48_credentials_main.patch",
+    "P-T49_compact_output.patch",
+    "T50",
+    "P-U34_cli_entry_errors.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-O51_lazy_init_main.patch"
+   ],
+   "failed": [],
+   "fuzz": [
+    "P-U47_checkpoint_guidance.patch (fuzz)"
+   ],
+   "identical_to_mint": true,
+   "diff_files": []
+  },
+  {
+   "order": [
+    "P-O51_lazy_init_main.patch",
+    "P-T19_usage_accounting.patch",
+    "P-D52_foreign_runs_main.patch",
+    "P-U47_checkpoint_guidance.patch",
+    "P-U34_cli_entry_errors.patch",
+    "T50",
+    "P-T49_compact_output.patch",
+    "P-E48_credentials_main.patch",
+    "P-A46_approvals_mailbox_main.patch",
+    "P-S42_main_variant.patch",
+    "P-M39_P-M45_on_PROBATIO002.patch",
+    "P-M37_mcp_anticipated_errors.patch",
+    "P-S37_storage_scrub.patch",
+    "P-C29_plus_C29.1_combined.patch",
+    "P-A1_plus_P-A1.1_combined.patch",
+    "P-D41_store_path_lease.patch",
+    "P-D17_integrated_external_compensation.patch",
+    "P-M25_fact_key_retrieval.patch"
+   ],
+   "failed": [
+    [
+     "P-M37_mcp_anticipated_errors.patch",
+     [
+      "4 out of 5 hunks FAILED"
+     ]
+    ],
+    [
+     "P-D41_store_path_lease.patch",
+     [
+      "1 out of 2 hunks FAILED"
+     ]
+    ]
+   ],
+   "fuzz": [
+    "P-C29_plus_C29.1_combined.patch (fuzz)"
+   ],
+   "identical_to_mint": false,
+   "diff_files": [
+    "src/ai_coordinator/external_reconcile.py",
+    "src/ai_coordinator/mcp_server.py",
+    "src/ai_coordinator/storage.py"
+   ]
+  }
+ ]
+}

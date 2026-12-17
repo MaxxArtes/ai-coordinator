@@ -1,0 +1,1 @@
+{"Y7_cli_sem_concessao":"mutante equivalente: o CLI exporta --human-grant para AI_COORDINATOR_HUMAN_GRANT (cli.py:976) e human_authority.load_grant usa essa variavel quando grant=None; resultado observavel identico"}

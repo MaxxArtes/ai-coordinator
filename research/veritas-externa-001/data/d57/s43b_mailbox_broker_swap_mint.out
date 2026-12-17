@@ -1,0 +1,21 @@
+{
+ "tree": "/home/claude/mint",
+ "static": {
+  "symlink_victim_untouched": true,
+  "hardlink_victim_untouched": true,
+  "request_symlink_result": [
+   "SymlinkSecurityViolation"
+  ]
+ },
+ "race": {
+  "cycles": 300,
+  "ok": 230,
+  "errors": {
+   "FileSandboxSecurityError": 70
+  },
+  "files_written_outside": 0,
+  "examples": [],
+  "seconds": 2.17,
+  "victim_untouched": true
+ }
+}

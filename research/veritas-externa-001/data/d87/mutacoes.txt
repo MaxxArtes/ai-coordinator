@@ -1,0 +1,8 @@
+M1 401 em qualquer lugar: PEGA (1 failed, 9 passed in 1.95s)
+M2 429 em qualquer lugar: PEGA (1 failed, 9 passed in 2.00s)
+M3 404 em qualquer lugar: PEGA (1 failed, 9 passed in 1.94s)
+M4 chave invalida esquecida: PEGA (1 failed, 9 passed in 1.91s)
+M5 Retry-After ate 24 h: PEGA (1 failed, 9 passed in 2.09s)
+M6 linha livre sem teto: PEGA (2 failed, 8 passed in 2.06s)
+M7 codigo dentro de numero: PEGA (1 failed, 9 passed in 2.18s)
+M8 linha livre vira so modelo: PEGA (2 failed, 8 passed in 2.12s)

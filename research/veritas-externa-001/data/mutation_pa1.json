@@ -1,0 +1,30 @@
+{
+ "M1_sem_guarda_terminal_transition": {
+  "killed": true,
+  "summary": "1 failed, 9 passed in 0.19s"
+ },
+ "M2_revisao_livre": {
+  "killed": true,
+  "summary": "1 failed, 9 passed in 0.17s"
+ },
+ "M3_status_sem_maquina": {
+  "killed": true,
+  "summary": "1 failed, 9 passed in 0.19s"
+ },
+ "M4_terminal_sem_guarda_update": {
+  "killed": true,
+  "summary": "1 failed, 9 passed in 0.18s"
+ },
+ "M5_heartbeat_terminal": {
+  "killed": true,
+  "summary": "1 failed, 9 passed in 0.19s"
+ },
+ "M6_replay_sempre_aceito": {
+  "killed": true,
+  "summary": "2 failed, 8 passed in 0.20s"
+ },
+ "M7_contabilidade_ampla": {
+  "killed": true,
+  "summary": "1 failed, 9 passed in 0.17s"
+ }
+}

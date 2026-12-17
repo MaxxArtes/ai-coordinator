@@ -1,0 +1,107 @@
+--- a/src/ai_coordinator/insights.py
++++ b/src/ai_coordinator/insights.py
+@@ -27,6 +27,31 @@
+ 
+ now = lambda: dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+ 
++# P-Y89: um insight nunca fica mais visivel que a licao mais restrita que ele copia.
++try:
++    from . import secret_scrub as _secret_scrub_y89
++except ImportError:  # pragma: no cover - arvore sem P-U85
++    _secret_scrub_y89 = None
++
++_VIS_ORDEM_Y89 = {"private_human": 0, "project_shared": 1, "global_authorized": 2}
++
++
++def _mais_restrita_y89(*visibilidades: Optional[str]) -> str:
++    vis = [v for v in visibilidades if v]
++    return min(vis, key=lambda v: _VIS_ORDEM_Y89.get(v, 0)) if vis else "private_human"
++
++
++def _limpa_y89(valor: Any) -> Any:
++    if _secret_scrub_y89 is None:
++        return valor
++    if isinstance(valor, str):
++        return _secret_scrub_y89.scrub_text(valor, "[REDACTED]")
++    if isinstance(valor, list):
++        return [_limpa_y89(v) for v in valor]
++    if isinstance(valor, dict):
++        return {k: _limpa_y89(v) for k, v in valor.items()}
++    return valor
++
+ 
+ class InsightType:
+     HYPOTHESIS = "hypothesis"
+@@ -204,6 +229,18 @@
+             raise ValueError(f"autonomy_level '{autonomy_level}' invalido. Opcoes: {AutonomyLevel.ALL}")
+         self.autonomy_level = autonomy_level
+ 
++    def _visibilidade_experiencias_y89(self, ids: List[str]) -> List[str]:
++        ids = [i for i in ids if i]
++        if not ids:
++            return []
++        marcas = ",".join("?" for _ in ids)
++        rows = self.db.execute(
++            f"SELECT id, visibility FROM experience_records WHERE id IN ({marcas})", ids
++        ).fetchall()
++        achadas = {r[0]: r[1] for r in rows}
++        # id que sumiu conta como privado (fail-closed)
++        return [achadas.get(i, "private_human") for i in ids]
++
+     def set_autonomy_level(self, level: str) -> None:
+         """Configure proactive autonomy level (manual, contextual, proactive)."""
+         if level not in AutonomyLevel.ALL:
+@@ -213,6 +250,8 @@
+     def record_insight(self, insight: Insight) -> Insight:
+         """Persist an insight into the incubator."""
+         insight.project_id = normalize_project_id(insight.project_id) or insight.project_id.strip()
++        for campo in ("content", "alternatives", "suggested_first_step", "provenance", "metadata"):
++            setattr(insight, campo, _limpa_y89(getattr(insight, campo)))
+         insight.validate()
+         stamp = now()
+         if not insight.created_at:
+@@ -474,6 +513,10 @@
+             lesson_summaries = [f"[{l['experience_id']}] {l['problem']} -> {l['proven_solution']}" for l in past_lessons]
+             lessons_context = " Baseado em licoes anteriores: " + "; ".join(lesson_summaries) + "."
+ 
++        visibility = _mais_restrita_y89(
++            visibility, *self._visibilidade_experiencias_y89([l["experience_id"] for l in past_lessons])
++        )
++
+         slug = re.sub(r"[^a-zA-Z0-9_-]", "_", topic_or_goal[:30]).strip("_") or "topic"
+         insight_id = f"insight-{slug}-{uuid.uuid4().hex[:6]}"
+ 
+@@ -588,6 +631,13 @@
+             limit=2,
+         )
+ 
++        if (
++            caller_role in ("worker", "agent")
++            and caller_authorized_projects is None
++            and not (set(project_id_candidates(src_proj)) & set(project_id_candidates(tgt_proj)))
++        ):
++            source_lessons = [l for l in source_lessons if l.visibility == ExperienceVisibility.GLOBAL_AUTHORIZED]
++
+         if not source_lessons:
+             return None
+ 
+@@ -632,7 +682,7 @@
+             type=InsightType.CROSS_PROJECT_CONNECTION,
+             author=author,
+             origin="insight_engine_connect",
+-            visibility=ExperienceVisibility.PROJECT_SHARED,
++            visibility=_mais_restrita_y89(ExperienceVisibility.PROJECT_SHARED, primary.visibility),
+             status=InsightStatus.INCUBATING,
+             content=content,
+             alternatives=alternatives,
+@@ -713,7 +763,9 @@
+             type=InsightType.RE_EVALUATION,
+             author="agent",
+             origin="trajectory_reevaluation",
+-            visibility=ExperienceVisibility.PROJECT_SHARED,
++            visibility=_mais_restrita_y89(
++                ExperienceVisibility.PROJECT_SHARED, *(r.visibility for r in remedies[:1])
++            ),
+             status=InsightStatus.INCUBATING,
+             content=content,
+             alternatives=alternatives,

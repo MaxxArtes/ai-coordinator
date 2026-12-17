@@ -1,0 +1,227 @@
+{
+ "tree": "/home/claude/a2",
+ "trials": [
+  {
+   "seed": 1,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 1,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 67: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 2,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 2,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb3 in position 58: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 3,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 3,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xdf in position 69: invalid continuation byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 4,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 4,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 1
+  },
+  {
+   "seed": 5,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 5,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (idx_trajectory_predictions_task_rev)",
+   "tasks_bad": null
+  },
+  {
+   "seed": 6,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 6,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x94 in position 31: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 7,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 7,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x86 in position 76: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 8,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 8,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb3 in position 57: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 9,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 9,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xdf in position 54: invalid continuation byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 10,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 10,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (knowledge_events) - unknown column \"entry_id\" in foreign key definition",
+   "tasks_bad": null
+  },
+  {
+   "seed": 11,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 11,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (idx_cognitive_telemetry_created)",
+   "tasks_bad": null
+  },
+  {
+   "seed": 12,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 12,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: malformed database schema (idx_human_inbox_events_inbox) - no such column: inbox_id",
+   "tasks_bad": null
+  },
+  {
+   "seed": 13,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 13,
+   "kind": "flip",
+   "class": "recusa_UnicodeDecodeError",
+   "detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9a in position 35: invalid start byte",
+   "tasks_bad": null
+  },
+  {
+   "seed": 14,
+   "kind": "pages",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 14,
+   "kind": "flip",
+   "class": "recusa_DatabaseError",
+   "detail": "DatabaseError: database disk image is malformed",
+   "tasks_bad": null
+  },
+  {
+   "seed": 15,
+   "kind": "pages",
+   "class": "abre_e_quebra_depois",
+   "detail": "\"quick_check\"] = st.db.execute(\"PRAGMA quick_check\").fetchone()[0][:80]\n                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nsqlite3.Database",
+   "tasks_bad": null
+  },
+  {
+   "seed": 15,
+   "kind": "flip",
+   "class": "abre_ok_com_tarefas_ruins",
+   "detail": "ok",
+   "tasks_bad": 2
+  }
+ ],
+ "pages": 113,
+ "summary": {
+  "pages": {
+   "abre_e_quebra_depois": 6,
+   "recusa_DatabaseError": 9
+  },
+  "flip": {
+   "recusa_UnicodeDecodeError": 8,
+   "abre_ok_com_tarefas_ruins": 2,
+   "recusa_DatabaseError": 5
+  }
+ }
+}

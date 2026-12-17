@@ -1,0 +1,62 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+......................................................................s. [ 16%]
+................ss...................................................... [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+..........................s...ss........................................ [ 33%]
+........................................................................ [ 37%]
+..............................................................s......... [ 42%]
+......................................ss......................F.....F... [ 46%]
+..........s........ss..............s..............s............... [ 50%]
+...ss.......s..................................................s........ [ 54%]
+.......s................ss.............................................. [ 58%]
+.................s.......................s.....................s........ [ 62%]
+...................s.................................................... [ 66%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+.................s....................s.s....ssss..ss..........s........ [ 79%]
+........................................................................ [ 83%]
+...........................................................s............ [ 88%]
+................................................... [ 90%]
+...............................................s..........ssssssssssssss [ 95%]
+sssss................................................................... [ 99%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+_______________ test_runtime_probe_isolated_from_host_pollution ________________
+
+    def test_runtime_probe_isolated_from_host_pollution():
+        """Verify that host environment variables (PYTHONPATH, PYTHONHOME) are ignored by child process."""
+        runtime = PrivatePythonRuntime()
+        probe = runtime.run_isolated_probe()
+    
+        assert probe["isolated_flag"] is True, "Child process was not started in isolated mode (-I)"
+        assert probe["no_site_flag"] is False, "Child process incorrectly disabled site-packages (-S)"
+        assert probe["host_pythonpath_ignored"] is True, "Host PYTHONPATH polluted child sys.path"
+>       assert probe["site_packages_available"] is True, "Private site-packages missing from sys.path"
+E       AssertionError: Private site-packages missing from sys.path
+E       assert False is True
+
+tests/test_phase4d1_runtime.py:85: AssertionError
+____ TestDesktopAlphaIntegration.test_01_frontend_bundle_artifacts_present _____
+
+self = <test_phase4d2_desktop_alpha_integration.TestDesktopAlphaIntegration testMethod=test_01_frontend_bundle_artifacts_present>
+
+    def test_01_frontend_bundle_artifacts_present(self) -> None:
+        """Verifies dist/index.html and built assets exist after npm run build."""
+        index_html = self.dist_dir / "index.html"
+>       self.assertTrue(index_html.exists(), "dist/index.html must exist")
+E       AssertionError: False is not true : dist/index.html must exist
+
+tests/test_phase4d2_desktop_alpha_integration.py:58: AssertionError
+=============================== warnings summary ===============================
+tests/test_phase4c24_adversarial_recovery.py: 14 warnings
+  /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=12057) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_phase4d1_runtime.py::test_runtime_probe_isolated_from_host_pollution
+FAILED tests/test_phase4d2_desktop_alpha_integration.py::TestDesktopAlphaIntegration::test_01_frontend_bundle_artifacts_present
+2 failed, 1653 passed, 56 skipped, 14 warnings, 27 subtests passed in 86.32s (0:01:26)

@@ -1,0 +1,6 @@
+mint_full83: 9 passed in 3.34s
+a2int53_full83: 9 passed in 0.25s
+miintf54_full83: 9 passed in 0.27s
+m_p83: 9 passed in 0.85s
+a2_p83: 9 passed in 0.31s
+mi_p83: 9 passed in 0.31s

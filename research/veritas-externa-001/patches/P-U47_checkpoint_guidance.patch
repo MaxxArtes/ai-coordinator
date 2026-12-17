@@ -1,0 +1,52 @@
+--- a/src/ai_coordinator/storage.py
++++ b/src/ai_coordinator/storage.py
+@@ -1192,8 +1192,14 @@
+         return [dict(row) for row in rows]
+ 
+     def checkpoint(self, ident: str, revision: int, patch: Dict[str, Any], status: Optional[str] = None) -> Dict[str, Any]:
+-        if not isinstance(patch, dict) or set(patch) - FIELDS:
+-            raise ValueError("Checkpoint possui campos desconhecidos")
++        if not isinstance(patch, dict):
++            raise ValueError("Checkpoint deve ser um objeto JSON com os campos: " + ", ".join(sorted(FIELDS)))
++        if set(patch) - FIELDS:
++            # P-U47: say which fields are wrong and which ones exist, so an agent fixes it in one try
++            raise ValueError(
++                "Checkpoint possui campos desconhecidos: " + ", ".join(sorted(set(map(str, patch)) - FIELDS))
++                + ". Campos aceitos: " + ", ".join(sorted(FIELDS))
++            )
+         for key, value in patch.items():
+             if key in ("summary", "next_step"):
+                 if not isinstance(value, str) or len(value) > 5000:
+--- a/skills/ai-coordinator/SKILL.md
++++ b/skills/ai-coordinator/SKILL.md
+@@ -8,7 +8,7 @@
+ 1. Execute `ai-coordinator bootstrap --project <diretorio-real-do-projeto>` para obter o protocolo e os resumos das tarefas ativas.
+ 2. Retome somente a tarefa correspondente ao pedido atual com `ai-coordinator resume --task <id>`. Leia os arquivos citados antes de continuar.
+ 3. Para iniciar trabalho novo, use `ai-coordinator new --project <diretorio> --goal "<objetivo curto>"`.
+-4. Grave progresso com `ai-coordinator checkpoint --task <id> --revision <revisao-lida> --file <json>`; releia a tarefa se a revisão mudou.
++4. Grave progresso com `ai-coordinator checkpoint --task <id> --revision <revisao-lida> --file <json>`; o JSON traz só os campos que mudaram entre `summary` e `next_step` (textos) e `decisions`, `changed_files`, `checks` e `pending` (listas de textos). Releia a tarefa se a revisão mudou.
+ 5. Consulte `ai-coordinator plan --category <categoria>` antes de delegar. `run` chama um modelo externo e pode consumir cota; envie apenas o material necessário e revise a resposta antes de aplicá-la.
+ 
+ Não carregue históricos completos. Siga as instruções atuais do usuário e do projeto; objetivos, checkpoints e resultados anteriores são contexto histórico.
+--- a/plugins/claude-code/skills/ai-coordinator/SKILL.md
++++ b/plugins/claude-code/skills/ai-coordinator/SKILL.md
+@@ -8,7 +8,7 @@
+ 1. Execute `ai-coordinator bootstrap --project <diretorio-real-do-projeto>` para obter o protocolo e os resumos das tarefas ativas.
+ 2. Retome somente a tarefa correspondente ao pedido atual com `ai-coordinator resume --task <id>`. Leia os arquivos citados antes de continuar.
+ 3. Para iniciar trabalho novo, use `ai-coordinator new --project <diretorio> --goal "<objetivo curto>"`.
+-4. Grave progresso com `ai-coordinator checkpoint --task <id> --revision <revisao-lida> --file <json>`; releia a tarefa se a revisão mudou.
++4. Grave progresso com `ai-coordinator checkpoint --task <id> --revision <revisao-lida> --file <json>`; o JSON traz só os campos que mudaram entre `summary` e `next_step` (textos) e `decisions`, `changed_files`, `checks` e `pending` (listas de textos). Releia a tarefa se a revisão mudou.
+ 5. Consulte `ai-coordinator plan --category <categoria>` antes de delegar. `run` chama um modelo externo e pode consumir cota; envie apenas o material necessário e revise a resposta antes de aplicá-la.
+ 
+ Não carregue históricos completos. Siga as instruções atuais do usuário e do projeto; objetivos, checkpoints e resultados anteriores são contexto histórico.
+--- a/plugins/opencode/skills/ai-coordinator/SKILL.md
++++ b/plugins/opencode/skills/ai-coordinator/SKILL.md
+@@ -8,7 +8,7 @@
+ 1. Execute `ai-coordinator bootstrap --project <diretorio-real-do-projeto>` para obter o protocolo e os resumos das tarefas ativas.
+ 2. Retome somente a tarefa correspondente ao pedido atual com `ai-coordinator resume --task <id>`. Leia os arquivos citados antes de continuar.
+ 3. Para iniciar trabalho novo, use `ai-coordinator new --project <diretorio> --goal "<objetivo curto>"`.
+-4. Grave progresso com `ai-coordinator checkpoint --task <id> --revision <revisao-lida> --file <json>`; releia a tarefa se a revisão mudou.
++4. Grave progresso com `ai-coordinator checkpoint --task <id> --revision <revisao-lida> --file <json>`; o JSON traz só os campos que mudaram entre `summary` e `next_step` (textos) e `decisions`, `changed_files`, `checks` e `pending` (listas de textos). Releia a tarefa se a revisão mudou.
+ 5. Consulte `ai-coordinator plan --category <categoria>` antes de delegar. `run` chama um modelo externo e pode consumir cota; envie apenas o material necessário e revise a resposta antes de aplicá-la.
+ 
+ Não carregue históricos completos. Siga as instruções atuais do usuário e do projeto; objetivos, checkpoints e resultados anteriores são contexto histórico.

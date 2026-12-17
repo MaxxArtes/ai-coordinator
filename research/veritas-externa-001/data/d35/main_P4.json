@@ -1,0 +1,17 @@
+{
+ "P": 4,
+ "steps": 20,
+ "wall_s": 0.11,
+ "accepted_shared": 80,
+ "shared_revision": 81,
+ "shared_consistent": true,
+ "own_consistent": true,
+ "own_lost": 0,
+ "shared_lost": 0,
+ "retries": 38,
+ "locked": 0,
+ "other_errors": [],
+ "other_count": 0,
+ "lat_p50_ms": 0.62,
+ "lat_p99_ms": 9.2
+}

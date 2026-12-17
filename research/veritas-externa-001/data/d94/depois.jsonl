@@ -1,0 +1,42 @@
+{"integridade_ok": false, "n_erros": 1, "arvore": "mint_full94", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": false, "n_erros": 1, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "mint_full94", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": false, "integridade_ok": false, "n_erros": 1, "marcador_de_reconciliacao": 0, "arvore": "mint_full94", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 1, "arvore": "mint_full94", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "mint_full94", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 0, "quais": [], "arvore": "mint_full94", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 2, "quais": ["details.author", "details.keyboard_layout"], "arvore": "mint_full94", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "a2int53_full94", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": false, "n_erros": 1, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "a2int53_full94", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": false, "integridade_ok": false, "n_erros": 1, "marcador_de_reconciliacao": 0, "arvore": "a2int53_full94", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 1, "arvore": "a2int53_full94", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "a2int53_full94", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 0, "quais": [], "arvore": "a2int53_full94", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 2, "quais": ["details.author", "details.keyboard_layout"], "arvore": "a2int53_full94", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "miintf54_full94", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": false, "n_erros": 1, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "miintf54_full94", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": false, "integridade_ok": false, "n_erros": 1, "marcador_de_reconciliacao": 0, "arvore": "miintf54_full94", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 1, "arvore": "miintf54_full94", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "miintf54_full94", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 0, "quais": [], "arvore": "miintf54_full94", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 2, "quais": ["details.author", "details.keyboard_layout"], "arvore": "miintf54_full94", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "m_p94", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": false, "n_erros": 1, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "m_p94", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": false, "integridade_ok": false, "n_erros": 1, "marcador_de_reconciliacao": 0, "arvore": "m_p94", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 1, "arvore": "m_p94", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "m_p94", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 0, "quais": [], "arvore": "m_p94", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 2, "quais": ["details.author", "details.keyboard_layout"], "arvore": "m_p94", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "a2_p94", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": false, "n_erros": 1, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "a2_p94", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": false, "integridade_ok": false, "n_erros": 1, "marcador_de_reconciliacao": 0, "arvore": "a2_p94", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 1, "arvore": "a2_p94", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "a2_p94", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 0, "quais": [], "arvore": "a2_p94", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 2, "quais": ["details.author", "details.keyboard_layout"], "arvore": "a2_p94", "caso": "R6_metricas_apagadas"}
+{"integridade_ok": false, "n_erros": 1, "arvore": "mi_p94", "caso": "R1_trunca_sem_mexer_no_arquivo"}
+{"integridade_ok": false, "n_erros": 1, "eventos_restantes": 3, "eventos_apagados": 3, "arvore": "mi_p94", "caso": "R2_arquivo_forjado_da_tabela"}
+{"antes_ok": false, "reconcile": false, "integridade_ok": false, "n_erros": 1, "marcador_de_reconciliacao": 0, "arvore": "mi_p94", "caso": "R3_reconcile_apos_truncamento"}
+{"reconcile": true, "integridade_ok": true, "n_erros": 0, "marcador_de_reconciliacao": 1, "arvore": "mi_p94", "caso": "R3b_apaga_arquivo_e_reconcile"}
+{"integridade_ok": true, "n_erros": 0, "arvore": "mi_p94", "caso": "R4_event_id_trocado"}
+{"segredos_plantados": 10, "vazados": 0, "quais": [], "arvore": "mi_p94", "caso": "R5_segredos_no_log"}
+{"campos_inofensivos": 7, "apagados": 2, "quais": ["details.author", "details.keyboard_layout"], "arvore": "mi_p94", "caso": "R6_metricas_apagadas"}

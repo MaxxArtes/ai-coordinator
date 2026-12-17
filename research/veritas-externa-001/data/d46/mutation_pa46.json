@@ -1,0 +1,42 @@
+{
+ "M1_read_whole_file": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.35s"
+ },
+ "M2_no_size_refusal": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.25s"
+ },
+ "M3_not_bound_to_params": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.25s"
+ },
+ "M4_not_bound_to_run": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.30s"
+ },
+ "M5_not_spent": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.25s"
+ },
+ "M6_no_expiry": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.24s"
+ },
+ "M7_no_per_task_cap": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.29s"
+ },
+ "M8_store_oversized": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.29s"
+ },
+ "M9_reapprove": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.26s"
+ },
+ "M10_spend_pending": {
+  "result": "killed",
+  "tail": "1 failed, 9 passed in 0.24s"
+ }
+}

@@ -1,0 +1,34 @@
+--- a/src/ai_coordinator/storage.py	2026-12-17 05:22:49.254357413 +0000
++++ b/src/ai_coordinator/storage.py	2026-12-17 05:29:07.132473645 +0000
+@@ -3176,8 +3176,30 @@
+         resource_id: str,
+         post_hash: Optional[str] = None,
+     ) -> ResourceRecord:
+-        """Phase 2: Confirm operation completed and record physical verification."""
++        """Phase 2: Confirm operation completed and record physical verification.
++
++        P-C73: so confirma a partir de 'intent_recorded' (ou reconfirma 'applied'); sair de 'uncertain'
++        e reconciliacao do coordenador, nunca do worker; recurso compensado, em compensacao ou retido nao
++        volta a 'applied'. Para arquivo criado ou modificado, o arquivo precisa existir e o hash informado
++        precisa conferir com o disco.
++        """
+         with self.transaction():
++            row = self.db.execute(
++                "SELECT status, resource_type, action, canonical_id FROM resource_ledger WHERE id=?", (resource_id,)
++            ).fetchone()
++            if row is not None:
++                st = row["status"]
++                if st == ResourceState.UNCERTAIN:
++                    if os.environ.get("AI_COORDINATOR_ROLE") == "worker":
++                        raise HumanWorkspaceAccessDenied("Worker nao pode resolver recurso incerto confirmando aplicacao")
++                elif st not in (ResourceState.INTENT_RECORDED, ResourceState.APPLIED):
++                    raise ValueError(f"Recurso em estado '{st}' nao pode ser confirmado como aplicado")
++                if row["resource_type"] == ResourceType.FILE and row["action"] in (ResourceAction.CREATE, ResourceAction.MODIFY):
++                    path = row["canonical_id"]
++                    if not os.path.isfile(path):
++                        raise ValueError(f"Recurso {resource_id}: arquivo '{path}' nao existe; efeito nao aplicado")
++                    if post_hash is not None and compute_sha256(path) != post_hash:
++                        raise ValueError(f"Recurso {resource_id}: hash informado nao confere com o arquivo em disco")
+             return self.resource_ledger.confirm_applied(resource_id=resource_id, post_hash=post_hash)
+ 
+     def reconcile_resources(self, task_id: str) -> List[ResourceRecord]:

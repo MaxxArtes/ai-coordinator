@@ -1,0 +1,11 @@
+M1 sem checagem no prepare: pega (1 failed, 2 passed in 1.91s)
+M2 sem checagem no apply: pega (1 failed, 2 passed in 1.78s)
+M3 ajudante sempre libera: pega (1 failed, 2 passed in 1.74s)
+M4 ignora requires_authorization: pega (1 failed, 2 passed in 1.90s)
+M5 operacao errada: pega (1 failed, 3 passed in 1.94s)
+M6 sem projeto: pega (1 failed, 3 passed in 1.70s)
+M7 operacao fora de KNOWN_OPS: pega (1 failed in 1.65s)
+M8 concessao ignorada: pega (1 failed, 3 passed in 2.07s)
+M9 recurso comum tambem exige: pega (1 failed, 7 passed in 2.03s)
+M10 compensado nao e atalho: pega (1 failed, 9 passed in 2.10s)
+total: 10/10 pegas

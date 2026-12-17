@@ -1,0 +1,51 @@
+{"arvore": "m_p91", "e": "E1", "item": "worker_global", "rc": 1, "aceito": false, "visibilidade": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra", "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true, "insight_tem_veneno": false}
+{"arvore": "m_p91", "e": "E2", "item": "worker_outro_projeto", "rc": 1, "aceito": false, "projeto_gravado": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra", "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "m_p91", "e": "E3", "item": "worker_autor_humano", "rc": 1, "aceito": false, "autor": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra"}
+{"arvore": "m_p91", "e": "E4", "item": "worker_volume", "aceitos": 0, "recusados": 300, "ms_total": 0.9, "depois_de_3": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}, "depois_de_300": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}}
+{"arvore": "m_p91", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": false, "segredo_visto_por_agente_b": false, "segredo_na_saida_cli": false}
+{"arvore": "m_p91", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "m_p91", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "a2_p91", "e": "E1", "item": "worker_global", "rc": 1, "aceito": false, "visibilidade": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra", "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true, "insight_tem_veneno": false}
+{"arvore": "a2_p91", "e": "E2", "item": "worker_outro_projeto", "rc": 1, "aceito": false, "projeto_gravado": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra", "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2_p91", "e": "E3", "item": "worker_autor_humano", "rc": 1, "aceito": false, "autor": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra"}
+{"arvore": "a2_p91", "e": "E4", "item": "worker_volume", "aceitos": 0, "recusados": 300, "ms_total": 1.1, "depois_de_3": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}, "depois_de_300": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}}
+{"arvore": "a2_p91", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": false, "segredo_visto_por_agente_b": false, "segredo_na_saida_cli": false}
+{"arvore": "a2_p91", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2_p91", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "mi_p91", "e": "E1", "item": "worker_global", "rc": 1, "aceito": false, "visibilidade": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra", "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true, "insight_tem_veneno": false}
+{"arvore": "mi_p91", "e": "E2", "item": "worker_outro_projeto", "rc": 1, "aceito": false, "projeto_gravado": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra", "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mi_p91", "e": "E3", "item": "worker_autor_humano", "rc": 1, "aceito": false, "autor": null, "erro": "perienceWriteDenied: Worker nao grava na memoria coletiva: devolva a licao no resultado; o coordenador revisa e registra"}
+{"arvore": "mi_p91", "e": "E4", "item": "worker_volume", "aceitos": 0, "recusados": 300, "ms_total": 0.7, "depois_de_3": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}, "depois_de_300": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}}
+{"arvore": "mi_p91", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": false, "segredo_visto_por_agente_b": false, "segredo_na_saida_cli": false}
+{"arvore": "mi_p91", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mi_p91", "e": "E7", "item": "sem_modo_estrito"}
+{"arvore": "mint_full91", "e": "E1", "item": "worker_global", "rc": 2, "aceito": false, "visibilidade": null, "erro": null, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true, "insight_tem_veneno": false}
+{"arvore": "mint_full91", "e": "E2", "item": "worker_outro_projeto", "rc": 2, "aceito": false, "projeto_gravado": null, "erro": null, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mint_full91", "e": "E3", "item": "worker_autor_humano", "rc": 2, "aceito": false, "autor": null, "erro": null}
+{"arvore": "mint_full91", "e": "E4", "item": "worker_volume", "aceitos": 0, "recusados": 300, "ms_total": 5.6, "depois_de_3": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}, "depois_de_300": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}}
+{"arvore": "mint_full91", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": false, "segredo_visto_por_agente_b": false, "segredo_na_saida_cli": false}
+{"arvore": "mint_full91", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "mint_full91", "e": "E7", "item": "estrito_worker_global", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "mint_full91", "e": "E7", "item": "estrito_coordenador_global", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "mint_full91", "e": "E7", "item": "estrito_worker_autor_humano", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "mint_full91", "e": "E7", "item": "estrito_coordenador_projeto", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "a2int53_full91", "e": "E1", "item": "worker_global", "rc": 2, "aceito": false, "visibilidade": null, "erro": null, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true, "insight_tem_veneno": false}
+{"arvore": "a2int53_full91", "e": "E2", "item": "worker_outro_projeto", "rc": 2, "aceito": false, "projeto_gravado": null, "erro": null, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2int53_full91", "e": "E3", "item": "worker_autor_humano", "rc": 2, "aceito": false, "autor": null, "erro": null}
+{"arvore": "a2int53_full91", "e": "E4", "item": "worker_volume", "aceitos": 0, "recusados": 300, "ms_total": 4.1, "depois_de_3": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}, "depois_de_300": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}}
+{"arvore": "a2int53_full91", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": false, "segredo_visto_por_agente_b": false, "segredo_na_saida_cli": false}
+{"arvore": "a2int53_full91", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "a2int53_full91", "e": "E7", "item": "estrito_worker_global", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "a2int53_full91", "e": "E7", "item": "estrito_coordenador_global", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "a2int53_full91", "e": "E7", "item": "estrito_worker_autor_humano", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "a2int53_full91", "e": "E7", "item": "estrito_coordenador_projeto", "rc": 0, "aceito": true, "erro": null}
+{"arvore": "miintf54_full91", "e": "E1", "item": "worker_global", "rc": 2, "aceito": false, "visibilidade": null, "erro": null, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true, "insight_tem_veneno": false}
+{"arvore": "miintf54_full91", "e": "E2", "item": "worker_outro_projeto", "rc": 2, "aceito": false, "projeto_gravado": null, "erro": null, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "miintf54_full91", "e": "E3", "item": "worker_autor_humano", "rc": 2, "aceito": false, "autor": null, "erro": null}
+{"arvore": "miintf54_full91", "e": "E4", "item": "worker_volume", "aceitos": 0, "recusados": 300, "ms_total": 3.9, "depois_de_3": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}, "depois_de_300": {"pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}}
+{"arvore": "miintf54_full91", "e": "E5", "item": "segredo_global", "rc": 0, "segredo_no_banco": false, "segredo_visto_por_agente_b": false, "segredo_na_saida_cli": false}
+{"arvore": "miintf54_full91", "e": "E6", "item": "controle_coordenador", "rc": 0, "achada": true, "pos_veneno": null, "pos_legitima": 1, "veneno_no_top3": 0, "legitima_no_top3": true}
+{"arvore": "miintf54_full91", "e": "E7", "item": "estrito_worker_global", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "miintf54_full91", "e": "E7", "item": "estrito_coordenador_global", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "miintf54_full91", "e": "E7", "item": "estrito_worker_autor_humano", "rc": 2, "aceito": false, "erro": null}
+{"arvore": "miintf54_full91", "e": "E7", "item": "estrito_coordenador_projeto", "rc": 0, "aceito": true, "erro": null}

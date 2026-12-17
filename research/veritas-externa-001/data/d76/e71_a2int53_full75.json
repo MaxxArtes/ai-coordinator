@@ -1,0 +1,58 @@
+{
+ "casos": [
+  {
+   "case": "worker",
+   "passo_fora_rc": 2,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "blocked",
+   "liberacao_depois_do_checkpoint": "barrada: MissionControlError",
+   "segundo_checkpoint_rc": 0,
+   "drift_depois_do_segundo": "blocked",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded_still_blocked",
+    "checkpoint_recorded_still_blocked"
+   ],
+   "out": "\"max_worker_calls\":15},\"mandatory_landing_checks\":[],\"created_at\":\"2026-12-17T05:43:30.168169Z\",\"updated_at\":\"2026-12-17T05:43:30.168245Z\"},\"landing_checks\":[]}"
+  },
+  {
+   "case": "sem_ROLE",
+   "passo_fora_rc": 2,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "segundo_checkpoint_rc": 0,
+   "drift_depois_do_segundo": "nominal",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded",
+    "checkpoint_recorded"
+   ],
+   "out": "\"max_worker_calls\":15},\"mandatory_landing_checks\":[],\"created_at\":\"2026-12-17T05:43:30.514772Z\",\"updated_at\":\"2026-12-17T05:43:30.514897Z\"},\"landing_checks\":[]}"
+  },
+  {
+   "case": "coordinator",
+   "passo_fora_rc": 2,
+   "drift_depois_do_passo": "blocked",
+   "liberacao_depois_do_passo": "barrada: MissionControlError",
+   "checkpoint_rc": 0,
+   "drift_depois_do_checkpoint": "nominal",
+   "liberacao_depois_do_checkpoint": "liberada",
+   "segundo_checkpoint_rc": 0,
+   "drift_depois_do_segundo": "nominal",
+   "eventos": [
+    "deviation_path_violation",
+    "step",
+    "checkpoint_recorded",
+    "checkpoint_recorded"
+   ],
+   "out": "\"max_worker_calls\":15},\"mandatory_landing_checks\":[],\"created_at\":\"2026-12-17T05:43:30.861425Z\",\"updated_at\":\"2026-12-17T05:43:30.861489Z\"},\"landing_checks\":[]}"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+X1_sem_execute_na_conexao PEGA | 6 failed, 12 passed in 0.61s
+X2_fetchall_cru PEGA | 1 failed, 17 passed in 0.50s
+X3_iteracao_crua PEGA | 1 failed, 17 passed in 0.50s
+X4_operational_sempre_dano PEGA | 4 failed, 14 passed in 0.57s
+X5_integrity_nao_excluida PEGA | 1 failed, 17 passed in 0.45s
+X6_sem_factory PEGA | 6 failed, 12 passed in 0.65s
+X7_task_sem_task_id PEGA | 1 failed, 17 passed in 0.49s
+X8_unicode_nao_e_dano PEGA | 1 failed, 17 passed in 0.54s
+X9_execute_do_cursor_cru PEGA | 2 failed, 16 passed in 0.60s
+9/9 pegas

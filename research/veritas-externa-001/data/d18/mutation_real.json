@@ -1,0 +1,14 @@
+{
+ "M1_newest_blocked": "survived",
+ "M1_newest_blocked_tail": "20 passed in 11.60s",
+ "M2_no_hold": "survived",
+ "M2_no_hold_tail": "20 passed in 11.97s",
+ "M3_never_reserve": "killed",
+ "M3_never_reserve_tail": "1 failed, 6 passed in 144.10s (0:02:24)",
+ "M4_no_pin": "killed",
+ "M4_no_pin_tail": "1 failed, 6 passed in 13.32s",
+ "M5_threshold_doubled": "killed",
+ "M5_threshold_doubled_tail": "1 failed, 6 passed in 1.51s",
+ "M6_ignore_fit_check": "survived",
+ "M6_ignore_fit_check_tail": "20 passed in 11.53s"
+}

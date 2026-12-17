@@ -1,0 +1,11 @@
+M1 sem chave privada: pega (8 failed, 2 passed in 0.14s)
+M2 sem os prefixos novos (sk_live, GOCSPX, hf_): pega (7 failed, 3 passed in 0.14s)
+M3 sem JWT: pega (7 failed, 3 passed in 0.15s)
+M4 sem chave entre aspas: pega (7 failed, 3 passed in 0.16s)
+M5 memoria nao limpa o conteudo: pega (1 failed, 9 passed in 0.14s)
+M6 memoria nao limpa o contexto: pega (1 failed, 9 passed in 0.13s)
+M7 ordem antiga (limpeza do modulo antes): pega (2 failed, 8 passed in 0.17s)
+M8 sem cabecalho Cookie: pega (3 failed, 7 passed in 0.14s)
+M9 valor sem aspas sai mesmo sem digito: pega (9 failed, 1 passed in 0.15s)
+M10 chamada de codigo tambem sai: pega (2 failed, 8 passed in 0.13s)
+total: 10/10 pegas

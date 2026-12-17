@@ -1,0 +1,9 @@
+mint_full75 py3.11: 3 passed, 2 skipped in 0.67s
+mint_full75 py3.12: 3 passed, 2 skipped in 1.30s
+mint_full75 py3.13: 16 passed in 2.64s
+a2int53_full75 py3.11: 3 passed, 2 skipped in 0.27s
+a2int53_full75 py3.12: 3 passed, 2 skipped in 0.32s
+a2int53_full75 py3.13: 16 passed in 1.67s
+miintf54_full75 py3.11: 3 passed, 2 skipped in 0.25s
+miintf54_full75 py3.12: 3 passed, 2 skipped in 0.28s
+miintf54_full75 py3.13: 16 passed in 1.64s

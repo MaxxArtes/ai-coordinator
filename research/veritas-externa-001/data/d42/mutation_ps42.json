@@ -1,0 +1,38 @@
+{
+ "M1_dir_follow": {
+  "killed": true,
+  "summary": "3 failed, 11 passed in 0.18s"
+ },
+ "M2_file_follow": {
+  "killed": true,
+  "summary": "1 failed, 13 passed in 0.16s"
+ },
+ "M3_no_nlink": {
+  "killed": true,
+  "summary": "3 failed, 11 passed in 0.15s"
+ },
+ "M4_no_private_inode": {
+  "killed": true,
+  "summary": "1 failed, 13 passed in 0.15s"
+ },
+ "M5_listdir_follow": {
+  "killed": true,
+  "summary": "1 failed, 13 passed in 0.18s"
+ },
+ "M6_search_plain_open": {
+  "killed": true,
+  "summary": "1 failed, 13 passed in 0.17s"
+ },
+ "M7_open_by_path": {
+  "killed": true,
+  "summary": "9 failed, 5 passed in 0.21s"
+ },
+ "M9_private_missing_ignored": {
+  "killed": true,
+  "summary": "1 failed, 13 passed in 0.17s"
+ },
+ "M8_listdir_by_path": {
+  "killed": true,
+  "summary": "1 failed, 13 passed in 0.17s"
+ }
+}

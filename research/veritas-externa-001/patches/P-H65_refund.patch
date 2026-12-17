@@ -1,0 +1,89 @@
+--- a/src/ai_coordinator/human_authority.py	2026-12-17 04:28:44.176778272 +0000
++++ b/src/ai_coordinator/human_authority.py	2026-12-17 04:35:37.443848325 +0000
+@@ -253,3 +253,15 @@
+             raise HumanAuthorityError(f"Concessao humana esgotou os {limit} usos de '{op}'")
+         n = store.db.execute("SELECT n FROM human_grant_uses WHERE grant_id=? AND op=?", (gid, op)).fetchone()[0]
+     return limit - int(n)
++
++
++def refund(store, body: Dict[str, Any], op: str) -> None:
++    """P-H65 (D65-1): devolve um uso de `op` quando a chamada que o gastou nao chegou a iniciar nenhum worker.
++    Nunca deixa a contagem abaixo de zero; sem max_uses[op] nao faz nada."""
++    limits = body.get("max_uses") or {}
++    if not isinstance(limits, dict) or op not in limits:
++        return
++    with store.transaction():
++        store.db.execute(
++            "UPDATE human_grant_uses SET n = n - 1 WHERE grant_id=? AND op=? AND n > 0", (body["grant_id"], op)
++        )
+--- a/src/ai_coordinator/mcp_server.py	2026-12-17 04:28:44.176915533 +0000
++++ b/src/ai_coordinator/mcp_server.py	2026-12-17 04:35:45.038268520 +0000
+@@ -27,7 +27,7 @@
+ from .api import Coordinator
+ 
+ 
+-def _guard(coordinator: "Coordinator", op: str, project: Any = None, task_id: str | None = None, category: str | None = None) -> None:
++def _guard(coordinator: "Coordinator", op: str, project: Any = None, task_id: str | None = None, category: str | None = None) -> Any:
+     """D20-1 (VERITAS EXTERNA 001, DUET-060): com chave humana registrada, cada ferramenta exige uma concessao
+     assinada que cubra a operacao e o projeto (o da tarefa, quando a chamada traz task_id). Delegar pode ter
+     limite de usos. Sem chave registrada nada muda."""
+@@ -48,9 +48,33 @@
+                 raise ValueError("Tarefa nao encontrada")
+             if category is not None and category not in coordinator.config.get("routes", {}):
+                 raise ValueError("Categoria desconhecida; consulte routes")
+-            _ha.consume(coordinator.store, body, op)
++            if _ha.consume(coordinator.store, body, op) is not None:
++                return body
+     except _ha.HumanAuthorityError as exc:
+         raise PermissionError(str(exc)) from exc
++    return None
++
++
++def _attempts_started(coordinator: "Coordinator", task_id: str) -> int:
++    """Quantas tentativas de worker a tarefa ja registrou (cada uma e gravada antes do lancamento)."""
++    total = 0
++    for (raw,) in coordinator.store.db.execute("SELECT attempts FROM runs WHERE task_id=?", (str(task_id),)):
++        try:
++            total += len(json.loads(raw or "[]"))
++        except Exception:
++            total += 1  # registro ilegivel conta como tentativa: na duvida, nao devolve o uso
++    return total
++
++
++def _refund_if_no_attempt(coordinator: "Coordinator", spent: Any, task_id: str, before: int) -> None:
++    """Devolve o uso so quando nenhuma tentativa nova foi registrada. Qualquer erro aqui mantem o uso gasto."""
++    if spent is None:
++        return
++    try:
++        if _attempts_started(coordinator, task_id) == before:
++            _ha.refund(coordinator.store, spent, _ha.OP_MCP_DELEGATE)
++    except Exception:
++        pass
+ 
+ 
+ def create_server():
+@@ -166,11 +190,19 @@
+         if response_format is not None and response_format not in {"text", "json", "python", "code"}:
+             raise ValueError("Formato deve ser text, json, python ou code")
+         with Coordinator() as coordinator:
+-            _guard(coordinator, _ha.OP_MCP_DELEGATE, task_id=task_id, category=category)
+-            return _compact_result(coordinator.delegate(
+-                task_id, category, input_text, max_attempts=max_attempts,
+-                response_format=response_format, exclude_clients=exclude_clients,
+-            ))
++            spent = _guard(coordinator, _ha.OP_MCP_DELEGATE, task_id=task_id, category=category)
++            before = _attempts_started(coordinator, task_id) if spent is not None else 0
++            try:
++                result = coordinator.delegate(
++                    task_id, category, input_text, max_attempts=max_attempts,
++                    response_format=response_format, exclude_clients=exclude_clients,
++                )
++            except BaseException:
++                # P-H65 (D65-1): falhou antes de qualquer tentativa de worker -> o uso volta para a concessao
++                _refund_if_no_attempt(coordinator, spent, task_id, before)
++                raise
++            _refund_if_no_attempt(coordinator, spent, task_id, before)
++            return _compact_result(result)
+ 
+     return server
+ 

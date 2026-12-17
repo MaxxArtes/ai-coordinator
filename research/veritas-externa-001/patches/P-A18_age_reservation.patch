@@ -1,0 +1,164 @@
+--- a/src/ai_coordinator/adaptive_dispatch.py	2026-12-16 23:12:35.332046236 +0000
++++ b/src/ai_coordinator/adaptive_dispatch.py	2026-12-16 23:10:24.904811143 +0000
+@@ -55,7 +55,7 @@
+                  big_threshold: float = 40, ewma: float = 0.3, slack_mult: float = 2.0,
+                  slack_add: float = 60, share_penalty: float = 400,
+                  predictor: Optional[Callable[[Task], float]] = None, fallback_est: float = 10.0,
+-                 reserve_after: Optional[float] = 1000):
++                 reserve_after: Optional[float] = 1000, reserve_mode: str = "age"):
+         self.cap = cpu_capacity
+         self.aging = aging
+         self.comps = frozenset(components)
+@@ -64,7 +64,15 @@
+         self.slack_mult, self.slack_add, self.share_penalty = slack_mult, slack_add, share_penalty
+         self.predictor = predictor
+         self.fallback_est = fallback_est
+-        self.reserve_after = reserve_after  # head-of-line reservation for CPU-blocked heavy tasks
++        self.reserve_after = reserve_after  # reservation threshold for CPU-blocked heavy tasks
++        if reserve_mode not in ("age", "hol"):
++            raise ValueError("reserve_mode must be 'age' or 'hol'")
++        # P-A18 (VERITAS EXTERNA 001): 'age' reserves for the OLDEST CPU-blocked task once its age passes
++        # the threshold, wherever it sits in EDF order, and pins it until it fits. 'hol' is the previous
++        # head-of-line rule, kept for comparison: it only reserves when the blocked task is reached in
++        # EDF order before any task that fits, so its wait is bounded by the deadline, not the threshold.
++        self.reserve_mode = reserve_mode
++        self.pinned: Optional[int] = None
+         self.ratio: dict[str, float] = {}
+         self.usage: dict[str, float] = {}
+         self.projects: set[str] = set()
+@@ -117,9 +125,27 @@
+     def pick_local(self, queue: list[Task], now: float, local_load: float) -> Optional[Task]:
+         """Next task for a free local slot, honouring the CPU guard. local_load = sum of
+         weights of local tasks running now."""
++        if self.reserve_mode == "age" and self.reserve_after is not None and "cpu" in self.comps:
++            if self.pinned is not None:
++                pt = next((t for t in queue if t.id == self.pinned), None)
++                if pt is None:
++                    self.pinned = None
++                elif local_load == 0 or local_load + self.weight(pt) <= self.cap:
++                    self.pinned = None
++                    return pt
++                else:
++                    return None
++            if local_load > 0:
++                blocked = [t for t in queue if local_load + self.weight(t) > self.cap]
++                if blocked:
++                    old = min(blocked, key=lambda t: (t.arrival, t.id))
++                    if now - old.arrival >= self.reserve_after:
++                        self._event("reserve", old.id, round(now - old.arrival, 1))
++                        self.pinned = old.id
++                        return None
+         for t in self.order(queue, now):
+             if "cpu" in self.comps and local_load > 0 and local_load + self.weight(t) > self.cap:
+-                if self.reserve_after is not None and now - t.arrival >= self.reserve_after:
++                if self.reserve_mode == "hol" and self.reserve_after is not None and now - t.arrival >= self.reserve_after:
+                     # A task that is first in line, blocked only by the CPU guard and old enough,
+                     # reserves the CPU: nothing behind it starts locally until load drains.
+                     self._event("reserve", t.id, round(now - t.arrival, 1))
+--- a/tests/test_adaptive_dispatch.py	2026-12-16 23:12:35.332121679 +0000
++++ b/tests/test_adaptive_dispatch.py	2026-12-16 23:22:17.973901161 +0000
+@@ -66,15 +66,15 @@
+         d = make_dispatcher("gov_rec", cpu_capacity=1)
+         self.assertEqual(d.pick_local([T(1, est=80)], 0, 0).id, 1)
+ 
+-    def _stream(self, reserve_after, horizon=8000):
++    def _stream(self, reserve_after, horizon=8000, mode="age", period=2, light_dl=30):
+         """cap 2, 3 slots; a heavy task (weight 2) waits while light tasks (3 ticks each) arrive
+         every 2 ticks (below the service rate, so no backlog). Returns the tick the heavy task started, or None."""
+-        d = make_dispatcher("gov_rec", cpu_capacity=2, reserve_after=reserve_after)
++        d = make_dispatcher("gov_rec", cpu_capacity=2, reserve_after=reserve_after, reserve_mode=mode)
+         heavy = T(0, est=80, arr=0, dl=5000)
+         queue, running, nid = [heavy], [], 1
+         for now in range(horizon):
+-            if now % 2 == 0:  # 0.5 arrivals per tick < 0.67 service rate: no backlog
+-                queue.append(T(nid, est=3, arr=now, dl=now + 30)); nid += 1
++            if now % period == 0:  # period 2: 0.5 arrivals per tick < 0.67 service rate: no backlog
++                queue.append(T(nid, est=3, arr=now, dl=now + light_dl)); nid += 1
+             running = [(tid, end, w) for tid, end, w in running if end > now]
+             while len(running) < 3:
+                 load = sum(w for _, _, w in running)
+@@ -83,6 +83,7 @@
+                     break
+                 queue.remove(p)
+                 if p.id == 0:
++                    self.load_at_start = load  # CPU load when the heavy task started
+                     return now
+                 running.append((p.id, now + 3, d.weight(p)))
+         return None
+@@ -91,8 +92,9 @@
+         # Defect found by ADAPTATIO 002: the 'empty CPU' rule alone lets a heavy task starve.
+         self.assertIsNone(self._stream(reserve_after=None))
+ 
+-    def test_starvation_fixed_by_reservation(self):
+-        start = self._stream(reserve_after=1000)
++    def test_starvation_fixed_by_reservation_hol(self):
++        # Legacy head-of-line reservation (reserve_mode="hol", the A-adaptive behaviour).
++        start = self._stream(reserve_after=1000, mode="hol")
+         self.assertIsNotNone(start)
+         # Aging puts the heavy task first in EDF order once 5000 - 0.5 t drops below the key of
+         # the newest light tasks (about t + 30, i.e. t ~ 3300); from then on the reservation
+@@ -100,6 +102,64 @@
+         self.assertGreaterEqual(start, 3200)
+         self.assertLessEqual(start, 3400)
+ 
++    def test_starvation_fixed_by_age_reservation(self):
++        # P-A18 (VERITAS EXTERNA 001, DUET-018/027): the wait is bounded by the age threshold,
++        # not by when aging makes the heavy task head of the EDF order.
++        start = self._stream(reserve_after=1000)
++        self.assertIsNotNone(start)
++        self.assertGreaterEqual(start, 1000)
++        self.assertLessEqual(start, 1000 + 3)  # threshold + one light-task duration
++        self.assertEqual(self.load_at_start, 0)  # the CPU guard still holds: it starts on a drained CPU
++
++    def test_age_reservation_oldest_first(self):
++        # Two heavy tasks blocked by a light stream: the oldest is reserved first, both within bounds.
++        d = make_dispatcher("gov_rec", cpu_capacity=2, reserve_after=1000)
++        queue, running, nid, started = [T(0, est=80, arr=0, dl=5000)], [], 1000, {}
++        for now in range(6000):
++            if now == 100:
++                queue.append(T(1, est=80, arr=100, dl=5000))
++            if now % 2 == 0:
++                queue.append(T(nid, est=3, arr=now, dl=now + 30)); nid += 1
++            running = [(tid, end, w) for tid, end, w in running if end > now]
++            while len(running) < 3:
++                load = sum(w for _, _, w in running)
++                p = d.pick_local(queue, now, load)
++                if p is None:
++                    break
++                queue.remove(p)
++                if p.id in (0, 1):
++                    if load:
++                        self.assertLessEqual(load + d.weight(p), d.cap)
++                    started[p.id] = now
++                    running.append((p.id, now + 80, d.weight(p)))
++                else:
++                    running.append((p.id, now + 3, d.weight(p)))
++            if len(started) == 2:
++                break
++        self.assertIn(0, started); self.assertIn(1, started)
++        self.assertLess(started[0], started[1])
++        self.assertLessEqual(started[0], 1000 + 3)
++
++    def test_age_reservation_bounded_under_overload(self):
++        # One light task per tick (above the 0.67 service rate) with loose deadlines: backlog grows.
++        for dl in (30, 300, 3000):  # observed 1002 for all three
++            start = self._stream(reserve_after=1000, period=1, light_dl=dl, horizon=20000)
++            self.assertIsNotNone(start, dl)
++            self.assertLessEqual(start, 1000 + 3, dl)
++            self.assertEqual(self.load_at_start, 0, dl)
++
++    def test_hol_reservation_late_under_overload(self):
++        # Documents the defect P-A18 fixes: under backlog the HOL rule waits for aging, far past
++        # the threshold. Observed: 4936 (light deadline 30), 4702 (300).
++        for dl in (30, 300):
++            start = self._stream(reserve_after=1000, mode="hol", period=1, light_dl=dl, horizon=20000)
++            self.assertIsNotNone(start, dl)
++            self.assertGreater(start, 4000, dl)
++
++    def test_invalid_reserve_mode(self):
++        with self.assertRaises(ValueError):
++            make_dispatcher("gov_rec", reserve_mode="bogus")
++
+ 
+ class Calibration(unittest.TestCase):
+     def test_clamp_against_poisoning(self):

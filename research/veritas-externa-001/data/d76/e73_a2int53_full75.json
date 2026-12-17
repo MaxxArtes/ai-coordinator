@@ -1,0 +1,37 @@
+{
+ "casos": [
+  {
+   "case": "S0_controle_incerto",
+   "estado": "uncertain",
+   "ativacao": "barrada: UnresolvedResourceError"
+  },
+  {
+   "case": "S4_controle_intencao_aplicada",
+   "confirmacao": "aceito",
+   "estado": "applied",
+   "post_hash_confere": true
+  },
+  {
+   "case": "S1_incerto_confirmado_sem_efeito",
+   "estado_antes": "uncertain",
+   "confirmacao": "recusado: HumanWorkspaceAccessDenied",
+   "estado_depois": "uncertain",
+   "arquivo_existe": false,
+   "post_hash": null,
+   "ativacao": "barrada: UnresolvedResourceError"
+  },
+  {
+   "case": "S2_compensado_confirmado",
+   "estado_antes": "compensated",
+   "confirmacao": "recusado: ValueError",
+   "estado_depois": "compensated",
+   "arquivo_existe": false
+  },
+  {
+   "case": "S3_hash_declarado",
+   "confirmacao": "recusado: ValueError",
+   "post_hash_gravado_igual_ao_real": false,
+   "post_hash_gravado": ""
+  }
+ ]
+}

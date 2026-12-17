@@ -1,0 +1,2 @@
+c6168e27d98df7b093da5a93ea0d4ec3f2f518866919cd7e16d2593a4ece11e0  patches/P-E63_lazy_stdlib.patch
+d3374ea6a7b058c9dbcf7c828b0cc868fce937f0dbe81de435c7b8c0020fd879  patches/P-E63_tests.patch
